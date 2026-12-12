@@ -48,6 +48,11 @@ ul{margin:.3rem 0;padding-inline-start:1.2rem}
 .hide{display:none}
 #hdr{text-align:center}
 #hdr label{align-items:center;margin:4px 12px;font-size:.95rem}
+#hdr select{width:170px;text-align:center;font-size:1.05rem;background:var(--card);border:2px solid var(--l4);border-radius:8px;padding:8px}
+td input.ab{color:var(--l2);font-weight:700;border-color:var(--l2)}
+.sem td,.sem th{white-space:nowrap}
+.tmp{font-size:.75rem;color:var(--mut);display:block}
+.bk2 textarea{width:100%;min-height:90px;font:12px monospace;direction:ltr;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:6px}
 #hdr input{width:170px;text-align:center;font-size:1.05rem;background:var(--card);border:2px solid var(--ac);border-radius:8px;padding:8px}
 #hdr input::placeholder{color:var(--mut);opacity:.7}
 .ban{text-align:center;background:linear-gradient(135deg,#0f5c4d,#1b8a6b 55%,#2b7bd8);color:#fff;border-radius:14px;padding:18px 12px;margin-bottom:10px}
@@ -266,7 +271,7 @@ button.dr2:hover{outline:2px solid var(--bc)}
 <main>
 <header class="ban"><div class="brand">بوصلة</div><h1>سجل المتابعة</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
-<section class="cfg" id="hdr"><label>الفصل الدراسي<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة في الفصل<input id="per" type="text" list="perL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="perL"><option value="الأولى"><option value="الثانية"></datalist></label></section>
+<section class="cfg" id="hdr"><label>الفصل الدراسي<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة في الفصل<select id="per"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></section>
 <nav id="nav">
 <button data-t="log" class="on">سجل الدرجات</button>
 <button data-t="an">التحليل والرسم البياني</button>
@@ -277,7 +282,9 @@ button.dr2:hover{outline:2px solid var(--bc)}
 
 <div id="log">
 <section>
+<h2 id="perT"></h2>
 <div class="scroll"><table id="tbl"></table></div>
+<p class="sub" style="text-align:right;margin:8px 0 0">الغياب: اكتب <b>غ</b> للغائب بدون عذر، فتُحسب الخانة صفرًا ولا يُعاد له الاختبار. واكتب <b>ع</b> للغائب بعذر، فلا تدخل الخانة في الحساب حتى يُعاد له الاختبار وتكتب درجته.</p>
 <div class="row">
 <button class="pri" id="add">إضافة طالب</button>
 <button id="clr">حذف أسماء الأمثلة</button>
@@ -291,6 +298,7 @@ button.dr2:hover{outline:2px solid var(--bc)}
 <div class="cfg" id="lvcfg"></div>
 </details>
 </section>
+<section class="bk2" id="bk"><h2>النسخ الاحتياطي والتصدير</h2><p class="sub" style="text-align:right">بياناتك محفوظة في هذا المتصفح فقط. احفظ نسخة احتياطية بعد كل رصد، واحتفظ بها في جهازك أو في Drive، فإذا غيّرت الجهاز أو مُسحت بيانات المتصفح استرجعتها من الملف.</p><div class="row"><button class="pri" id="bkSave">تنزيل نسخة احتياطية</button><button id="bkCsv">تصدير الدرجات (Excel)</button><button id="bkLoadB">استرجاع من ملف</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div><div id="bkMsg" class="okm" role="status"></div><details style="margin-top:8px"><summary>إذا لم يعمل التنزيل: انسخ النسخة الاحتياطية نصًا، أو الصقها لاسترجاعها</summary><div class="row"><button id="bkShow">إظهار النسخة نصًا</button><button id="bkPaste">استرجاع من النص الملصق</button></div><textarea id="bkTxt" spellcheck="false" placeholder="هنا يظهر نص النسخة، أو الصق نسخة سابقة ثم اضغط «استرجاع من النص الملصق»"></textarea></details></section>
 </div>
 
 <div id="an" class="hide">
@@ -300,6 +308,7 @@ button.dr2:hover{outline:2px solid var(--bc)}
 <section><h2>توزيع التقديرات</h2><div class="dn" id="donut"></div></section>
 <section><h2>متوسط الفصل في كل بند</h2><div class="bars" id="avg"></div></section>
 </div>
+<section><h2>نتيجة الفصل: متوسط الفترتين</h2><p class="sub" style="text-align:right">حسب اللائحة تُحسب درجة الطالب في الفصل متوسطًا لدرجات الفترات. يظهر «مؤقت» إذا لم تكتمل درجات فترة.</p><div class="scroll"><table class="sem" id="semT"></table></div></section>
 <section><h2>درجات الطلاب</h2><div class="cols" id="cols"></div><p class="sub">الخط المتقطع حد النجاح 50% حسب لائحة التقويم، ولون العمود يدل على تقدير الطالب.</p></section>
 </div>
 
@@ -343,11 +352,15 @@ function def(){return{max:{t1:20,t2:20,t3:20,hw:15,beh:10,rep:15},st:[
 {id:1,ex:1,name:"طالب (مثال 1)",s:{t1:19,t2:18,t3:20,hw:14,beh:10,rep:13}},
 {id:2,ex:1,name:"طالب (مثال 2)",s:{t1:14,t2:12,t3:15,hw:9,beh:8,rep:10}},
 {id:3,ex:1,name:"طالب (مثال 3)",s:{t1:9,t2:11,t3:8,hw:6,beh:5,rep:7}}],sel:1}}
-function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}S=S||def();S.lv=S.lv||JSON.parse(JSON.stringify(OFF));S.sem=S.sem||"";S.per=S.per||"";S.ls=S.ls||[];S.ls.forEach(function(l){if(l.type=="عقيدة")l.type="توحيد";if(/^الفقه [45]: .*الزكاة/.test(l.t||""))l.t=l.t.replace("الزكاة","الذكاة")});S.cs=S.cs||[];syncLV()}
+var PER={"1":"الفترة الأولى","2":"الفترة الثانية"},AB={"غ":"غ","ع":"ع"};
+function bind(){S.st.forEach(function(st){st.ps=st.ps||{};if(!st.ps["1"])st.ps["1"]=st.s||{};if(!st.ps["2"])st.ps["2"]={};st.s=st.ps[S.cp]})}
+function norm(){S.lv=S.lv||JSON.parse(JSON.stringify(OFF));S.sem=S.sem||"";S.cp=S.cp=="2"||(!S.cp&&/ثاني/.test(S.per||""))?"2":"1";S.per=PER[S.cp];S.st=S.st||[];bind();S.ls=S.ls||[];S.ls.forEach(function(l){if(l.type=="عقيدة")l.type="توحيد";if(/^الفقه [45]: .*الزكاة/.test(l.t||""))l.t=l.t.replace("الزكاة","الذكاة")});S.cs=S.cs||[];syncLV()}
+function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}S=S||def();norm()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function nd(s){return String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[٫،]/g,".")}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function calc(st){var e=0,p=0,c={};FIELDS.forEach(function(f){var v=st.s[f[0]],m=S.max[f[0]];if(v===""||v==null||isNaN(v)){c[f[0]]=null;return}e+=+v;p+=m;c[f[0]]=m?v/m*100:0});return{e:e,p:p,pct:p?e/p*100:null,c:c}}
+function calcS(s){var e=0,p=0,c={},ab=0;s=s||{};FIELDS.forEach(function(f){var k=f[0],v=s[k],m=+S.max[k];if(v=="غ"){p+=m;c[k]=0;ab++;return}if(v===""||v==null||isNaN(v)){c[k]=null;return}e+=+v;p+=m;c[k]=m?v/m*100:0});e=Math.round(e*100)/100;return{e:e,p:p,pct:p?e/p*100:null,c:c,ab:ab}}
+function calc(st){return calcS(st.s)}
 var LVC=["var(--l5)","var(--l4)","var(--l3)","var(--l2)","var(--l1)"];
 function syncLV(){LV=S.lv.slice().sort(function(a,b){return b.min-a.min}).map(function(l,i){return[l.min,l.name,LVC[i]]})}
 function lvIdx(pct){for(var i=0;i<LV.length;i++)if(pct>=LV[i][0])return i;return LV.length-1}
@@ -359,7 +372,7 @@ function renderTable(){
 var h="<tr><th>الطالب</th>"+FIELDS.map(function(f){return"<th class=\"h"+f[2]+"\">"+f[1]+" ("+S.max[f[0]]+")</th>"}).join("")+"<th>المجموع</th><th>المستوى</th><th></th></tr>";
 S.st.forEach(function(st){
 h+='<tr data-id="'+st.id+'"><td class="n"><input class="nm" data-k="name" value="'+esc(st.name)+'" aria-label="اسم الطالب"></td>';
-FIELDS.forEach(function(f){var v=st.s[f[0]];h+='<td><input type="text" inputmode="decimal" data-k="'+f[0]+'" value="'+(v==null?"":v)+'" aria-label="'+f[1]+'"></td>'});
+FIELDS.forEach(function(f){var v=st.s[f[0]];h+='<td><input type="text" data-k="'+f[0]+'" value="'+(v==null?"":v)+'"'+(AB[v]?' class="ab"':'')+' aria-label="'+f[1]+'"></td>'});
 h+='<td class="tot"></td><td class="lv"></td><td><button data-del="'+st.id+'" aria-label="حذف الطالب">حذف</button></td></tr>'});
 if(!S.st.length)h+='<tr><td colspan="10" class="empty">لا يوجد طلاب بعد. اضغط إضافة طالب لتبدأ.</td></tr>';
 document.getElementById("tbl").innerHTML=h;
@@ -367,7 +380,7 @@ S.st.forEach(updRow)}
 function updRow(st){
 var tr=document.querySelector('tr[data-id="'+st.id+'"]');if(!tr)return;
 var r=calc(st);
-tr.querySelector(".tot").textContent=r.p?r.e+" / "+r.p:"-";
+tr.querySelector(".tot").innerHTML=r.p?r.e+" / "+r.p+(r.p<total()?'<span class="tmp">مؤقت</span>':""):"-";
 tr.querySelector(".lv").innerHTML=tagHtml(r.pct)}
 function bar(label,pct,color,val){
 return'<div class="r"><span>'+esc(label)+'</span><div class="t"><i style="width:'+(pct||0)+"%;background:"+color+'"></i></div><b>'+val+"</b></div>"}
@@ -424,7 +437,26 @@ var c=document.getElementById("cfg");
 c.innerHTML=FIELDS.map(function(f){return"<label>"+f[1]+'<input type="text" inputmode="decimal" data-m="'+f[0]+'" value="'+S.max[f[0]]+'"></label>'}).join("");
 msg()}
 function msg(){var t=total(),tt=+S.max.t1+ +S.max.t2+ +S.max.t3;document.getElementById("cfgmsg").innerHTML='<p class="'+(t==100?"":"warn")+'">المجموع الكلي: '+t+" (التقويمات الشفهية والتحريرية: "+tt+"، المهام الأدائية والمشاركة والتفاعل: "+(t-tt)+")"+(t==100?"":". المجموع المعتمد 100، راجع القيم.")+"</p>"}
-function all(){renderTable();renderAn();renderPlan();renderLs();renderLp();renderCs()}
+function perTitle(){var e=document.getElementById("perT");if(e)e.textContent="درجات "+PER[S.cp]}
+function semRow(st){var a=calcS(st.ps["1"]),b=calcS(st.ps["2"]),T=total(),cell=function(r){return r.pct==null?"-":r.e+" / "+r.p+(r.p<T?'<span class="tmp">مؤقت</span>':"")},ps=[a,b].filter(function(r){return r.pct!=null}),av=ps.length?ps.reduce(function(x,r){return x+r.pct},0)/ps.length:null,tmp=ps.length<2||a.p<T||b.p<T;
+return"<tr><td class=\"n\">"+esc(st.name)+"</td><td>"+cell(a)+"</td><td>"+cell(b)+"</td><td>"+(av==null?"-":(Math.round(av*10)/10)+"%"+(tmp?'<span class="tmp">'+(ps.length<2?"بانتظار الفترة "+(a.pct==null?"الأولى":"الثانية"):"مؤقت")+"</span>":""))+"</td><td>"+(av==null?"-":tagHtml(av))+"</td></tr>"}
+function renderSem(){var e=document.getElementById("semT");if(!e)return;e.innerHTML=S.st.length?"<tr><th>الطالب</th><th>الفترة الأولى</th><th>الفترة الثانية</th><th>متوسط الفصل</th><th>التقدير</th></tr>"+S.st.map(semRow).join(""):'<tr><td class="empty">أضف الطلاب ودرجاتهم ليظهر متوسط الفصل.</td></tr>'}
+function bkMsg(t,ok){var m=document.getElementById("bkMsg");m.textContent=t;m.style.color=ok?"var(--l5)":"var(--l1)"}
+function bkName(ext){var d=new Date(),p=function(n){return(n<10?"0":"")+n};return"sijil-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"."+ext}
+function dl(name,text,type){try{var b=new Blob([text],{type:type}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return true}catch(x){return false}}
+function bkData(){return JSON.stringify({app:"bousla-sijil",v:2,at:new Date().toISOString(),data:S})}
+function bkApply(txt){var o;try{o=JSON.parse(txt)}catch(x){bkMsg("الملف أو النص ليس نسخة احتياطية صالحة.",0);return}var d=o&&o.data?o.data:o;if(!d||!Array.isArray(d.st)||!d.max){bkMsg("هذه ليست نسخة احتياطية من سجل المتابعة.",0);return}S=d;norm();save();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;cfg();lvcfg();all();bkMsg("تم الاسترجاع: "+S.st.length+" طالب ✓",1)}
+var bkArm=0;function bkConfirm(btn,go){if(bkArm!==btn){bkArm=btn;bkMsg("سيستبدل الاسترجاع كل البيانات الحالية في هذا الجهاز. اضغط الزر مرة أخرى للتأكيد.",0);setTimeout(function(){if(bkArm===btn)bkArm=0},6000);return}bkArm=0;go()}
+document.getElementById("bkSave").onclick=function(){bkMsg(dl(bkName("json"),bkData(),"application/json")?"تم تنزيل النسخة الاحتياطية ✓ احتفظ بالملف في مكان آمن.":"تعذّر التنزيل. استخدم «إظهار النسخة نصًا» وانسخها.",1)};
+document.getElementById("bkCsv").onclick=function(){var q=function(v){v=v==null?"":String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},rows=[["الطالب"].concat(FIELDS.map(function(f){return f[1]+" ("+S.max[f[0]]+")"}),["المجموع","من","التقدير"])];
+S.st.forEach(function(st){var r=calc(st);rows.push([st.name].concat(FIELDS.map(function(f){var v=st.s[f[0]];return v==null?"":v}),[r.p?r.e:"",r.p||"",r.pct==null?"":lvl(r.pct)[0]]))});
+var t="﻿"+(S.sem?"الفصل: "+S.sem+"، ":"")+PER[S.cp]+"\n"+rows.map(function(r){return r.map(q).join(",")}).join("\n");
+bkMsg(dl("darajat-"+(S.cp=="2"?"f2":"f1")+"-"+bkName("csv"),t,"text/csv;charset=utf-8")?"تم تصدير درجات "+PER[S.cp]+" ✓ افتح الملف في Excel.":"تعذّر التنزيل في هذا المتصفح.",1)};
+document.getElementById("bkLoadB").onclick=function(){document.getElementById("bkFile").click()};
+document.getElementById("bkFile").onchange=function(){var f=this.files&&this.files[0],inp=this;if(!f)return;var rd=new FileReader();rd.onload=function(){var txt=rd.result,b=document.getElementById("bkLoadB");inp.value="";bkMsg("اخترت الملف: "+f.name+". الاسترجاع يستبدل كل البيانات الحالية في هذا الجهاز. اضغط «تأكيد الاسترجاع» للمتابعة.",0);b.textContent="تأكيد الاسترجاع";b.onclick=function(){b.textContent="استرجاع من ملف";b.onclick=function(){document.getElementById("bkFile").click()};bkApply(txt)}};rd.readAsText(f)};
+document.getElementById("bkShow").onclick=function(){var t=document.getElementById("bkTxt");t.value=bkData();t.select();bkMsg("انسخ النص كله واحفظه في ملاحظاتك أو أرسله لنفسك.",1)};
+document.getElementById("bkPaste").onclick=function(){var t=document.getElementById("bkTxt").value.trim();if(!t){bkMsg("الصق نص النسخة الاحتياطية أولًا.",0);return}bkConfirm("paste",function(){bkApply(t)})};
+function all(){perTitle();renderTable();renderSem();renderAn();renderPlan();renderLs();renderLp();renderCs()}
 
 document.getElementById("nav").addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(!t)return;
 ["log","an","plan","ls","bl"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
@@ -434,12 +466,12 @@ document.getElementById("tbl").addEventListener("input",function(e){
 var i=e.target,tr=i.closest("tr[data-id]");if(!tr)return;
 var st=S.st.filter(function(x){return x.id==tr.getAttribute("data-id")})[0],k=i.getAttribute("data-k");
 if(k=="name"){st.name=i.value;st.ex=0}
-else{var m=S.max[k];if(i.value===""){st.s[k]=""}else{var v=parseFloat(nd(i.value));i.classList.toggle("bad",isNaN(v)||v<0||v>m);if(isNaN(v)||v<0||v>m)return;st.s[k]=v}}
-updRow(st);save()});
+else{var m=+S.max[k],raw=i.value.trim();i.classList.remove("bad");i.classList.toggle("ab",!!AB[raw]);if(raw===""){st.s[k]=""}else if(AB[raw]){st.s[k]=AB[raw]}else{var v=parseFloat(nd(raw));if(isNaN(v)||v<0||v>m){i.classList.add("bad");st.s[k]=""}else st.s[k]=v}}
+updRow(st);save();renderSem()});
 document.getElementById("tbl").addEventListener("click",function(e){var d=e.target.getAttribute("data-del");if(!d)return;
 if(e.target.getAttribute("data-sure")!="1"){e.target.textContent="تأكيد الحذف";e.target.setAttribute("data-sure","1");return}
 S.st=S.st.filter(function(x){return x.id!=d});save();all()});
-document.getElementById("add").onclick=function(){var id=Date.now();S.st.push({id:id,name:"طالب جديد",s:{t1:"",t2:"",t3:"",hw:"",beh:"",rep:""}});S.sel=id;save();renderTable();
+document.getElementById("add").onclick=function(){var id=Date.now();S.st.push({id:id,name:"طالب جديد",ps:{"1":{},"2":{}}});bind();S.sel=id;save();renderTable();
 var i=document.querySelector('tr[data-id="'+id+'"] .nm');if(i){i.focus();i.select()}};
 document.getElementById("clr").onclick=function(){S.st=S.st.filter(function(x){return!x.ex});save();all()};
 document.getElementById("cfg").addEventListener("input",function(e){var k=e.target.getAttribute("data-m"),v=parseFloat(nd(e.target.value));if(!k||isNaN(v)||v<1)return;S.max[k]=v;save();msg();renderTable()});
@@ -449,7 +481,7 @@ var lvc=document.getElementById("lvcfg");
 lvc.addEventListener("input",function(e){var n=e.target.getAttribute("data-ln"),m=e.target.getAttribute("data-lm");if(n!=null)S.lv[n].name=e.target.value;else if(m!=null){var v=parseFloat(nd(e.target.value));if(isNaN(v))return;S.lv[m].min=v}else return;save();syncLV();all()});
 lvc.addEventListener("change",function(){S.lv.sort(function(a,b){return b.min-a.min});save();syncLV();lvcfg();all()});
 lvc.addEventListener("click",function(e){if(e.target.id=="lvo"){S.lv=JSON.parse(JSON.stringify(OFF))}else if(e.target.id=="lva"&&S.lv.length<5){S.lv.push({min:0,name:"مستوى جديد"})}else if(e.target.id=="lvd"&&S.lv.length>2){S.lv.pop()}else return;save();syncLV();lvcfg();all()});
-document.getElementById("hdr").addEventListener("input",function(e){if(e.target.id=="sem")S.sem=e.target.value;if(e.target.id=="per")S.per=e.target.value;save()});
+document.getElementById("hdr").addEventListener("input",function(e){if(e.target.id=="sem")S.sem=e.target.value;if(e.target.id=="per"){S.cp=e.target.value=="2"?"2":"1";S.per=PER[S.cp];bind();save();all()}else save()});
 function renderLsOld(){var h=S.ls.map(function(l){var w=l.w||"";return'<details class="box" data-lid="'+l.id+'"><summary><b class="lt">'+esc(l.t||"درس بلا عنوان")+'</b>'+(w?" (الأسبوع "+esc(w)+")":"")+'</summary><div class="cfg"><label>عنوان الدرس<input type="text" style="width:260px" data-f="t" value="'+esc(l.t||"")+'"></label><label>الأسبوع<input type="text" inputmode="numeric" data-f="w" value="'+esc(w)+'"></label></div>'+lsExtra(l)+'<label class="ta">ملخص الدرس<textarea data-f="sum" rows="4">'+esc(l.sum||"")+'</textarea></label><label class="ta">أسئلة الفهم القرائي (سؤال في كل سطر)<textarea data-f="q" rows="4">'+esc(l.q||"")+'</textarea></label><label class="ta">الخطة العلاجية للدرس<textarea data-f="rem" rows="4">'+esc(l.rem||"")+'</textarea></label><div class="row"><button data-dl="'+l.id+'">حذف الدرس</button></div></details>'}).join("");document.getElementById("lsl").innerHTML=h||'<div class="empty">لا توجد دروس بعد. اضغط إضافة درس.</div>';renderWk()}
 function renderWk(){var g={};S.ls.forEach(function(l){var k=l.w?+l.w:0;(g[k]=g[k]||[]).push({t:l.t||"درس بلا عنوان",id:l.id})});var ks=Object.keys(g).map(Number).sort(function(a,b){return(a||99)-(b||99)});document.getElementById("wk").innerHTML=ks.length?ks.map(function(k){return'<div class="box"><b>'+(k?"الأسبوع "+k:"دروس بلا أسبوع محدد")+'</b><ul>'+g[k].map(function(o){return'<li><button class="lk" data-go="'+o.id+'">'+esc(o.t)+'</button></li>'}).join("")+'</ul></div>'}).join(""):'<div class="empty">أضف الدروس وحدد أسابيعها ليظهر التوزيع.</div>'}
 function renderLp(){var a=S.ls.filter(function(l){return l.rem&&l.rem.trim()});document.getElementById("lp").innerHTML=a.length?"<h3>الخطط العلاجية للدروس</h3>"+a.map(function(l){return'<details class="box"><summary>'+esc(l.t||"درس بلا عنوان")+'</summary><div class="pw">'+esc(l.rem)+'</div></details>'}).join(""):""}
@@ -1831,7 +1863,7 @@ if(f=="type"){renderLs();var n=openLc(l.id,1);if(n)n.scrollIntoView({block:"near
 refreshLc(d);if(f=="nm"||f=="w")renderWk()});
 lsl.addEventListener("click",function(e){var t=e.target;if(t.hasAttribute&&(t.hasAttribute("data-oa")||t.hasAttribute("data-og")||t.hasAttribute("data-sa"))){var d=t.closest("[data-lid]");if(d)refreshLc(d)}});
 document.getElementById("addls").onclick=function(){var id=Date.now();S.ls.push({id:id,t:"",w:"",type:"",sum:"",q:"",rem:"",obj:"",str:""});save();renderLs();var n=openLc(id,1);if(n){n.scrollIntoView({behavior:"smooth",block:"center"});var i=n.querySelector('[data-f="nm"]');if(i)i.focus()}};
-load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.per;cfg();lvcfg();all();
+load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;cfg();lvcfg();all();
 })();
 </script>
 </body>
