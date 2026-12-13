@@ -271,7 +271,7 @@ button.dr2:hover{outline:2px solid var(--bc)}
 <main>
 <header class="ban"><div class="brand">بوصلة</div><h1>سجل المتابعة</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
-<section class="cfg" id="hdr"><label>الفصل الدراسي<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة في الفصل<select id="per"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></section>
+<section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفصل الدراسي<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة في الفصل<select id="per"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></section>
 <nav id="nav">
 <button data-t="log" class="on">سجل الدرجات</button>
 <button data-t="an">التحليل والرسم البياني</button>
@@ -338,7 +338,7 @@ button.dr2:hover{outline:2px solid var(--bc)}
 
 <script>
 (function(){
-var KEY="is_g9_tracker_v1";
+var CLS=localStorage.getItem("bousla_cls")||"ثالث 1",KEY="is_g9_tracker_v1"+(CLS=="ثالث 2"?"_c2":CLS=="ثالث 3"?"_c3":"");
 var FIELDS=[["t1","اختبار تحريري قصير 1","t"],["t2","اختبار تحريري قصير 2","t"],["t3","تقويم شفهي","t"],["hw","مهام أدائية وواجبات","p"],["beh","مشاركة وتفاعل","p"],["rep","تقارير ومشروعات","p"]];
 var OFF=[{min:90,name:"ممتاز (أ)"},{min:80,name:"جيد جدًا (ب)"},{min:70,name:"جيد (ج)"},{min:50,name:"مقبول (د)"},{min:0,name:"راسب (ر)"}];
 var LV=[[90,"ممتاز (أ)","var(--l5)"],[80,"جيد جدًا (ب)","var(--l4)"],[70,"جيد (ج)","var(--l3)"],[50,"مقبول (د)","var(--l2)"],[0,"راسب (ر)","var(--l1)"]];
@@ -1864,8 +1864,12 @@ refreshLc(d);if(f=="nm"||f=="w")renderWk()});
 lsl.addEventListener("click",function(e){var t=e.target;if(t.hasAttribute&&(t.hasAttribute("data-oa")||t.hasAttribute("data-og")||t.hasAttribute("data-sa"))){var d=t.closest("[data-lid]");if(d)refreshLc(d)}});
 document.getElementById("addls").onclick=function(){var id=Date.now();S.ls.push({id:id,t:"",w:"",type:"",sum:"",q:"",rem:"",obj:"",str:""});save();renderLs();var n=openLc(id,1);if(n){n.scrollIntoView({behavior:"smooth",block:"center"});var i=n.querySelector('[data-f="nm"]');if(i)i.focus()}};
 load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;cfg();lvcfg();all();
+var cs=document.getElementById("cls");cs.value=CLS;cs.addEventListener("change",function(e){e.stopPropagation();localStorage.setItem("bousla_cls",cs.value);location.reload()});
+window.BOUSLA_SIJIL={cls:function(){return CLS},addNames:function(list){var n=0,base=Date.now(),have={};S.st=S.st.filter(function(x){return !x.ex});S.st.forEach(function(x){have[x.name.trim()]=1});list.forEach(function(nm,i){nm=nm.trim();if(!nm||have[nm])return;have[nm]=1;S.st.push({id:base+i,name:nm,ps:{"1":{},"2":{}}});n++});bind();if(S.st.length)S.sel=S.st[0].id;save();all();return n},students:function(){return S.st},max:function(k){return +S.max[k]},fields:FIELDS,period:function(){return PER[S.cp]},commit:function(){save();all()}};
 })();
 </script>
+<script src="names-import.js"></script>
+<script type="module" src="import-ws.js"></script>
 </body>
 </html>
 

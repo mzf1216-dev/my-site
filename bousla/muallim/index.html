@@ -12,7 +12,9 @@ main{max-width:900px;margin:0 auto;padding:16px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
 h1{font-size:1.4rem;margin:0 0 4px} h2{font-size:1.1rem;margin:0 0 10px}
 .mut{color:var(--mut);font-size:.92rem}
-input[type=text],textarea,select{width:100%;font:inherit;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:inherit}
+input[type=text],textarea,select{width:100%;font:inherit;padding:10px;border:2px solid #9fb5b0;border-radius:8px;background:#fff;color:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--ac)}
+label{display:block;margin-top:8px;font-weight:700}
 textarea{min-height:70px}
 button{font:inherit;border:1px solid var(--ac);border-radius:9px;padding:8px 14px;cursor:pointer;background:#fff;color:var(--ac)}
 button.pri{background:var(--ac);color:#fff;font-weight:700}
@@ -133,8 +135,8 @@ async function results(w) {
   const r = $("res"); r.classList.remove("hide");
   const url = link(w.id);
   const wa = "https://wa.me/?text="+encodeURIComponent("ورقة عمل: "+w.title+"\nافتح الرابط واكتب اسمك وأجب ثم اضغط إنهاء:\n"+url);
-  r.innerHTML = '<h2>'+esc(w.title)+'</h2><div class="row"><code id="ln">'+esc(url)+'</code></div>'
-    +'<div class="row"><button id="cp">نسخ الرابط</button><a href="'+wa+'" target="_blank" rel="noopener"><button class="pri">إرسال عبر واتساب</button></a>'
+  r.innerHTML = '<h2>'+esc(w.title)+'</h2><div class="row"><a href="'+esc(url)+'" target="_blank" rel="noopener"><code id="ln">'+esc(url)+'</code></a></div>'
+    +'<div class="row"><button id="cp">نسخ الرابط</button><a href="'+esc(url)+'" target="_blank" rel="noopener"><button>فتح الورقة (معاينة)</button></a><a href="'+wa+'" target="_blank" rel="noopener"><button class="pri">إرسال عبر واتساب</button></a>'
     +'<button id="tg">'+(w.open?"إغلاق الورقة":"إعادة فتح الورقة")+'</button></div><div id="cm"></div><div id="sb" class="scroll mut">جارٍ التحميل…</div>';
   $("cp").onclick = async () => { await navigator.clipboard.writeText(url); $("cm").innerHTML = '<div class="msg ok">تم نسخ الرابط.</div>'; };
   $("tg").onclick = async () => { await updateDoc(doc(db,"worksheets",w.id), {open:!w.open}); w.open = !w.open; results(w); };
