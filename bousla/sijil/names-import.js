@@ -24,7 +24,7 @@ var mv=document.createElement("section");mv.id="mvst";
 mv.innerHTML='<details><summary><b>نقل طلاب الشعبة المفتوحة إلى شعبة أخرى</b></summary><div style="margin-top:10px">'
 +'<p class="sub" style="text-align:right">للتصحيح عند إدخال طلاب في شعبة خاطئة. تُنقل أسماؤهم ودرجاتهم، ويُتجاهل من كان اسمه موجودًا في الشعبة الهدف. ثم تُفرَّغ الشعبة الحالية من الطلاب. نزّل نسخة احتياطية قبل النقل.</p>'
 +'<label>انقل إلى <select id="mvt"></select></label>'
-+'<div class="row"><button class="pri" id="mvb">نقل جميع طلاب هذه الشعبة</button> <button id="mvu">تراجع عن آخر نقل</button></div><div id="mvm"></div></div></details>';
++'<div class="row"><button class="pri" id="mvb">نقل جميع طلاب هذه الشعبة</button> <button id="mvd" style="border-color:#c0392b;color:#c0392b">حذف جميع طلاب هذه الشعبة</button> <button id="mvu">تراجع عن آخر نقل أو حذف</button></div><div id="mvm"></div></div></details>';
 host.appendChild(mv);
 var sel=document.getElementById("mvt");
 CLS.filter(function(c){return c!=window.BOUSLA_SIJIL.cls()}).forEach(function(c){var o=document.createElement("option");o.textContent=c;sel.appendChild(o)});
@@ -48,10 +48,19 @@ document.getElementById("mvb").onclick=function(){
  B.clearStudents();
  msg("نُقل "+moved+" طالب إلى "+to+(skipped?" وتُجوهل "+skipped+" موجود فيها مسبقًا":"")+". غيّر الشعبة من القائمة أعلى السجل لتراهم.");
 };
+document.getElementById("mvd").onclick=function(){
+ var B=window.BOUSLA_SIJIL,from=B.cls(),n=B.state().st.length;
+ if(!n){msg("لا يوجد طلاب في "+from+".");return}
+ if(!confirm("سيُحذف جميع طلاب "+from+" ("+n+" طالب) مع درجاتهم. هل أنت متأكد؟"))return;
+ var raw=localStorage.getItem(keyOf(from));
+ try{localStorage.setItem(UK,JSON.stringify({from:from,to:from,fromRaw:raw,toRaw:raw}))}catch(e){}
+ B.clearStudents();
+ msg("حُذف "+n+" طالب من "+from+". إن حذفتهم بالخطأ فاضغط «تراجع عن آخر نقل أو حذف».");
+};
 document.getElementById("mvu").onclick=function(){
  var u;try{u=JSON.parse(localStorage.getItem(UK))}catch(e){}
  if(!u){msg("لا يوجد نقل سابق للتراجع عنه.");return}
- if(!confirm("التراجع عن نقل "+u.from+" إلى "+u.to+"؟"))return;
+ if(!confirm("التراجع عن آخر عملية على "+u.from+"؟"))return;
  [[u.from,u.fromRaw],[u.to,u.toRaw]].forEach(function(p){if(p[1]==null)localStorage.removeItem(keyOf(p[0]));else localStorage.setItem(keyOf(p[0]),p[1])});
  localStorage.removeItem(UK);location.reload();
 };
