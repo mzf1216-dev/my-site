@@ -15,4 +15,44 @@ document.getElementById("nmb").onclick=function(){
  document.getElementById("nmt").value="";
  m.innerHTML='<div class="box">أُضيف '+r.add+' طالب جديد، وحُدّث اسم '+r.upd+' طالب موجود، في '+window.BOUSLA_SIJIL.cls()+'. راجع القائمة في الجدول.</div>';
 };
+
+// نقل طلاب الشعبة المفتوحة إلى شعبة أخرى (مع التراجع)
+var CLS=["ثالث 1","ثالث 2","ثالث 3"],KB="is_g9_tracker_v1",UK="bousla_move_undo";
+function keyOf(c){return KB+(c=="ثالث 2"?"_c2":c=="ثالث 3"?"_c3":"")}
+function nk(x){return String(x).replace(/[ً-ٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^ء-ي ]/g," ").split(/\s+/).filter(function(w){return w&&w!="بن"&&w!="ابن"}).join(" ")}
+var mv=document.createElement("section");mv.id="mvst";
+mv.innerHTML='<details><summary><b>نقل طلاب الشعبة المفتوحة إلى شعبة أخرى</b></summary><div style="margin-top:10px">'
++'<p class="sub" style="text-align:right">للتصحيح عند إدخال طلاب في شعبة خاطئة. تُنقل أسماؤهم ودرجاتهم، ويُتجاهل من كان اسمه موجودًا في الشعبة الهدف. ثم تُفرَّغ الشعبة الحالية من الطلاب. نزّل نسخة احتياطية قبل النقل.</p>'
++'<label>انقل إلى <select id="mvt"></select></label>'
++'<div class="row"><button class="pri" id="mvb">نقل جميع طلاب هذه الشعبة</button> <button id="mvu">تراجع عن آخر نقل</button></div><div id="mvm"></div></div></details>';
+host.appendChild(mv);
+var sel=document.getElementById("mvt");
+CLS.filter(function(c){return c!=window.BOUSLA_SIJIL.cls()}).forEach(function(c){var o=document.createElement("option");o.textContent=c;sel.appendChild(o)});
+function msg(h){document.getElementById("mvm").innerHTML='<div class="box">'+h+'</div>'}
+document.getElementById("mvb").onclick=function(){
+ var B=window.BOUSLA_SIJIL,S=B.state(),from=B.cls(),to=sel.value,n=S.st.length;
+ if(!n){msg("لا يوجد طلاب في "+from+" لنقلهم.");return}
+ if(!confirm("سيُنقل "+n+" طالب من "+from+" إلى "+to+" ثم تُفرَّغ "+from+". متابعة؟"))return;
+ var tk=keyOf(to),raw=localStorage.getItem(tk),T=null;try{T=raw&&JSON.parse(raw)}catch(e){}
+ var undo={from:from,to:to,fromRaw:localStorage.getItem(keyOf(from)),toRaw:raw};
+ var moving=JSON.parse(JSON.stringify(S.st)),ids={};
+ var cs=(S.cs||[]).filter(function(c){return moving.some(function(m){return m.id==c.sid})});
+ if(!T||!Array.isArray(T.st)){T=JSON.parse(JSON.stringify(S));T.st=[];T.cs=[]}
+ T.st=T.st.filter(function(x){return !x.ex});
+ var have={};T.st.forEach(function(x){have[nk(x.name)]=1});
+ var moved=0,skipped=0,movedIds={};
+ moving.forEach(function(m){if(m.ex)return;if(have[nk(m.name)]){skipped++;return}have[nk(m.name)]=1;T.st.push(m);movedIds[m.id]=1;moved++});
+ T.cs=(T.cs||[]).concat(cs.filter(function(c){return movedIds[c.sid]}));
+ if(T.st.length&&!T.st.some(function(x){return x.id==T.sel}))T.sel=T.st[0].id;
+ try{localStorage.setItem(UK,JSON.stringify(undo));localStorage.setItem(tk,JSON.stringify(T))}catch(e){msg("تعذّر الحفظ.");return}
+ B.clearStudents();
+ msg("نُقل "+moved+" طالب إلى "+to+(skipped?" وتُجوهل "+skipped+" موجود فيها مسبقًا":"")+". غيّر الشعبة من القائمة أعلى السجل لتراهم.");
+};
+document.getElementById("mvu").onclick=function(){
+ var u;try{u=JSON.parse(localStorage.getItem(UK))}catch(e){}
+ if(!u){msg("لا يوجد نقل سابق للتراجع عنه.");return}
+ if(!confirm("التراجع عن نقل "+u.from+" إلى "+u.to+"؟"))return;
+ [[u.from,u.fromRaw],[u.to,u.toRaw]].forEach(function(p){if(p[1]==null)localStorage.removeItem(keyOf(p[0]));else localStorage.setItem(keyOf(p[0]),p[1])});
+ localStorage.removeItem(UK);location.reload();
+};
 })();
