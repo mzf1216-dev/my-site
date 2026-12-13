@@ -30,6 +30,9 @@ button:disabled{opacity:.5;cursor:default}
 <main>
 <div id="app"><div class="card">جارٍ التحميل…</div></div>
 </main>
+<script>
+setTimeout(function(){var a=document.getElementById("app");if(a&&a.textContent.indexOf("جارٍ التحميل")>-1)a.innerHTML='<div class="card"><b>تعذّر تحميل الورقة.</b><br>تأكد من اتصال الإنترنت، وجرّب شبكة أخرى (بيانات الجوال) ثم حدّث الصفحة.</div>'},8000);
+</script>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";
 import { signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
