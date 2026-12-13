@@ -80,7 +80,10 @@ async function loadList() {
 
 function newSheet() {
   qs = [{t:"mcq", q:"", opts:["",""], a:0}];
+  bank = null;
   $("edit").innerHTML = '<h2>ورقة جديدة</h2>'
+    +'<div class="card" style="background:#f1f8f5"><b>ورقة جاهزة من بنك الدروس</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، ثم راجعها وعدّل ما تشاء قبل النشر.</div>'
+    +'<div class="row"><select id="bk" style="max-width:340px"><option value="">— ورقة فارغة —</option></select></div><div id="ob"></div></div>'
     +'<label>عنوان الورقة<input type="text" id="ti" maxlength="100" placeholder="مثال: الإيمان بالقدر: فهم قرائي"></label>'
     +'<label>الدرس (اختياري)<input type="text" id="ls" maxlength="100"></label>'
     +'<div id="qs"></div><div class="row"><button id="aq1">+ سؤال اختيار من متعدد</button><button id="aq2">+ سؤال مقالي (استنتاج/ربط)</button></div>'
@@ -88,16 +91,40 @@ function newSheet() {
   $("aq1").onclick = () => { sync(); qs.push({t:"mcq", q:"", opts:["",""], a:0}); drawQs(); };
   $("aq2").onclick = () => { sync(); qs.push({t:"text", q:""}); drawQs(); };
   $("pub").onclick = publish;
+  drawQs(); loadBankList();
+}
+let bank = null;
+async function loadBankList() {
+  try {
+    const list = await (await fetch("../manhaj/bank/index.json")).json();
+    const sel = $("bk"); if (!sel) return;
+    list.forEach(x => { const o = document.createElement("option"); o.value = x.file; o.textContent = x.title; sel.appendChild(o); });
+    sel.onchange = () => pickBank(sel.value);
+  } catch (e) { const ob = $("ob"); if (ob) ob.innerHTML = '<div class="mut">تعذّر تحميل بنك الدروس.</div>'; }
+}
+function shuffle(a) { for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+async function pickBank(file) {
+  if (!file) { bank = null; $("ob").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
+  if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) { $("bk").value = ""; return; }
+  const b = await (await fetch("../manhaj/bank/"+file)).json(); bank = b;
+  $("ti").value = b.title+": تقويم الدرس"; $("ls").value = b.title+" (ص "+b.book.pages[0]+")";
+  qs = b.questions.map(q => {
+    if (q.t === "mcq") { const idx = shuffle(q.opts.map((_,i)=>i)); return {t:"mcq", q:q.q, opts:idx.map(i=>q.opts[i]), a:idx.indexOf(q.a), obj:q.obj, bloom:q.bloom}; }
+    return {t:"text", q:q.q, obj:q.obj, bloom:q.bloom, m:q.m};
+  });
+  $("ob").innerHTML = '<div class="mut" style="margin-top:8px"><b>أهداف الدرس:</b><ol style="margin:4px 0">'
+    + b.objectives.map(o => '<li>['+esc(o.domain)+' - '+esc(o.level)+'] '+esc(o.text)+'</li>').join("") + '</ol>'
+    + '<span class="tag" style="background:#b36b00">'+esc(b.status)+'</span></div>';
   drawQs();
 }
 
 function drawQs() {
   $("qs").innerHTML = qs.map((q, i) => '<div class="q" data-i="'+i+'"><div class="row"><b>سؤال '+(i+1)+'</b>'
-    +'<span class="mut">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+'</span><button class="del" data-x="'+i+'">حذف</button></div>'
+    +'<span class="mut">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+(q.obj?" · الهدف "+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):""):"")+'</span><button class="del" data-x="'+i+'">حذف</button></div>'
     +'<textarea data-f="q" placeholder="نص السؤال">'+esc(q.q)+'</textarea>'
     +(q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
       +'<input type="text" data-f="o" data-j="'+j+'" placeholder="الخيار '+(j+1)+'" value="'+esc(o)+'"></div>').join("")
-      +'<div class="row"><button data-ao="'+i+'">+ خيار</button><span class="mut">حدّد الدائرة بجانب الإجابة الصحيحة</span></div>') : "")
+      +'<div class="row"><button data-ao="'+i+'">+ خيار</button><span class="mut">حدّد الدائرة بجانب الإجابة الصحيحة</span></div>') : (q.m ? '<div class="mut">إجابة نموذجية (لك فقط، لا تظهر للطالب): '+esc(q.m)+'</div>' : ""))
     +'</div>').join("");
   $("qs").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { sync(); qs.splice(+b.dataset.x,1); drawQs(); });
   $("qs").querySelectorAll("[data-ao]").forEach(b => b.onclick = () => { sync(); const q = qs[+b.dataset.ao]; if (q.opts.length<6) q.opts.push(""); drawQs(); });
@@ -123,10 +150,10 @@ async function publish() {
     if (!q.q.trim()) return bad("نص السؤال "+(i+1)+" فارغ.");
     if (q.t==="mcq" && q.opts.some(o => !o.trim())) return bad("خيارات السؤال "+(i+1)+" فيها خانة فارغة.");
   }
-  const questions = qs.map(q => q.t==="mcq" ? {t:"mcq", q:q.q.trim(), opts:q.opts.map(o=>o.trim())} : {t:"text", q:q.q.trim()});
+  const questions = qs.map(q => { const o = q.t==="mcq" ? {t:"mcq", q:q.q.trim(), opts:q.opts.map(o=>o.trim())} : {t:"text", q:q.q.trim()}; if (q.obj) o.obj = q.obj; return o; });
   const key = {}; qs.forEach((q,i) => { if (q.t==="mcq") key["q"+i] = q.a; });
   try {
-    const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp()});
+    const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain}))} : {})});
     await setDoc(doc(db, "worksheets", ref.id, "keys", "answer"), {key});
     await loadList(); newSheet();
     results({id:ref.id, title, lesson:$("ls")?.value||"", questions, open:true});
