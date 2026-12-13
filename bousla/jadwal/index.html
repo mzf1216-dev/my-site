@@ -20,12 +20,18 @@ button{font:inherit;padding:7px 14px;border:0;border-radius:8px;background:#0d5c
 <div id="today"></div></div>
 <div class="card"><h2>ضبط جدول الحصص</h2>
 <p class="muted">في كل خانة اختر الفصل والمادة. يُحفظ تلقائيًا على هذا الجهاز.</p>
-<div id="grid" style="overflow-x:auto"></div><div id="chk"></div></div>
+<p><button id="sg">اقتراح المواد بترتيب الأسبوع</button> <span class="muted">يعطي كل فصل: قرآن، توحيد، تفسير، حديث، فقه حسب تسلسل حصصه في الأسبوع؛ عدّل ما يخالف جدولك.</span></p><div id="grid" style="overflow-x:auto"></div><div id="chk"></div></div>
 </main>
 <script>
 (function(){
-var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"],SUBS=["القرآن","التوحيد","التفسير","الحديث","الفقه"],CL=["ثالث 1","ثالث 2","ثالث 3"],NP=7,KEY="bousla_jadwal_v1";
-var st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}st=st||{cells:{}};
+var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"],SUBS=["القرآن","التوحيد","التفسير","الحديث","الفقه"],CL=["ثالث 1","ثالث 2","ثالث 3"],CLX=CL.concat(["انتظار"]),NP=7,KEY="bousla_jadwal_v1";
+var DEF={"0-3":"انتظار","0-4":"انتظار","0-5":"ثالث 1","0-6":"ثالث 3","0-7":"ثالث 2",
+"1-3":"انتظار","1-4":"ثالث 2","1-5":"ثالث 3","1-6":"ثالث 1",
+"2-1":"ثالث 2","2-2":"ثالث 1","2-3":"ثالث 3","2-4":"انتظار",
+"3-1":"ثالث 3","3-3":"انتظار","3-4":"ثالث 2","3-5":"انتظار","3-6":"ثالث 1","3-7":"انتظار",
+"4-1":"ثالث 2","4-2":"انتظار","4-3":"ثالث 3","4-5":"انتظار","4-6":"ثالث 1"};
+var st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st){st={cells:{}};Object.keys(DEF).forEach(function(k){st.cells[k]={cls:DEF[k]}})}
 function save(){localStorage.setItem(KEY,JSON.stringify(st))}
 var D=null;
 function el(i){return document.getElementById(i)}
@@ -33,20 +39,20 @@ function grid(){
  var h='<table><tr><th>الحصة</th>'+DAYS.map(function(d){return'<th>'+d+'</th>'}).join('')+'</tr>';
  for(var p=1;p<=NP;p++){h+='<tr><th>'+p+'</th>';
   for(var d=0;d<5;d++){var c=st.cells[d+"-"+p]||{};
-   h+='<td><select data-k="'+d+"-"+p+'" data-f="cls"><option value="">— فصل —</option>'+CL.map(function(x){return'<option'+(c.cls==x?" selected":"")+'>'+x+'</option>'}).join('')+'</select>'
+   h+='<td><select data-k="'+d+"-"+p+'" data-f="cls"><option value="">— فصل —</option>'+CLX.map(function(x){return'<option'+(c.cls==x?" selected":"")+'>'+x+'</option>'}).join('')+'</select>'
     +'<select data-k="'+d+"-"+p+'" data-f="sub"><option value="">— مادة —</option>'+SUBS.map(function(x){return'<option'+(c.sub==x?" selected":"")+'>'+x+'</option>'}).join('')+'</select></td>'}
   h+='</tr>'}
  el("grid").innerHTML=h+'</table>'}
 function check(){
  var m={};CL.forEach(function(c){m[c]={}});
- Object.keys(st.cells).forEach(function(k){var c=st.cells[k];if(c.cls&&c.sub)m[c.cls][c.sub]=(m[c.cls][c.sub]||0)+1});
+ Object.keys(st.cells).forEach(function(k){var c=st.cells[k];if(c.cls&&m[c.cls]&&c.sub)m[c.cls][c.sub]=(m[c.cls][c.sub]||0)+1});
  el("chk").innerHTML=CL.map(function(c){var miss=[],dup=[];SUBS.forEach(function(s){var n=m[c][s]||0;if(!n)miss.push(s);if(n>1)dup.push(s)});
   return miss.length||dup.length?'<div class="warn">'+c+': '+(miss.length?'ينقص '+miss.join("، "):'')+(dup.length?' — مكرر '+dup.join("، "):'')+'</div>':'<div class="ok">'+c+': مكتمل (5 حصص، لكل مادة حصة) ✓</div>'}).join('')}
 function today(){
  if(!D)return;var w=+el("wk").value,d=+el("dy").value,wk=D.weeks.filter(function(x){return x.week==w})[0],h="";
  if(!wk||!wk.days){h='<div class="p">'+(wk&&wk.title||"لا دروس في هذا الأسبوع")+'</div>'}
  else{var any=false;
-  for(var p=1;p<=NP;p++){var c=st.cells[d+"-"+p];if(!c||!c.cls||!c.sub)continue;any=true;
+  for(var p=1;p<=NP;p++){var c=st.cells[d+"-"+p];if(c&&c.cls=="انتظار"){any=true;h+='<div class="p muted">الحصة '+p+' · انتظار</div>';continue}if(!c||!c.cls||!c.sub)continue;any=true;
    var it=wk.days[SUBS.indexOf(c.sub)],pg=it.book&&it.book.start?" — ص "+it.book.start+(it.book.end?"–"+it.book.end:""):"";
    h+='<div class="p">الحصة '+p+' · <b>'+c.cls+'</b> · '+c.sub+'<br>'+it.title+pg+'</div>'}
   if(!any)h='<div class="p muted">لم تحدد حصص هذا اليوم في الجدول بالأسفل.</div>'}
@@ -64,6 +70,9 @@ function init(){
 document.addEventListener("change",function(e){var t=e.target;
  if(t.dataset&&t.dataset.k){var c=st.cells[t.dataset.k]=st.cells[t.dataset.k]||{};c[t.dataset.f]=t.value;save();check();today()}
  else if(t.id=="wk"||t.id=="dy")today()});
+el("sg").onclick=function(){if(!confirm("سيُستبدل ما اخترته من مواد. متابعة؟"))return;var n={};
+ for(var d=0;d<5;d++)for(var p=1;p<=NP;p++){var c=st.cells[d+"-"+p];if(!c||!c.cls||c.cls=="انتظار")continue;n[c.cls]=n[c.cls]||0;c.sub=SUBS[n[c.cls]%5];n[c.cls]++}
+ save();grid();check();today()};
 grid();check();
 fetch("../manhaj/tawzee-f1-1448.json").then(function(r){return r.json()}).then(function(j){D=j;init()}).catch(function(){el("today").innerHTML='<div class="warn">تعذر تحميل توزيع المنهج.</div>'});
 })();
