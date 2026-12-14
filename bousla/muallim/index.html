@@ -104,7 +104,7 @@ async function loadBankList() {
 }
 function shuffle(a) { for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 async function pickBank(file) {
-  if (!file) { bank = null; $("ob").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
+  if (!file) { bank = null; $("obp").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
   if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) { $("bk").value = ""; return; }
   const b = await (await fetch("../manhaj/bank/"+file)).json(); bank = b;
   $("ti").value = b.title+": تقويم الدرس"; $("ls").value = b.title+" (ص "+b.book.pages[0]+")";
@@ -155,9 +155,34 @@ async function publish() {
   try {
     const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain}))} : {})});
     await setDoc(doc(db, "worksheets", ref.id, "keys", "answer"), {key});
+    const objs = bank ? bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain})) : [], lsn = $("ls").value.trim();
     await loadList(); newSheet();
-    results({id:ref.id, title, lesson:$("ls")?.value||"", questions, open:true});
+    results({id:ref.id, title, lesson:lsn, questions, open:true, objs});
   } catch (e) { bad("تعذّر النشر ("+(e.code||e.message)+")"); }
+}
+
+
+function objPanel(w, key, done) {
+  const objs = w.objs || [];
+  if (!objs.length) { $("obp").innerHTML = ""; return; }
+  const h = ['<h3 style="margin:14px 0 6px">تحقق الأهداف ('+done.length+' طالب أنهى)</h3><table><tr><th>الهدف</th><th>أسئلته</th><th>متوسط الإتقان</th><th>أتقنه</th><th>الحكم</th></tr>'];
+  objs.forEach((o, n) => {
+    const idx = w.questions.map((q,i) => q.obj===o.id && q.t==="mcq" && key["q"+i]!==undefined ? i : -1).filter(i => i>=0);
+    const hasEssay = w.questions.some(q => q.obj===o.id && q.t==="text");
+    let cells;
+    if (!idx.length) cells = '<td>-</td><td>-</td><td>-</td><td class="mut">'+(hasEssay?"يُقيَّم من الإجابة المقالية":"يُقاس بالملاحظة في الحصة")+'</td>';
+    else if (!done.length) cells = '<td>'+idx.length+'</td><td>-</td><td>-</td><td class="mut">بانتظار الطلاب</td>';
+    else {
+      let sum = 0, mastered = 0;
+      done.forEach(s => { const c = idx.filter(i => s.answers && s.answers["q"+i] === key["q"+i]).length / idx.length; sum += c; if (c >= 0.7) mastered++; });
+      const avg = Math.round(sum/done.length*100), pct = Math.round(mastered/done.length*100);
+      const v = pct >= 80 ? ["تحقق","var(--ok)"] : pct >= 60 ? ["يحتاج دعمًا","#b7791f"] : ["لم يتحقق","#c0392b"];
+      cells = '<td>'+idx.length+'</td><td>'+avg+'%</td><td>'+mastered+' من '+done.length+' ('+pct+'%)</td><td><span class="tag" style="background:'+v[1]+'">'+v[0]+'</span></td>';
+    }
+    h.push('<tr><td><b>'+(n+1)+'.</b> '+esc(o.text)+' <span class="mut">['+esc(o.domain)+']</span></td>'+cells+'</tr>');
+  });
+  h.push('</table><div class="mut" style="font-size:.85rem;margin-top:4px">يُعدّ الهدف متقنًا للطالب إذا أجاب عن 70% فأكثر من أسئلته، ويتحقق للشعبة إذا أتقنه 80% من الطلاب فأكثر.</div>');
+  $("obp").innerHTML = h.join("");
 }
 
 async function results(w) {
@@ -167,7 +192,7 @@ async function results(w) {
   const wa = "https://wa.me/?text="+encodeURIComponent("ورقة عمل: "+w.title+"\nافتح الرابط واكتب اسمك وأجب ثم اضغط إنهاء:\n"+url);
   r.innerHTML = '<h2>'+esc(w.title)+'</h2><div class="row"><a href="'+esc(url)+'" target="_blank" rel="noopener"><code id="ln">'+esc(url)+'</code></a></div>'
     +'<div class="row"><button id="cp">نسخ الرابط</button><a href="'+esc(url)+'" target="_blank" rel="noopener"><button>فتح الورقة (معاينة)</button></a><a href="'+wa+'" target="_blank" rel="noopener"><button class="pri">إرسال عبر واتساب</button></a>'
-    +'<button id="tg">'+(w.open?"إغلاق الورقة":"إعادة فتح الورقة")+'</button></div><div id="cm"></div><div id="sb" class="scroll mut">جارٍ التحميل…</div>';
+    +'<button id="tg">'+(w.open?"إغلاق الورقة":"إعادة فتح الورقة")+'</button></div><div id="cm"></div><div id="obp"></div><div id="sb" class="scroll mut">جارٍ التحميل…</div>';
   $("cp").onclick = async () => { await navigator.clipboard.writeText(url); $("cm").innerHTML = '<div class="msg ok">تم نسخ الرابط.</div>'; };
   $("tg").onclick = async () => { await updateDoc(doc(db,"worksheets",w.id), {open:!w.open}); w.open = !w.open; results(w); };
   let key = {};
@@ -175,7 +200,8 @@ async function results(w) {
   const nM = Object.keys(key).length;
   unsub = onSnapshot(collection(db,"worksheets",w.id,"subs"), snap => {
     const rows = snap.docs.map(d => d.data()).sort((a,b) => a.name.localeCompare(b.name,"ar"));
-    if (!rows.length) { $("sb").textContent = "لم يصل شيء بعد."; return; }
+    if (!rows.length) { $("sb").textContent = "لم يصل شيء بعد."; $("obp").innerHTML = ""; return; }
+    objPanel(w, key, rows.filter(s => s.status === "done"));
     $("sb").className = "scroll";
     $("sb").innerHTML = '<table><tr><th>الطالب</th><th>الحالة</th><th>الاختيارات'+(nM?" (من "+nM+")":"")+'</th><th>الإجابات المقالية</th></tr>'
       + rows.map(s => {
