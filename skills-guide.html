@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل المهارات</title>
+<meta name="claude:search" content="صفحة مرجعية عربية تشرح المهارات (Skills) المتاحة في Claude Code مقسمة إلى أقسام: الأساسيات، منهجية العمل، النشر، التصميم، المستندات، التسويق، المبيعات والقانون. فيها بحث فوري وفهرس جانبي. أسماء أخرى: دليل الأوامر، قائمة الإضافات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky index on the right, searchable cards on the left; one column on phones. */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --ink:#14232b; --muted:#566872;
+  --line:#dbe3e7; --accent:#0b6e79; --accent-soft:#dff1f3; --warn:#8a5a00; --warn-bg:#fff4d6;
+  --font-display:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a20; --surface:#16252d; --ink:#e6eef1; --muted:#9bb0ba;
+    --line:#27404b; --accent:#5cc7d3; --accent-soft:#17383f; --warn:#f2c96b; --warn-bg:#3a2f12;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a20; --surface:#16252d; --ink:#e6eef1; --muted:#9bb0ba;
+  --line:#27404b; --accent:#5cc7d3; --accent-soft:#17383f; --warn:#f2c96b; --warn-bg:#3a2f12;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.8;font-size:16px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{padding:40px 16px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-family:var(--font-display);font-size:clamp(28px,5vw,40px);margin:0 0 8px;text-wrap:balance;line-height:1.3}
+.lede{color:var(--muted);max-width:65ch;margin:0 0 20px}
+.howto{display:flex;gap:12px;flex-wrap:wrap}
+.howto span{background:var(--accent-soft);border-radius:8px;padding:6px 12px;font-size:14px}
+code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:1px 6px;border-radius:5px;direction:ltr;unicode-bidi:isolate}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;padding:24px 16px 64px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px}
+nav a:hover{background:var(--accent-soft)}
+nav small{color:var(--muted);font-variant-numeric:tabular-nums}
+.search{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;margin-bottom:24px}
+section{margin-bottom:40px;scroll-margin-top:16px}
+h2{font-family:var(--font-display);font-size:22px;margin:0 0 4px}
+.sec-note{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .name{font-family:var(--mono);font-size:13.5px;color:var(--accent);direction:ltr;text-align:right;unicode-bidi:isolate;font-weight:600;word-break:break-word}
+.card p{margin:4px 0 0;font-size:14.5px}
+.card .when{color:var(--muted);font-size:13px;margin-top:6px}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:12px}
+.rec{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 24px 8px 14px}
+.rec li{margin:6px 0}
+.empty{display:none;color:var(--muted);padding:24px 0}
+footer{color:var(--muted);font-size:13.5px;padding:0 16px 40px}
+@media (max-width:820px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  nav{position:static;max-height:none}
+  nav ol{flex-direction:row;flex-wrap:wrap;gap:6px}
+  nav a{border:1px solid var(--line);background:var(--surface)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>دليل المهارات المتاحة</h1>
+  <p class="lede">كل مهارة تعلّم Claude أسلوبًا جاهزًا لمهمة معينة. اطلب المهمة بالكلام أو استدعِ المهارة باسمها.</p>
+  <div class="howto">
+    <span>استدعاء مباشر: <code>/simplify</code></span>
+    <span>مهارات الإضافات: <code>إضافة:مهارة</code></span>
+    <span>الشرح مبني على أسماء المهارات وأوصافها المختصرة</span>
+  </div>
+</div></header>
+
+<div class="wrap shell">
+  <nav aria-label="الفهرس"><ol id="toc"></ol></nav>
+  <main>
+    <input id="q" class="search" type="search" placeholder="ابحث عن مهارة أو كلمة (مثل: seo أو pdf أو نشر)" aria-label="بحث">
+    <div id="out"></div>
+    <p class="empty" id="empty">لا توجد نتائج مطابقة.</p>
+    <section id="rec"><h2>الأنسب لموقع my-site</h2>
+      <ol class="rec">
+        <li><b>بناء الصفحات:</b> <code>frontend-design</code> ثم <code>design:accessibility-review</code></li>
+        <li><b>قبل النشر:</b> <code>code-review</code> ← <code>security-review</code> ← <code>vercel:deploy</code> أو <code>cloudflare:wrangler</code></li>
+        <li><b>الظهور في البحث:</b> <code>marketing:seo-audit</code> و<code>search-seo-skills:*</code></li>
+        <li><b>محتوى بنبرة موحدة:</b> <code>brand-voice:*</code> و<code>marketing:draft-content</code></li>
+        <li><b>أي ميزة كبيرة:</b> ابدأ بـ <code>superpowers:brainstorming</code></li>
+      </ol>
+      <div class="note"><b>تنبيه الاتصال:</b> عدة خوادم MCP لم تتصل في هذه الجلسة بسبب حظر الشبكة (Cloudflare وVercel وSlack وHubSpot وSalesforce وLinear وغيرها). مهاراتها النصية تعمل كإرشاد، وأدواتها المباشرة غير متاحة حتى يُسمح بمضيفاتها.</div>
+    </section>
+  </main>
+</div>
+<footer class="wrap">المهارات القانونية أدوات مساعدة وليست بديلًا عن مراجعة محامٍ مختص.</footer>
+
+<script>
+const S=[
+{id:"core",t:"الأساسيات والأدوات العامة",n:"مفيدة لموقعك مباشرة",i:[
+["init","إنشاء ملف CLAUDE.md للمشروع","بداية أي مشروع جديد"],
+["run","تشغيل التطبيق ومعاينة التغيير فعليًا","للتأكد أن التعديل يعمل وليس الاختبارات فقط"],
+["code-review","مراجعة التعديلات بحثًا عن أخطاء، بمستويات من low إلى max وخيارات --comment و--fix","بعد تعديل كبير أو قبل الدمج"],
+["simplify","تنظيف الكود المعدّل: إعادة استخدام، تبسيط، كفاءة، مع تطبيق الإصلاح","بعد إنهاء ميزة"],
+["security-review","مراجعة أمنية كاملة للتعديلات","قبل النشر"],
+["frontend-design","واجهات ويب مميزة وجاهزة للإنتاج","بناء صفحات ومكوّنات"],
+["claude-api","مرجع Claude API والـ SDK: النماذج والأسعار والأدوات","عند بناء تطبيق يستخدم Claude"],
+["loop","تشغيل مهمة متكررة بفاصل زمني","مراقبة نشر أو حالة دورية"],
+["update-config","ضبط settings.json: صلاحيات، متغيرات، hooks","أتمتة سلوك معين"],
+["fewer-permission-prompts","قائمة سماح تقلل طلبات الإذن","عند كثرة الموافقات"],
+["keybindings-help","تخصيص اختصارات لوحة المفاتيح","تعديل keybindings.json"],
+["session-start-hook","إعداد hook يعمل عند بدء الجلسة","تجهيز البيئة تلقائيًا"],
+["claude-automation-recommender","تحليل المشروع واقتراح أتمتة مناسبة","لمعرفة ما يمكن تحسينه"],
+["skill-creator","إنشاء مهارة جديدة أو تعديل موجودة","صنع مهاراتك الخاصة"],
+["plugin-authoring","صنع تعديلات لواجهة Claude: ثيم، لوحة، أمر","تخصيص الواجهة"],
+["dataviz","رسوم بيانية ولوحات بألوان وتنسيق متّسق","أي مخطط أو داشبورد"]]},
+{id:"sp",t:"منهجية العمل (Superpowers)",n:"مهارات تفرض أسلوب عمل منضبطًا",i:[
+["superpowers:brainstorming","العصف الذهني وتوضيح المتطلبات قبل أي بناء"],
+["superpowers:writing-plans","كتابة خطة تنفيذ من مواصفات"],
+["superpowers:executing-plans","تنفيذ خطة مكتوبة على مراحل"],
+["superpowers:test-driven-development","كتابة الاختبار أولًا ثم الكود"],
+["superpowers:systematic-debugging","تتبّع منهجي لأي خطأ"],
+["superpowers:verification-before-completion","التحقق قبل إعلان الإنجاز"],
+["superpowers:requesting-code-review","طلب مراجعة عند اكتمال مهمة"],
+["superpowers:receiving-code-review","استقبال ملاحظات المراجعة والتعامل معها"],
+["superpowers:dispatching-parallel-agents","توزيع مهام مستقلة على وكلاء متوازين"],
+["superpowers:subagent-driven-development","تنفيذ خطة بوكلاء فرعيين"],
+["superpowers:using-git-worktrees","عزل العمل في git worktree"],
+["superpowers:finishing-a-development-branch","إنهاء الفرع: دمج أو PR أو تنظيف"],
+["superpowers:writing-skills","كتابة المهارات والتحقق منها"],
+["feature-dev:feature-dev","تطوير ميزة بخطوات موجّهة: استكشاف ثم تصميم ثم تنفيذ ثم مراجعة"],
+["pr-review-toolkit:review-pr","مراجعة شاملة لطلب دمج"]]},
+{id:"deploy",t:"النشر والبنية السحابية",n:"Vercel وCloudflare",i:[
+["vercel:deploy","نشر المشروع الحالي"],
+["vercel:status","عرض حالة المشروع"],
+["vercel:env / env-vars","إدارة متغيرات البيئة"],
+["vercel:bootstrap","تجهيز مستودع للنشر"],
+["vercel:domains","بحث النطاقات وتسجيلها وربطها"],
+["vercel:cdn-caching","تشخيص التخزين المؤقت للـ CDN"],
+["vercel:routing-middleware","وسيط التوجيه"],
+["vercel:vercel-functions","الدوال والخادم"],
+["vercel:ai-sdk / ai-gateway","بناء ميزات الذكاء الاصطناعي"],
+["vercel:react-best-practices","أفضل ممارسات React وNext.js"],
+["cloudflare:wrangler","تشغيل Wrangler وحل مشاكله"],
+["cloudflare:workers-development","تطوير Workers وفحصها"],
+["cloudflare:workers-best-practices","أفضل ممارسات Workers"],
+["cloudflare:durable-objects","Durable Objects"],
+["cloudflare:web-perf","فحص الأداء وتحسينه"],
+["cloudflare:turnstile-spin","إعداد Turnstile (بديل CAPTCHA)"],
+["cloudflare:nextjs-on-cloudflare","نشر Next.js على Cloudflare"],
+["cloudflare:cloudflare-one","Zero Trust وإدارة الوصول"]]},
+{id:"design",t:"التصميم والإبداع",n:"Adobe وFigma ومهارات التصميم",i:[
+["adobe-anypdf","أي مهمة على ملفات PDF"],
+["adobe-anydocx","ملفات Word"],
+["adobe-anyexcel","ملفات Excel"],
+["adobe-anypptx","عروض PowerPoint"],
+["adobe-design-from-template","تصميم من قالب Adobe Express"],
+["adobe-create-social-variations","تغيير مقاسات التصميم لمنصات التواصل"],
+["adobe-brand-kit","ألوان الهوية وقواعد الشعار"],
+["adobe-fonts","البحث عن الخطوط ومعاينتها"],
+["adobe-product-photo-cutout","إزالة خلفية صور المنتجات"],
+["adobe-expand-image","توسيع الصورة بالذكاء الاصطناعي"],
+["adobe-edit-quick-cut","مقطع فيديو سريع من لقطات"],
+["adobe-cleanup-audio","إزالة الضجيج من الصوت"],
+["figma-use","إلزامي قبل أي كتابة داخل Figma"],
+["figma-design-to-code","تحويل تصميم Figma إلى كود"],
+["figma-generate-design","تحويل صفحة برمجية إلى تصميم"],
+["figma-generate-library","بناء نظام تصميم من الكود"],
+["figma-code-connect","ربط مكونات Figma بمكونات الكود"],
+["figma-generate-diagram","مخططات FigJam"],
+["design:design-critique","نقد تصميم منظم"],
+["design:accessibility-review","مراجعة إتاحة WCAG 2.1 AA"],
+["design:design-handoff","مواصفات تسليم للمطوّر"],
+["design:design-system","تدقيق نظام التصميم وتوثيقه"],
+["design:ux-copy","كتابة نصوص الواجهة ومراجعتها"],
+["design:user-research","تخطيط أبحاث المستخدمين وتلخيصها"],
+["image-generation","أفضل ممارسات كتابة أوامر توليد الصور"],
+["meshy-3d-generation","توليد نماذج ثلاثية الأبعاد"],
+["photo-album-builder","بناء ألبوم صور"]]},
+{id:"docs",t:"المستندات والملفات",n:"anthropic-skills",i:[
+["docx","إنشاء مستندات Word وتحريرها"],
+["pdf","قراءة ملفات PDF وإنشاؤها ومعالجتها"],
+["pptx","عروض PowerPoint"],
+["xlsx","جداول Excel"],
+["docs","مستندات قابلة للتحرير المشترك"],
+["deep-research","بحث معمّق متعدد المصادر"],
+["google-workspace","العمل مع Google Docs وSheets وDrive"],
+["morning","ملخص صباحي"],
+["built-in-browser / chrome-browser","التحكم بالمتصفح"],
+["computer-use","التحكم بالحاسوب"],
+["android-widget-builder / iphone-widget-builder","ويدجت للجوال"]]},
+{id:"mkt",t:"التسويق والمحتوى والسيو",n:"",i:[
+["marketing:seo-audit","تدقيق سيو شامل"],
+["marketing:campaign-plan","خطة حملة كاملة"],
+["marketing:content-creation","كتابة محتوى تسويقي متنوع"],
+["marketing:draft-content","مسودات مقالات ومنشورات"],
+["marketing:email-sequence","سلسلة رسائل بريد"],
+["marketing:performance-report","تقرير أداء تسويقي"],
+["marketing:competitive-brief","ملخص عن المنافسين"],
+["marketing:brand-review","مراجعة المحتوى مقابل الهوية"],
+["brand-voice:discover-brand","البحث عن مواد الهوية في المنصات"],
+["brand-voice:generate-guidelines","توليد دليل نبرة العلامة"],
+["brand-voice:enforce-voice","تطبيق نبرة العلامة على المحتوى"],
+["search-seo-skills:keyword-cannibalization-audit","كشف تنافس الصفحات على نفس الكلمة"],
+["search-seo-skills:striking-distance-and-ctr-bleed","كلمات قريبة من الصفحة الأولى وضعف النقر"],
+["search-seo-skills:branded-vs-nonbranded-split","فصل البحث بالاسم التجاري عن العام"],
+["search-seo-skills:geo-and-device-seo-split","الفروق بين الجوال والحاسوب والدول"],
+["search-seo-skills:page-copy-and-h1-alignment","مواءمة العناوين مع الاستعلامات"],
+["search-seo-skills:rich-results-and-search-appearance","النتائج المنسّقة وشكل الظهور"],
+["search-seo-skills:migration-outage-and-decay","أخطاء 404 والتحويلات بعد النقل"],
+["social-media-scheduling:*","تقويم محتوى وحملات وردود وإعادة توظيف وتحليل أداء"],
+["transactional-email-deliverability:*","رسائل التحقق والحجز والطلبات ومصادقة المرسل"]]},
+{id:"biz",t:"المبيعات والمنتج والبيانات والقانون",n:"",i:[
+["sales:*","بحث الحسابات، تحضير المكالمات، ملخصاتها، خطط الإغلاق، التوقعات، رسائل التواصل"],
+["product-management:write-spec","وثيقة متطلبات أو مواصفات ميزة"],
+["product-management:roadmap-update","تحديث خارطة الطريق"],
+["product-management:sprint-planning","تخطيط السبرنت"],
+["product-management:stakeholder-update","تحديث لأصحاب المصلحة"],
+["product-management:metrics-review","مراجعة مؤشرات المنتج"],
+["product-management:synthesize-research","تلخيص أبحاث المستخدمين"],
+["productivity:task-management","إدارة المهام"],
+["productivity:memory-management","نظام ذاكرة من مستويين"],
+["data:analyze","الإجابة عن أسئلة البيانات"],
+["data:write-query","كتابة استعلامات SQL محسّنة"],
+["data:build-dashboard","لوحة بيانات تفاعلية بصيغة HTML"],
+["data:create-viz","رسوم بيانية جاهزة للنشر"],
+["data:validate-data","فحص التحليل قبل مشاركته"],
+["market-researcher:*","قطاعات ومنافسون وشركات مقارنة وعروض"],
+["legal:review-contract","مراجعة عقد مقابل سياستك"],
+["legal:triage-nda","فرز سريع لاتفاقيات السرية"],
+["legal:compliance-check","فحص الامتثال"],
+["legal:legal-risk-assessment","تقييم المخاطر القانونية"],
+["ai-governance-legal:*","حوكمة الذكاء الاصطناعي: جرد وتقييم أثر وسياسات ومراجعة موردين"]]},
+{id:"other",t:"أدوات أخرى",n:"",i:[
+["slack:*","ملخصات القنوات وصياغة الإعلانات وبناء تطبيقات Slack"],
+["microsoft-docs:*","البحث في توثيق Microsoft وأمثلة الكود"],
+["meta-vr:*","تطوير تطبيقات Meta Quest وHorizon"],
+["nvidia-skills:nvidia-skill-finder","البحث عن مهارات NVIDIA"],
+["claude-security:*","فحص أمني للمستودع وتحليل سطح الهجوم"],
+["telegram:*","إعداد قناة Telegram وإدارة الوصول"],
+["paidsync-meta-ads-skills:*","تدقيق إعلانات Meta: الحساب والجمهور والميزانية وPixel"]]}
+];
+const out=document.getElementById('out'),toc=document.getElementById('toc'),q=document.getElementById('q'),empty=document.getElementById('empty');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+S.forEach((s,k)=>{
+  const sec=document.createElement('section');sec.id=s.id;
+  sec.innerHTML=`<h2>${k+1}. ${esc(s.t)}</h2>${s.n?`<p class="sec-note">${esc(s.n)}</p>`:''}<div class="grid">`+
+    s.i.map(x=>`<div class="card" data-s="${esc((x[0]+' '+x[1]+' '+(x[2]||'')).toLowerCase())}"><div class="name">${esc(x[0])}</div><p>${esc(x[1])}</p>${x[2]?`<div class="when">متى: ${esc(x[2])}</div>`:''}</div>`).join('')+`</div>`;
+  out.appendChild(sec);
+  toc.insertAdjacentHTML('beforeend',`<li><a href="#${s.id}"><span>${esc(s.t)}</span><small>${s.i.length}</small></a></li>`);
+});
+toc.insertAdjacentHTML('beforeend','<li><a href="#rec"><span>الأنسب لموقعك</span></a></li>');
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();let any=false;
+  out.querySelectorAll('section').forEach(sec=>{
+    let n=0;sec.querySelectorAll('.card').forEach(c=>{const m=!v||c.dataset.s.includes(v);c.style.display=m?'':'none';if(m)n++});
+    sec.style.display=n?'':'none';if(n)any=true;
+  });
+  empty.style.display=any?'none':'block';
+});
+</script>
+</body>
+</html>
