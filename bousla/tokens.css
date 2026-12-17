@@ -1,0 +1,14 @@
+/* بوصلة: توكنز التصميم المشتركة. غيّر القيمة هنا فتتغير في كل الصفحات. */
+:root{
+  /* ألوان */
+  --bg:#f6f8f7; --card:#fff; --tx:#17262b; --mut:#5d6f73;
+  --bd:#d6e0dd; --bd2:#9fb5b0;
+  --ac:#0f5c4d; --ac2:#1b8a6b; --soft:#e3f1ed;
+  --ok:#1f7a4d; --bad:#b3382c;
+  /* مستويات الطالب (من الأضعف 1 إلى الأقوى 5) */
+  --l5:#1f7a4d; --l4:#3b8f9c; --l3:#b7791f; --l2:#c4622d; --l1:#b3382c;
+  /* خط */
+  --font:Tajawal,"Segoe UI",Tahoma,system-ui,sans-serif;
+  /* زوايا */
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+}

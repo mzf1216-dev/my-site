@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>جدولي — بوصلة</title>
+<link rel="stylesheet" href="../tokens.css">
 <style>
-body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f4f7f6;margin:0;color:#1d2b28}
+body{font-family:var(--font);background:var(--bg);margin:0;color:var(--tx)}
 main{max-width:980px;margin:0 auto;padding:14px}
 h1{font-size:22px;margin:6px 0}h2{font-size:17px;margin:18px 0 8px}
-.card{background:#fff;border:1px solid #d3dedb;border-radius:12px;padding:12px;margin-bottom:12px}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid #c5d3cf;padding:4px;text-align:center;font-size:13px}
-th{background:#e3eeeb}select,input{font:inherit;padding:5px;border:2px solid #9fb5b0;border-radius:8px;background:#fff;max-width:100%}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-md);padding:12px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--bd);padding:4px;text-align:center;font-size:13px}
+th{background:var(--soft)}select,input{font:inherit;padding:5px;border:2px solid var(--bd2);border-radius:var(--r-sm);background:var(--card);max-width:100%}
 td select{width:100%;margin:1px 0;font-size:12px}
-.warn{color:#a33;font-size:13px;margin:3px 0}.ok{color:#1b7a4b;font-size:13px;margin:3px 0}
-.p{background:#eef6f4;border-radius:10px;padding:8px 10px;margin:6px 0}
-.p b{color:#0d5c4c}.muted{color:#5a6d68;font-size:13px}
-button{font:inherit;padding:7px 14px;border:0;border-radius:8px;background:#0d5c4c;color:#fff;cursor:pointer}
+.warn{color:var(--bad);font-size:13px;margin:3px 0}.ok{color:var(--ok);font-size:13px;margin:3px 0}
+.p{background:var(--soft);border-radius:var(--r-sm);padding:8px 10px;margin:6px 0}
+.p b{color:var(--ac)}.muted{color:var(--mut);font-size:13px}
+button{font:inherit;padding:7px 14px;border:0;border-radius:var(--r-sm);background:var(--ac);color:var(--card);cursor:pointer}
 </style></head><body><main>
 <h1>جدولي — القرآن والدراسات الإسلامية، الثالث المتوسط</h1>
 <div class="card"><h2>ما عندي اليوم</h2>

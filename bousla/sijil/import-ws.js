@@ -42,7 +42,7 @@ if (host) {
   }
 
   function step1() {
-    if (!sheets.length) { body.innerHTML = '<p class="sub" style="text-align:right">لا توجد أوراق بعد. أنشئ ورقة من صفحة المعلم (bousla/muallim).</p>'; return; }
+    if (!sheets.length) { body.innerHTML = '<p class="sub" style="text-align:right">لا توجد أوراق بعد. أنشئ ورقة من صفحة المعلم (bousla/awraq).</p>'; return; }
     const cols = SJ().fields.filter(f => f[0] === "t1" || f[0] === "t2" || f[0] === "t3");
     body.innerHTML = '<div class="cfg"><label>الورقة<select id="wsw">' + sheets.map(w => '<option value="' + esc(w.id) + '">' + esc(w.title) + '</option>').join("") + '</select></label>'
       + '<label>البند الذي تُرصد فيه الدرجة<select id="wsc">' + cols.map(f => '<option value="' + f[0] + '">' + esc(f[1]) + ' (من ' + SJ().max(f[0]) + ')</option>').join("") + '</select></label>'

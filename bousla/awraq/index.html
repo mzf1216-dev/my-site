@@ -4,32 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بوصلة: أوراق العمل (المعلم)</title>
+<link rel="stylesheet" href="../tokens.css">
 <style>
-:root{--bg:#f6f8f7;--card:#fff;--tx:#17262b;--mut:#5d6f73;--bd:#d6e0dd;--ac:#0f5c4d;--ok:#1f7a4d;--bad:#b3382c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 var(--font)}
 main{max-width:900px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-md);padding:16px;margin-bottom:14px}
 h1{font-size:1.4rem;margin:0 0 4px} h2{font-size:1.1rem;margin:0 0 10px}
 .mut{color:var(--mut);font-size:.92rem}
-input[type=text],textarea,select{width:100%;font:inherit;padding:10px;border:2px solid #9fb5b0;border-radius:8px;background:#fff;color:inherit}
+input[type=text],textarea,select{width:100%;font:inherit;padding:10px;border:2px solid #9fb5b0;border-radius:var(--r-sm);background:#fff;color:inherit}
 input:focus,textarea:focus{outline:none;border-color:var(--ac)}
 label{display:block;margin-top:8px;font-weight:700}
 textarea{min-height:70px}
-button{font:inherit;border:1px solid var(--ac);border-radius:9px;padding:8px 14px;cursor:pointer;background:#fff;color:var(--ac)}
+button{font:inherit;border:1px solid var(--ac);border-radius:var(--r-sm);padding:8px 14px;cursor:pointer;background:#fff;color:var(--ac)}
 button.pri{background:var(--ac);color:#fff;font-weight:700}
 button.del{border-color:var(--bad);color:var(--bad)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
-.q{border:1px dashed var(--bd);border-radius:10px;padding:10px;margin:10px 0}
+.q{border:1px dashed var(--bd);border-radius:var(--r-sm);padding:10px;margin:10px 0}
 .opt{display:flex;gap:6px;align-items:center;margin:4px 0}
 .opt input[type=text]{flex:1}
-.msg{padding:9px 12px;border-radius:8px;margin:8px 0}
+.msg{padding:9px 12px;border-radius:var(--r-sm);margin:8px 0}
 .msg.ok{background:#e3f1ed;color:var(--ok)} .msg.err{background:#fbe9e6;color:var(--bad)}
 table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid var(--bd);padding:6px;text-align:right}
 th{font-weight:500;color:var(--mut);font-size:.88rem}
-.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.82rem;color:#fff}
+.tag{display:inline-block;padding:1px 9px;border-radius:var(--r-pill);font-size:.82rem;color:#fff}
 .hide{display:none} .scroll{overflow-x:auto}
-code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg);padding:4px 8px;border-radius:6px}
+code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg);padding:4px 8px;border-radius:var(--r-sm)}
 </style>
 </head>
 <body>
