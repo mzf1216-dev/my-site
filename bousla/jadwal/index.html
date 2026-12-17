@@ -2,26 +2,26 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>جدولي — بوصلة</title>
 <link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
 <style>
 body{font-family:var(--font);background:var(--bg);margin:0;color:var(--tx)}
 main{max-width:980px;margin:0 auto;padding:14px}
 h1{font-size:22px;margin:6px 0}h2{font-size:17px;margin:18px 0 8px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-md);padding:12px;margin-bottom:12px}
 table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--bd);padding:4px;text-align:center;font-size:13px}
 th{background:var(--soft)}select,input{font:inherit;padding:5px;border:2px solid var(--bd2);border-radius:var(--r-sm);background:var(--card);max-width:100%}
-td select{width:100%;margin:1px 0;font-size:12px}
+.field{padding:5px}
+td .field{width:100%;margin:1px 0;font-size:12px;padding:5px;border-radius:var(--r-sm)}
 .warn{color:var(--bad);font-size:13px;margin:3px 0}.ok{color:var(--ok);font-size:13px;margin:3px 0}
 .p{background:var(--soft);border-radius:var(--r-sm);padding:8px 10px;margin:6px 0}
 .p b{color:var(--ac)}.muted{color:var(--mut);font-size:13px}
-button{font:inherit;padding:7px 14px;border:0;border-radius:var(--r-sm);background:var(--ac);color:var(--card);cursor:pointer}
 </style></head><body><main>
 <h1>جدولي — القرآن والدراسات الإسلامية، الثالث المتوسط</h1>
 <div class="card"><h2>ما عندي اليوم</h2>
-<div>الأسبوع: <select id="wk"></select> اليوم: <select id="dy"></select> <span id="hj" class="muted"></span></div>
+<div>الأسبوع: <select class="field field-auto" id="wk"></select> اليوم: <select class="field field-auto" id="dy"></select> <span id="hj" class="muted"></span></div>
 <div id="today"></div></div>
 <div class="card"><h2>ضبط جدول الحصص</h2>
 <p class="muted">في كل خانة اختر الفصل والمادة. يُحفظ تلقائيًا على هذا الجهاز.</p>
-<p><button id="sg">اقتراح المواد بترتيب الأسبوع</button> <span class="muted">يعطي كل فصل: قرآن، توحيد، تفسير، حديث، فقه حسب تسلسل حصصه في الأسبوع؛ عدّل ما يخالف جدولك.</span></p><div id="grid" style="overflow-x:auto"></div><div id="chk"></div></div>
+<p><button class="btn btn-primary" id="sg">اقتراح المواد بترتيب الأسبوع</button> <span class="muted">يعطي كل فصل: قرآن، توحيد، تفسير، حديث، فقه حسب تسلسل حصصه في الأسبوع؛ عدّل ما يخالف جدولك.</span></p><div id="grid" style="overflow-x:auto"></div><div id="chk"></div></div>
 </main>
 <script>
 (function(){
@@ -40,8 +40,8 @@ function grid(){
  var h='<table><tr><th>الحصة</th>'+DAYS.map(function(d){return'<th>'+d+'</th>'}).join('')+'</tr>';
  for(var p=1;p<=NP;p++){h+='<tr><th>'+p+'</th>';
   for(var d=0;d<5;d++){var c=st.cells[d+"-"+p]||{};
-   h+='<td><select data-k="'+d+"-"+p+'" data-f="cls"><option value="">— فصل —</option>'+CLX.map(function(x){return'<option'+(c.cls==x?" selected":"")+'>'+x+'</option>'}).join('')+'</select>'
-    +'<select data-k="'+d+"-"+p+'" data-f="sub"><option value="">— مادة —</option>'+SUBS.map(function(x){return'<option'+(c.sub==x?" selected":"")+'>'+x+'</option>'}).join('')+'</select></td>'}
+   h+='<td><select class="field field-auto" data-k="'+d+"-"+p+'" data-f="cls"><option value="">— فصل —</option>'+CLX.map(function(x){return'<option'+(c.cls==x?" selected":"")+'>'+x+'</option>'}).join('')+'</select>'
+    +'<select class="field field-auto" data-k="'+d+"-"+p+'" data-f="sub"><option value="">— مادة —</option>'+SUBS.map(function(x){return'<option'+(c.sub==x?" selected":"")+'>'+x+'</option>'}).join('')+'</select></td>'}
   h+='</tr>'}
  el("grid").innerHTML=h+'</table>'}
 function check(){

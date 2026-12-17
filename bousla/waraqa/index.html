@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ورقة عمل</title>
 <link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.8 var(--font)}
@@ -15,13 +16,8 @@ main{max-width:720px;margin:0 auto;padding:0 12px 28px}
 .hero .ls{opacity:.92;font-size:.95rem}
 .hero .chips{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 .hero .chips span{background:#ffffff26;border-radius:var(--r-pill);padding:3px 13px;font-size:.85rem}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);padding:16px;margin-bottom:14px;box-shadow:0 1px 3px #0f5c4d12}
 h1{font-size:1.35rem;margin:0 0 4px}
-.mut{color:var(--mut);font-size:.92rem}
 .nmc label{font-weight:700;display:block;margin-bottom:6px}
-input[type=text],textarea{width:100%;font:inherit;padding:12px;border:2px solid #b9cdc8;border-radius:var(--r-md);background:#fff;color:inherit}
-input[type=text]:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px #0f5c4d22}
-textarea{min-height:110px;resize:vertical}
 .prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 2px 10px;margin:0 -2px 6px}
 .prog .t{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:4px}
 .prog .bar{height:9px;background:#d4e3df;border-radius:var(--r-pill);overflow:hidden}
@@ -36,24 +32,19 @@ label.opt input{position:absolute;opacity:0;pointer-events:none}
 label.opt:has(input:checked){border-color:var(--ac);background:var(--soft)}
 label.opt:has(input:checked) .b{background:var(--ac);border-color:var(--ac);color:#fff}
 label.opt:has(input:focus-visible){outline:3px solid #0f5c4d55}
-button{font:inherit;border:2px solid var(--ac);border-radius:var(--r-md);padding:13px 20px;cursor:pointer;background:#fff;color:var(--ac);font-weight:700}
-button.pri{background:var(--ac);color:#fff}
-button:disabled{opacity:.5;cursor:default}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.row button{flex:1;min-width:130px}
-.msg{padding:11px 13px;border-radius:var(--r-md);margin-top:12px}
-.msg.ok{background:var(--soft);color:var(--ok)} .msg.err{background:#fbe9e6;color:var(--bad)}
+.row .btn{flex:1;min-width:130px}
 .thx{text-align:center;padding:30px 18px}
 .thx .ck{width:76px;height:76px;border-radius:50%;background:var(--ok);color:#fff;font-size:42px;display:grid;place-items:center;margin:0 auto 14px}
-.hide{display:none}
+.row{margin-top:10px}
+textarea.field{min-height:110px}
 </style>
 </head>
 <body>
 <main>
-<div id="app"><div class="card">جارٍ التحميل…</div></div>
+<div id="app"><div class="card card-lg card-lg">جارٍ التحميل…</div></div>
 </main>
 <script>
-setTimeout(function(){var a=document.getElementById("app");if(a&&a.textContent.indexOf("جارٍ التحميل")>-1)a.innerHTML='<div class="card"><b>تعذّر تحميل الورقة.</b><br>تأكد من اتصال الإنترنت، وجرّب شبكة أخرى (بيانات الجوال) ثم حدّث الصفحة.</div>'},8000);
+setTimeout(function(){var a=document.getElementById("app");if(a&&a.textContent.indexOf("جارٍ التحميل")>-1)a.innerHTML='<div class="card card-lg card-lg"><b>تعذّر تحميل الورقة.</b><br>تأكد من اتصال الإنترنت، وجرّب شبكة أخرى (بيانات الجوال) ثم حدّث الصفحة.</div>'},8000);
 </script>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";
@@ -63,7 +54,7 @@ import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/fi
 const app = document.getElementById("app");
 const wid = new URLSearchParams(location.search).get("w");
 const show = h => app.innerHTML = h;
-const err = t => show('<div class="card"><div class="msg err">'+esc(t)+'</div></div>');
+const err = t => show('<div class="card card-lg card-lg"><div class="msg msg-err">'+esc(t)+'</div></div>');
 
 if (!wid) err("رابط ورقة العمل غير صحيح.");
 else start().catch(e => err("تعذّر فتح الورقة. تأكد من الاتصال بالإنترنت ثم أعد المحاولة. ("+(e.code||e.message)+")"));
@@ -85,7 +76,7 @@ async function start() {
 }
 
 function done(ws, name) {
-  show('<div class="card thx"><div class="ck">✓</div><h1>تم إرسال إجاباتك</h1><p class="mut" style="margin:4px 0 10px">'+esc(ws.title)+'</p><div class="msg ok">شكرًا يا '+esc(name)+'، استلم معلمك إجاباتك ولا يمكن تعديلها.</div></div>');
+  show('<div class="card card-lg thx"><div class="ck">✓</div><h1>تم إرسال إجاباتك</h1><p class="mut" style="margin:4px 0 10px">'+esc(ws.title)+'</p><div class="msg msg-ok">شكرًا يا '+esc(name)+'، استلم معلمك إجاباتك ولا يمكن تعديلها.</div></div>');
 }
 
 function render(ws, sub, subRef, uid) {
@@ -93,26 +84,26 @@ function render(ws, sub, subRef, uid) {
   const nq = (ws.questions||[]).length, LET = ["أ","ب","ج","د","هـ","و"];
   let h = '<div class="hero"><small>ورقة عمل</small><h1>'+esc(ws.title)+'</h1>'+(ws.lesson?'<div class="ls">'+esc(ws.lesson)+'</div>':'')
     +'<div class="chips"><span>'+nq+' أسئلة</span><span>القرآن الكريم والدراسات الإسلامية</span></div></div>'
-    +'<div class="card nmc"><label for="nm">اسمك الثلاثي</label><input type="text" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة" value="'+esc(sub?sub.name:"")+'"></div>'
+    +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة" value="'+esc(sub?sub.name:"")+'"></div>'
     +'<div class="prog"><div class="t"><span id="pt">لم تجب بعد</span><span id="pc">0 / '+nq+'</span></div><div class="bar"><i id="pb"></i></div></div>';
   (ws.questions||[]).forEach((q, i) => {
     const k = "q"+i;
-    h += '<div class="card q"><div class="qh"><span class="no">'+(i+1)+'</span><div class="qt">'+esc(q.q)+'</div></div>';
+    h += '<div class="card card-lg q"><div class="qh"><span class="no">'+(i+1)+'</span><div class="qt">'+esc(q.q)+'</div></div>';
     if (q.t === "mcq") {
       (q.opts||[]).forEach((o, j) => {
         h += '<label class="opt"><input type="radio" name="'+k+'" value="'+j+'"'+(saved[k]===j?" checked":"")+'><span class="b">'+(LET[j]||j+1)+'</span><span>'+esc(o)+'</span></label>';
       });
     } else {
-      h += '<textarea data-k="'+k+'" maxlength="1000" placeholder="اكتب إجابتك هنا">'+esc(saved[k]||"")+'</textarea>';
+      h += '<textarea class="field field-lg" data-k="'+k+'" maxlength="1000" placeholder="اكتب إجابتك هنا">'+esc(saved[k]||"")+'</textarea>';
     }
     h += '</div>';
   });
-  h += '<div class="card"><div class="row"><button id="sv">حفظ</button><button class="pri" id="fn">إنهاء وإرسال</button></div><div id="st"></div>'
+  h += '<div class="card card-lg card-lg"><div class="row"><button class="btn btn-lg" id="sv">حفظ</button><button class="btn btn-lg btn-primary" id="fn">إنهاء وإرسال</button></div><div id="st"></div>'
     +'<p class="mut" style="margin:10px 0 0">«حفظ» يحتفظ بإجاباتك لتكمل لاحقًا من نفس الجهاز. بعد «إنهاء وإرسال» لا يمكنك التعديل.</p></div>';
   show(h);
   const upd = () => { const c = Object.keys(collect()).length; document.getElementById('pc').textContent = c+' / '+nq; document.getElementById('pb').style.width = (nq?c/nq*100:0)+'%'; document.getElementById('pt').textContent = c===nq?'أجبت عن كل الأسئلة':(c?'تابع، أنت في الطريق':'لم تجب بعد'); };
 
-  const st = (t, c) => document.getElementById("st").innerHTML = '<div class="msg '+c+'">'+esc(t)+'</div>';
+  const st = (t, c) => document.getElementById("st").innerHTML = '<div class="msg msg-'+c+'">'+esc(t)+'</div>';
   const collect = () => {
     const a = {};
     (ws.questions||[]).forEach((q, i) => {

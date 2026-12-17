@@ -1,0 +1,42 @@
+/* بوصلة: المكوّنات المشتركة. تعتمد على tokens.css فاربطه قبلها. */
+
+/* بطاقة */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-md);padding:16px;margin-bottom:14px}
+.card-lg{border-radius:var(--r-lg);box-shadow:0 1px 3px color-mix(in srgb,var(--ac) 8%,transparent)}
+
+/* زر: .btn أساسي، ومعه .btn-primary أو .btn-danger، و.btn-lg للّمس */
+.btn{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ac);border-radius:var(--r-sm);padding:8px 14px;cursor:pointer;background:var(--card);color:var(--ac)}
+.btn:hover{background:var(--soft)}
+.btn:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 35%,transparent);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-primary{background:var(--ac);color:var(--on-ac);font-weight:700}
+.btn-primary:hover{background:var(--ac);filter:brightness(1.1)}
+.btn-danger{border-color:var(--bad);color:var(--bad)}
+.btn-lg{border-width:2px;border-radius:var(--r-md);padding:13px 20px;font-weight:700}
+
+/* حقل: input[type=text] وtextarea وselect */
+.field{width:100%;font:inherit;padding:10px;border:2px solid var(--bd2);border-radius:var(--r-sm);background:var(--card);color:inherit}
+.field:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 14%,transparent)}
+textarea.field{min-height:70px;resize:vertical}
+.field-lg{padding:12px;border-radius:var(--r-md)}
+.field-auto{width:auto;max-width:100%}
+
+/* شارة */
+.chip{display:inline-block;padding:1px 9px;border-radius:var(--r-pill);font-size:.82rem;background:var(--soft);border:1px solid var(--bd)}
+.chip-solid{border:0;color:var(--on-ac)}
+
+/* رسالة */
+.msg{padding:9px 12px;border-radius:var(--r-sm);margin:8px 0}
+.msg-ok{background:var(--soft);color:var(--ok)}
+.msg-err{background:var(--bad-soft);color:var(--bad)}
+
+/* بلاطة رابط (الصفحة الرئيسية) */
+.tile{display:block;background:var(--card);border:1px solid var(--bd);border-radius:var(--r-md);padding:16px 18px;margin:10px 0;text-decoration:none;color:inherit;cursor:pointer}
+.tile:hover{border-color:var(--ac);box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 14%,transparent)}
+.tile-title{display:block;font-size:19px;font-weight:700;color:var(--ac);margin-bottom:3px}
+.tile-desc{color:var(--mut);font-size:14px}
+
+/* صف أدوات وأدوات مساعدة */
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.mut{color:var(--mut);font-size:.92rem}
+.hide{display:none}
