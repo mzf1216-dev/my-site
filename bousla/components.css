@@ -9,7 +9,7 @@
 .btn:hover{background:var(--soft)}
 .btn:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 35%,transparent);outline-offset:2px}
 .btn:disabled{opacity:.5;cursor:default}
-.btn-primary{background:var(--ac);color:var(--on-ac);font-weight:700}
+.btn-primary{background:var(--ac);color:var(--ac-ink);font-weight:700}
 .btn-primary:hover{background:var(--ac);filter:brightness(1.1)}
 .btn-danger{border-color:var(--bad);color:var(--bad)}
 .btn-lg{border-width:2px;border-radius:var(--r-md);padding:13px 20px;font-weight:700}
