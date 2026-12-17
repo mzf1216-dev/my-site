@@ -1,0 +1,43 @@
+/* بوصلة: توكنز التصميم المشتركة. غيّر القيمة هنا فتتغير في كل الصفحات. */
+:root{
+  color-scheme:light;
+  /* ألوان */
+  --bg:#f6f8f7; --card:#fff; --tx:#17262b; --mut:#5d6f73;
+  --bd:#d6e0dd; --bd2:#9fb5b0;
+  --ac:#0f5c4d; --ac2:#1b8a6b; --soft:#e3f1ed;
+  --ok:#1f7a4d; --bad:#b3382c; --bad-soft:#fbe9e6;
+  /* مستويات الطالب (من الأضعف 1 إلى الأقوى 5) */
+  --l5:#1f7a4d; --l4:#3b8f9c; --l3:#b7791f; --l2:#c4622d; --l1:#b3382c;
+  /* ثابتة غير متأثرة بالوضع الداكن */
+  --brand:#0f5c4d; --on-ac:#fff;
+  /* نص فوق لون التمييز: أبيض في الفاتح، وتعيد الصفحات الداكنة تعريفه */
+  --ac-ink:#fff;
+  /* ألوان التصنيفات في الرسوم والبطاقات */
+  --c-blue:#2b7bd8; --c-teal:#0f8a6b; --c-orange:#c2691a; --c-purple:#8a5cd0;
+  --c-red:#c0392b; --c-cyan:#1f8a9c; --c-gold:#9a6a12; --c-navy:#1f5fa8;
+  --c-rose:#a8355e; --c-violet:#7a4fb8; --c-leaf:#2d8a5a; --c-green:#23784c; --c-sky:#1f6fb8;
+  /* واتساب */
+  --wa:#25d366; --wa-dark:#128c7e;
+  /* خط */
+  --font:Tajawal,"Segoe UI",Tahoma,system-ui,sans-serif;
+  /* زوايا */
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+}
+
+/* الوضع الداكن: يتبع النظام تلقائيًا، ويفرضه الزر عبر data-theme */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+  --bg:#0f1a1c; --card:#172426; --tx:#e6efed; --mut:#9ab0ad;
+  --bd:#2a3d3f; --bd2:#4a6468; --ac:#5fc4ad; --soft:#1d3533; --ac-ink:#0f1a1c;
+  --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e;
+  --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
+  color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a1c; --card:#172426; --tx:#e6efed; --mut:#9ab0ad;
+  --bd:#2a3d3f; --bd2:#4a6468; --ac:#5fc4ad; --soft:#1d3533; --ac-ink:#0f1a1c;
+  --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e;
+  --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
+  color-scheme:dark;
+}
