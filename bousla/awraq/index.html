@@ -6,6 +6,7 @@
 <title>بوصلة: أوراق العمل (المعلم)</title>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../components.css">
+<script src="../theme.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 var(--font)}
@@ -71,7 +72,7 @@ function newSheet() {
   qs = [{t:"mcq", q:"", opts:["",""], a:0}];
   bank = null;
   $("edit").innerHTML = '<h2>ورقة جديدة</h2>'
-    +'<div class="card" style="background:#f1f8f5"><b>ورقة جاهزة من بنك الدروس</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، ثم راجعها وعدّل ما تشاء قبل النشر.</div>'
+    +'<div class="card" style="background:var(--soft)"><b>ورقة جاهزة من بنك الدروس</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، ثم راجعها وعدّل ما تشاء قبل النشر.</div>'
     +'<div class="row"><select class="field" id="bk" style="max-width:340px"><option value="">— ورقة فارغة —</option></select></div><div id="ob"></div></div>'
     +'<label>عنوان الورقة<input type="text" class="field" id="ti" maxlength="100" placeholder="مثال: الإيمان بالقدر: فهم قرائي"></label>'
     +'<label>الدرس (اختياري)<input type="text" class="field" id="ls" maxlength="100"></label>'
@@ -103,7 +104,7 @@ async function pickBank(file) {
   });
   $("ob").innerHTML = '<div class="mut" style="margin-top:8px"><b>أهداف الدرس:</b><ol style="margin:4px 0">'
     + b.objectives.map(o => '<li>['+esc(o.domain)+' - '+esc(o.level)+'] '+esc(o.text)+'</li>').join("") + '</ol>'
-    + '<span class="chip chip-solid" style="background:#b36b00">'+esc(b.status)+'</span></div>';
+    + '<span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div>';
   drawQs();
 }
 
@@ -165,7 +166,7 @@ function objPanel(w, key, done) {
       let sum = 0, mastered = 0;
       done.forEach(s => { const c = idx.filter(i => s.answers && s.answers["q"+i] === key["q"+i]).length / idx.length; sum += c; if (c >= 0.7) mastered++; });
       const avg = Math.round(sum/done.length*100), pct = Math.round(mastered/done.length*100);
-      const v = pct >= 80 ? ["تحقق","var(--ok)"] : pct >= 60 ? ["يحتاج دعمًا","#b7791f"] : ["لم يتحقق","#c0392b"];
+      const v = pct >= 80 ? ["تحقق","var(--ok)"] : pct >= 60 ? ["يحتاج دعمًا","var(--l3)"] : ["لم يتحقق","#c0392b"];
       cells = '<td>'+idx.length+'</td><td>'+avg+'%</td><td>'+mastered+' من '+done.length+' ('+pct+'%)</td><td><span class="chip chip-solid" style="background:'+v[1]+'">'+v[0]+'</span></td>';
     }
     h.push('<tr><td><b>'+(n+1)+'.</b> '+esc(o.text)+' <span class="mut">['+esc(o.domain)+']</span></td>'+cells+'</tr>');
@@ -196,7 +197,7 @@ async function results(w) {
       + rows.map(s => {
         const sc = Object.keys(key).filter(k => s.answers && s.answers[k] === key[k]).length;
         const tx = w.questions.map((q,i) => q.t==="text" && s.answers?.["q"+i] ? '<div><b>'+(i+1)+'.</b> '+esc(s.answers["q"+i])+'</div>' : "").join("");
-        return '<tr><td>'+esc(s.name)+'</td><td><span class="chip chip-solid" style="background:'+(s.status==="done"?"var(--ok)":"#b7791f")+'">'+(s.status==="done"?"أنهى":"مسودة")+'</span></td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
+        return '<tr><td>'+esc(s.name)+'</td><td><span class="chip chip-solid" style="background:'+(s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.status==="done"?"أنهى":"مسودة")+'</span></td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
       }).join("") + '</table>';
   }, e => $("sb").textContent = "تعذّر قراءة النتائج ("+e.code+")");
 }

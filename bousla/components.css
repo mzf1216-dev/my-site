@@ -40,3 +40,9 @@ textarea.field{min-height:70px;resize:vertical}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
 .mut{color:var(--mut);font-size:.92rem}
 .hide{display:none}
+
+/* زر تبديل الوضع الفاتح والداكن (يضيفه theme.js) */
+.theme-toggle{position:fixed;bottom:14px;inset-inline-start:14px;z-index:50;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:0}
+.theme-toggle:hover{border-color:var(--ac)}
+.theme-toggle:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 35%,transparent);outline-offset:2px}
+@media print{.theme-toggle{display:none}}
