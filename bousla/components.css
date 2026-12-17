@@ -23,7 +23,7 @@ textarea.field{min-height:70px;resize:vertical}
 
 /* شارة */
 .chip{display:inline-block;padding:1px 9px;border-radius:var(--r-pill);font-size:.82rem;background:var(--soft);border:1px solid var(--bd)}
-.chip-solid{border:0;color:var(--on-ac)}
+.chip-solid{border:0;color:var(--ac-ink)}
 
 /* رسالة */
 .msg{padding:9px 12px;border-radius:var(--r-sm);margin:8px 0}
