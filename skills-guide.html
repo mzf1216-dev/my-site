@@ -69,6 +69,8 @@ footer{color:var(--muted);font-size:13.5px;padding:0 16px 40px}
   nav a{border:1px solid var(--line);background:var(--surface)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.theme-toggle{position:fixed;bottom:14px;inset-inline-start:14px;z-index:50;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:0}
+.theme-toggle:hover{border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -265,6 +267,16 @@ q.addEventListener('input',()=>{
   });
   empty.style.display=any?'none':'block';
 });
+
+(function(){
+  var K="skills_guide_theme",root=document.documentElement;
+  try{var sv=localStorage.getItem(K);if(sv==="dark"||sv==="light")root.setAttribute("data-theme",sv)}catch(e){}
+  function cur(){return root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}
+  var b=document.createElement("button");b.type="button";b.className="theme-toggle";
+  function paint(){var d=cur()==="dark";b.textContent=d?"\u2600":"\u263E";b.setAttribute("aria-label",d?"التبديل إلى الوضع الفاتح":"التبديل إلى الوضع الداكن");b.title=b.getAttribute("aria-label")}
+  b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(K,n)}catch(e){}paint()});
+  paint();document.body.appendChild(b);
+})();
 </script>
 </body>
 </html>
