@@ -1,5 +1,12 @@
 [
  {
+  "file": "istimal-law.json",
+  "title": "استعمال (لو) في الكلام",
+  "unit": "التوحيد",
+  "page": 23,
+  "end": 26
+ },
+ {
   "file": "nisbat-alniam.json",
   "title": "نسبة النعم",
   "unit": "التوحيد",
@@ -61,6 +68,13 @@
   "unit": "التوحيد",
   "page": 59,
   "end": 61
+ },
+ {
+  "file": "tafsir-kahf-1-8.json",
+  "title": "تفسير الآيات (1-8) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 76,
+  "end": 78
  },
  {
   "file": "tafsir-kahf-9-16.json",
