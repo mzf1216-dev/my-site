@@ -26,5 +26,17 @@
  {
   "file": "alaymaan.json",
   "title": "الأيمان (ص 208)"
+ },
+ {
+  "file": "altanjeem.json",
+  "title": "التنجيم (ص 52)"
+ },
+ {
+  "file": "tafsir-kahf-74-82.json",
+  "title": "تفسير الآيات (74-82) من سورة الكهف (ص 105)"
+ },
+ {
+  "file": "alaffa.json",
+  "title": "العفة (ص 151)"
  }
 ]
