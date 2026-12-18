@@ -182,6 +182,13 @@
   "end": 114
  },
  {
+  "file": "ikhlas-alamal.json",
+  "title": "إخلاص العمل لله",
+  "unit": "الحديث",
+  "page": 118,
+  "end": 120
+ },
+ {
   "file": "altafakkur-fi-khalq-allah.json",
   "title": "التفكر في خلق الله",
   "unit": "الحديث",
@@ -271,6 +278,13 @@
   "unit": "الحديث",
   "page": 156,
   "end": 157
+ },
+ {
+  "file": "ahkam-alatima-walashriba.json",
+  "title": "أحكام الأطعمة والأشربة",
+  "unit": "الفقه",
+  "page": 161,
+  "end": 163
  },
  {
   "file": "anwaa-alatima-1.json",
