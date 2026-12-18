@@ -9,7 +9,7 @@
   /* مستويات الطالب (من الأضعف 1 إلى الأقوى 5) */
   --l5:#1f7a4d; --l4:#3b8f9c; --l3:#b7791f; --l2:#c4622d; --l1:#b3382c;
   /* ثابتة غير متأثرة بالوضع الداكن */
-  --brand:#16203a; --on-ac:#fff;
+  --brand:#16203a; --on-ac:#fff; --on-brand:#fff; --th-bg:#16203a;
   /* نص فوق لون التمييز: أبيض في الفاتح، وتعيد الصفحات الداكنة تعريفه */
   --ac-ink:#fff;
   /* ألوان التصنيفات في الرسوم والبطاقات */
@@ -31,7 +31,7 @@
   --bd:#2e3b5c; --bd2:#4d5d84; --ac:#e08a63; --soft:#243253; --ac-ink:#16203a; --c-blue:#8aaeea; --c-navy:#8aaeea; --c-teal:#e08a63; --c-orange:#efb36a; --c-purple:#d19bb7; --c-green:#8cc3a8; --c-red:#ef8b72;
   --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e;
   --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
-  color-scheme:dark;
+  color-scheme:dark; --on-ac:#10192e; --th-bg:#2c3c66;
   }
 }
 :root[data-theme="dark"]{
@@ -39,5 +39,5 @@
   --bd:#2e3b5c; --bd2:#4d5d84; --ac:#e08a63; --soft:#243253; --ac-ink:#16203a; --c-blue:#8aaeea; --c-navy:#8aaeea; --c-teal:#e08a63; --c-orange:#efb36a; --c-purple:#d19bb7; --c-green:#8cc3a8; --c-red:#ef8b72;
   --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e;
   --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
-  color-scheme:dark;
+  color-scheme:dark; --on-ac:#10192e; --th-bg:#2c3c66;
 }
