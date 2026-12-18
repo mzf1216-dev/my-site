@@ -1999,7 +1999,7 @@ window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[]
 <script src="names-import.js"></script>
 <script type="module" src="import-ws.js"></script>
 <script>
-(function(){var CONT=true,e=document.getElementById("exm"),n=document.getElementById("exmN"),log=document.getElementById("log");if(!e)return;
+(function(){var CONT=true,e=document.getElementById("exm");if(e&&CONT){e.value="";Array.prototype.forEach.call(e.options,function(o){if(o.value){o.disabled=true;o.textContent+=" (غير متاح لهذه المادة)"}})}var _x=e,n=document.getElementById("exmN"),log=document.getElementById("log");if(!e)return;
 e.addEventListener("change",function(){var v=e.value;if(!v){n.style.display="none";return}
 n.style.display="block";n.textContent=CONT?"مادة الدراسات الإسلامية تُقوَّم بالتقويم المستمر، ولا يوجد لها اختبار نهاية "+(v=="1"?"الفترة الدراسية الأولى":"الفترة الدراسية الثانية")+". درجاتها تُرصد في سجل الدرجات (تقويم مستمر).":"اختبار نهاية الفترة"});
 })();
