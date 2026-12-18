@@ -1,5 +1,12 @@
 [
  {
+  "file": "alhadhar-dalal-qadar.json",
+  "title": "الحذر من الضلال في القدر",
+  "unit": "التوحيد",
+  "page": 17,
+  "end": 18
+ },
+ {
   "file": "alsabr.json",
   "title": "الصبر",
   "unit": "التوحيد",
@@ -75,6 +82,13 @@
   "unit": "التوحيد",
   "page": 59,
   "end": 61
+ },
+ {
+  "file": "tafsir-hujurat-6-10.json",
+  "title": "تفسير الآيات (6-10) من سورة الحجرات",
+  "unit": "التفسير",
+  "page": 67,
+  "end": 70
  },
  {
   "file": "tafsir-hujurat-11-14.json",
@@ -154,6 +168,13 @@
   "end": 114
  },
  {
+  "file": "istighlal-awqat-alfaragh.json",
+  "title": "استغلال أوقات الفراغ",
+  "unit": "الحديث",
+  "page": 124,
+  "end": 126
+ },
+ {
   "file": "tariq-alrida.json",
   "title": "طريق الرضا",
   "unit": "الحديث",
@@ -229,6 +250,13 @@
   "unit": "الحديث",
   "page": 156,
   "end": 157
+ },
+ {
+  "file": "anwaa-alatima-2.json",
+  "title": "أنواع الأطعمة وأحكامها (2)",
+  "unit": "الفقه",
+  "page": 171,
+  "end": 177
  },
  {
   "file": "aldhakat.json",
