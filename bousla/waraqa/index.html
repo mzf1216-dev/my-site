@@ -89,6 +89,7 @@ function render(ws, sub, subRef, uid) {
     +'<div class="prog"><div class="t"><span id="pt">لم تجب بعد</span><span id="pc">0 / '+nq+'</span></div><div class="bar"><i id="pb"></i></div></div>';
   (ws.questions||[]).forEach((q, i) => {
     const k = "q"+i;
+    if (q.sec && q.sec !== (i ? ws.questions[i-1].sec : "")) h += '<h3 class="secH" style="margin:18px 0 6px;color:var(--ac);border-bottom:2px solid var(--ac);padding-bottom:4px">قسم '+esc(q.sec)+'</h3>';
     h += '<div class="card card-lg q"><div class="qh"><span class="no">'+(i+1)+'</span><div class="qt">'+esc(q.q)+'</div></div>';
     if (q.t === "mcq") {
       (q.opts||[]).forEach((o, j) => {
