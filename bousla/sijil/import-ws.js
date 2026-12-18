@@ -1,6 +1,7 @@
 // استيراد درجات من ورقة عمل (Firebase) إلى سجل المتابعة
 import { auth, db, esc } from "../firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { attachFind } from "./find-student.js";
 import { collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const SJ = () => window.BOUSLA_SIJIL;
@@ -77,8 +78,9 @@ if (host) {
         const c = Object.keys(key).filter(q => s.answers && s.answers[q] === key[q]).length, done = s.status === "done", sid = match(s.name, studs);
         return '<tr data-i="' + i + '" data-c="' + c + '"><td><input type="checkbox" class="wsk"' + (done && sid ? " checked" : "") + '></td><td>' + esc(s.name) + '</td><td>' + (done ? "أنهى" : "مسودة") + '</td><td>' + c + '</td>'
           + (hasEssay ? '<td><input type="text" inputmode="decimal" class="wse" value="0" style="width:60px"></td>' : '')
-          + '<td><select class="wss" style="max-width:170px">' + opts.replace('value="' + esc(sid) + '"', 'value="' + esc(sid) + '" selected') + '</select></td><td class="wsv">-</td></tr>';
+          + '<td class="wsf"><div class="wsr2"><input type="text" class="wsq" placeholder="اكتب الاسم أو 🎤" autocomplete="off"><button type="button" class="wsmic" title="بحث بالصوت">🎤</button></div><select class="wss" style="max-width:190px">' + opts.replace('value="' + esc(sid) + '"', 'value="' + esc(sid) + '" selected') + '</select></td><td class="wsv">-</td></tr>';
       }).join("") + '</table></div><div class="row"><button class="pri" id="wsa">اعتماد الدرجات المحددة في السجل</button></div><div id="wsmsg"></div>';
+    out.querySelectorAll("td.wsf").forEach(td => attachFind(td, studs, esc));
     const num = v => parseFloat(String(v).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫،]/g, ".")) || 0;
     const calc = tr => {
       const raw = +tr.dataset.c + (hasEssay ? Math.min(essayMax, Math.max(0, num(tr.querySelector(".wse").value))) : 0);
