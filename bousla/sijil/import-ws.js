@@ -43,9 +43,9 @@ if (host) {
 
   function step1() {
     if (!sheets.length) { body.innerHTML = '<p class="sub" style="text-align:right">لا توجد أوراق بعد. أنشئ ورقة من صفحة المعلم (bousla/awraq).</p>'; return; }
-    const cols = SJ().fields.filter(f => f[0] === "t1" || f[0] === "t2" || f[0] === "t3");
+    const cols = SJ().fields.filter(f => f[2] === "p").sort((a, b) => (b[0] === "hw") - (a[0] === "hw"));
     body.innerHTML = '<div class="cfg"><label>الورقة<select id="wsw">' + sheets.map(w => '<option value="' + esc(w.id) + '">' + esc(w.title) + '</option>').join("") + '</select></label>'
-      + '<label>البند الذي تُرصد فيه الدرجة<select id="wsc">' + cols.map(f => '<option value="' + f[0] + '">' + esc(f[1]) + ' (من ' + SJ().max(f[0]) + ')</option>').join("") + '</select></label>'
+      + '<label class="wlb"><span>البند الذي تُرصد فيه الدرجة</span><select id="wsc">' + cols.map(f => '<option value="' + f[0] + '">' + esc(f[1]) + ' (من ' + SJ().max(f[0]) + ')</option>').join("") + '</select></label>'
       + '<label>الدرجة العظمى للأسئلة المقالية (0 إن لم توجد)<input type="text" inputmode="decimal" id="wsm" value="0" style="width:90px"></label></div>'
       + '<div class="row"><button class="pri" id="wsl">عرض إجابات الطلاب</button></div><div id="wsr"></div>';
     body.querySelector("#wsl").onclick = load;
