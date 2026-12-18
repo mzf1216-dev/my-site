@@ -26,5 +26,33 @@
  {
   "file": "alaymaan.json",
   "title": "الأيمان (ص 208)"
+ },
+ {
+  "file": "altanjeem.json",
+  "title": "التنجيم (ص 52)"
+ },
+ {
+  "file": "tafsir-kahf-74-82.json",
+  "title": "تفسير الآيات (74-82) من سورة الكهف (ص 105)"
+ },
+ {
+  "file": "alaffa.json",
+  "title": "العفة (ص 151)"
+ },
+ {
+  "file": "alkahana-walarafa.json",
+  "title": "الكهانة والعرافة (ص 46)"
+ },
+ {
+  "file": "tafsir-kahf-65-73.json",
+  "title": "تفسير الآيات (65-73) من سورة الكهف (ص 102)"
+ },
+ {
+  "file": "alistiqama.json",
+  "title": "الاستقامة (ص 149)"
+ },
+ {
+  "file": "ahkam-almudtar-wal-tadawi.json",
+  "title": "أحكام المضطر وحكم التداوي (ص 203)"
  }
 ]
