@@ -1,5 +1,12 @@
 [
  {
+  "file": "alsabr.json",
+  "title": "الصبر",
+  "unit": "التوحيد",
+  "page": 19,
+  "end": 22
+ },
+ {
   "file": "istimal-law.json",
   "title": "استعمال (لو) في الكلام",
   "unit": "التوحيد",
@@ -68,6 +75,13 @@
   "unit": "التوحيد",
   "page": 59,
   "end": 61
+ },
+ {
+  "file": "tafsir-hujurat-11-14.json",
+  "title": "تفسير الآيات (11-14) من سورة الحجرات",
+  "unit": "التفسير",
+  "page": 71,
+  "end": 75
  },
  {
   "file": "tafsir-kahf-1-8.json",
@@ -140,6 +154,13 @@
   "end": 114
  },
  {
+  "file": "tariq-alrida.json",
+  "title": "طريق الرضا",
+  "unit": "الحديث",
+  "page": 127,
+  "end": 129
+ },
+ {
   "file": "huquq-alraai-walraiya.json",
   "title": "حقوق الراعي والرعية",
   "unit": "الحديث",
@@ -208,6 +229,13 @@
   "unit": "الحديث",
   "page": 156,
   "end": 157
+ },
+ {
+  "file": "aldhakat.json",
+  "title": "الذكاة",
+  "unit": "الفقه",
+  "page": 179,
+  "end": 181
  },
  {
   "file": "shurut-aldhakat.json",
