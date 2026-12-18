@@ -324,7 +324,7 @@ th{font-size:.82rem}td,th{padding:4px}
 <main>
 <header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><div class="brand">بوصلة</div><h1>سجل المتابعة</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
-<section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفصل الدراسي<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة في الفصل<select id="per"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></section>
+<section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفصل الدراسي<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة في الفصل<select id="per"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label><label class="wlb"><span>الاختبارات</span><select id="exm"><option value="">تقويم مستمر</option><option value="1">نهاية الفترة الدراسية الأولى</option><option value="2">نهاية الفترة الدراسية الثانية</option></select></label></section><div id="exmN" class="box" style="display:none;margin:10px 0;text-align:center"></div>
 <nav id="nav">
 <button data-t="log" class="btn on">سجل الدرجات</button>
 <button class="btn" data-t="an">التحليل والرسم البياني</button>
@@ -1997,6 +1997,12 @@ window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[]
 </script>
 <script src="names-import.js"></script>
 <script type="module" src="import-ws.js"></script>
+<script>
+(function(){var CONT=true,e=document.getElementById("exm"),n=document.getElementById("exmN"),log=document.getElementById("log");if(!e)return;
+e.addEventListener("change",function(){var v=e.value;if(!v){n.style.display="none";return}
+n.style.display="block";n.textContent=CONT?"مادة الدراسات الإسلامية تُقوَّم بالتقويم المستمر، ولا يوجد لها اختبار نهاية "+(v=="1"?"الفترة الدراسية الأولى":"الفترة الدراسية الثانية")+". درجاتها تُرصد في سجل الدرجات (تقويم مستمر).":"اختبار نهاية الفترة"});
+})();
+</script>
 </body>
 </html>
 
