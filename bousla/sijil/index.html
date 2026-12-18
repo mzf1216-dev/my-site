@@ -80,6 +80,7 @@ nav .btn[data-t="log"]{--c:var(--c-teal)}
 nav .btn[data-t="an"]{--c:var(--c-blue)}
 nav .btn[data-t="plan"]{--c:var(--c-orange)}
 nav .btn[data-t="ls"]{--c:var(--c-purple)}
+nav .btn[data-t="rp"]{--c:var(--c-green)}
 #log>section{border-top:4px solid var(--c-teal)}
 #an section{border-top:4px solid var(--c-blue)}
 #plan section{border-top:4px solid var(--c-orange)}
@@ -272,6 +273,28 @@ button.dr2:hover{outline:2px solid var(--bc)}
 .rca>div{background:color-mix(in srgb,var(--rc) 7%,var(--card));border-radius:var(--r-sm);padding:5px 8px;margin-top:3px}
 .wab{display:inline-block;background:var(--wa);color:var(--on-ac);font-weight:700;border-radius:var(--r-sm);padding:6px 14px;text-decoration:none}
 .wab.wsm{font-size:.78rem;padding:1px 10px;margin-top:5px;background:transparent;color:var(--wa-dark);border:1px solid var(--wa);font-weight:500}
+.rpk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.rpc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:right;padding:14px;border:2px solid var(--c);border-radius:var(--r-md);background:var(--card);color:var(--tx);cursor:pointer;font:inherit}
+.rpc:hover{box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.rpc svg{width:36px;height:36px;color:var(--c);margin-bottom:2px}
+.rpc b{font-size:1.05rem}.rpc small{color:var(--mut);font-size:.82rem}
+.rpc.on{background:var(--c);color:var(--on-ac)}.rpc.on svg,.rpc.on small{color:var(--on-ac)}
+.rpc[data-rp="p1"]{--c:var(--c-teal)}.rpc[data-rp="p2"]{--c:var(--c-blue)}.rpc[data-rp="s1"]{--c:var(--c-orange)}.rpc[data-rp="s2"]{--c:var(--c-purple)}
+.rph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.rph h2{margin:0 0 2px}.rph .sub{margin:0;text-align:right}
+.rpg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+.rpg h3{margin:0 0 8px;font-size:1rem}
+.rpt{width:100%;min-width:0;border-collapse:collapse;font-size:.78rem}
+.rpt th,.rpt td{border:1px solid var(--bd);padding:5px 3px;text-align:center}
+.rpt th{background:var(--soft);font-size:.78rem;line-height:1.3}
+.rpt td{white-space:nowrap}.rpt td.n{text-align:right}.rpt .tag{font-size:.75rem;padding:1px 8px}.rpp .bars .r{grid-template-columns:120px 1fr 48px}.rpp .cols{gap:4px}.rpp .cl{flex:1 0 30px;max-width:64px}.rpp .cl span{font-size:.7rem}
+.rpt td.ab{color:var(--l2);font-weight:700}
+.rpl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.rpl .big{font-size:2.3rem;font-weight:700;line-height:1}
+.rpn{margin:8px 0 0;padding-inline-start:20px}.rpn li{margin:4px 0}
+.rpp{border:1px solid var(--bd);border-radius:var(--r-md);padding:12px;margin-bottom:12px;background:var(--card)}
+@media (max-width:760px){.rpg{grid-template-columns:minmax(0,1fr)}}
+@media print{:root{--bg:#fff!important;--card:#fff!important;--tx:#17262b!important;--mut:#5d6f73!important;--bd:#d6e0dd!important;--soft:#e3f1ed!important;--ac:#0f5c4d!important;--l5:#1f7a4d!important;--l4:#3b8f9c!important;--l3:#b7791f!important;--l2:#c4622d!important;--l1:#b3382c!important;color-scheme:light}.rpk,.ban,#hdr,.theme-toggle,#rp>section:first-child{display:none}.rpg{grid-template-columns:1.4fr 1fr}}
 @media print{nav,.row,button,details{display:none}body{background:#fff;color:#000}}
 </style>
 </head>
@@ -283,6 +306,7 @@ button.dr2:hover{outline:2px solid var(--bc)}
 <nav id="nav">
 <button data-t="log" class="btn on">سجل الدرجات</button>
 <button class="btn" data-t="an">التحليل والرسم البياني</button>
+<button class="btn" data-t="rp">التقارير</button>
 <button class="btn" data-t="plan">الخطة العلاجية</button>
 <button class="btn" data-t="bl">دليل الأهداف (بلوم)</button>
 <button class="btn" data-t="ls">المنهج والدروس</button>
@@ -318,6 +342,11 @@ button.dr2:hover{outline:2px solid var(--bc)}
 </div>
 <section><h2>نتيجة الفصل: متوسط الفترتين</h2><p class="sub" style="text-align:right">حسب اللائحة تُحسب درجة الطالب في الفصل متوسطًا لدرجات الفترات. يظهر «مؤقت» إذا لم تكتمل درجات فترة.</p><div class="scroll"><table class="sem" id="semT"></table></div></section>
 <section><h2>درجات الطلاب</h2><div class="cols" id="cols"></div><p class="sub">الخط المتقطع حد النجاح 50% حسب لائحة التقويم، ولون العمود يدل على تقدير الطالب.</p></section>
+</div>
+
+<div id="rp" class="hide">
+<section><h2>التقارير</h2><p class="sub" style="text-align:right">اختر تقريرًا لكل طلاب الشعبة. تظهر الدرجات على اليمين، ويظهر على اليسار الرسم البياني لتحليل الدرجات والمستوى العام في المادة. يمكن طباعة التقرير أو حفظه PDF.</p><div class="rpk" id="rpk"></div></section>
+<section id="rpv"></section>
 </div>
 
 <div id="plan" class="hide">
@@ -362,7 +391,7 @@ function def(){return{max:{t1:20,t2:20,t3:20,hw:15,beh:10,rep:15},st:[
 {id:3,ex:1,name:"طالب (مثال 3)",s:{t1:9,t2:11,t3:8,hw:6,beh:5,rep:7}}],sel:1}}
 var PER={"1":"الفترة الأولى","2":"الفترة الثانية"},AB={"غ":"غ","ع":"ع"};
 function bind(){S.st.forEach(function(st){st.ps=st.ps||{};if(!st.ps["1"])st.ps["1"]=st.s||{};if(!st.ps["2"])st.ps["2"]={};st.s=st.ps[S.cp]})}
-function norm(){S.lv=S.lv||JSON.parse(JSON.stringify(OFF));S.sem=S.sem||"";S.cp=S.cp=="2"||(!S.cp&&/ثاني/.test(S.per||""))?"2":"1";S.per=PER[S.cp];S.st=S.st||[];bind();S.ls=S.ls||[];S.ls.forEach(function(l){if(l.type=="عقيدة")l.type="توحيد";if(/^الفقه [45]: .*الزكاة/.test(l.t||""))l.t=l.t.replace("الزكاة","الذكاة")});S.cs=S.cs||[];syncLV()}
+function norm(){S.lv=S.lv||JSON.parse(JSON.stringify(OFF));S.sem=S.sem||"";S.arch=S.arch||{};S.cp=S.cp=="2"||(!S.cp&&/ثاني/.test(S.per||""))?"2":"1";S.per=PER[S.cp];S.st=S.st||[];bind();S.ls=S.ls||[];S.ls.forEach(function(l){if(l.type=="عقيدة")l.type="توحيد";if(/^الفقه [45]: .*الزكاة/.test(l.t||""))l.t=l.t.replace("الزكاة","الذكاة")});S.cs=S.cs||[];syncLV()}
 function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}S=S||def();norm()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function nd(s){return String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[٫،]/g,".")}
@@ -464,12 +493,70 @@ document.getElementById("bkLoadB").onclick=function(){document.getElementById("b
 document.getElementById("bkFile").onchange=function(){var f=this.files&&this.files[0],inp=this;if(!f)return;var rd=new FileReader();rd.onload=function(){var txt=rd.result,b=document.getElementById("bkLoadB");inp.value="";bkMsg("اخترت الملف: "+f.name+". الاسترجاع يستبدل كل البيانات الحالية في هذا الجهاز. اضغط «تأكيد الاسترجاع» للمتابعة.",0);b.textContent="تأكيد الاسترجاع";b.onclick=function(){b.textContent="استرجاع من ملف";b.onclick=function(){document.getElementById("bkFile").click()};bkApply(txt)}};rd.readAsText(f)};
 document.getElementById("bkShow").onclick=function(){var t=document.getElementById("bkTxt");t.value=bkData();t.select();bkMsg("انسخ النص كله واحفظه في ملاحظاتك أو أرسله لنفسك.",1)};
 document.getElementById("bkPaste").onclick=function(){var t=document.getElementById("bkTxt").value.trim();if(!t){bkMsg("الصق نص النسخة الاحتياطية أولًا.",0);return}bkConfirm("paste",function(){bkApply(t)})};
+
+/* ===== التقارير: الفترة الأولى والثانية ونهاية الفصلين ===== */
+function semKey(x){x=String(x||"");return/ثاني|2|٢/.test(x)?"2":/أول|اول|1|١/.test(x)?"1":""}
+function snapSem(){var k=semKey(S.sem);if(!k)return;S.arch[k]={at:Date.now(),max:JSON.parse(JSON.stringify(S.max)),lv:JSON.parse(JSON.stringify(S.lv)),st:S.st.map(function(x){return{id:x.id,name:x.name,ps:JSON.parse(JSON.stringify(x.ps))}})};save()}
+function calcM(s,max){var e=0,p=0,c={},ab=0;s=s||{};FIELDS.forEach(function(f){var k=f[0],v=s[k],m=+max[k];if(v=="غ"){p+=m;c[k]=0;ab++;return}if(v===""||v==null||isNaN(v)){c[k]=null;return}e+=+v;p+=m;c[k]=m?v/m*100:0});e=Math.round(e*100)/100;return{e:e,p:p,pct:p?e/p*100:null,c:c,ab:ab}}
+var RPS={t1:"اختبار 1",t2:"اختبار 2",t3:"شفهي",hw:"مهام",beh:"مشاركة",rep:"تقارير"},RP={p1:["الفترة الأولى","p","1"],p2:["الفترة الثانية","p","2"],s1:["نهاية الفصل الدراسي الأول","s","1"],s2:["نهاية الفصل الدراسي الثاني","s","2"]},rpCur=null;
+var RPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 18v-3M12 18v-6M15 18v-4"/></svg>';
+function rpSrc(k){var d=RP[k];if(d[1]=="p")return{st:S.st,max:S.max,lv:S.lv,live:true};
+ if(semKey(S.sem)==d[2])return{st:S.st,max:S.max,lv:S.lv,live:true};
+ var a=S.arch[d[2]];return a?{st:a.st,max:a.max,lv:a.lv,live:false,at:a.at}:null}
+function rpInit(){var h="";Object.keys(RP).forEach(function(k){var d=RP[k],src=rpSrc(k),sub=d[1]=="p"?"درجات "+d[0]+(S.sem?" · الفصل "+esc(S.sem):""):src?(src.live?"من البيانات الحالية":"من نسخة محفوظة"):"لا توجد بيانات محفوظة";
+ h+='<button class="rpc'+(rpCur==k?" on":"")+'" data-rp="'+k+'">'+RPI+'<b>تقرير '+d[0]+'</b><small>'+(d[1]=="p"?"جميع الطلاب":"نهاية الفصل")+' · '+sub+'</small></button>'});
+ document.getElementById("rpk").innerHTML=h;if(rpCur)rpDraw(rpCur);else document.getElementById("rpv").innerHTML=""}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rp]");if(b){rpCur=b.getAttribute("data-rp");rpInit();document.getElementById("rpv").scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(e.target.id=="rpPrint")window.print()});
+function rpDraw(k){var d=RP[k],src=rpSrc(k),el=document.getElementById("rpv");
+ if(!src){el.innerHTML='<div class="empty">لا توجد نتائج محفوظة لهذا الفصل. تُحفظ نتائج الفصل تلقائيًا عند تغيير خانة «الفصل الدراسي» في أعلى الصفحة.</div>';return}
+ var L=src.lv.slice().sort(function(a,b){return b.min-a.min}).map(function(l,i){return[l.min,l.name,LVC[Math.min(i,LVC.length-1)]]}),
+ li=function(p){for(var i=0;i<L.length;i++)if(p>=L[i][0])return i;return L.length-1},
+ tg=function(p){if(p==null)return'<span class="tag" style="background:var(--mut)">قيد الرصد</span>';var z=L[li(p)];return'<span class="tag" style="background:'+z[2]+'">'+esc(z[1])+'</span>'},
+ st=src.st,rows=[],isP=d[1]=="p",T=0;for(var q in src.max)T+=+src.max[q];
+ st.forEach(function(x){var r;
+  if(isP){var c=calcM(x.ps[d[2]],src.max);r={n:x.name,c:c,pct:c.pct,s:x.ps[d[2]]||{}}}
+  else{var a=calcM(x.ps["1"],src.max),b=calcM(x.ps["2"],src.max),ps=[a,b].filter(function(z){return z.pct!=null});r={n:x.name,a:a,b:b,pct:ps.length?ps.reduce(function(m,z){return m+z.pct},0)/ps.length:null,part:ps.length<2&&ps.length>0}}
+  rows.push(r)});
+ var have=rows.filter(function(r){return r.pct!=null}),n=have.length,cell=function(c){return c.pct==null?"-":c.e+" / "+c.p};
+ var title="تقرير "+(isP?d[0]:d[0])+" — الصف الثالث المتوسط — "+esc(CLS)+(isP&&S.sem?" — الفصل "+esc(S.sem):""),
+ note=!src.live&&src.at?'<p class="sub" style="text-align:right">من نسخة محفوظة بتاريخ '+new Date(src.at).toLocaleDateString("ar-SA")+'.</p>':"";
+ var h='<div class="rph"><div><h2>'+title+'</h2><p class="sub">مادة الدراسات الإسلامية (القرآن الكريم والعلوم الشرعية) · '+st.length+' طالبًا</p></div><button class="btn btn-primary" id="rpPrint">طباعة / حفظ PDF</button></div>'+note;
+ if(!n){el.innerHTML=h+'<div class="empty">أدخل درجات الطلاب في السجل لتظهر النتائج.</div>';return}
+ /* العمود الأيمن: الدرجات */
+ var tbl='<h3>الدرجات</h3><div class="scroll"><table class="rpt"><tr><th>الطالب</th>';
+ if(isP){tbl+=FIELDS.map(function(f){return'<th title="'+esc(f[1])+'">'+RPS[f[0]]+" ("+src.max[f[0]]+")</th>"}).join("")+"<th>المجموع</th><th>المستوى</th></tr>";
+  rows.forEach(function(r){tbl+='<tr><td class="n">'+esc(r.n)+"</td>"+FIELDS.map(function(f){var v=r.s[f[0]];return'<td'+(v=="غ"||v=="ع"?' class="ab"':"")+">"+(v==null||v===""?"-":v)+"</td>"}).join("")+"<td>"+(r.c.p?"<b>"+r.c.e+"</b>/"+r.c.p+" ("+Math.round(r.pct)+"%)"+(r.c.p<T?'<span class="tmp">مؤقت</span>':""):"-")+"</td><td>"+tg(r.pct)+"</td></tr>"})}
+ else{tbl+="<th>الفترة الأولى</th><th>الفترة الثانية</th><th>المتوسط %</th><th>المستوى</th></tr>";
+  rows.forEach(function(r){tbl+='<tr><td class="n">'+esc(r.n)+"</td><td>"+cell(r.a)+"</td><td>"+cell(r.b)+"</td><td>"+(r.pct==null?"-":(Math.round(r.pct*10)/10)+(r.part?'<span class="tmp">مؤقت</span>':""))+"</td><td>"+tg(r.pct)+"</td></tr>"})}
+ tbl+="</table></div>";
+ /* العمود الأيسر: المستوى العام والرسوم والتحليل */
+ var avg=have.reduce(function(m,r){return m+r.pct},0)/n,pass=have.filter(function(r){return r.pct>=50}).length,hi=have.reduce(function(m,r){return r.pct>m.pct?r:m}),lo=have.reduce(function(m,r){return r.pct<m.pct?r:m}),ds=L.map(function(){return 0});have.forEach(function(r){ds[li(r.pct)]++});
+ var lef='<div class="rpp"><h3>المستوى العام في المادة</h3><div class="rpl"><span class="big" style="color:'+L[li(avg)][2]+'">'+Math.round(avg)+'%</span>'+tg(avg)+'</div><div class="sub" style="text-align:right;margin:0">الناجحون (50% فأكثر): <b>'+pass+' من '+n+'</b> ('+Math.round(pass/n*100)+'%)</div></div>';
+ var C=2*Math.PI*60,off=0,sv='<svg viewBox="0 0 160 160" role="img" aria-label="توزيع التقديرات" style="width:150px;height:150px"><circle cx="80" cy="80" r="60" fill="none" style="stroke:var(--soft)" stroke-width="24"/>';
+ L.forEach(function(l,i){if(!ds[i])return;var w=ds[i]/n*C;sv+='<circle cx="80" cy="80" r="60" fill="none" stroke-width="24" transform="rotate(-90 80 80)" style="stroke:'+l[2]+'" stroke-dasharray="'+w+' '+(C-w)+'" stroke-dashoffset="'+(-off)+'"/>';off+=w});
+ sv+='<text x="80" y="80" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor">'+n+'</text><text x="80" y="102" text-anchor="middle" font-size="14" fill="currentColor">طالب</text></svg>';
+ lef+='<div class="rpp"><h3>توزيع التقديرات</h3><div class="dn">'+sv+'<div class="lg">'+L.map(function(l,i){return'<div style="display:flex;align-items:center;gap:6px;font-size:.9rem;margin:3px 0"><i style="width:12px;height:12px;border-radius:3px;display:inline-block;background:'+l[2]+'"></i>'+esc(l[1])+': <b>'+ds[i]+"</b></div>"}).join("")+"</div></div></div>";
+ lef+='<div class="rpp"><h3>درجات الطلاب</h3><div class="cols">'+rows.map(function(r){var p=r.pct;return'<div class="cl" title="'+esc(r.n)+'"><b>'+(p==null?"-":Math.round(p)+"%")+'</b><div class="cb"><i style="height:'+(p||0)+'%;background:'+(p==null?"var(--mut)":L[li(p)][2])+'"></i></div><span>'+esc(r.n)+"</span></div>"}).join("")+'</div><p class="sub" style="text-align:right;margin:6px 0 0">لون العمود يدل على تقدير الطالب.</p></div>';
+ var an=[],nm=function(k){return FIELDS.filter(function(f){return f[0]==k})[0][1]};
+ if(isP){var av={};FIELDS.forEach(function(f){var a=0,m=0;rows.forEach(function(r){var c=r.c.c[f[0]];if(c!=null){a+=c;m++}});av[f[0]]=m?a/m:null});
+  var ks=FIELDS.map(function(f){return f[0]}).filter(function(k){return av[k]!=null}).sort(function(x,y){return av[x]-av[y]});
+  lef+='<div class="rpp"><h3>متوسط الشعبة في كل بند</h3><div class="bars">'+FIELDS.map(function(f){var m=av[f[0]];return bar(f[1],m,m==null?"var(--mut)":L[li(m)][2],m==null?"-":Math.round(m)+"%")}).join("")+"</div></div>";
+  if(ks.length>1){an.push("أقوى بند للشعبة: "+nm(ks[ks.length-1])+" ("+Math.round(av[ks[ks.length-1]])+"%).");an.push("أضعف بند للشعبة: "+nm(ks[0])+" ("+Math.round(av[ks[0]])+"%)، ويحتاج تركيزًا في الحصص القادمة.")}}
+ else{var a1=0,a2=0,n1=0,n2=0,up=0,dn=0;rows.forEach(function(r){if(r.a.pct!=null){a1+=r.a.pct;n1++}if(r.b.pct!=null){a2+=r.b.pct;n2++}if(r.a.pct!=null&&r.b.pct!=null){if(r.b.pct>r.a.pct+1)up++;else if(r.b.pct<r.a.pct-1)dn++}});
+  lef+='<div class="rpp"><h3>متوسط الشعبة في الفترتين</h3><div class="bars">'+bar("الفترة الأولى",n1?a1/n1:null,n1?L[li(a1/n1)][2]:"var(--mut)",n1?Math.round(a1/n1)+"%":"-")+bar("الفترة الثانية",n2?a2/n2:null,n2?L[li(a2/n2)][2]:"var(--mut)",n2?Math.round(a2/n2)+"%":"-")+"</div></div>";
+  if(n1&&n2){an.push("ارتفع مستوى "+up+" طالبًا في الفترة الثانية، وانخفض مستوى "+dn+" طالبًا.");an.push("متوسط الشعبة "+(a2/n2>a1/n1+1?"في تحسن":a2/n2<a1/n1-1?"في تراجع":"مستقر تقريبًا")+" بين الفترتين.")}}
+ an.unshift("المستوى العام للشعبة: "+L[li(avg)][1]+" بمتوسط "+Math.round(avg)+"%.");
+ an.push("أعلى درجة: "+esc(hi.n)+" ("+Math.round(hi.pct)+"%)، وأدنى درجة: "+esc(lo.n)+" ("+Math.round(lo.pct)+"%).");
+ var need=have.filter(function(r){return r.pct<50}).length;an.push(need?"عدد الطلاب دون حد النجاح: "+need+"، وهم بحاجة إلى خطة علاجية من تبويب «الخطة العلاجية».":"لا يوجد طلاب دون حد النجاح (50%).");
+ lef+='<div class="rpp"><h3>تحليل الدرجات</h3><ul class="rpn">'+an.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></div>";
+ el.innerHTML=h+'<div class="rpg"><div>'+tbl+"</div><div>"+lef+"</div></div>"}
 function all(){perTitle();renderTable();renderSem();renderAn();renderPlan();renderLs();renderLp();renderCs()}
 
-document.getElementById("nav").addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(!t)return;
-["log","an","plan","ls","bl"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
+document.getElementById("nav").addEventListener("click",function(e){var tb=e.target.closest("[data-t]");var t=tb&&tb.getAttribute("data-t");if(!t)return;
+["log","an","rp","plan","ls","bl"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
 Array.prototype.forEach.call(this.children,function(b){b.classList.toggle("on",b.getAttribute("data-t")==t)});
-if(t=="an")renderAn();if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl()});
+if(t=="an")renderAn();if(t=="rp")rpInit();if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl()});
 document.getElementById("tbl").addEventListener("input",function(e){
 var i=e.target,tr=i.closest("tr[data-id]");if(!tr)return;
 var st=S.st.filter(function(x){return x.id==tr.getAttribute("data-id")})[0],k=i.getAttribute("data-k");
@@ -489,7 +576,7 @@ var lvc=document.getElementById("lvcfg");
 lvc.addEventListener("input",function(e){var n=e.target.getAttribute("data-ln"),m=e.target.getAttribute("data-lm");if(n!=null)S.lv[n].name=e.target.value;else if(m!=null){var v=parseFloat(nd(e.target.value));if(isNaN(v))return;S.lv[m].min=v}else return;save();syncLV();all()});
 lvc.addEventListener("change",function(){S.lv.sort(function(a,b){return b.min-a.min});save();syncLV();lvcfg();all()});
 lvc.addEventListener("click",function(e){if(e.target.id=="lvo"){S.lv=JSON.parse(JSON.stringify(OFF))}else if(e.target.id=="lva"&&S.lv.length<5){S.lv.push({min:0,name:"مستوى جديد"})}else if(e.target.id=="lvd"&&S.lv.length>2){S.lv.pop()}else return;save();syncLV();lvcfg();all()});
-document.getElementById("hdr").addEventListener("input",function(e){if(e.target.id=="sem")S.sem=e.target.value;if(e.target.id=="per"){S.cp=e.target.value=="2"?"2":"1";S.per=PER[S.cp];bind();save();all()}else save()});
+document.getElementById("hdr").addEventListener("input",function(e){if(e.target.id=="sem"){snapSem();S.sem=e.target.value}if(e.target.id=="per"){S.cp=e.target.value=="2"?"2":"1";S.per=PER[S.cp];bind();save();all()}else save()});
 function renderLsOld(){var h=S.ls.map(function(l){var w=l.w||"";return'<details class="box" data-lid="'+l.id+'"><summary><b class="lt">'+esc(l.t||"درس بلا عنوان")+'</b>'+(w?" (الأسبوع "+esc(w)+")":"")+'</summary><div class="cfg"><label>عنوان الدرس<input type="text" style="width:260px" data-f="t" value="'+esc(l.t||"")+'"></label><label>الأسبوع<input type="text" inputmode="numeric" data-f="w" value="'+esc(w)+'"></label></div>'+lsExtra(l)+'<label class="ta">ملخص الدرس<textarea class="field" data-f="sum" rows="4">'+esc(l.sum||"")+'</textarea></label><label class="ta">أسئلة الفهم القرائي (سؤال في كل سطر)<textarea class="field" data-f="q" rows="4">'+esc(l.q||"")+'</textarea></label><label class="ta">الخطة العلاجية للدرس<textarea class="field" data-f="rem" rows="4">'+esc(l.rem||"")+'</textarea></label><div class="row"><button class="btn" data-dl="'+l.id+'">حذف الدرس</button></div></details>'}).join("");document.getElementById("lsl").innerHTML=h||'<div class="empty">لا توجد دروس بعد. اضغط إضافة درس.</div>';renderWk()}
 function renderWk(){var g={};S.ls.forEach(function(l){var k=l.w?+l.w:0;(g[k]=g[k]||[]).push({t:l.t||"درس بلا عنوان",id:l.id})});var ks=Object.keys(g).map(Number).sort(function(a,b){return(a||99)-(b||99)});document.getElementById("wk").innerHTML=ks.length?ks.map(function(k){return'<div class="box"><b>'+(k?"الأسبوع "+k:"دروس بلا أسبوع محدد")+'</b><ul>'+g[k].map(function(o){return'<li><button class="lk" data-go="'+o.id+'">'+esc(o.t)+'</button></li>'}).join("")+'</ul></div>'}).join(""):'<div class="empty">أضف الدروس وحدد أسابيعها ليظهر التوزيع.</div>'}
 function renderLp(){var a=S.ls.filter(function(l){return l.rem&&l.rem.trim()});document.getElementById("lp").innerHTML=a.length?"<h3>الخطط العلاجية للدروس</h3>"+a.map(function(l){return'<details class="box"><summary>'+esc(l.t||"درس بلا عنوان")+'</summary><div class="pw">'+esc(l.rem)+'</div></details>'}).join(""):""}
