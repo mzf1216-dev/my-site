@@ -2,20 +2,20 @@
 :root{
   color-scheme:light;
   /* ألوان */
-  --bg:#f6f8f7; --card:#fff; --tx:#17262b; --mut:#5d6f73;
-  --bd:#d6e0dd; --bd2:#9fb5b0;
-  --ac:#0f5c4d; --ac2:#1b8a6b; --soft:#e3f1ed;
+  --bg:#fbf5ec; --card:#fff; --tx:#16203a; --mut:#5d6579;
+  --bd:#e7dccb; --bd2:#c9b79e;
+  --ac:#b85a34; --ac2:#cb6e47; --soft:#fbeadc;
   --ok:#1f7a4d; --bad:#b3382c; --bad-soft:#fbe9e6;
   /* مستويات الطالب (من الأضعف 1 إلى الأقوى 5) */
   --l5:#1f7a4d; --l4:#3b8f9c; --l3:#b7791f; --l2:#c4622d; --l1:#b3382c;
   /* ثابتة غير متأثرة بالوضع الداكن */
-  --brand:#0f5c4d; --on-ac:#fff;
+  --brand:#16203a; --on-ac:#fff;
   /* نص فوق لون التمييز: أبيض في الفاتح، وتعيد الصفحات الداكنة تعريفه */
   --ac-ink:#fff;
   /* ألوان التصنيفات في الرسوم والبطاقات */
-  --c-blue:#2b7bd8; --c-teal:#0f8a6b; --c-orange:#c2691a; --c-purple:#8a5cd0;
-  --c-red:#c0392b; --c-cyan:#1f8a9c; --c-gold:#9a6a12; --c-navy:#1f5fa8;
-  --c-rose:#a8355e; --c-violet:#7a4fb8; --c-leaf:#2d8a5a; --c-green:#23784c; --c-sky:#1f6fb8;
+  --c-blue:#2f4b7c; --c-teal:#cb6e47; --c-orange:#d98a3d; --c-purple:#7a4b63;
+  --c-red:#b5482f; --c-cyan:#3b7f8c; --c-gold:#9a6a12; --c-navy:#1f5fa8;
+  --c-rose:#a8355e; --c-violet:#7a4fb8; --c-leaf:#2d8a5a; --c-green:#4f7d6a; --c-sky:#3d6a9e;
   /* واتساب */
   --wa:#25d366; --wa-dark:#128c7e;
   /* خط */
@@ -27,16 +27,16 @@
 /* الوضع الداكن: يتبع النظام تلقائيًا، ويفرضه الزر عبر data-theme */
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-  --bg:#0f1a1c; --card:#172426; --tx:#e6efed; --mut:#9ab0ad;
-  --bd:#2a3d3f; --bd2:#4a6468; --ac:#5fc4ad; --soft:#1d3533; --ac-ink:#0f1a1c;
+  --bg:#0f1729; --card:#1b2744; --tx:#f6ebdd; --mut:#a9b0c2;
+  --bd:#2e3b5c; --bd2:#4d5d84; --ac:#e08a63; --soft:#243253; --ac-ink:#16203a; --c-blue:#8aaeea; --c-navy:#8aaeea; --c-teal:#e08a63; --c-orange:#efb36a; --c-purple:#d19bb7; --c-green:#8cc3a8; --c-red:#ef8b72;
   --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e;
   --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
   color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0f1a1c; --card:#172426; --tx:#e6efed; --mut:#9ab0ad;
-  --bd:#2a3d3f; --bd2:#4a6468; --ac:#5fc4ad; --soft:#1d3533; --ac-ink:#0f1a1c;
+  --bg:#0f1729; --card:#1b2744; --tx:#f6ebdd; --mut:#a9b0c2;
+  --bd:#2e3b5c; --bd2:#4d5d84; --ac:#e08a63; --soft:#243253; --ac-ink:#16203a; --c-blue:#8aaeea; --c-navy:#8aaeea; --c-teal:#e08a63; --c-orange:#efb36a; --c-purple:#d19bb7; --c-green:#8cc3a8; --c-red:#ef8b72;
   --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e;
   --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
   color-scheme:dark;

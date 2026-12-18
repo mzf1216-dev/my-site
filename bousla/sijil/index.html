@@ -63,7 +63,7 @@ td input.ab{color:var(--l2);font-weight:700;border-color:var(--l2)}
 .bk2 textarea{width:100%;min-height:90px;font:12px monospace;direction:ltr;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:var(--r-sm);padding:6px}
 #hdr input{width:170px;text-align:center;font-size:1.05rem;background:var(--card);border:2px solid var(--ac);border-radius:var(--r-sm);padding:8px}
 #hdr input::placeholder{color:var(--mut);opacity:.7}
-.ban{text-align:center;background:linear-gradient(135deg,var(--brand),var(--ac2) 55%,var(--c-blue));color:var(--on-ac);border-radius:var(--r-md);padding:18px 12px;margin-bottom:10px}
+.ban{text-align:center;background:linear-gradient(135deg,var(--brand),var(--ac2));color:var(--on-ac);border-radius:var(--r-md);padding:18px 12px;margin-bottom:10px}
 .ban h1{margin:0 0 10px;font-size:1.8rem}
 .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .chips span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:var(--r-pill);padding:3px 16px;font-weight:700}
@@ -296,9 +296,10 @@ button.dr2:hover{outline:2px solid var(--bc)}
 .rpn{margin:8px 0 0;padding-inline-start:20px}.rpn li{margin:4px 0}
 .rpp{border:1px solid var(--bd);border-radius:var(--r-md);padding:12px;margin-bottom:12px;background:var(--card)}
 @media (max-width:760px){.rpg{grid-template-columns:minmax(0,1fr)}}
-@media print{:root{--bg:#fff!important;--card:#fff!important;--tx:#17262b!important;--mut:#5d6f73!important;--bd:#d6e0dd!important;--soft:#e3f1ed!important;--ac:#0f5c4d!important;--l5:#1f7a4d!important;--l4:#3b8f9c!important;--l3:#b7791f!important;--l2:#c4622d!important;--l1:#b3382c!important;color-scheme:light}.rpk,.ban,#hdr,.theme-toggle,#rp>section:first-child{display:none}.rpg{grid-template-columns:1.4fr 1fr}}
+@media print{:root{--bg:#fff!important;--card:#fff!important;--tx:#17262b!important;--mut:#5d6f73!important;--bd:#d6e0dd!important;--soft:#fbeadc!important;--ac:#b85a34!important;--l5:#1f7a4d!important;--l4:#3b8f9c!important;--l3:#b7791f!important;--l2:#c4622d!important;--l1:#b3382c!important;color-scheme:light}.rpk,.ban,#hdr,.theme-toggle,#rp>section:first-child{display:none}.rpg{grid-template-columns:1.4fr 1fr}}
 @media print{nav,.row,button,details{display:none}body{background:#fff;color:#000}}
 /* ===== تصغير الواجهة (مدمج) ===== */
+.lg0{width:54px;height:54px;display:block;margin:0 auto 4px;border-radius:50%}
 body{font-size:14.5px;line-height:1.55}
 main{max-width:900px;padding:10px}
 h1{font-size:1.3rem}h2{font-size:1rem;margin-bottom:.4rem}h3{font-size:.95rem}
@@ -318,7 +319,7 @@ th{font-size:.82rem}td,th{padding:4px}
 </head>
 <body>
 <main>
-<header class="ban"><div class="brand">بوصلة</div><h1>سجل المتابعة</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
+<header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><div class="brand">بوصلة</div><h1>سجل المتابعة</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
 <section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفصل الدراسي<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة في الفصل<select id="per"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></section>
 <nav id="nav">
