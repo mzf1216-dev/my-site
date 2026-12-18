@@ -166,7 +166,7 @@ function objPanel(w, key, done) {
       let sum = 0, mastered = 0;
       done.forEach(s => { const c = idx.filter(i => s.answers && s.answers["q"+i] === key["q"+i]).length / idx.length; sum += c; if (c >= 0.7) mastered++; });
       const avg = Math.round(sum/done.length*100), pct = Math.round(mastered/done.length*100);
-      const v = pct >= 80 ? ["تحقق","var(--ok)"] : pct >= 60 ? ["يحتاج دعمًا","var(--l3)"] : ["لم يتحقق","#c0392b"];
+      const v = pct >= 80 ? ["تحقق","var(--ok)"] : pct >= 60 ? ["يحتاج دعمًا","var(--l3)"] : ["لم يتحقق","var(--bad)"];
       cells = '<td>'+idx.length+'</td><td>'+avg+'%</td><td>'+mastered+' من '+done.length+' ('+pct+'%)</td><td><span class="chip chip-solid" style="background:'+v[1]+'">'+v[0]+'</span></td>';
     }
     h.push('<tr><td><b>'+(n+1)+'.</b> '+esc(o.text)+' <span class="mut">['+esc(o.domain)+']</span></td>'+cells+'</tr>');
