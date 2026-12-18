@@ -13,9 +13,19 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 var(--font)}
 main{max-width:900px;margin:0 auto;padding:16px}
 h1{font-size:1.4rem;margin:0 0 4px} h2{font-size:1.1rem;margin:0 0 10px}
 label{display:block;margin-top:8px;font-weight:700}
-.q{border:1px dashed var(--bd);border-radius:var(--r-sm);padding:10px;margin:10px 0}
-.opt{display:flex;gap:6px;align-items:center;margin:4px 0}
-.opt .field{flex:1}
+.q{border:1px solid var(--bd);border-top:4px solid var(--qc,var(--c-blue));border-radius:var(--r-md);padding:10px 12px;margin:12px 0;background:var(--card);--qc:var(--c-blue)}
+.q.essay{--qc:var(--c-orange)}
+.qh{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.qn{background:var(--qc);color:var(--on-ac);font-weight:700;border-radius:var(--r-pill);padding:2px 14px}
+.qt{border:1px solid var(--qc);color:var(--qc);background:color-mix(in srgb,var(--qc) 10%,var(--card));border-radius:var(--r-pill);padding:2px 12px;font-size:.85rem;font-weight:700}
+.qo{background:color-mix(in srgb,var(--c-purple) 12%,var(--card));color:var(--c-purple);border:1px solid var(--c-purple);border-radius:var(--r-pill);padding:2px 12px;font-size:.85rem;font-weight:700}
+.q .del{margin-inline-start:auto;padding:3px 10px;font-size:.82rem}
+.opt{display:flex;gap:8px;align-items:center;margin:5px 0;padding:4px 8px;border:1px solid var(--bd);border-radius:var(--r-pill);background:var(--bg)}
+.opt:has(input[type=radio]:checked){background:var(--soft);border-color:var(--ok)}
+.opt .lt{width:26px;height:26px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--bd);font-weight:700;font-size:.85rem}
+.opt:has(input[type=radio]:checked) .lt{background:var(--ok);color:var(--on-ac)}
+.opt .field{flex:1;border:0;background:transparent;padding:6px}
+.qm{background:var(--soft);border-radius:var(--r-sm);padding:6px 10px;font-size:.9rem;margin-top:6px}
 table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid var(--bd);padding:6px;text-align:right}
 th{font-weight:500;color:var(--mut);font-size:.88rem}
 code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg);padding:4px 8px;border-radius:var(--r-sm)}
@@ -109,12 +119,13 @@ async function pickBank(file) {
 }
 
 function drawQs() {
-  $("qs").innerHTML = qs.map((q, i) => '<div class="q" data-i="'+i+'"><div class="row"><b>سؤال '+(i+1)+'</b>'
-    +'<span class="mut">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+(q.obj?" · الهدف "+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):""):"")+'</span><button class="btn btn-danger" data-x="'+i+'">حذف</button></div>'
+  const LT = ["أ","ب","ج","د","هـ","و"];
+  $("qs").innerHTML = qs.map((q, i) => '<div class="q'+(q.t==="mcq"?"":" essay")+'" data-i="'+i+'"><div class="qh"><span class="qn">سؤال '+(i+1)+'</span>'
+    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+'</span>'+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<button class="btn btn-danger del" data-x="'+i+'">حذف</button></div>'
     +'<textarea class="field" data-f="q" placeholder="نص السؤال">'+esc(q.q)+'</textarea>'
-    +(q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
-      +'<input type="text" class="field" data-f="o" data-j="'+j+'" placeholder="الخيار '+(j+1)+'" value="'+esc(o)+'"></div>').join("")
-      +'<div class="row"><button class="btn" data-ao="'+i+'">+ خيار</button><span class="mut">حدّد الدائرة بجانب الإجابة الصحيحة</span></div>') : (q.m ? '<div class="mut">إجابة نموذجية (لك فقط، لا تظهر للطالب): '+esc(q.m)+'</div>' : ""))
+    +(q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><span class="lt">'+LT[j]+'</span><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
+      +'<input type="text" class="field" data-f="o" data-j="'+j+'" placeholder="الخيار '+LT[j]+'" value="'+esc(o)+'"></div>').join("")
+      +'<div class="row"><button class="btn" data-ao="'+i+'">+ خيار</button><span class="mut">حدّد الدائرة بجانب الإجابة الصحيحة (تتلوّن بالأخضر)</span></div>') : (q.m ? '<div class="qm"><b>إجابة نموذجية (لك فقط، لا تظهر للطالب):</b> '+esc(q.m)+'</div>' : ""))
     +'</div>').join("");
   $("qs").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { sync(); qs.splice(+b.dataset.x,1); drawQs(); });
   $("qs").querySelectorAll("[data-ao]").forEach(b => b.onclick = () => { sync(); const q = qs[+b.dataset.ao]; if (q.opts.length<6) q.opts.push(""); drawQs(); });
