@@ -34,13 +34,14 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 /* قائمة الدروس المرقمة */
 .dd{position:relative;max-width:460px}
 .dd-b{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font-weight:300;text-align:right}
-.dd-p{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:20;max-height:360px;overflow:auto;background:var(--card);border:1px solid var(--bd2);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(22,32,58,.18)}
+.dd-p{background-clip:padding-box;position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:20;max-height:360px;overflow:auto;background:var(--card);border:1px solid var(--bd2);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(22,32,58,.18)}
 .dd-i{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--bd);cursor:pointer;font-weight:300;font-size:.95rem}
 .dd-i:hover{background:var(--soft)}
 .dd-empty{color:var(--mut)}
 .dd-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--uc,var(--bd));color:var(--on-ac);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:500}
 .dd-u{flex:none;font-size:.75rem;font-weight:500;color:var(--uc);border:1px solid var(--uc);border-radius:var(--r-pill);padding:0 8px}
 .dd-t{flex:1;color:var(--tx)}
+.dd-v{color:var(--c-orange);font-weight:700}
 .dd-p2{flex:none;font-size:.8rem;font-weight:500;color:var(--c-orange);background:color-mix(in srgb,var(--c-orange) 12%,var(--card));border-radius:var(--r-pill);padding:0 8px}
 /* صندوق الأهداف */
 .obx{margin-top:10px;border:1px solid var(--uc);border-radius:var(--r-md);overflow:hidden;background:var(--card)}
@@ -122,11 +123,11 @@ const UC = {"التوحيد":"var(--c-blue)","التفسير":"var(--c-teal)","�
 function setBk(t) { const e = $("bkt"); if (e) e.textContent = t || "— ورقة فارغة —"; }
 async function loadBankList() {
   try {
-    const list = await (await fetch("../manhaj/bank/index.json")).json();
+    const list = await (await fetch("../manhaj/bank/index.json?v="+Date.now(), {cache:"no-store"})).json();
     const pn = $("bkp"), bt = $("bkb"); if (!pn) return;
     let h = '<div class="dd-i dd-empty" data-f="">— ورقة فارغة —</div>', n = 0;
     list.forEach(x => { n++;
-      h += '<div class="dd-i" data-f="'+esc(x.file)+'" style="--uc:'+(UC[x.unit]||"var(--c-blue)")+'"><span class="dd-n">'+n+'</span><span class="dd-u">'+esc(x.unit||"")+'</span><span class="dd-t">'+esc(x.title)+'</span><span class="dd-p2">ص '+x.page+(x.end&&x.end!==x.page?"–"+x.end:"")+'</span></div>'; });
+      h += '<div class="dd-i" data-f="'+esc(x.file)+'" style="--uc:'+(UC[x.unit]||"var(--c-blue)")+'"><span class="dd-n">'+n+'</span>'+(x.unit?'<span class="dd-u">'+esc(x.unit)+'</span>':"")+'<span class="dd-t">'+esc(x.title).replace(/\(([\d\-–]+)\)/g,'(<span class="dd-v">$1</span>)')+'</span>'+(x.page?'<span class="dd-p2">ص '+x.page+(x.end&&x.end!==x.page?"–"+x.end:"")+'</span>':"")+'</div>'; });
     pn.innerHTML = h;
     bt.onclick = () => pn.classList.toggle("hide");
     pn.onclick = e => { const it = e.target.closest(".dd-i"); if (!it) return; pn.classList.add("hide"); pickBank(it.dataset.f, it); };
