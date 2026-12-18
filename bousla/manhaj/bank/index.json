@@ -1,5 +1,12 @@
 [
  {
+  "file": "sab-alrih.json",
+  "title": "سب الريح",
+  "unit": "التوحيد",
+  "page": 37,
+  "end": 38
+ },
+ {
   "file": "alsihr.json",
   "title": "السحر",
   "unit": "التوحيد",
@@ -42,6 +49,13 @@
   "end": 61
  },
  {
+  "file": "tafsir-kahf-21-26.json",
+  "title": "تفسير الآيات (21-26) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 87,
+  "end": 90
+ },
+ {
   "file": "tafsir-kahf-27-29.json",
   "title": "تفسير الآيات (27-29) من سورة الكهف",
   "unit": "التفسير",
@@ -82,6 +96,13 @@
   "unit": "التفسير",
   "page": 112,
   "end": 114
+ },
+ {
+  "file": "alyusr-walsamaha.json",
+  "title": "اليسر والسماحة",
+  "unit": "الحديث",
+  "page": 138,
+  "end": 140
  },
  {
   "file": "alsadaqa.json",
@@ -131,6 +152,13 @@
   "unit": "الحديث",
   "page": 156,
   "end": 157
+ },
+ {
+  "file": "alsayd.json",
+  "title": "الصيد",
+  "unit": "الفقه",
+  "page": 188,
+  "end": 192
  },
  {
   "file": "altaamul-maa-alhayawan.json",
