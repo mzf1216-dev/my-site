@@ -66,5 +66,21 @@
  {
   "file": "adab-alta3am.json",
   "title": "آداب الطعام والشراب (ص 199)"
+ },
+ {
+  "file": "alsihr-walsahara.json",
+  "title": "الواجب تجاه السحر والسحرة (ص 42)"
+ },
+ {
+  "file": "tafsir-kahf-32-44.json",
+  "title": "تفسير الآيات (32-44) من سورة الكهف (ص 94)"
+ },
+ {
+  "file": "altakaful.json",
+  "title": "التكافل الاجتماعي (ص 144)"
+ },
+ {
+  "file": "aldiyafa.json",
+  "title": "الضيافة (ص 196)"
  }
 ]
