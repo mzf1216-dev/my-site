@@ -30,6 +30,30 @@ table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid var(--b
 th{font-weight:500;color:var(--mut);font-size:.88rem}
 code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg);padding:4px 8px;border-radius:var(--r-sm)}
 .hide{display:none} .scroll{overflow-x:auto}
+
+/* قائمة الدروس المرقمة */
+.dd{position:relative;max-width:460px}
+.dd-b{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font-weight:300;text-align:right}
+.dd-p{position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:20;max-height:360px;overflow:auto;background:var(--card);border:1px solid var(--bd2);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(22,32,58,.18)}
+.dd-i{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--bd);cursor:pointer;font-weight:300;font-size:.95rem}
+.dd-i:hover{background:var(--soft)}
+.dd-empty{color:var(--mut)}
+.dd-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--uc,var(--bd));color:var(--on-ac);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:500}
+.dd-u{flex:none;font-size:.75rem;font-weight:500;color:var(--uc);border:1px solid var(--uc);border-radius:var(--r-pill);padding:0 8px}
+.dd-t{flex:1;color:var(--tx)}
+.dd-p2{flex:none;font-size:.8rem;font-weight:500;color:var(--c-orange);background:color-mix(in srgb,var(--c-orange) 12%,var(--card));border-radius:var(--r-pill);padding:0 8px}
+/* صندوق الأهداف */
+.obx{margin-top:10px;border:1px solid var(--uc);border-radius:var(--r-md);overflow:hidden;background:var(--card)}
+.obh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:linear-gradient(135deg,var(--brand),var(--uc));color:#fff;padding:8px 14px;font-weight:700}
+.obm{display:flex;gap:6px}
+.obu,.obpg{background:rgba(255,255,255,.2);border-radius:var(--r-pill);padding:0 10px;font-size:.8rem;font-weight:500}
+.obl{list-style:none;margin:0;padding:6px 10px}
+.obl li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--bd)}
+.obl li:last-child{border-bottom:0}
+.obn{flex:none;width:22px;height:22px;border-radius:50%;background:var(--uc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700}
+.obd{flex:none;font-size:.78rem;font-weight:700;color:var(--dc);background:color-mix(in srgb,var(--dc) 12%,var(--card));border:1px solid var(--dc);border-radius:var(--r-pill);padding:0 9px}
+.obt{flex:1;min-width:200px}
+.obf{padding:6px 12px 10px}
 </style>
 </head>
 <body>
@@ -83,7 +107,7 @@ function newSheet() {
   bank = null;
   $("edit").innerHTML = '<h2>ورقة جديدة</h2>'
     +'<div class="card" style="background:var(--soft)"><b>ورقة جاهزة من بنك الدروس</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، ثم راجعها وعدّل ما تشاء قبل النشر.</div>'
-    +'<div class="row"><select class="field" id="bk" style="max-width:340px"><option value="">— ورقة فارغة —</option></select></div><div id="ob"></div></div>'
+    +'<div class="dd"><button type="button" class="field dd-b" id="bkb"><span id="bkt">— ورقة فارغة —</span><span class="dd-ar">▾</span></button><div class="dd-p hide" id="bkp"></div></div><div id="ob"></div></div>'
     +'<label>عنوان الورقة<input type="text" class="field" id="ti" maxlength="100" placeholder="مثال: الإيمان بالقدر: فهم قرائي"></label>'
     +'<label>الدرس (اختياري)<input type="text" class="field" id="ls" maxlength="100"></label>'
     +'<div id="qs"></div><div class="row"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي (استنتاج/ربط)</button></div>'
@@ -94,27 +118,36 @@ function newSheet() {
   drawQs(); loadBankList();
 }
 let bank = null;
+const UC = {"التوحيد":"var(--c-blue)","التفسير":"var(--c-teal)","الحديث":"var(--c-green)","الفقه":"var(--c-purple)"};
+function setBk(t) { const e = $("bkt"); if (e) e.textContent = t || "— ورقة فارغة —"; }
 async function loadBankList() {
   try {
     const list = await (await fetch("../manhaj/bank/index.json")).json();
-    const sel = $("bk"); if (!sel) return;
-    list.forEach(x => { const o = document.createElement("option"); o.value = x.file; o.textContent = x.title; sel.appendChild(o); });
-    sel.onchange = () => pickBank(sel.value);
+    const pn = $("bkp"), bt = $("bkb"); if (!pn) return;
+    let h = '<div class="dd-i dd-empty" data-f="">— ورقة فارغة —</div>', n = 0;
+    list.forEach(x => { n++;
+      h += '<div class="dd-i" data-f="'+esc(x.file)+'" style="--uc:'+(UC[x.unit]||"var(--c-blue)")+'"><span class="dd-n">'+n+'</span><span class="dd-u">'+esc(x.unit||"")+'</span><span class="dd-t">'+esc(x.title)+'</span><span class="dd-p2">ص '+x.page+(x.end&&x.end!==x.page?"–"+x.end:"")+'</span></div>'; });
+    pn.innerHTML = h;
+    bt.onclick = () => pn.classList.toggle("hide");
+    pn.onclick = e => { const it = e.target.closest(".dd-i"); if (!it) return; pn.classList.add("hide"); pickBank(it.dataset.f, it); };
+    document.addEventListener("click", e => { if (!e.target.closest(".dd")) pn.classList.add("hide"); });
   } catch (e) { const ob = $("ob"); if (ob) ob.innerHTML = '<div class="mut">تعذّر تحميل بنك الدروس.</div>'; }
 }
 function shuffle(a) { for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-async function pickBank(file) {
-  if (!file) { bank = null; $("obp").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
-  if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) { $("bk").value = ""; return; }
-  const b = await (await fetch("../manhaj/bank/"+file)).json(); bank = b;
+async function pickBank(file, it) {
+  if (!file) { bank = null; setBk(""); $("ob").innerHTML = ""; $("obp").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
+  if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) { return; }
+  const b = await (await fetch("../manhaj/bank/"+file)).json(); bank = b; setBk(it ? it.querySelector(".dd-t").textContent : b.title);
   $("ti").value = b.title+": تقويم الدرس"; $("ls").value = b.title+" (ص "+b.book.pages[0]+")";
   qs = b.questions.map(q => {
     if (q.t === "mcq") { const idx = shuffle(q.opts.map((_,i)=>i)); return {t:"mcq", q:q.q, opts:idx.map(i=>q.opts[i]), a:idx.indexOf(q.a), obj:q.obj, bloom:q.bloom}; }
     return {t:"text", q:q.q, obj:q.obj, bloom:q.bloom, m:q.m};
   });
-  $("ob").innerHTML = '<div class="mut" style="margin-top:8px"><b>أهداف الدرس:</b><ol style="margin:4px 0">'
-    + b.objectives.map(o => '<li>['+esc(o.domain)+' - '+esc(o.level)+'] '+esc(o.text)+'</li>').join("") + '</ol>'
-    + '<span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div>';
+  const DC = {"معرفي":"var(--c-blue)","وجداني":"var(--c-purple)","مهاري":"var(--c-green)"};
+  const uc = UC[b.unit] || (b.unit && !(b.unit in UC) ? UC["الحديث"] : "var(--c-blue)");
+  $("ob").innerHTML = '<div class="obx" style="--uc:'+uc+'"><div class="obh"><span>🎯 أهداف الدرس</span><span class="obm"><span class="obu">'+esc(UC[b.unit]?b.unit:"الحديث")+'</span><span class="obpg">ص '+b.book.pages[0]+(b.book.pages[1]!==b.book.pages[0]?"–"+b.book.pages[1]:"")+'</span></span></div><ol class="obl">'
+    + b.objectives.map((o,i) => '<li><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(o.domain)+' · '+esc(o.level)+'</span><span class="obt">'+esc(o.text)+'</span></li>').join("") + '</ol>'
+    + '<div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
   drawQs();
 }
 
