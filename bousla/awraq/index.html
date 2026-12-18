@@ -108,7 +108,7 @@ function newSheet() {
   bank = null;
   $("edit").innerHTML = '<h2>ورقة جديدة</h2>'
     +'<div class="card" style="background:var(--soft)"><b>ورقة جاهزة من بنك الدروس</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، ثم راجعها وعدّل ما تشاء قبل النشر.</div>'
-    +'<div class="dd"><button type="button" class="field dd-b" id="bkb"><span id="bkt">— ورقة فارغة —</span><span class="dd-ar">▾</span></button><div class="dd-p hide" id="bkp"></div></div><div id="ob"></div></div>'
+    +'<div class="dd"><button type="button" class="field dd-b" id="bkb"><span id="bkt">— ورقة فارغة —</span><span class="dd-ar">▾</span></button><div class="dd-p hide" id="bkp"></div></div><div class="mut" style="margin-top:10px"><b>أو: ورقة الأسبوع / اختبار الفترة</b></div><div class="dd"><button type="button" class="field dd-b" id="wkb"><span id="wkt">— اختر الأسبوع أو الاختبار —</span><span class="dd-ar">▾</span></button><div class="dd-p hide" id="wkp"></div></div><div id="ob"></div></div>'
     +'<label>عنوان الورقة<input type="text" class="field" id="ti" maxlength="100" placeholder="مثال: الإيمان بالقدر: فهم قرائي"></label>'
     +'<label>الدرس (اختياري)<input type="text" class="field" id="ls" maxlength="100"></label>'
     +'<div id="qs"></div><div class="row"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي (استنتاج/ربط)</button></div>'
@@ -116,7 +116,7 @@ function newSheet() {
   $("aq1").onclick = () => { sync(); qs.push({t:"mcq", q:"", opts:["",""], a:0}); drawQs(); };
   $("aq2").onclick = () => { sync(); qs.push({t:"text", q:""}); drawQs(); };
   $("pub").onclick = publish;
-  drawQs(); loadBankList();
+  drawQs(); loadBankList(); loadWeeklyList();
 }
 let bank = null;
 const UC = {"التوحيد":"var(--c-blue)","التفسير":"var(--c-teal)","الحديث":"var(--c-green)","الفقه":"var(--c-purple)"};
@@ -134,16 +134,31 @@ async function loadBankList() {
     document.addEventListener("click", e => { if (!e.target.closest(".dd")) pn.classList.add("hide"); });
   } catch (e) { const ob = $("ob"); if (ob) ob.innerHTML = '<div class="mut">تعذّر تحميل بنك الدروس.</div>'; }
 }
+async function loadWeeklyList() {
+  try {
+    const list = await (await fetch("../manhaj/weekly/index.json?v="+Date.now(), {cache:"no-store"})).json();
+    const pn = $("wkp"), bt = $("wkb"); if (!pn) return;
+    pn.innerHTML = list.map(x => '<div class="dd-i" data-f="'+esc(x.file)+'" style="--uc:'+(x.kind==="exam"?"var(--c-purple)":"var(--c-teal)")+'"><span class="dd-u">'+(x.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="dd-t">'+esc(x.title)+'</span><span class="dd-p2">'+esc(x.sub||"")+'</span></div>').join("") || '<div class="mut" style="padding:8px">لا توجد أوراق بعد.</div>';
+    bt.onclick = () => pn.classList.toggle("hide");
+    pn.onclick = e => { const it = e.target.closest(".dd-i"); if (!it) return; pn.classList.add("hide"); pickBank(it.dataset.f, it, "weekly"); };
+    document.addEventListener("click", e => { if (!e.target.closest(".dd")) pn.classList.add("hide"); });
+  } catch (e) { /* لا شيء */ }
+}
 function shuffle(a) { for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-async function pickBank(file, it) {
+async function pickBank(file, it, dir) {
+  dir = dir || "bank";
   if (!file) { bank = null; setBk(""); $("ob").innerHTML = ""; $("obp").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
   if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) { return; }
-  const b = await (await fetch("../manhaj/bank/"+file)).json(); bank = b; setBk(it ? it.querySelector(".dd-t").textContent : b.title);
-  $("ti").value = b.title+": تقويم الدرس"; $("ls").value = b.title+" (ص "+b.book.pages[0]+")";
+  const b = await (await fetch("../manhaj/"+dir+"/"+file)).json(); bank = b; setBk(it && dir==="bank" ? it.querySelector(".dd-t").textContent : ""); if (dir==="weekly") { const t=$("wkt"); if (t) t.textContent = b.title; }
+  if (b.kind) { $("ti").value = b.title+(b.kind==="exam"?"":": ورقة الأسبوع"); $("ls").value = (b.sections||[]).map(x=>x.lesson).join("، ").slice(0,100); } else { $("ti").value = b.title+": تقويم الدرس"; $("ls").value = b.title+" (ص "+b.book.pages[0]+")"; }
   qs = b.questions.map(q => {
-    if (q.t === "mcq") { const idx = shuffle(q.opts.map((_,i)=>i)); return {t:"mcq", q:q.q, opts:idx.map(i=>q.opts[i]), a:idx.indexOf(q.a), obj:q.obj, bloom:q.bloom}; }
-    return {t:"text", q:q.q, obj:q.obj, bloom:q.bloom, m:q.m};
+    if (q.t === "mcq") { const idx = shuffle(q.opts.map((_,i)=>i)); return {t:"mcq", q:q.q, opts:idx.map(i=>q.opts[i]), a:idx.indexOf(q.a), obj:q.obj, bloom:q.bloom, sec:q.unit}; }
+    return {t:"text", q:q.q, obj:q.obj, bloom:q.bloom, m:q.m, sec:q.unit};
   });
+  if (dir==="weekly") { const WC = {"معرفي":"var(--c-blue)","وجداني":"var(--c-purple)","مهاري":"var(--c-green)"};
+    $("ob").innerHTML = '<div class="obx" style="--uc:var(--c-teal)"><div class="obh"><span>🎯 أهداف '+esc(b.title)+'</span><span class="obm"><span class="obu">'+(b.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="obpg">'+b.questions.length+' سؤالًا</span></span></div><ol class="obl">'
+      + b.objectives.map((o,i) => '<li><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(WC[o.domain]||"var(--c-blue)")+'">'+esc(o.unit||"")+' · '+esc(o.level)+'</span><span class="obt">'+esc(o.text)+'</span></li>').join("") + '</ol><div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
+    drawQs(); return; }
   const DC = {"معرفي":"var(--c-blue)","وجداني":"var(--c-purple)","مهاري":"var(--c-green)"};
   const uc = UC[b.unit] || (b.unit && !(b.unit in UC) ? UC["الحديث"] : "var(--c-blue)");
   $("ob").innerHTML = '<div class="obx" style="--uc:'+uc+'"><div class="obh"><span>🎯 أهداف الدرس</span><span class="obm"><span class="obu">'+esc(UC[b.unit]?b.unit:"الحديث")+'</span><span class="obpg">ص '+b.book.pages[0]+(b.book.pages[1]!==b.book.pages[0]?"–"+b.book.pages[1]:"")+'</span></span></div><ol class="obl">'
@@ -155,7 +170,7 @@ async function pickBank(file, it) {
 function drawQs() {
   const LT = ["أ","ب","ج","د","هـ","و"];
   $("qs").innerHTML = qs.map((q, i) => '<div class="q'+(q.t==="mcq"?"":" essay")+'" data-i="'+i+'"><div class="qh"><span class="qn">سؤال '+(i+1)+'</span>'
-    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+'</span>'+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<button class="btn btn-danger del" data-x="'+i+'">حذف</button></div>'
+    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<button class="btn btn-danger del" data-x="'+i+'">حذف</button></div>'
     +'<textarea class="field" data-f="q" placeholder="نص السؤال">'+esc(q.q)+'</textarea>'
     +(q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><span class="lt">'+LT[j]+'</span><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
       +'<input type="text" class="field" data-f="o" data-j="'+j+'" placeholder="الخيار '+LT[j]+'" value="'+esc(o)+'"></div>').join("")
@@ -185,7 +200,7 @@ async function publish() {
     if (!q.q.trim()) return bad("نص السؤال "+(i+1)+" فارغ.");
     if (q.t==="mcq" && q.opts.some(o => !o.trim())) return bad("خيارات السؤال "+(i+1)+" فيها خانة فارغة.");
   }
-  const questions = qs.map(q => { const o = q.t==="mcq" ? {t:"mcq", q:q.q.trim(), opts:q.opts.map(o=>o.trim())} : {t:"text", q:q.q.trim()}; if (q.obj) o.obj = q.obj; return o; });
+  const questions = qs.map(q => { const o = q.t==="mcq" ? {t:"mcq", q:q.q.trim(), opts:q.opts.map(o=>o.trim())} : {t:"text", q:q.q.trim()}; if (q.obj) o.obj = q.obj; if (q.sec) o.sec = q.sec; return o; });
   const key = {}; qs.forEach((q,i) => { if (q.t==="mcq") key["q"+i] = q.a; });
   try {
     const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain}))} : {})});
