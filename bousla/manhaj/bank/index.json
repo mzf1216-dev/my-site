@@ -1,5 +1,12 @@
 [
  {
+  "file": "nisbat-alniam.json",
+  "title": "نسبة النعم",
+  "unit": "التوحيد",
+  "page": 28,
+  "end": 32
+ },
+ {
   "file": "sab-aldahr.json",
   "title": "سب الدهر",
   "unit": "التوحيد",
@@ -56,6 +63,13 @@
   "end": 61
  },
  {
+  "file": "tafsir-kahf-9-16.json",
+  "title": "تفسير الآيات (9-16) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 79,
+  "end": 82
+ },
+ {
   "file": "tafsir-kahf-17-20.json",
   "title": "تفسير الآيات (17-20) من سورة الكهف",
   "unit": "التفسير",
@@ -110,6 +124,13 @@
   "unit": "التفسير",
   "page": 112,
   "end": 114
+ },
+ {
+  "file": "huquq-alraai-walraiya.json",
+  "title": "حقوق الراعي والرعية",
+  "unit": "الحديث",
+  "page": 131,
+  "end": 133
  },
  {
   "file": "hifz-allisan.json",
