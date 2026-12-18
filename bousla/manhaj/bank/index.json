@@ -82,5 +82,21 @@
  {
   "file": "aldiyafa.json",
   "title": "الضيافة (ص 196)"
+ },
+ {
+  "file": "alsihr.json",
+  "title": "السحر (ص 40)"
+ },
+ {
+  "file": "tafsir-kahf-27-29.json",
+  "title": "تفسير الآيات (27-29) من سورة الكهف (ص 91)"
+ },
+ {
+  "file": "alsadaqa.json",
+  "title": "الصدقة (ص 141)"
+ },
+ {
+  "file": "altaamul-maa-alhayawan.json",
+  "title": "التعامل مع الحيوان (ص 193)"
  }
 ]
