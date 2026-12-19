@@ -37,7 +37,7 @@ td input.nm{width:250px;min-width:250px;text-align:right;font-size:13px;text-ove
 #tbl td{padding:3px 2px}
 #tbl td input{width:100%;max-width:54px;padding:3px 0}
 #tbl td input.nm{width:100%;max-width:none;min-width:0;padding:3px 6px}
-#tbl th:first-child{width:25%}
+#tbl th:first-child{width:19%}
 #tbl button{padding:3px 6px;font-size:.75rem}
 th .hs{color:#ffd9a8;font-weight:800}
 #badm{display:none;margin:8px 0;padding:8px 12px;border:1px solid var(--bad);background:var(--bad-soft);color:var(--bad);border-radius:var(--r-sm);font-weight:700}
@@ -93,8 +93,11 @@ th{background:var(--th-bg);color:var(--on-brand);font-weight:700;font-size:.9rem
 #tbl th[data-hk]{cursor:pointer}#tbl th[data-hk]:hover{filter:brightness(1.15);text-decoration:underline}
 #tbl.fc{table-layout:auto;max-width:640px;margin:0 auto}#tbl.fc th:first-child{width:auto}#tbl.fc td input:not(.nm){max-width:130px;font-size:1.15rem;padding:8px 0;font-weight:700}#tbl.fc td.n{font-weight:600;font-size:.95rem;text-align:right;padding-inline:10px}#tbl.fc tr:focus-within td{background:color-mix(in srgb,var(--ac) 10%,transparent)}
 #fcb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--ac) 12%,var(--card));border:1.5px solid var(--ac);border-radius:var(--r-md);padding:8px 12px;margin-bottom:10px}#fcb b{font-size:1.02rem}#fcb.hide{display:none}#fcb .fcm{color:var(--ok);font-weight:700;font-size:.85rem}
-th.ht{background:var(--c-sky)}
-th.hp{background:var(--c-violet)}
+th{--hT:#2c4670;--hP:#b85a34}:root[data-theme="dark"] th{--hT:#3a5388;--hP:#a85c3b}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) th{--hT:#3a5388;--hP:#a85c3b}}
+th.ht{background:var(--hT)}
+th.hp{background:var(--hP)}
+#tbl th .hl{display:block;white-space:nowrap}
+#tbl:not(.fc){min-width:820px}#tbl th{padding:4px 3px}
 tr:nth-child(even) td{background:var(--soft)}
 select{background:var(--field,var(--bg));color:var(--tx);border:1px solid var(--field-bd,var(--bd));border-radius:var(--r-sm);padding:6px;max-width:100%;font:inherit}
 .cs{border-top:2px dashed var(--bd);margin-top:20px;padding-top:12px}
@@ -446,6 +449,7 @@ th{font-size:.82rem}td,th{padding:4px}
 <script>
 (function(){
 var CLS=localStorage.getItem("bousla_cls")||"ثالث 1",ALLM=CLS=="الكل",KEY="is_g9_tracker_v1"+(CLS=="ثالث 2"?"_c2":CLS=="ثالث 3"?"_c3":"");
+function hdr(n,m){var w=n.split(' '),b=0,bd=1e9,i,l,d;for(i=1;i<w.length;i++){l=w.slice(0,i).join(' ').length;d=Math.abs(l-(n.length-l));if(d<bd){bd=d;b=i}}var a=w.slice(0,b).join(' '),c=w.slice(b).join(' ')+' ('+m+')';return '<span class="hl">'+esc(a)+'</span><span class="hl">'+esc(c).replace(/(قصير\s*\d)/,'<span class="hs">$1</span>')+'</span>'}
 var FIELDS=[["t1","اختبار تحريري قصير 1","t"],["t2","اختبار تحريري قصير 2","t"],["t3","تقويم شفهي","t"],["hw","مهام أدائية وواجبات","p"],["beh","مشاركة وتفاعل","p"],["rep","تقارير ومشروعات","p"]];
 var OFF=[{min:90,name:"ممتاز (أ)"},{min:80,name:"جيد جدًا (ب)"},{min:70,name:"جيد (ج)"},{min:50,name:"مقبول (د)"},{min:0,name:"راسب (ر)"}];
 var LV=[[90,"ممتاز (أ)","var(--l5)"],[80,"جيد جدًا (ب)","var(--l4)"],[70,"جيد (ج)","var(--l3)"],[50,"مقبول (د)","var(--l2)"],[0,"راسب (ر)","var(--l1)"]];
@@ -481,7 +485,7 @@ var FOCK=null;
 function fcUpd(){var b=document.getElementById("fcb");document.getElementById("add").parentNode.style.display=FOCK?"none":"";if(!FOCK){b.classList.add("hide");b.innerHTML="";document.getElementById("fch").classList.remove("hide");return}var f=FIELDS.filter(function(x){return x[0]==FOCK})[0],n=S.st.filter(function(x){var v=x.s[FOCK];return v!==""&&v!=null}).length;b.classList.remove("hide");document.getElementById("fch").classList.add("hide");b.innerHTML='<span><b>رصد: '+esc(f[1])+" ("+S.max[FOCK]+")</b> · رُصد "+n+" من "+S.st.length+'<span class="fcm" id="fcm"></span></span><span class="row" style="margin:0"><button class="btn btn-primary" id="fcSave">حفظ</button><button class="btn" id="fcBack">↩ عودة لكل الخانات</button></span>'}
 function renderTable(){
 var FF=FOCK?FIELDS.filter(function(f){return f[0]==FOCK}):FIELDS;document.getElementById("tbl").className=FOCK?"fc":"";
-var h="<tr><th>الطالب</th>"+FF.map(function(f){return"<th class=\"h"+f[2]+"\" data-hk=\""+f[0]+"\" title=\"اضغط لرصد هذا البند وحده\">"+esc(f[1]).replace(/(قصير\s*\d)/,'<span class=\"hs\">$1</span>')+" ("+S.max[f[0]]+")</th>"}).join("")+(FOCK?"":"<th>المجموع</th><th>المستوى</th><th>الغياب التراكمي</th><th></th>")+"</tr>";
+var h="<tr><th>الطالب</th>"+FF.map(function(f){return"<th class=\"h"+f[2]+"\" data-hk=\""+f[0]+"\" title=\"اضغط لرصد هذا البند وحده\">"+hdr(f[1],S.max[f[0]])+"</th>"}).join("")+(FOCK?"":"<th>المجموع</th><th>المستوى</th><th><span class=\"hl\">الغياب</span><span class=\"hl\">التراكمي</span></th><th></th>")+"</tr>";
 S.st.forEach(function(st){
 h+='<tr data-id="'+st.id+'"><td class="n">'+(FOCK?esc(st.name):'<input class="nm" data-k="name" value="'+esc(st.name)+'" title="'+esc(st.name)+'" aria-label="اسم الطالب">')+'</td>';
 FF.forEach(function(f){var v=st.s[f[0]];h+='<td><input type="text" data-k="'+f[0]+'" value="'+(v==null?"":v)+'"'+(AB[v]?' class="ab"':'')+' aria-label="'+f[1]+'"></td>'});
