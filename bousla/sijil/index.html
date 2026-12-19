@@ -97,6 +97,8 @@ th{--hT:#2c4670;--hP:#b85a34}:root[data-theme="dark"] th{--hT:#3a5388;--hP:#a85c
 th.ht{background:var(--hT)}
 th.hp{background:var(--hP)}
 #tbl th .hl{display:block;white-space:nowrap}
+.plA{margin:10px 0}.plA textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--field-bd,var(--bd));border-radius:var(--r-sm);background:var(--field,var(--card));color:var(--tx);margin-bottom:8px}.plS .tag{color:#fff}#rplP{display:none}
+@media print{body.ppl main>*:not(#rplP){display:none!important}body.ppl #rplP{display:block!important;color:#111;background:#fff;padding:10px}body.ppl #rplP h1{text-align:center;color:#16203a;border-bottom:3px solid #b85a34;padding-bottom:6px}body.ppl #rplP h2{font-size:1.05rem;color:#b85a34;margin:14px 0 4px}body.ppl .plT{width:100%;border-collapse:collapse}body.ppl .plT th,body.ppl .plT td{border:1px solid #ccc;padding:6px;text-align:right;background:#fff!important;color:#111!important}body.ppl .plT th{background:#f6eee3!important;width:15%}body.ppl .plSg{display:flex;justify-content:space-between;margin-top:40px}body.ppl #rplP li{margin:4px 0;line-height:1.7}#hdr,.theme-toggle{display:none!important}}
 #tbl:not(.fc){min-width:820px}#tbl th{padding:4px 3px}
 tr:nth-child(even) td{background:var(--soft)}
 select{background:var(--field,var(--bg));color:var(--tx);border:1px solid var(--field-bd,var(--bd));border-radius:var(--r-sm);padding:6px;max-width:100%;font:inherit}
@@ -420,7 +422,7 @@ th{font-size:.82rem}td,th{padding:4px}
 <section>
 <h2>تغذية راجعة وخطة علاجية لطالب</h2>
 <select id="sel" aria-label="اختر الطالب"></select>
-<div id="fb"></div><div id="lp"></div>
+<div id="fb"></div><div id="rpl"></div><div id="lp"></div>
 <div class="cs"><h2>حالات الضعف: ربط الطالب بالدرس</h2>
 <p class="sub">سجّل الدرس الذي لاحظت أن الطالب يتعثر فيه، وستظهر خطة الدرس العلاجية بجانب اسمه.</p>
 <div class="csg"><label>الطالب<select class="field" id="csS"></select></label><label>الدرس<input class="field" id="csL" type="text" list="csLL" placeholder="اكتب اسم الدرس أو اختره" autocomplete="off"><datalist id="csLL"></datalist></label><label>نوع المشكلة<select class="field" id="csT"><option>فهم</option><option>حفظ</option><option>تطبيق</option><option>أخرى</option></select></label><label id="csOw" class="hide">اكتب نوع المشكلة<input class="field" id="csO" type="text" autocomplete="off"></label></div>
@@ -465,7 +467,7 @@ function def(){return{max:{t1:20,t2:20,t3:20,hw:15,beh:10,rep:15},st:[
 {id:3,ex:1,name:"طالب (مثال 3)",s:{t1:9,t2:11,t3:8,hw:6,beh:5,rep:7}}],sel:1}}
 var PER={"1":"الفترة الأولى","2":"الفترة الثانية"},AB={"غ":"غ","ع":"ع"};
 function bind(){S.st.forEach(function(st){st.ps=st.ps||{};if(!st.ps["1"])st.ps["1"]=st.s||{};if(!st.ps["2"])st.ps["2"]={};st.s=st.ps[S.cp]})}
-function norm(){S.lv=S.lv||JSON.parse(JSON.stringify(OFF));S.sem=S.sem||"";S.arch=S.arch||{};S.cp=S.cp=="2"||(!S.cp&&/ثاني/.test(S.per||""))?"2":"1";S.per=PER[S.cp];S.st=S.st||[];bind();S.ls=S.ls||[];S.ls.forEach(function(l){if(l.type=="عقيدة")l.type="توحيد";if(/^الفقه [45]: .*الزكاة/.test(l.t||""))l.t=l.t.replace("الزكاة","الذكاة")});S.cs=S.cs||[];S.att=S.att||[];S.atc=S.atc||{on:false,d:0.5};S.wkd=S.wkd||{};syncLV()}
+function norm(){S.lv=S.lv||JSON.parse(JSON.stringify(OFF));S.sem=S.sem||"";S.arch=S.arch||{};S.cp=S.cp=="2"||(!S.cp&&/ثاني/.test(S.per||""))?"2":"1";S.per=PER[S.cp];S.st=S.st||[];bind();S.ls=S.ls||[];S.ls.forEach(function(l){if(l.type=="عقيدة")l.type="توحيد";if(/^الفقه [45]: .*الزكاة/.test(l.t||""))l.t=l.t.replace("الزكاة","الذكاة")});S.cs=S.cs||[];S.att=S.att||[];S.rpl=S.rpl||[];S.atc=S.atc||{on:false,d:0.5};S.wkd=S.wkd||{};syncLV()}
 function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}S=S||def();norm()}
 function save(){if(ALLM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function nd(s){return String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[٫،]/g,".")}
@@ -543,11 +545,37 @@ h+="<h3>تغذية راجعة للمعلم</h3><ul>";
 h+="<li>أقوى بند للطالب: "+nm(hiK)+" ("+Math.round(r.c[hiK])+"%).</li>";
 h+="<li>أضعف بند للطالب: "+nm(lowK)+" ("+Math.round(r.c[lowK])+"%).</li>";
 var li=lvIdx(r.pct),T=LV.length>2?2:1;
+var fbs=["أقوى بند للطالب: "+nm(hiK)+" ("+Math.round(r.c[hiK])+"%).","أضعف بند للطالب: "+nm(lowK)+" ("+Math.round(r.c[lowK])+"%).",li<T?"مستواه مطمئن، والأنسب تعزيزه وإعطاؤه مهام إثرائية.":li<LV.length-1?"مستواه متوسط، ويحتاج متابعة في البند الأضعف قبل الاختبار القادم.":"مستواه منخفض، ويستحسن البدء بالخطة العلاجية الآن وإبلاغ ولي الأمر."];
 h+="<li>"+(li<T?"مستواه مطمئن، والأنسب تعزيزه وإعطاؤه مهام إثرائية.":li<LV.length-1?"مستواه متوسط، ويحتاج متابعة في البند الأضعف قبل الاختبار القادم.":"مستواه منخفض، ويستحسن البدء بالخطة العلاجية الآن وإبلاغ ولي الأمر.")+"</li></ul>";
 var weak=li>=T?lowK:null;
 if(weak){var g=weak.charAt(0)=="t"?"t":weak;h+="<h3>الخطة العلاجية المقترحة (بند: "+nm(weak)+")</h3><ul>"+PLAN[g].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>";
-''}
-o.innerHTML=h}
+PLCUR={sid:st.id,cp:S.cp,pct:Math.round(r.pct),lvl:tagTxt(r.pct),hi:nm(hiK),lo:nm(lowK),loP:Math.round(r.c[lowK]),fb:fbs,items:PLAN[g].slice()};
+h+='<div class="plA"><textarea id="plN" rows="2" placeholder="ملاحظات المعلم على الخطة (اختياري)"></textarea><div class="ar"><button class="btn btn-primary" data-pa="save">حفظ الخطة</button><button class="btn btn-primary" data-pa="start">حفظ وبدء الخطة</button><button class="btn" data-pa="prn">طباعة / PDF</button></div><div id="plM" class="sub" role="status"></div></div>'}else PLCUR=null;
+o.innerHTML=h;renderPlSaved()}
+
+var PLCUR=null;
+function tagTxt(p){var d=document.createElement("div");d.innerHTML=tagHtml(p);return d.textContent}
+function dTxt(iso){if(!iso)return"";var dt=new Date(iso+"T00:00:00Z"),h=hjf(dt);return h.d+" "+HMN[h.m-1]+" "+h.y+"هـ ("+dt.getUTCDate()+" "+GMN[dt.getUTCMonth()]+" "+dt.getUTCFullYear()+")"}
+function tdy(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+var PST={s:["محفوظة","var(--mut)"],r:["قيد التنفيذ","var(--l2)"],d:["منتهية","var(--l5)"]};
+function renderPlSaved(){var el=document.getElementById("rpl");if(!el)return;var a=(S.rpl||[]).slice().reverse();
+if(!a.length){el.innerHTML="";return}
+el.innerHTML="<h3>الخطط العلاجية المحفوظة ("+a.length+")</h3>"+a.map(function(x){var st=S.st.filter(function(y){return y.id==x.sid})[0],i=PST[x.s];
+return'<div class="box plS"><div class="nr" style="border:0;padding:0"><span><b>'+esc(st?st.name:"طالب محذوف")+'</b> — '+esc(x.lo)+' ('+x.loP+'%) <span class="tag" style="background:'+i[1]+'">'+i[0]+'</span></span><span class="mu">حُفظت: '+esc(dTxt(x.date))+(x.start?'، بدأت: '+esc(dTxt(x.start)):'')+(x.end?'، انتهت: '+esc(dTxt(x.end)):'')+'</span></div><div class="ar" style="margin-top:6px">'+(x.s=="s"?'<button class="btn btn-primary" data-pb="start" data-id="'+x.id+'">بدء الخطة</button>':x.s=="r"?'<button class="btn btn-primary" data-pb="done" data-id="'+x.id+'">إنهاء الخطة</button>':'')+'<button class="btn" data-pb="prn" data-id="'+x.id+'">طباعة / PDF</button><button class="btn" data-pb="del" data-id="'+x.id+'">حذف</button></div></div>'}).join("")}
+function plPrint(x){var st=S.st.filter(function(y){return y.id==x.sid})[0],P=document.getElementById("rplP");if(!P){P=document.createElement("div");P.id="rplP";document.querySelector("main").appendChild(P)}
+P.innerHTML='<h1>الخطة العلاجية</h1><table class="plT"><tr><th>الطالب</th><td>'+esc(st?st.name:"")+'</td><th>الشعبة</th><td>'+esc(CLS)+'</td></tr><tr><th>الفترة</th><td>'+esc(PER[x.cp]||"")+'</td><th>التقدير</th><td><bdi>'+x.pct+'%</bdi> — '+esc(x.lvl)+'</td></tr><tr><th>أقوى بند</th><td>'+esc(x.hi)+'</td><th>أضعف بند</th><td>'+esc(x.lo)+' ('+x.loP+'%)</td></tr><tr><th>تاريخ الخطة</th><td>'+esc(dTxt(x.date))+'</td><th>بدء التنفيذ</th><td>'+(x.start?esc(dTxt(x.start)):'........................')+'</td></tr></table><h2>سبب الخطة (التغذية الراجعة)</h2><ul>'+x.fb.map(function(f){return"<li>"+esc(f)+"</li>"}).join("")+'</ul><h2>الإجراءات العلاجية</h2><ol>'+x.items.map(function(f){return"<li>"+f+"</li>"}).join("")+'</ol>'+(x.note?'<h2>ملاحظات المعلم</h2><p>'+esc(x.note).replace(/\n/g,"<br>")+'</p>':'')+'<div class="plSg"><span>المعلم: ....................</span><span>ولي الأمر: ....................</span><span>التاريخ: ....................</span></div>';
+document.body.classList.add("ppl");window.print();setTimeout(function(){document.body.classList.remove("ppl")},500)}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pa],[data-pb]");if(!b||ALLM)return;var m=document.getElementById("plM"),a=b.getAttribute("data-pa");
+if(a){if(!PLCUR)return;var n=document.getElementById("plN"),note=n?n.value.trim():"";
+if(a=="prn"){var t=JSON.parse(JSON.stringify(PLCUR));t.date=tdy();t.note=note;plPrint(t);return}
+var ex=S.rpl.filter(function(x){return x.sid==PLCUR.sid&&x.cp==PLCUR.cp&&x.s!="d"&&x.lo==PLCUR.lo})[0];
+if(ex){if(a=="start"&&ex.s=="s"){ex.s="r";ex.start=tdy()}save();if(m)m.textContent=a=="start"?"الخطة محفوظة وبدأ تنفيذها ✓":"هذه الخطة محفوظة سابقًا (راجعها في القائمة أدناه) ✓";renderPlSaved();return}
+var o=JSON.parse(JSON.stringify(PLCUR));o.id=Date.now();o.date=tdy();o.note=note;o.s=a=="start"?"r":"s";if(a=="start")o.start=tdy();S.rpl.push(o);save();if(m)m.textContent=a=="start"?"تم الحفظ وبدء الخطة ✓":"تم حفظ الخطة ✓";renderPlSaved();return}
+var id=b.getAttribute("data-id"),x=S.rpl.filter(function(y){return y.id==id})[0];if(!x)return;var k=b.getAttribute("data-pb");
+if(k=="prn"){plPrint(x);return}
+if(k=="start"){x.s="r";x.start=tdy()}else if(k=="done"){x.s="d";x.end=tdy()}
+else if(k=="del"){if(b.getAttribute("data-sure")!="1"){b.textContent="تأكيد الحذف";b.setAttribute("data-sure","1");return}S.rpl=S.rpl.filter(function(y){return y.id!=id})}
+save();renderPlSaved()});
 function cfg(){
 var c=document.getElementById("cfg");
 c.innerHTML=FIELDS.map(function(f){return"<label>"+f[1]+'<input type="text" inputmode="decimal" data-m="'+f[0]+'" value="'+S.max[f[0]]+'"></label>'}).join("");
