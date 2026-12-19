@@ -613,7 +613,7 @@ var o="";for(var w=1;w<=19;w++)o+='<option value="'+w+'">'+esc(wkLbl(w))+"</opti
 o="";for(var p=1;p<=7;p++)o+='<option value="'+p+'">الحصة '+p+"</option>";sP.innerHTML=o;if(pp)sP.value=pp;
 (function(){var sid=sS.value,st=S.st.filter(function(x){return x.id==sid})[0],w=+sW.value,d=+sY.value,pr=+sP.value,k=document.getElementById("atK").value,
 day=S.att.filter(function(a){return a.cp==S.cp&&a.w==w&&a.d==d}),nm={};S.st.forEach(function(x){nm[x.id]=x.name});
-document.getElementById("atPv").innerHTML="<b>ستُسجَّل الآن:</b> "+(st?esc(st.name):"—")+" · "+esc(dayTxt(S.cp,w,d))+" · الحصة "+pr+" · <span class=\"at-"+k+"\">"+(k=="u"?"بدون عذر":"بعذر")+"</span><br><small>المسجّل في هذا اليوم: "+(day.length?day.map(function(a){return esc(nm[a.sid]||"؟")+" (ح"+a.p+(a.k=="u"?" بدون عذر":" بعذر")+")"}).join("، "):"لا يوجد")+"</small>";
+document.getElementById("atPv").innerHTML="<b>معاينة (لم تُحفظ بعد، تُحفظ عند الضغط على «إضافة غياب»):</b><br>"+(st?esc(st.name):"—")+" · "+esc(dayTxt(S.cp,w,d))+" · الحصة "+pr+" · <span class=\"at-"+k+"\">"+(k=="u"?"بدون عذر":"بعذر")+"</span><br><small>الغياب المحفوظ فعليًا في هذا اليوم: "+(day.length?day.map(function(a){return esc(nm[a.sid]||"؟")+" (ح"+a.p+(a.k=="u"?" بدون عذر":" بعذر")+")"}).join("، "):"لا يوجد")+"</small>";
 document.getElementById("atUn").disabled=!UNDO.length})();
 document.getElementById("atOn").checked=!!S.atc.on;document.getElementById("atD").value=S.atc.d;
 var h="<tr><th>الطالب</th><th>بعذر</th><th>بدون عذر</th><th>الغياب التراكمي</th><th>خصم المشاركة</th></tr>";
