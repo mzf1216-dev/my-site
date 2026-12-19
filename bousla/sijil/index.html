@@ -30,7 +30,7 @@ table{border-collapse:collapse;width:100%;min-width:720px}
 th,td{padding:6px;border-bottom:1px solid var(--bd);text-align:center}
 th{font-size:.85rem;color:var(--mut);font-weight:500}
 td.n{text-align:right}
-td input{width:62px;text-align:center;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r-sm);padding:4px}
+td input{width:62px;text-align:center;background:var(--field,var(--bg));border:1px solid var(--field-bd,var(--bd));border-radius:var(--r-sm);padding:4px}
 td input.nm{width:250px;min-width:250px;text-align:right;font-size:13px;text-overflow:ellipsis}
 #tbl{min-width:0;table-layout:fixed}
 #tbl th{font-size:.72rem;line-height:1.25;padding:4px 2px;white-space:normal}
@@ -54,18 +54,18 @@ td input.bad{border-color:var(--l1);color:var(--l1)}
 ul{margin:.3rem 0;padding-inline-start:1.2rem}
 .cfg label{display:inline-flex;flex-direction:column;font-size:.85rem;color:var(--mut);margin:4px 10px 4px 0}
 .cfg .wlb{align-items:center;text-align:center}.cfg .wlb span{font-weight:300;letter-spacing:.2px;margin-bottom:3px}.cfg .wlb select{text-align:center;text-align-last:center}
-.wsr2{display:flex;gap:4px;margin-bottom:4px}.wsq{width:120px;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r-sm);padding:4px;font-weight:300}.wsmic{border:1px solid var(--bd);background:var(--bg);border-radius:var(--r-sm);cursor:pointer;padding:2px 8px}.wsmic.on{background:#cb6e47;color:#fff}
-.cfg input{width:70px;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r-sm);padding:4px}
+.wsr2{display:flex;gap:4px;margin-bottom:4px}.wsq{width:120px;background:var(--field,var(--bg));border:1px solid var(--field-bd,var(--bd));border-radius:var(--r-sm);padding:4px;font-weight:300}.wsmic{border:1px solid var(--bd);background:var(--bg);border-radius:var(--r-sm);cursor:pointer;padding:2px 8px}.wsmic.on{background:#cb6e47;color:#fff}
+.cfg input{width:70px;background:var(--field,var(--bg));border:1px solid var(--field-bd,var(--bd));border-radius:var(--r-sm);padding:4px}
 .warn{color:var(--l1);font-weight:700}
 .hide{display:none}
 #hdr{text-align:center}
 #hdr label{align-items:center;margin:4px 12px;font-size:.95rem}
-#hdr select{width:170px;text-align:center;font-size:1.05rem;background:var(--card);border:2px solid var(--l4);border-radius:var(--r-sm);padding:8px}
+#hdr select{width:170px;text-align:center;font-size:1.05rem;background:var(--field,var(--card));border:2px solid var(--l4);border-radius:var(--r-sm);padding:8px}
 td input.ab{color:var(--l2);font-weight:700;border-color:var(--l2)}
 .sem td,.sem th{white-space:nowrap}
 .tmp{font-size:.75rem;color:var(--mut);display:block}
-.bk2 textarea{width:100%;min-height:90px;font:12px monospace;direction:ltr;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:var(--r-sm);padding:6px}
-#hdr input{width:170px;text-align:center;font-size:1.05rem;background:var(--card);border:2px solid var(--ac);border-radius:var(--r-sm);padding:8px}
+.bk2 textarea{width:100%;min-height:90px;font:12px monospace;direction:ltr;background:var(--field,var(--bg));color:var(--tx);border:1px solid var(--field-bd,var(--bd));border-radius:var(--r-sm);padding:6px}
+#hdr input{width:170px;text-align:center;font-size:1.05rem;background:var(--field,var(--card));border:2px solid var(--ac);border-radius:var(--r-sm);padding:8px}
 #hdr input::placeholder{color:var(--mut);opacity:.7}
 .ban{text-align:center;background:linear-gradient(135deg,var(--brand),var(--ac2));color:var(--on-brand);border-radius:var(--r-md);padding:18px 12px;margin-bottom:10px}
 .ban h1{margin:0 0 10px;font-size:1.8rem}
@@ -93,7 +93,7 @@ th{background:var(--th-bg);color:var(--on-brand);font-weight:700;font-size:.9rem
 th.ht{background:var(--c-sky)}
 th.hp{background:var(--c-violet)}
 tr:nth-child(even) td{background:var(--soft)}
-select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:var(--r-sm);padding:6px;max-width:100%;font:inherit}
+select{background:var(--field,var(--bg));color:var(--tx);border:1px solid var(--field-bd,var(--bd));border-radius:var(--r-sm);padding:6px;max-width:100%;font:inherit}
 .cs{border-top:2px dashed var(--bd);margin-top:20px;padding-top:12px}
 .cs h3{margin:14px 0 6px;color:var(--l4)}
 .csg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:10px}
