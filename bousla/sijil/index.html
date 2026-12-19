@@ -90,6 +90,9 @@ nav .btn[data-t="rp"]{--c:var(--c-green)}
 #plan section{border-top:4px solid var(--c-orange)}
 #ls section{border-top:4px solid var(--c-purple)}
 th{background:var(--th-bg);color:var(--on-brand);font-weight:700;font-size:.9rem;white-space:nowrap}
+#tbl th[data-hk]{cursor:pointer}#tbl th[data-hk]:hover{filter:brightness(1.15);text-decoration:underline}
+#tbl.fc{table-layout:auto;max-width:640px;margin:0 auto}#tbl.fc th:first-child{width:auto}#tbl.fc td input:not(.nm){max-width:130px;font-size:1.15rem;padding:8px 0;font-weight:700}#tbl.fc td.n{font-weight:600;font-size:.95rem;text-align:right;padding-inline:10px}#tbl.fc tr:focus-within td{background:color-mix(in srgb,var(--ac) 10%,transparent)}
+#fcb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--ac) 12%,var(--card));border:1.5px solid var(--ac);border-radius:var(--r-md);padding:8px 12px;margin-bottom:10px}#fcb b{font-size:1.02rem}#fcb .fcm{color:var(--ok);font-weight:700;font-size:.85rem}
 th.ht{background:var(--c-sky)}
 th.hp{background:var(--c-violet)}
 tr:nth-child(even) td{background:var(--soft)}
@@ -373,6 +376,7 @@ th{font-size:.82rem}td,th{padding:4px}
 <div id="log">
 <section>
 <h2 id="perT"></h2>
+<div id="fcb" class="hide"></div><p class="sub" id="fch" style="text-align:right;margin:0 0 6px">💡 لرصد اختبار أو بند لوحده: اضغط على عنوان العمود، فيفتح معك وحده، وتنتقل بين الطلاب بزر Enter.</p>
 <div class="scroll"><table id="tbl"></table></div>
 <p class="sub" style="text-align:right;margin:8px 0 0">الغياب: اكتب <b>غ</b> للغائب بدون عذر، فتُحسب الخانة صفرًا ولا يُعاد له الاختبار. واكتب <b>ع</b> للغائب بعذر، فلا تدخل الخانة في الحساب حتى يُعاد له الاختبار وتكتب درجته.</p>
 <div class="row">
@@ -473,18 +477,21 @@ function lvl(pct){if(pct==null)return["قيد الرصد","var(--mut)"];var z=LV
 function tagHtml(pct){var l=lvl(pct);return'<span class="tag" style="background:'+l[1]+'">'+l[0]+"</span>"}
 function total(){var t=0;for(var k in S.max)t+=+S.max[k];return t}
 
+var FOCK=null;
+function fcUpd(){var b=document.getElementById("fcb");document.getElementById("add").parentNode.style.display=FOCK?"none":"";if(!FOCK){b.classList.add("hide");document.getElementById("fch").classList.remove("hide");return}var f=FIELDS.filter(function(x){return x[0]==FOCK})[0],n=S.st.filter(function(x){var v=x.s[FOCK];return v!==""&&v!=null}).length;b.classList.remove("hide");document.getElementById("fch").classList.add("hide");b.innerHTML='<span><b>رصد: '+esc(f[1])+" ("+S.max[FOCK]+")</b> · رُصد "+n+" من "+S.st.length+'<span class="fcm" id="fcm"></span></span><span class="row" style="margin:0"><button class="btn btn-primary" id="fcSave">حفظ</button><button class="btn" id="fcBack">↩ عودة لكل الخانات</button></span>'}
 function renderTable(){
-var h="<tr><th>الطالب</th>"+FIELDS.map(function(f){return"<th class=\"h"+f[2]+"\" data-hk=\""+f[0]+"\">"+esc(f[1]).replace(/(قصير\s*\d)/,'<span class=\"hs\">$1</span>')+" ("+S.max[f[0]]+")</th>"}).join("")+"<th>المجموع</th><th>المستوى</th><th>الغياب التراكمي</th><th></th></tr>";
+var FF=FOCK?FIELDS.filter(function(f){return f[0]==FOCK}):FIELDS;document.getElementById("tbl").className=FOCK?"fc":"";
+var h="<tr><th>الطالب</th>"+FF.map(function(f){return"<th class=\"h"+f[2]+"\" data-hk=\""+f[0]+"\" title=\"اضغط لرصد هذا البند وحده\">"+esc(f[1]).replace(/(قصير\s*\d)/,'<span class=\"hs\">$1</span>')+" ("+S.max[f[0]]+")</th>"}).join("")+(FOCK?"":"<th>المجموع</th><th>المستوى</th><th>الغياب التراكمي</th><th></th>")+"</tr>";
 S.st.forEach(function(st){
-h+='<tr data-id="'+st.id+'"><td class="n"><input class="nm" data-k="name" value="'+esc(st.name)+'" title="'+esc(st.name)+'" aria-label="اسم الطالب"></td>';
-FIELDS.forEach(function(f){var v=st.s[f[0]];h+='<td><input type="text" data-k="'+f[0]+'" value="'+(v==null?"":v)+'"'+(AB[v]?' class="ab"':'')+' aria-label="'+f[1]+'"></td>'});
-h+='<td class="tot"></td><td class="lv"></td><td class="abt"></td><td><button class="btn" data-del="'+st.id+'" aria-label="حذف الطالب">حذف</button></td></tr>'});
-if(!S.st.length)h+='<tr><td colspan="11" class="empty">لا يوجد طلاب بعد. اضغط إضافة طالب لتبدأ.</td></tr>';
+h+='<tr data-id="'+st.id+'"><td class="n">'+(FOCK?esc(st.name):'<input class="nm" data-k="name" value="'+esc(st.name)+'" title="'+esc(st.name)+'" aria-label="اسم الطالب">')+'</td>';
+FF.forEach(function(f){var v=st.s[f[0]];h+='<td><input type="text" data-k="'+f[0]+'" value="'+(v==null?"":v)+'"'+(AB[v]?' class="ab"':'')+' aria-label="'+f[1]+'"></td>'});
+if(!FOCK)h+='<td class="tot"></td><td class="lv"></td><td class="abt"></td><td><button class="btn" data-del="'+st.id+'" aria-label="حذف الطالب">حذف</button></td>';h+="</tr>"});
+if(!S.st.length)h+='<tr><td colspan="'+(FOCK?2:11)+'" class="empty">لا يوجد طلاب بعد. اضغط إضافة طالب لتبدأ.</td></tr>';
 document.getElementById("tbl").innerHTML=h;
-S.st.forEach(updRow)}
+S.st.forEach(updRow);fcUpd()}
 function updRow(st){
 var tr=document.querySelector('tr[data-id="'+st.id+'"]');if(!tr)return;
-var r=calc(st);
+var r=calc(st);if(!tr.querySelector(".tot"))return;
 tr.querySelector(".tot").innerHTML=r.p?r.e+" / "+r.p+(r.p<total()?'<span class="tmp">مؤقت</span>':""):"-";
 tr.querySelector(".lv").innerHTML=tagHtml(r.pct);var a=attOf(st.id),u=attOf(st.id,0,"u");tr.querySelector(".abt").innerHTML=a?a+(u?'<span class="abc">بدون عذر: '+u+"</span>":""):"0"}
 function bar(label,pct,color,val){
@@ -727,12 +734,16 @@ document.getElementById("nav").addEventListener("click",function(e){var tb=e.tar
 Array.prototype.forEach.call(this.children,function(b){b.classList.toggle("on",b.getAttribute("data-t")==t)});
 if(t=="an")renderAn();if(t=="rp"){rpInit();renderStR()}if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl();if(t=="at")renderAt()});
 function badMsg(i,t){var b=document.getElementById("badm");if(!b){b=document.createElement("div");b.id="badm";b.setAttribute("role","alert");var tb=document.getElementById("tbl");tb.parentNode.insertBefore(b,tb.nextSibling)}b.textContent=t;b.style.display=t?"block":"none";i.title=t}
+document.getElementById("tbl").addEventListener("click",function(e){var th=e.target.closest("th[data-hk]");if(!th||FOCK)return;FOCK=th.getAttribute("data-hk");renderTable();var i=document.querySelector("#tbl td input:not(.nm)");var all=document.querySelectorAll("#tbl td input:not(.nm)"),pick=null;for(var q=0;q<all.length;q++)if(!all[q].value){pick=all[q];break}(pick||i)&&(pick||i).focus();var sc=document.getElementById("fcb");if(sc)sc.scrollIntoView({behavior:"smooth",block:"nearest"})});
+document.getElementById("tbl").addEventListener("focusin",function(e){if(FOCK&&e.target.tagName=="INPUT")e.target.select()});
+document.getElementById("tbl").addEventListener("keydown",function(e){if(!FOCK||(e.key!="Enter"&&e.key!="ArrowDown"&&e.key!="ArrowUp"))return;var all=Array.prototype.slice.call(document.querySelectorAll("#tbl td input:not(.nm)")),i=all.indexOf(e.target);if(i<0)return;e.preventDefault();var j=e.key=="ArrowUp"?i-1:i+1;if(all[j]){all[j].focus();all[j].select()}else if(e.key=="Enter"){var m=document.getElementById("fcm");if(m)m.textContent=" — وصلت لآخر طالب، اضغط حفظ ثم عودة"}});
+document.getElementById("fcb").addEventListener("click",function(e){if(e.target.id=="fcSave"){save();var m=document.getElementById("fcm");if(m)m.textContent=" — تم الحفظ ✓"}if(e.target.id=="fcBack"){save();FOCK=null;renderTable();document.getElementById("tbl").scrollIntoView({behavior:"smooth",block:"start"})}});
 document.getElementById("tbl").addEventListener("input",function(e){
 var i=e.target,tr=i.closest("tr[data-id]");if(!tr)return;
 var st=S.st.filter(function(x){return x.id==tr.getAttribute("data-id")})[0],k=i.getAttribute("data-k");
 if(k=="name"){st.name=i.value;st.ex=0}
 else{var m=+S.max[k],raw=i.value.trim();i.classList.remove("bad");i.classList.toggle("ab",!!AB[raw]);if(raw===""){st.s[k]=""}else if(AB[raw]){st.s[k]=AB[raw]}else{var v=parseFloat(nd(raw));if(isNaN(v)||v<0||v>m){i.classList.add("bad");st.s[k]="";badMsg(i,isNaN(v)||v<0?"اكتب رقمًا صحيحًا":"الدرجة "+v+" أكبر من الحد الأعلى للخانة ("+m+")")}else{st.s[k]=v;badMsg(i,"")}}}
-updRow(st);save();renderSem()});
+updRow(st);save();renderSem();if(FOCK)fcUpd()});
 document.getElementById("tbl").addEventListener("click",function(e){var d=e.target.getAttribute("data-del");if(!d)return;
 if(e.target.getAttribute("data-sure")!="1"){e.target.textContent="تأكيد الحذف";e.target.setAttribute("data-sure","1");return}
 S.st=S.st.filter(function(x){return x.id!=d});save();all()});
