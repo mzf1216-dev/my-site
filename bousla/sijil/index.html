@@ -92,7 +92,7 @@ nav .btn[data-t="rp"]{--c:var(--c-green)}
 th{background:var(--th-bg);color:var(--on-brand);font-weight:700;font-size:.9rem;white-space:nowrap}
 #tbl th[data-hk]{cursor:pointer}#tbl th[data-hk]:hover{filter:brightness(1.15);text-decoration:underline}
 #tbl.fc{table-layout:auto;max-width:640px;margin:0 auto}#tbl.fc th:first-child{width:auto}#tbl.fc td input:not(.nm){max-width:130px;font-size:1.15rem;padding:8px 0;font-weight:700}#tbl.fc td.n{font-weight:600;font-size:.95rem;text-align:right;padding-inline:10px}#tbl.fc tr:focus-within td{background:color-mix(in srgb,var(--ac) 10%,transparent)}
-#fcb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--ac) 12%,var(--card));border:1.5px solid var(--ac);border-radius:var(--r-md);padding:8px 12px;margin-bottom:10px}#fcb b{font-size:1.02rem}#fcb .fcm{color:var(--ok);font-weight:700;font-size:.85rem}
+#fcb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--ac) 12%,var(--card));border:1.5px solid var(--ac);border-radius:var(--r-md);padding:8px 12px;margin-bottom:10px}#fcb b{font-size:1.02rem}#fcb.hide{display:none}#fcb .fcm{color:var(--ok);font-weight:700;font-size:.85rem}
 th.ht{background:var(--c-sky)}
 th.hp{background:var(--c-violet)}
 tr:nth-child(even) td{background:var(--soft)}
@@ -478,7 +478,7 @@ function tagHtml(pct){var l=lvl(pct);return'<span class="tag" style="background:
 function total(){var t=0;for(var k in S.max)t+=+S.max[k];return t}
 
 var FOCK=null;
-function fcUpd(){var b=document.getElementById("fcb");document.getElementById("add").parentNode.style.display=FOCK?"none":"";if(!FOCK){b.classList.add("hide");document.getElementById("fch").classList.remove("hide");return}var f=FIELDS.filter(function(x){return x[0]==FOCK})[0],n=S.st.filter(function(x){var v=x.s[FOCK];return v!==""&&v!=null}).length;b.classList.remove("hide");document.getElementById("fch").classList.add("hide");b.innerHTML='<span><b>رصد: '+esc(f[1])+" ("+S.max[FOCK]+")</b> · رُصد "+n+" من "+S.st.length+'<span class="fcm" id="fcm"></span></span><span class="row" style="margin:0"><button class="btn btn-primary" id="fcSave">حفظ</button><button class="btn" id="fcBack">↩ عودة لكل الخانات</button></span>'}
+function fcUpd(){var b=document.getElementById("fcb");document.getElementById("add").parentNode.style.display=FOCK?"none":"";if(!FOCK){b.classList.add("hide");b.innerHTML="";document.getElementById("fch").classList.remove("hide");return}var f=FIELDS.filter(function(x){return x[0]==FOCK})[0],n=S.st.filter(function(x){var v=x.s[FOCK];return v!==""&&v!=null}).length;b.classList.remove("hide");document.getElementById("fch").classList.add("hide");b.innerHTML='<span><b>رصد: '+esc(f[1])+" ("+S.max[FOCK]+")</b> · رُصد "+n+" من "+S.st.length+'<span class="fcm" id="fcm"></span></span><span class="row" style="margin:0"><button class="btn btn-primary" id="fcSave">حفظ</button><button class="btn" id="fcBack">↩ عودة لكل الخانات</button></span>'}
 function renderTable(){
 var FF=FOCK?FIELDS.filter(function(f){return f[0]==FOCK}):FIELDS;document.getElementById("tbl").className=FOCK?"fc":"";
 var h="<tr><th>الطالب</th>"+FF.map(function(f){return"<th class=\"h"+f[2]+"\" data-hk=\""+f[0]+"\" title=\"اضغط لرصد هذا البند وحده\">"+esc(f[1]).replace(/(قصير\s*\d)/,'<span class=\"hs\">$1</span>')+" ("+S.max[f[0]]+")</th>"}).join("")+(FOCK?"":"<th>المجموع</th><th>المستوى</th><th>الغياب التراكمي</th><th></th>")+"</tr>";
@@ -729,7 +729,7 @@ el.innerHTML=h}
 if(ALLM){document.body.classList.add("allmode");document.addEventListener("DOMContentLoaded",function(){})}
 function all(){if(ALLM){renderAll();document.getElementById("al").classList.remove("hide");return}perTitle();renderTable();renderSem();renderAn();renderPlan();renderLs();renderLp();renderCs();renderAt()}
 
-document.getElementById("nav").addEventListener("click",function(e){var tb=e.target.closest("[data-t]");var t=tb&&tb.getAttribute("data-t");if(!t)return;
+document.getElementById("nav").addEventListener("click",function(e){var tb=e.target.closest("[data-t]");var t=tb&&tb.getAttribute("data-t");if(!t)return;if(FOCK){FOCK=null;renderTable()}
 ["log","an","rp","plan","ls","bl","at"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
 Array.prototype.forEach.call(this.children,function(b){b.classList.toggle("on",b.getAttribute("data-t")==t)});
 if(t=="an")renderAn();if(t=="rp"){rpInit();renderStR()}if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl();if(t=="at")renderAt()});
