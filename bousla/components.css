@@ -15,7 +15,7 @@
 .btn-lg{border-width:2px;border-radius:var(--r-md);padding:13px 20px;font-weight:700}
 
 /* حقل: input[type=text] وtextarea وselect */
-.field{width:100%;font:inherit;padding:10px;border:2px solid var(--bd2);border-radius:var(--r-sm);background:var(--card);color:inherit}
+.field{width:100%;font:inherit;padding:10px;border:2px solid var(--bd2);border-radius:var(--r-sm);background:var(--field,var(--card));color:inherit}
 .field:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 14%,transparent)}
 textarea.field{min-height:70px;resize:vertical}
 .field-lg{padding:12px;border-radius:var(--r-md)}
