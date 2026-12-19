@@ -43,6 +43,13 @@ service cloud.firestore {
           && request.resource.data.answers.size() <= 60;
         allow delete: if wsOwner(w);
       }
+
+      // حجز الاسم (اختياري): يمنع بدء الحل بنفس الاسم من جهاز آخر. الإنشاء مرة واحدة فقط
+      match /names/{n} {
+        allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+          && get(/databases/$(database)/documents/worksheets/$(w)).data.open == true;
+        allow read, delete: if wsOwner(w);
+      }
     }
   }
 }

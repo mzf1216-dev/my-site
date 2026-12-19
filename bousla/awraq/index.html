@@ -31,6 +31,10 @@ th{font-weight:500;color:var(--mut);font-size:.88rem}
 code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg);padding:4px 8px;border-radius:var(--r-sm)}
 .hide{display:none} .scroll{overflow-x:auto}
 
+/* تبويبات */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:1px solid var(--bd2);background:var(--card);color:var(--tx);border-radius:var(--r-pill);padding:7px 16px;font:inherit;font-weight:500;cursor:pointer}
+.tab.on{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
 /* قائمة الدروس المرقمة */
 .dd{position:relative;max-width:460px}
 .dd-b{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font-weight:300;text-align:right}
@@ -84,7 +88,7 @@ onAuthStateChanged(auth, u => {
   $("auth").innerHTML = teacher
     ? '<div class="row">مرحبًا <b>'+esc(u.displayName||u.email)+'</b> <button class="btn" id="out">خروج</button></div>'
     : '<p>سجّل الدخول بحساب Google لإنشاء أوراق العمل ومتابعة النتائج.</p><button class="btn btn-primary" id="in">دخول بحساب Google</button><div id="ae"></div>';
-  if (teacher) { $("out").onclick = () => signOut(auth); newSheet(); loadList(); }
+  if (teacher) { $("out").onclick = () => signOut(auth); newSheet("ws"); loadList(); }
   else { $("in").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => $("ae").innerHTML = '<div class="msg msg-err">تعذّر الدخول ('+esc(e.code)+')</div>'); }
 });
 
@@ -103,67 +107,110 @@ async function loadList() {
   });
 }
 
-function newSheet() {
-  qs = [{t:"mcq", q:"", opts:["",""], a:0}];
-  bank = null;
-  $("edit").innerHTML = '<h2>ورقة جديدة</h2>'
-    +'<div class="card" style="background:var(--soft)"><b>ورقة جاهزة من بنك الدروس</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، ثم راجعها وعدّل ما تشاء قبل النشر.</div>'
-    +'<div class="dd"><button type="button" class="field dd-b" id="bkb"><span id="bkt">— ورقة فارغة —</span><span class="dd-ar">▾</span></button><div class="dd-p hide" id="bkp"></div></div><div class="mut" style="margin-top:10px"><b>أو: ورقة الأسبوع / اختبار الفترة</b></div><div class="dd"><button type="button" class="field dd-b" id="wkb"><span id="wkt">— اختر الأسبوع أو الاختبار —</span><span class="dd-ar">▾</span></button><div class="dd-p hide" id="wkp"></div></div><div id="ob"></div></div>'
-    +'<label>عنوان الورقة<input type="text" class="field" id="ti" maxlength="100" placeholder="مثال: الإيمان بالقدر: فهم قرائي"></label>'
+let mode = "ws", bank = null;
+const UC = {"التوحيد":"var(--c-blue)","التفسير":"var(--c-teal)","الحديث":"var(--c-green)","الفقه":"var(--c-purple)"};
+const ORD = ["التوحيد","التفسير","الحديث","الفقه"];
+const MODES = {ws:["📝","ورقة عمل"], weekly:["📅","اختبار أسبوعي"], exam:["🧪","اختبار فترة"], bank:["🗂️","بنك الأسئلة"]};
+const DEF = {ws:{mn:"", sc:false}, weekly:{mn:15, sc:true}, exam:{mn:45, sc:true}};
+const SEL = {ws:"bk", weekly:"wk", exam:"ex"};
+const REASON = {leave:"غادر الصفحة", time:"انتهى الوقت", reopen:"أعاد فتح الرابط", key:"محاولة تصوير/طباعة"};
+
+function tabsHtml() { return '<div class="tabs">'+Object.entries(MODES).map(([k,v]) => '<button type="button" class="tab'+(k===mode?" on":"")+'" data-m="'+k+'">'+v[0]+' '+v[1]+'</button>').join("")+'</div>'; }
+function ddHtml(id, ph) { return '<div class="dd"><button type="button" class="field dd-b" id="'+id+'b"><span id="'+id+'t">'+ph+'</span><span class="dd-ar">▾</span></button><div class="dd-p hide" id="'+id+'p"></div></div>'; }
+function bindDD(id, items, onPick) {
+  const pn = $(id+"p"), bt = $(id+"b"); if (!pn) return;
+  pn.innerHTML = items.join("") || '<div class="mut" style="padding:8px">لا توجد عناصر بعد.</div>';
+  bt.onclick = () => pn.classList.toggle("hide");
+  pn.onclick = e => { const it = e.target.closest(".dd-i"); if (!it) return; pn.classList.add("hide"); onPick(it.dataset.f, it); };
+  document.addEventListener("click", e => { if (!e.target.closest(".dd")) pn.classList.add("hide"); });
+}
+const getIdx = async u => (await fetch(u+"?v="+Date.now(), {cache:"no-store"})).json();
+const lessonItems = list => list.map((x, n) => '<div class="dd-i" data-f="'+esc(x.file)+'" data-t="'+esc(x.title)+'" style="--uc:'+(UC[x.unit]||"var(--c-blue)")+'"><span class="dd-n">'+(n+1)+'</span>'+(x.unit?'<span class="dd-u">'+esc(x.unit)+'</span>':"")+'<span class="dd-t">'+esc(x.title).replace(/\(([\d\-–]+)\)/g,'(<span class="dd-v">$1</span>)')+'</span>'+(x.page?'<span class="dd-p2">ص '+x.page+(x.end&&x.end!==x.page?"–"+x.end:"")+'</span>':"")+'</div>');
+const weeklyItems = list => list.map(x => '<div class="dd-i" data-f="'+esc(x.file)+'" data-t="'+esc(x.title)+'" style="--uc:'+(x.kind==="exam"?"var(--c-purple)":"var(--c-teal)")+'"><span class="dd-u">'+(x.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="dd-t">'+esc(x.title)+'</span><span class="dd-p2">'+esc(x.sub||"")+'</span></div>');
+
+function newSheet(m) {
+  if (m) mode = m;
+  qs = [{t:"mcq", q:"", opts:["",""], a:0}]; bank = null;
+  const e = $("edit");
+  const bindTabs = () => e.querySelectorAll(".tab").forEach(b => b.onclick = () => newSheet(b.dataset.m));
+  if (mode === "bank") {
+    e.innerHTML = tabsHtml()+'<div class="card" style="background:var(--soft)"><b>بنك الأسئلة</b><div class="mut">تصفّح الأسئلة وإجاباتها الصحيحة (لك وحدك). ولإنشاء ورقة أو اختبار منها اختر «استخدام».</div>'
+      +'<label>دروس</label>'+ddHtml("bl","— اختر درسًا —")+'<label>أسئلة الأسابيع</label>'+ddHtml("bw","— اختر أسبوعًا —")+'<label>اختبارات الفترة</label>'+ddHtml("be","— اختر اختبارًا —")+'</div><div id="bv"></div>';
+    bindTabs(); loadBankBrowser(); return;
+  }
+  const d = DEF[mode], sid = SEL[mode];
+  const pickBox = mode === "ws"
+    ? '<b>ابدأ من درس جاهز (اختياري)</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، أو اتركها فارغة واكتب أسئلتك.</div>'+ddHtml(sid, "— ورقة فارغة —")
+    : '<b>'+(mode==="weekly"?"اختر الأسبوع":"اختر اختبار الفترة")+'</b><div class="mut">'+(mode==="weekly"?"8 أسئلة من الأقسام الأربعة.":"40 سؤالًا موزعة على الأقسام الأربعة.")+' راجعها وعدّل ما تشاء قبل النشر.</div>'+ddHtml(sid, "— اختر —");
+  e.innerHTML = tabsHtml()
+    +'<div class="card" style="background:var(--soft)">'+pickBox+'<div id="ob"></div></div>'
+    +'<label>عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'<input type="text" class="field" id="ti" maxlength="100" placeholder="مثال: الإيمان بالقدر: فهم قرائي"></label>'
     +'<label>الدرس (اختياري)<input type="text" class="field" id="ls" maxlength="100"></label>'
+    +'<div class="card" style="background:var(--soft)"><b>إعدادات الحل</b>'
+    +'<label>مدة الحل بالدقائق (اتركها فارغة لبلا حد)<input type="number" class="field" id="mn" min="1" max="240" value="'+d.mn+'" style="max-width:160px"></label>'
+    +'<label>يُغلق تلقائيًا في (اختياري)<input type="datetime-local" class="field" id="ca" style="max-width:260px"></label>'
+    +'<label style="font-weight:500"><input type="checkbox" id="sc"'+(d.sc?" checked":"")+'> وضع الاختبار الآمن: إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا وتُرسل إجاباته ولا يفتح مرة أخرى</label>'
+    +'<label style="font-weight:500"><input type="checkbox" id="uq"> منع الدخول بنفس الاسم من جهاز آخر (يتطلب تحديث قواعد Firebase أولًا)</label></div>'
     +'<div id="qs"></div><div class="row"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي (استنتاج/ربط)</button></div>'
-    +'<div class="row"><button class="btn btn-primary" id="pub">نشر الورقة وإنشاء الرابط</button></div><div id="em"></div>';
+    +'<div class="row"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
   $("aq1").onclick = () => { sync(); qs.push({t:"mcq", q:"", opts:["",""], a:0}); drawQs(); };
   $("aq2").onclick = () => { sync(); qs.push({t:"text", q:""}); drawQs(); };
-  $("pub").onclick = publish;
-  drawQs(); loadBankList(); loadWeeklyList();
+  $("pub").onclick = publish; bindTabs(); drawQs();
+  (async () => {
+    try {
+      if (mode === "ws") bindDD(sid, ["<div class=\"dd-i dd-empty\" data-f=\"\">— ورقة فارغة —</div>"].concat(lessonItems(await getIdx("../manhaj/bank/index.json"))), (f, it) => pickBank(f, "bank", it.dataset.t, sid));
+      else bindDD(sid, weeklyItems((await getIdx("../manhaj/weekly/index.json")).filter(x => x.kind === mode)), (f, it) => pickBank(f, "weekly", it.dataset.t, sid));
+    } catch { const ob = $("ob"); if (ob) ob.innerHTML = '<div class="mut">تعذّر تحميل البنك.</div>'; }
+  })();
 }
-let bank = null;
-const UC = {"التوحيد":"var(--c-blue)","التفسير":"var(--c-teal)","الحديث":"var(--c-green)","الفقه":"var(--c-purple)"};
-function setBk(t) { const e = $("bkt"); if (e) e.textContent = t || "— ورقة فارغة —"; }
-async function loadBankList() {
+
+async function loadBankBrowser() {
   try {
-    const list = await (await fetch("../manhaj/bank/index.json?v="+Date.now(), {cache:"no-store"})).json();
-    const pn = $("bkp"), bt = $("bkb"); if (!pn) return;
-    let h = '<div class="dd-i dd-empty" data-f="">— ورقة فارغة —</div>', n = 0;
-    list.forEach(x => { n++;
-      h += '<div class="dd-i" data-f="'+esc(x.file)+'" style="--uc:'+(UC[x.unit]||"var(--c-blue)")+'"><span class="dd-n">'+n+'</span>'+(x.unit?'<span class="dd-u">'+esc(x.unit)+'</span>':"")+'<span class="dd-t">'+esc(x.title).replace(/\(([\d\-–]+)\)/g,'(<span class="dd-v">$1</span>)')+'</span>'+(x.page?'<span class="dd-p2">ص '+x.page+(x.end&&x.end!==x.page?"–"+x.end:"")+'</span>':"")+'</div>'; });
-    pn.innerHTML = h;
-    bt.onclick = () => pn.classList.toggle("hide");
-    pn.onclick = e => { const it = e.target.closest(".dd-i"); if (!it) return; pn.classList.add("hide"); pickBank(it.dataset.f, it); };
-    document.addEventListener("click", e => { if (!e.target.closest(".dd")) pn.classList.add("hide"); });
-  } catch (e) { const ob = $("ob"); if (ob) ob.innerHTML = '<div class="mut">تعذّر تحميل بنك الدروس.</div>'; }
+    const [L, W] = await Promise.all([getIdx("../manhaj/bank/index.json"), getIdx("../manhaj/weekly/index.json")]);
+    const show = async (f, dir, t) => { const b = await (await fetch("../manhaj/"+dir+"/"+f, {cache:"no-store"})).json(); bankView(b, f, dir, t); };
+    bindDD("bl", lessonItems(L), (f, it) => show(f, "bank", it.dataset.t));
+    bindDD("bw", weeklyItems(W.filter(x => x.kind === "weekly")), (f, it) => show(f, "weekly", it.dataset.t));
+    bindDD("be", weeklyItems(W.filter(x => x.kind === "exam")), (f, it) => show(f, "weekly", it.dataset.t));
+  } catch { $("bv").innerHTML = '<div class="msg msg-err">تعذّر تحميل البنك.</div>'; }
 }
-async function loadWeeklyList() {
-  try {
-    const list = await (await fetch("../manhaj/weekly/index.json?v="+Date.now(), {cache:"no-store"})).json();
-    const pn = $("wkp"), bt = $("wkb"); if (!pn) return;
-    pn.innerHTML = list.map(x => '<div class="dd-i" data-f="'+esc(x.file)+'" style="--uc:'+(x.kind==="exam"?"var(--c-purple)":"var(--c-teal)")+'"><span class="dd-u">'+(x.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="dd-t">'+esc(x.title)+'</span><span class="dd-p2">'+esc(x.sub||"")+'</span></div>').join("") || '<div class="mut" style="padding:8px">لا توجد أوراق بعد.</div>';
-    bt.onclick = () => pn.classList.toggle("hide");
-    pn.onclick = e => { const it = e.target.closest(".dd-i"); if (!it) return; pn.classList.add("hide"); pickBank(it.dataset.f, it, "weekly"); };
-    document.addEventListener("click", e => { if (!e.target.closest(".dd")) pn.classList.add("hide"); });
-  } catch (e) { /* لا شيء */ }
+function bankView(b, f, dir, t) {
+  const LT = ["أ","ب","ج","د","هـ","و"], kind = dir === "bank" ? "ws" : (b.kind === "exam" ? "exam" : "weekly");
+  const obj = (b.objectives||[]).map((o,i) => '<li>'+(i+1)+'. '+esc(o.text)+' <span class="mut">['+esc(o.unit||o.domain)+' · '+esc(o.level)+']</span></li>').join("");
+  $("bv").innerHTML = '<div class="card"><div class="row"><h2 style="margin:0;flex:1">'+esc(b.title)+'</h2><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status||"")+'</span><button class="btn btn-primary" id="use">استخدام كـ'+MODES[kind][1]+'</button></div>'
+    +'<h3 style="margin:10px 0 4px">الأهداف</h3><ol style="margin:0;padding-inline-start:20px">'+obj+'</ol></div>'
+    + b.questions.map((q, i) => '<div class="q'+(q.t==="mcq"?"":" essay")+'"><div class="qh"><span class="qn">سؤال '+(i+1)+'</span>'+(q.unit?'<span class="qo">'+esc(q.unit)+'</span>':"")+(q.bloom?'<span class="qt">'+esc(q.bloom)+'</span>':"")+'</div><div><b>'+esc(q.q)+'</b></div>'
+      +(q.t==="mcq" ? q.opts.map((o,j) => '<div class="opt"'+(j===q.a?' style="border-color:var(--ok);background:var(--soft)"':"")+'><span class="lt"'+(j===q.a?' style="background:var(--ok);color:var(--on-ac)"':"")+'>'+LT[j]+'</span><span>'+esc(o)+(j===q.a?" ✓":"")+'</span></div>').join("") : '<div class="qm"><b>إجابة نموذجية:</b> '+esc(q.m||"")+'</div>')+'</div>').join("");
+  $("use").onclick = async () => { newSheet(kind); await pickBank(f, dir, t, SEL[kind]); window.scrollTo({top:0, behavior:"smooth"}); };
 }
+
 function shuffle(a) { for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-async function pickBank(file, it, dir) {
+function secsOf(b) {
+  if (!b) return null;
+  if (b.sections) { const m = {}; b.sections.forEach(s => (m[s.unit] = m[s.unit] || []).push(s.lesson)); return ORD.filter(u => m[u]).map(u => ({unit:u, lessons: b.kind === "exam" ? [] : [...new Set(m[u])]})); }
+  return [{unit: UC[b.unit] ? b.unit : "الحديث", lessons:[b.title]}];
+}
+async function pickBank(file, dir, label, sid) {
   dir = dir || "bank";
-  if (!file) { bank = null; setBk(""); $("ob").innerHTML = ""; $("obp").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
-  if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) { return; }
-  const b = await (await fetch("../manhaj/"+dir+"/"+file)).json(); bank = b; setBk(it && dir==="bank" ? it.querySelector(".dd-t").textContent : ""); if (dir==="weekly") { const t=$("wkt"); if (t) t.textContent = b.title; }
-  if (b.kind) { $("ti").value = b.title+(b.kind==="exam"?"":": ورقة الأسبوع"); $("ls").value = (b.sections||[]).map(x=>x.lesson).join("، ").slice(0,100); } else { $("ti").value = b.title+": تقويم الدرس"; $("ls").value = b.title+" (ص "+b.book.pages[0]+")"; }
+  if (!file) { bank = null; const t = $(sid+"t"); if (t) t.textContent = "— ورقة فارغة —"; $("ob").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
+  if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) return;
+  const b = await (await fetch("../manhaj/"+dir+"/"+file, {cache:"no-store"})).json(); bank = b;
+  const t = $(sid+"t"); if (t) t.textContent = label || b.title;
+  if (b.kind) { $("ti").value = b.kind === "exam" ? b.title : "اختبار "+b.title; $("ls").value = b.kind === "exam" ? "40 سؤالًا من الأقسام الأربعة" : (secsOf(b)||[]).map(s => s.unit+": "+s.lessons.join("، ")).join(" - ").slice(0,100); }
+  else { $("ti").value = b.title+": تقويم الدرس"; $("ls").value = b.title+" (ص "+b.book.pages[0]+")"; }
   qs = b.questions.map(q => {
     if (q.t === "mcq") { const idx = shuffle(q.opts.map((_,i)=>i)); return {t:"mcq", q:q.q, opts:idx.map(i=>q.opts[i]), a:idx.indexOf(q.a), obj:q.obj, bloom:q.bloom, sec:q.unit}; }
     return {t:"text", q:q.q, obj:q.obj, bloom:q.bloom, m:q.m, sec:q.unit};
   });
-  if (dir==="weekly") { const WC = {"معرفي":"var(--c-blue)","وجداني":"var(--c-purple)","مهاري":"var(--c-green)"};
-    $("ob").innerHTML = '<div class="obx" style="--uc:var(--c-teal)"><div class="obh"><span>🎯 أهداف '+esc(b.title)+'</span><span class="obm"><span class="obu">'+(b.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="obpg">'+b.questions.length+' سؤالًا</span></span></div><ol class="obl">'
-      + b.objectives.map((o,i) => '<li><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(WC[o.domain]||"var(--c-blue)")+'">'+esc(o.unit||"")+' · '+esc(o.level)+'</span><span class="obt">'+esc(o.text)+'</span></li>').join("") + '</ol><div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
-    drawQs(); return; }
   const DC = {"معرفي":"var(--c-blue)","وجداني":"var(--c-purple)","مهاري":"var(--c-green)"};
-  const uc = UC[b.unit] || (b.unit && !(b.unit in UC) ? UC["الحديث"] : "var(--c-blue)");
-  $("ob").innerHTML = '<div class="obx" style="--uc:'+uc+'"><div class="obh"><span>🎯 أهداف الدرس</span><span class="obm"><span class="obu">'+esc(UC[b.unit]?b.unit:"الحديث")+'</span><span class="obpg">ص '+b.book.pages[0]+(b.book.pages[1]!==b.book.pages[0]?"–"+b.book.pages[1]:"")+'</span></span></div><ol class="obl">'
-    + b.objectives.map((o,i) => '<li><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(o.domain)+' · '+esc(o.level)+'</span><span class="obt">'+esc(o.text)+'</span></li>').join("") + '</ol>'
-    + '<div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
+  if (b.kind) {
+    $("ob").innerHTML = '<div class="obx" style="--uc:var(--c-teal)"><div class="obh"><span>🎯 أهداف '+esc(b.title)+'</span><span class="obm"><span class="obu">'+(b.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="obpg">'+b.questions.length+' سؤالًا</span></span></div><ol class="obl">'
+      + b.objectives.map((o,i) => '<li><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(o.unit||"")+' · '+esc(o.level)+'</span><span class="obt">'+esc(o.text)+'</span></li>').join("") + '</ol><div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
+  } else {
+    const uc = UC[b.unit] || (b.unit && !(b.unit in UC) ? UC["الحديث"] : "var(--c-blue)");
+    $("ob").innerHTML = '<div class="obx" style="--uc:'+uc+'"><div class="obh"><span>🎯 أهداف الدرس</span><span class="obm"><span class="obu">'+esc(UC[b.unit]?b.unit:"الحديث")+'</span><span class="obpg">ص '+b.book.pages[0]+(b.book.pages[1]!==b.book.pages[0]?"–"+b.book.pages[1]:"")+'</span></span></div><ol class="obl">'
+      + b.objectives.map((o,i) => '<li><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(o.domain)+' · '+esc(o.level)+'</span><span class="obt">'+esc(o.text)+'</span></li>').join("") + '</ol>'
+      + '<div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
+  }
   drawQs();
 }
 
@@ -203,11 +250,13 @@ async function publish() {
   const questions = qs.map(q => { const o = q.t==="mcq" ? {t:"mcq", q:q.q.trim(), opts:q.opts.map(o=>o.trim())} : {t:"text", q:q.q.trim()}; if (q.obj) o.obj = q.obj; if (q.sec) o.sec = q.sec; return o; });
   const key = {}; qs.forEach((q,i) => { if (q.t==="mcq") key["q"+i] = q.a; });
   try {
-    const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain}))} : {})});
+    const mins = parseInt($("mn").value, 10) || 0, caV = $("ca").value, closeAt = caV ? new Date(caV).getTime() : 0;
+    const settings = {kind:mode, mins, secure:$("sc").checked, uniq:$("uq").checked, ...(closeAt ? {closeAt} : {}), ...(secsOf(bank) ? {secs:secsOf(bank)} : {})};
+    const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), ...settings, ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain}))} : {})});
     await setDoc(doc(db, "worksheets", ref.id, "keys", "answer"), {key});
     const objs = bank ? bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain})) : [], lsn = $("ls").value.trim();
     await loadList(); newSheet();
-    results({id:ref.id, title, lesson:lsn, questions, open:true, objs});
+    results({id:ref.id, title, lesson:lsn, questions, open:true, objs, ...settings});
   } catch (e) { bad("تعذّر النشر ("+(e.code||e.message)+")"); }
 }
 
@@ -257,7 +306,7 @@ async function results(w) {
       + rows.map(s => {
         const sc = Object.keys(key).filter(k => s.answers && s.answers[k] === key[k]).length;
         const tx = w.questions.map((q,i) => q.t==="text" && s.answers?.["q"+i] ? '<div><b>'+(i+1)+'.</b> '+esc(s.answers["q"+i])+'</div>' : "").join("");
-        return '<tr><td>'+esc(s.name)+'</td><td><span class="chip chip-solid" style="background:'+(s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.status==="done"?"أنهى":"مسودة")+'</span></td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
+        return '<tr><td>'+esc(s.name)+'</td><td><span class="chip chip-solid" style="background:'+(s.locked?"var(--bad)":s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.locked?"قُفل: "+(REASON[s.reason]||""):s.status==="done"?"أنهى":"مسودة")+'</span></td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
       }).join("") + '</table>';
   }, e => $("sb").textContent = "تعذّر قراءة النتائج ("+e.code+")");
 }
