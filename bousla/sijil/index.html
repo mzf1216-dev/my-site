@@ -781,10 +781,12 @@ var st=S.st.filter(function(x){return x.id==se.value})[0],el=document.getElement
 if(!st){el.innerHTML='<div class="empty">'+(S.st.length?"اختر الطالب من القائمة ليظهر تقريره.":"لا يوجد طلاب.")+'</div>';return}
 var h='<h3 style="text-align:center">'+esc(st.name)+" — "+esc(CLS)+"</h3>",pcts=[];
 h+='<div class="scroll"><table class="rpt"><tr><th>الفترة</th>'+FIELDS.map(function(f){return"<th>"+RPS[f[0]]+" ("+S.max[f[0]]+")</th>"}).join("")+"<th>المجموع</th><th>النسبة</th><th>التقدير</th><th>غياب بعذر</th><th>غياب بدون عذر</th></tr>";
-["1","2"].forEach(function(cp){var raw=st.ps[cp]||{},r=calcS(raw,st.id,cp);if(r.pct!=null)pcts.push(r.pct);
+var cols={},tE=[],tP=[];FIELDS.forEach(function(f){cols[f[0]]=[]});
+["1","2"].forEach(function(cp){var raw=st.ps[cp]||{},r=calcS(raw,st.id,cp);if(r.pct!=null)pcts.push(r.pct);FIELDS.forEach(function(f){var v=raw[f[0]];if(v===""||v==null||isNaN(v))return;cols[f[0]].push(f[0]=="beh"?adjBeh(raw,st.id,cp).beh:+v)});if(r.p){tE.push(r.e);tP.push(r.p)}
 h+="<tr><td class=\"n\">"+(cp=="1"?"الأولى":"الثانية")+"</td>"+FIELDS.map(function(f){var v=raw[f[0]];if(f[0]=="beh"&&v!==""&&v!=null&&!isNaN(v)){var a=adjBeh(raw,st.id,cp).beh;if(a!=+v)return"<td>"+a+'<span class="abc">(من '+v+")</span></td>"}return"<td>"+(v==null||v===""?"-":v)+"</td>"}).join("")+"<td>"+(r.p?"<b>"+r.e+"</b>/"+r.p:"-")+"</td><td>"+(r.pct==null?"-":Math.round(r.pct)+"%")+"</td><td>"+tagHtml(r.pct)+"</td><td>"+attOf(st.id,cp,"e")+"</td><td>"+attOf(st.id,cp,"u")+"</td></tr>"});
 var avg=pcts.length?pcts.reduce(function(a,b){return a+b},0)/pcts.length:null;
-h+='<tr><td class="n"><b>المعدل</b></td><td colspan="'+FIELDS.length+'">متوسط الفترتين'+(pcts.length<2&&pcts.length?' <span class="tmp">مؤقت</span>':"")+"</td><td>-</td><td><b>"+(avg==null?"-":Math.round(avg*10)/10+"%")+"</b></td><td>"+tagHtml(avg)+"</td><td>"+attOf(st.id,0,"e")+"</td><td>"+attOf(st.id,0,"u")+"</td></tr></table></div>";
+var mn=function(a){return a.length?Math.round(a.reduce(function(x,y){return x+y},0)/a.length*10)/10:null};
+h+='<tr><td class="n"><b>المعدل</b>'+(pcts.length<2&&pcts.length?' <span class="tmp">مؤقت</span>':"")+"</td>"+FIELDS.map(function(f){var m=mn(cols[f[0]]);return"<td><b>"+(m==null?"-":m)+"</b></td>"}).join("")+"<td>"+(tE.length?"<b>"+mn(tE)+"</b>/"+mn(tP):"-")+"</td><td><b>"+(avg==null?"-":Math.round(avg*10)/10+"%")+"</b></td><td>"+tagHtml(avg)+"</td><td>"+attOf(st.id,0,"e")+"</td><td>"+attOf(st.id,0,"u")+"</td></tr></table></div>";
 var e=attOf(st.id,0,"e"),u=attOf(st.id,0,"u");
 h+='<h3>الحضور والغياب</h3><p class="sub" style="text-align:right">الغياب التراكمي: <b>'+(e+u)+"</b> حصة (بعذر "+e+"، بدون عذر "+u+")."+(S.atc.on&&u?" خُصم من المشاركة والتفاعل "+Math.round(u*(+S.atc.d||0)*100)/100+" درجة (غياب بدون عذر).":"")+"</p>";
 var W=19,bw=26,H=120,mx=1;for(var w=1;w<=W;w++){["1","2"].forEach(function(cp){var c=(S.att||[]).filter(function(a){return a.sid==st.id&&a.cp==cp&&a.w==w}).length;if(c>mx)mx=c})}
