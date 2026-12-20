@@ -140,7 +140,12 @@ select{background:var(--field,var(--bg));color:var(--tx);border:1px solid var(--
 #bl summary{cursor:pointer;font-weight:700}
 nav .btn[data-t="bl"]{--c:var(--c-red)}
 nav .btn[data-t="at"]{--c:var(--c-red)}
-nav .btn[data-t="md"]{--c:var(--c-navy)}
+nav .btn[data-t="md"]{--c:var(--c-cyan)}
+:root[data-theme="dark"] nav .btn[data-t="md"]{--c:var(--c-green)}
+:root[data-theme="dark"] nav .btn:not(.on){color:var(--tx);border-color:color-mix(in srgb,var(--c) 60%,var(--bd2));background:color-mix(in srgb,var(--c) 7%,var(--card))}
+:root[data-theme="dark"] nav .btn.on{background:color-mix(in srgb,var(--c) 88%,#16203a);color:#16203a}
+:root[data-theme="dark"] #alr{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:color-mix(in srgb,var(--bad) 55%,var(--bd))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav .btn[data-t="md"]{--c:var(--c-green)}:root:not([data-theme="light"]) nav .btn:not(.on){color:var(--tx);border-color:color-mix(in srgb,var(--c) 60%,var(--bd2));background:color-mix(in srgb,var(--c) 7%,var(--card))}:root:not([data-theme="light"]) nav .btn.on{background:color-mix(in srgb,var(--c) 88%,#16203a);color:#16203a}:root:not([data-theme="light"]) #alr{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:color-mix(in srgb,var(--bad) 55%,var(--bd))}}
 body.allmode #nav,body.allmode #log,body.allmode #an,body.allmode #rp,body.allmode #plan,body.allmode #at,body.allmode #bl,body.allmode #ls,body.allmode #md,body.allmode #hdr label:not(:first-child),body.allmode #exmN{display:none!important}body.allmode #al{display:block}
 #at .ar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}#at .ar label{display:flex;flex-direction:column;gap:3px;font-size:.9rem}#at select,#at input[type=number]{font:inherit;padding:6px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}.at-e{color:var(--c-green);font-weight:700}.at-u{color:var(--c-red);font-weight:700}#at table{width:100%;border-collapse:collapse}#at td,#at th{border:1px solid var(--bd);padding:6px;text-align:center}.abc{font-size:.8rem;display:block;color:var(--c-red)}
 .brand{display:inline-block;font-size:1.05rem;font-weight:700;margin-bottom:6px;padding:2px 14px;border-radius:var(--r-sm);background:rgba(255,255,255,.22)}
