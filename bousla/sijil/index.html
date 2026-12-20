@@ -352,7 +352,7 @@ button.dr2:hover{outline:2px solid var(--bc)}
 .rpn{margin:8px 0 0;padding-inline-start:20px}.rpn li{margin:4px 0}
 .rpp{border:1px solid var(--bd);border-radius:var(--r-md);padding:12px;margin-bottom:12px;background:var(--card)}
 @media (max-width:760px){.rpg{grid-template-columns:minmax(0,1fr)}}
-@media print{body.pat main>*:not(#at){display:none!important}body.pat #at>section:not(#atR){display:none!important}body.pat .atx{display:none!important}body.pst #rpv,body.pst #rpk,body.pst #rp>section:nth-child(2){display:none}body.pst #stR .ar{display:none}:root{--bg:#fff!important;--card:#fff!important;--tx:#17262b!important;--mut:#5d6f73!important;--bd:#d6e0dd!important;--soft:#fbeadc!important;--ac:#b85a34!important;--l5:#1f7a4d!important;--l4:#3b8f9c!important;--l3:#b7791f!important;--l2:#c4622d!important;--l1:#b3382c!important;color-scheme:light}.rpk,.ban,#hdr,.theme-toggle,#rp>section:first-child{display:none}body:not(.pst) #stR{display:none!important}body.pst #stR .ar,body.pst #stR select,body.pst #stR .btn{display:none!important}body.pst #stV .scroll{overflow:visible}body.pst .rpt{width:100%;font-size:.74rem}body.pst .rpt th,body.pst .rpt td{padding:4px 3px}.rpg{grid-template-columns:minmax(0,1fr)!important}.rpg>*{min-width:0}.rpp{break-inside:avoid}.rph .btn{display:none!important}.rpg svg,.rpg canvas,.rpg img{max-width:100%;height:auto}}
+@media print{body.pat main>*:not(#at){display:none!important}body.pat #at>section:not(#atR){display:none!important}body.pat .atx{display:none!important}body.pst #rpk{display:none}body.pst #stR .ar{display:none}:root{--bg:#fff!important;--card:#fff!important;--tx:#17262b!important;--mut:#5d6f73!important;--bd:#d6e0dd!important;--soft:#fbeadc!important;--ac:#b85a34!important;--l5:#1f7a4d!important;--l4:#3b8f9c!important;--l3:#b7791f!important;--l2:#c4622d!important;--l1:#b3382c!important;color-scheme:light}.rpk,.ban,#hdr,.theme-toggle,#rp>section:first-child{display:none}body:not(.pst) #stR{display:none!important}body.pst #stR .ar,body.pst #stR select,body.pst #stR .btn{display:none!important}body.pst #stV .scroll{overflow:visible}body.pst .rpt{width:100%;font-size:.74rem}body.pst .rpt th,body.pst .rpt td{padding:4px 3px}.rpg{grid-template-columns:minmax(0,1fr)!important}.rpg>*{min-width:0}.rpp{break-inside:avoid}.rph .btn{display:none!important}.rpg svg,.rpg canvas,.rpg img{max-width:100%;height:auto}}
 @media print{nav,.row,button,details{display:none}body{background:#fff;color:#000}}
 /* ===== تصغير الواجهة (مدمج) ===== */
 .lg0{width:54px;height:54px;display:block;margin:0 auto 4px;border-radius:50%}
@@ -426,7 +426,6 @@ th{font-size:.82rem}td,th{padding:4px}
 <div id="rp" class="hide">
 <section><h2>التقارير</h2><p class="sub" style="text-align:right">اختر الفصل الدراسي ثم الفترة (الأولى أو الثانية أو نهاية الفصل) من القائمة المنسدلة، فيظهر تقرير لكل طلاب الشعبة. تظهر الدرجات على اليمين، ويظهر على اليسار الرسم البياني لتحليل الدرجات والمستوى العام في المادة. يمكن طباعة التقرير أو حفظه PDF.</p><div class="rpk" id="rpk"></div></section>
 <section id="rpv"></section>
-<section id="stR"><div class="rph"><div><h2>التقرير الشامل للطالب</h2><p class="sub" style="text-align:right">الدرجات والتقدير في الفترتين مع الحضور والغياب ورسم بياني للغياب حسب الأسبوع.</p></div><div class="ar" style="display:flex;gap:8px;align-items:center"><select id="stSel" aria-label="الطالب" style="font:inherit;padding:6px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)"></select><button class="btn btn-primary" id="stPrint">طباعة / حفظ PDF</button></div></div><div id="stV"></div></section>
 </div>
 
 <div id="plan" class="hide">
@@ -670,9 +669,10 @@ document.getElementById("bkPaste").onclick=function(){var t=document.getElementB
 function semKey(x){x=String(x||"");return/ثاني|2|٢/.test(x)?"2":/أول|اول|1|١/.test(x)?"1":""}
 function snapSem(){var k=semKey(S.sem);if(!k)return;S.arch[k]={at:Date.now(),max:JSON.parse(JSON.stringify(S.max)),lv:JSON.parse(JSON.stringify(S.lv)),st:S.st.map(function(x){return{id:x.id,name:x.name,ps:JSON.parse(JSON.stringify(x.ps))}})};save()}
 function calcM(s,max){var e=0,p=0,c={},ab=0;s=s||{};FIELDS.forEach(function(f){var k=f[0],v=s[k],m=+max[k];if(v=="غ"){p+=m;c[k]=0;ab++;return}if(v===""||v==null||isNaN(v)){c[k]=null;return}e+=+v;p+=m;c[k]=m?v/m*100:0});e=Math.round(e*100)/100;return{e:e,p:p,pct:p?e/p*100:null,c:c,ab:ab}}
-var RPS={t1:"اختبار 1",t2:"اختبار 2",t3:"شفهي",hw:"مهام",beh:"مشاركة",rep:"تقارير"},RP={"1p1":["الفترة الأولى","p","1","1"],"1p2":["الفترة الثانية","p","2","1"],"1s":["نهاية الفصل الدراسي الأول","s","1","1"],"2p1":["الفترة الأولى","p","1","2"],"2p2":["الفترة الثانية","p","2","2"],"2s":["نهاية الفصل الدراسي الثاني","s","2","2"]},SEMN={"1":"الفصل الدراسي الأول","2":"الفصل الدراسي الثاني"},rpCur=null;
+var RPS={t1:"اختبار 1",t2:"اختبار 2",t3:"شفهي",hw:"مهام",beh:"مشاركة",rep:"تقارير"},RP={"1p1":["الفترة الأولى","p","1","1"],"1p2":["الفترة الثانية","p","2","1"],"1s":["نهاية الفصل الدراسي الأول","s","1","1"],"2p1":["الفترة الأولى","p","1","2"],"2p2":["الفترة الثانية","p","2","2"],"2s":["نهاية الفصل الدراسي الثاني","s","2","2"],"1st":["تقرير الطالب الشامل","st","","1"],"2st":["تقرير الطالب الشامل","st","","2"]},SEMN={"1":"الفصل الدراسي الأول","2":"الفصل الدراسي الثاني"},rpCur=null;
 var RPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 18v-3M12 18v-6M15 18v-4"/></svg>';
-function rpSrc(k){var d=RP[k],cs=semKey(S.sem);
+var STR_HTML='<section id="stR"><div class="rph"><div><h2>التقرير الشامل للطالب</h2><p class="sub" style="text-align:right">الدرجات والتقدير في الفترتين مع الحضور والغياب ورسم بياني للغياب حسب الأسبوع.</p></div><div class="ar" style="display:flex;gap:8px;align-items:center"><select id="stSel" aria-label="الطالب" style="font:inherit;padding:6px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)"></select><button class="btn btn-primary" id="stPrint">طباعة / حفظ PDF</button></div></div><div id="stV"></div></section>';
+function rpSrc(k){var d=RP[k],cs=semKey(S.sem);if(d[1]=="st")return{st:S.st,max:S.max,lv:S.lv,live:true};
  if(d[1]=="p"){if(!cs||cs==d[3])return{st:S.st,max:S.max,lv:S.lv,live:true};var a=S.arch[d[3]];return a?{st:a.st,max:a.max,lv:a.lv,live:false,at:a.at}:null}
  if(cs==d[2])return{st:S.st,max:S.max,lv:S.lv,live:true};
  var a=S.arch[d[2]];return a?{st:a.st,max:a.max,lv:a.lv,live:false,at:a.at}:null}
@@ -681,15 +681,15 @@ function sem2Date(){try{return localStorage.getItem(SEM2K)||SEM2D}catch(e){retur
 function sem2Locked(){var d=new Date(),t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);return t<sem2Date()}
 function rpInit(){var h="";if(sem2Locked()&&rpCur&&RP[rpCur][3]=="2")rpCur=null;
  ["1","2"].forEach(function(sm){var lk=sm=="2"&&sem2Locked(),on=!lk&&rpCur&&RP[rpCur][3]==sm,src=on?rpSrc(rpCur):null,
-  sub=lk?"يُفتح تلقائيًا بتاريخ "+sem2Date():on?(src?(src.live?"من البيانات الحالية":"من نسخة محفوظة"):"لا توجد بيانات محفوظة"):"اختر الفترة من القائمة";
+  sub=lk?"يُفتح تلقائيًا بتاريخ "+sem2Date():on&&RP[rpCur][1]=="st"?"اختر الطالب من القائمة":on?(src?(src.live?"من البيانات الحالية":"من نسخة محفوظة"):"لا توجد بيانات محفوظة"):"اختر الفترة من القائمة";
   h+='<div class="rpc'+(on?" on":"")+(lk?" lk":"")+'" data-sem="'+sm+'">'+RPI+'<b>'+SEMN[sm]+(lk?" 🔒":"")+'</b><select class="rps" data-sem="'+sm+'"'+(lk?" disabled":"")+' aria-label="تقرير '+SEMN[sm]+'"><option value="">'+(lk?"مغلق حتى بداية الفصل":"اختر التقرير…")+'</option>'+
-  [["p1","الفترة الأولى"],["p2","الفترة الثانية"],["s","نهاية الفصل"]].map(function(o){return'<option value="'+sm+o[0]+'"'+(rpCur==sm+o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select><small>'+sub+'</small>'+
+  [["p1","الفترة الأولى"],["p2","الفترة الثانية"],["s","نهاية الفصل"],["st","تقرير الطالب الشامل"]].map(function(o){return'<option value="'+sm+o[0]+'"'+(rpCur==sm+o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select><small>'+sub+'</small>'+
   (sm=="2"?'<label class="sub" style="margin:6px 0 0;font-size:.8rem">تاريخ بداية الفصل الثاني: <input type="date" id="sem2d" value="'+sem2Date()+'" style="font:inherit"></label>':"")+'</div>'});
  document.getElementById("rpk").innerHTML=h;if(rpCur)rpDraw(rpCur);else document.getElementById("rpv").innerHTML=""}
 document.addEventListener("change",function(e){if(e.target.id=="sem2d"&&e.target.value){try{localStorage.setItem(SEM2K,e.target.value)}catch(x){}rpInit()}});
 document.addEventListener("change",function(e){var t=e.target;if(t.classList&&t.classList.contains("rps")){rpCur=t.value||null;rpInit();if(rpCur)document.getElementById("rpv").scrollIntoView({behavior:"smooth",block:"start"})}});
 document.addEventListener("click",function(e){if(e.target.id=="rpPrint")window.print()});
-function rpDraw(k){var d=RP[k],src=rpSrc(k),el=document.getElementById("rpv");
+function rpDraw(k){var d=RP[k],src=rpSrc(k),el=document.getElementById("rpv");if(d[1]=="st"){el.innerHTML=STR_HTML;renderStR();return}
  if(!src){el.innerHTML='<div class="empty">لا توجد نتائج محفوظة لهذا الفصل. تُحفظ نتائج الفصل تلقائيًا عند تغيير خانة «الفصل الدراسي» في أعلى الصفحة.</div>';return}
  var L=src.lv.slice().sort(function(a,b){return b.min-a.min}).map(function(l,i){return[l.min,l.name,LVC[Math.min(i,LVC.length-1)]]}),
  li=function(p){for(var i=0;i<L.length;i++)if(p>=L[i][0])return i;return L.length-1},
@@ -831,7 +831,7 @@ function all(){if(ALLM){renderAll();document.getElementById("al").classList.remo
 document.getElementById("nav").addEventListener("click",function(e){var tb=e.target.closest("[data-t]");var t=tb&&tb.getAttribute("data-t");if(!t)return;if(FOCK){FOCK=null;renderTable()}
 ["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
 Array.prototype.forEach.call(this.children,function(b){b.classList.toggle("on",b.getAttribute("data-t")==t)});
-if(t=="an")renderAn();if(t=="rp"){rpInit();renderStR()}if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl();if(t=="at")renderAt();if(t=="md")renderMd()});
+if(t=="an")renderAn();if(t=="rp"){rpInit()}if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl();if(t=="at")renderAt();if(t=="md")renderMd()});
 function badMsg(i,t){var b=document.getElementById("badm");if(!b){b=document.createElement("div");b.id="badm";b.setAttribute("role","alert");var tb=document.getElementById("tbl");tb.parentNode.insertBefore(b,tb.nextSibling)}b.textContent=t;b.style.display=t?"block":"none";i.title=t}
 document.getElementById("tbl").addEventListener("click",function(e){var th=e.target.closest("th[data-hk]");if(!th||FOCK)return;FOCK=th.getAttribute("data-hk");renderTable();var i=document.querySelector("#tbl td input:not(.nm)");var all=document.querySelectorAll("#tbl td input:not(.nm)"),pick=null;for(var q=0;q<all.length;q++)if(!all[q].value){pick=all[q];break}(pick||i)&&(pick||i).focus();var sc=document.getElementById("fcb");if(sc)sc.scrollIntoView({behavior:"smooth",block:"nearest"})});
 document.getElementById("tbl").addEventListener("focusin",function(e){if(FOCK&&e.target.tagName=="INPUT")e.target.select()});
