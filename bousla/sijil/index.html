@@ -380,17 +380,17 @@ th{font-size:.82rem}td,th{padding:4px}
 <section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>الكل</option><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفصل الدراسي<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة في الفصل<select id="per"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label><label class="wlb"><span>الاختبارات</span><select id="exm"><option value="">تقويم مستمر</option><option value="1">اختبار نهاية الفترة الدراسية الأولى</option><option value="2">اختبار نهاية الفترة الدراسية الثانية</option></select></label></section><div id="exmN" class="box" style="display:none;margin:10px 0;text-align:center"></div>
 <div id="al" class="hide"></div>
 <nav id="nav">
-<button data-t="log" class="btn on">سجل الدرجات</button>
+<button class="btn on" data-t="at">الحضور والغياب</button>
+<button class="btn" data-t="log">سجل الدرجات</button>
 <button class="btn" data-t="an">التحليل والرسم البياني</button>
 <button class="btn" data-t="rp">التقارير</button>
 <button class="btn" data-t="plan">الخطة العلاجية</button>
-<button class="btn" data-t="at">الحضور والغياب</button>
 <button class="btn" data-t="bl">دليل الأهداف (بلوم)</button>
 <button class="btn" data-t="ls">المنهج والدروس</button>
 <button class="btn" data-t="md">مكتبة الوسائط</button>
 </nav>
 
-<div id="log">
+<div id="log" class="hide">
 <section>
 <h2 id="perT"></h2>
 <div id="fcb" class="hide"></div><p class="sub" id="fch" style="text-align:right;margin:0 0 6px">💡 لرصد اختبار أو بند لوحده: اضغط على عنوان العمود، فيفتح معك وحده، وتنتقل بين الطلاب بزر Enter.</p>
@@ -443,7 +443,7 @@ th{font-size:.82rem}td,th{padding:4px}
 <div id="csv"></div></div>
 </section>
 </div>
-<div id="at" class="hide"><section><h2>سجل الحضور والغياب</h2><p class="sub" style="text-align:right">سجّل غياب الطالب في حصة محددة. «الغياب التراكمي» يجمع غياب الطالب في الفترتين.</p>
+<div id="at"><section><h2>سجل الحضور والغياب</h2><p class="sub" style="text-align:right">سجّل غياب الطالب في حصة محددة. «الغياب التراكمي» يجمع غياب الطالب في الفترتين.</p>
 <div id="atPv" class="box" style="margin:8px 0;text-align:right"></div>
 <div class="ar"><label>الطالب<select id="atS"></select></label><label>الأسبوع<select id="atW"></select></label><label>اليوم<select id="atY"></select></label><label>الحصة<select id="atP"></select></label><label>الحالة<select id="atK"><option value="">— اختر الحالة —</option><option value="e">بعذر</option><option value="u">بدون عذر</option></select></label><button class="btn btn-primary" id="atAdd">إضافة غياب</button><button class="btn" id="atUn" disabled>↶ تراجع</button><button class="btn" id="atClr">مسح غياب الطالب</button></div><div id="atM" class="okm" role="status"></div></section>
 <section><h2>ربط الغياب بالمشاركة والتفاعل</h2><p class="sub" style="text-align:right">اختياري وبيدك: الطالب الغائب بدون عذر لم يشارك ولم يتفاعل في تلك الحصة، فتُخصم من درجة «مشاركة وتفاعل» درجة لكل غياب بدون عذر. الغياب بعذر لا يؤثر.</p>
