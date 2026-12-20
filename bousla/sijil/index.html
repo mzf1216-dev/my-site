@@ -394,6 +394,7 @@ th{font-size:.82rem}td,th{padding:4px}
 <section>
 <h2 id="perT"></h2>
 <div id="fcb" class="hide"></div><p class="sub" id="fch" style="text-align:right;margin:0 0 6px">💡 لرصد اختبار أو بند لوحده: اضغط على عنوان العمود، فيفتح معك وحده، وتنتقل بين الطلاب بزر Enter.</p>
+<div id="grInfo"></div>
 <div id="alr" class="hide" role="alert"></div><div class="scroll"><table id="tbl"></table></div>
 <p class="sub" style="text-align:right;margin:8px 0 0">الغياب: اكتب <b>غ</b> للغائب بدون عذر، فتُحسب الخانة صفرًا ولا يُعاد له الاختبار. واكتب <b>ع</b> للغائب بعذر، فلا تدخل الخانة في الحساب حتى يُعاد له الاختبار وتكتب درجته.</p>
 <div class="row">
@@ -827,7 +828,8 @@ h+=sv+"</svg></section>";
 h+='<section><h2>توزيع التقديرات في كل الشعب</h2><div class="scroll"><table class="rpt"><tr>'+LV.map(function(z){return"<th>"+esc(z[1])+"</th>"}).join("")+"</tr><tr>"+dist.map(function(c){return"<td><b>"+c+"</b>"+(N?" ("+Math.round(c/N*100)+"%)":"")+"</td>"}).join("")+"</tr></table></div></section>";
 el.innerHTML=h}
 if(ALLM){document.body.classList.add("allmode");document.addEventListener("DOMContentLoaded",function(){})}
-function all(){if(ALLM){renderAll();document.getElementById("al").classList.remove("hide");return}perTitle();renderTable();renderSem();renderAn();renderPlan();renderLs();renderLp();renderCs();renderAt()}
+function renderGrInfo(){var e=document.getElementById("grInfo");if(!e)return;var M=S.max,w=(+M.t1)+(+M.t2),o=+M.t3,k=(+M.hw)+(+M.beh)+(+M.rep);e.innerHTML='<details class="mdBulk"><summary>ⓘ توضيح توزيع الدرجات</summary><div class="mdBr" style="text-align:right;line-height:1.9"><div><b>التقويمان التحريريان ( '+M.t1+" + "+M.t2+" = "+w+" درجة):</b> للفروع الأربعة: التوحيد، والفقه، والحديث، والتفسير.</div><div><b>التقويم الشفهي ("+o+" درجة):</b> للقرآن الكريم.</div><div><b>المهام الأدائية والمشاركة والتقارير ("+k+" درجة):</b> واجبات "+M.hw+"، ومشاركة وتفاعل "+M.beh+"، وتقارير ومشروعات "+M.rep+".</div><div><b>المجموع:</b> "+(w+o)+" للتقويمات + "+k+" = "+(w+o+k)+" درجة.</div></div></details>"}
+function all(){if(ALLM){renderAll();document.getElementById("al").classList.remove("hide");return}renderGrInfo();perTitle();renderTable();renderSem();renderAn();renderPlan();renderLs();renderLp();renderCs();renderAt()}
 
 document.getElementById("nav").addEventListener("click",function(e){var tb=e.target.closest("[data-t]");var t=tb&&tb.getAttribute("data-t");if(!t)return;if(FOCK){FOCK=null;renderTable()}
 ["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
@@ -850,7 +852,7 @@ S.st=S.st.filter(function(x){return x.id!=d});save();all()});
 document.getElementById("add").onclick=function(){var id=Date.now();S.st.push({id:id,name:"طالب جديد",ps:{"1":{},"2":{}}});bind();S.sel=id;save();renderTable();
 var i=document.querySelector('tr[data-id="'+id+'"] .nm');if(i){i.focus();i.select()}};
 document.getElementById("clr").onclick=function(){S.st=S.st.filter(function(x){return!x.ex});save();all()};
-document.getElementById("cfg").addEventListener("input",function(e){var k=e.target.getAttribute("data-m"),v=parseFloat(nd(e.target.value));if(!k||isNaN(v)||v<1)return;S.max[k]=v;save();msg();renderTable()});
+document.getElementById("cfg").addEventListener("input",function(e){var k=e.target.getAttribute("data-m"),v=parseFloat(nd(e.target.value));if(!k||isNaN(v)||v<1)return;S.max[k]=v;save();msg();renderTable();renderGrInfo()});
 document.getElementById("sel").onchange=function(){S.sel=this.value;save();renderPlan()};
 function lvcfg(){document.getElementById("lvcfg").innerHTML=S.lv.map(function(l,i){return'<label>اسم المستوى<input type="text" style="width:120px" data-ln="'+i+'" value="'+esc(l.name)+'"></label><label>من (٪)<input type="text" inputmode="decimal" data-lm="'+i+'" value="'+l.min+'"></label>'}).join("")+'<div class="row"><button class="btn btn-primary" id="lvo">تطبيق تقديرات اللائحة</button><button class="btn" id="lva">إضافة مستوى</button><button class="btn" id="lvd">حذف آخر مستوى</button></div>'}
 var lvc=document.getElementById("lvcfg");
