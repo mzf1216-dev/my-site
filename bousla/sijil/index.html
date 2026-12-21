@@ -472,10 +472,10 @@ body.allmode #wel{display:none!important}
 <div id="log" class="hide">
 <section>
 <h2 id="perT"></h2>
-<div id="fcb" class="hide"></div><div class="box" id="fch" style="margin:0 0 8px"><b>الرصد يتم من «أوراق العمل ← رصد الدرجات (المسودة)».</b> هنا يظهر المجموع تلقائيًا في خانتين كما في نظام نور: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.<div class="row" style="margin-top:8px"><a class="btn btn-primary" id="goRasd" href="../awraq/#rasd" style="text-decoration:none">افتح رصد الدرجات (المسودة) ←</a></div></div>
+<div id="fcb" class="hide"></div><div class="box" id="fch" style="margin:0 0 8px"></div>
 <div id="grInfo"></div>
 <div id="alr" class="hide" role="alert"></div><div class="scroll"><table id="tbl"></table></div>
-<p class="sub" style="text-align:right;margin:8px 0 0">الغياب عن اختبار يُكتب في مسودة الرصد: <b>غ</b> للغائب بدون عذر فتُحسب الخانة صفرًا، و<b>ع</b> للغائب بعذر فلا تدخل الخانة في الحساب حتى يُعاد له الاختبار.</p>
+<p class="sub" style="text-align:right;margin:8px 0 0">الغياب عن اختبار يُكتب في مسودة الرصد ثم يُستورد: <b>غ</b> للغائب بدون عذر فتُحسب الخانة صفرًا، و<b>ع</b> للغائب بعذر فلا تدخل الخانة في الحساب حتى يُعاد له الاختبار.</p>
 <div class="row">
 <button class="btn btn-primary" id="add">إضافة طالب</button>
 <button class="btn" id="clr">حذف أسماء الأمثلة</button>
@@ -589,13 +589,25 @@ function grp(st,g){var e=0,a=false;FIELDS.forEach(function(f){if(f[2]!=g)return;
 function grpMax(g){var t=0;FIELDS.forEach(function(f){if(f[2]==g)t+=+S.max[f[0]]||0});return Math.round(t*100)/100}
 function renderTable(){renderAlr();
 var tb=document.getElementById("tbl");tb.className="";
-var lk=document.getElementById("goRasd");if(lk)lk.href="../awraq/?c="+encodeURIComponent(CLS)+"&p="+S.cp+"#rasd";
 var h="<tr><th>الطالب</th><th class=\"ht\">الاختبارات<span class=\"hl\">("+grpMax("t")+")</span></th><th class=\"hp\">المهام الأدائية<span class=\"hl\">("+grpMax("p")+")</span></th><th>المجموع</th><th>المستوى</th><th><span class=\"hl\">الغياب</span><span class=\"hl\">التراكمي</span></th><th></th></tr>";
 S.st.forEach(function(st){
 h+='<tr data-id="'+st.id+'"><td class="n"><input class="nm" data-k="name" value="'+esc(st.name)+'" title="'+esc(st.name)+'" aria-label="اسم الطالب"></td><td class="gt"></td><td class="gp"></td><td class="tot"></td><td class="lv"></td><td class="abt"></td><td><button class="btn" data-del="'+st.id+'" aria-label="حذف الطالب">حذف</button></td></tr>'});
 if(!S.st.length)h+='<tr><td colspan="7" class="empty">لا يوجد طلاب بعد. اضغط إضافة طالب لتبدأ.</td></tr>';
 tb.innerHTML=h;
-S.st.forEach(updRow);fcUpd()}
+S.st.forEach(updRow);fcUpd();drPanel()}
+/* ✋ استيراد من مسودة الرصد (المسودة تُرصد في صفحة التقويم التفاعلي وتُحفظ وحدها) */
+function drGet(){try{var d=JSON.parse(localStorage.getItem("bousla_draft_"+KEY)||"null")||{};return d[S.cp]||{}}catch(e){return{}}}
+function drDiff(f){var d=drGet(),out=[];S.st.forEach(function(st){var r=d[st.id];if(!r)return;FIELDS.forEach(function(fl){var k=fl[0];if(f&&f!=k)return;var v=r[k];if(v===""||v==null)return;if(v!="غ"&&v!="ع"&&isNaN(v))return;var o=st.s[k];if(o===v||(o!==""&&o!=null&&!isNaN(o)&&!isNaN(v)&&+o===+v))return;out.push({st:st,k:k,v:v,o:o==null?"":o})})});return out}
+function drPanel(){var b=document.getElementById("fch");if(!b)return;var keep=document.getElementById("drF")?document.getElementById("drF").value:"";
+b.innerHTML='<b>✋ استيراد من مسودة الرصد</b><div class="sub" style="text-align:right;margin:4px 0 8px">يُرصد تفصيل الدرجات في <b>التقويم التفاعلي ← رصد الدرجات (المسودة)</b>، ولا ينتقل إلى هذا السجل إلا بالضغط على زر الاستيراد، فتظهر هنا خانتان كما في نظام نور: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</div>'
++'<div class="row" style="align-items:center"><label style="margin:0">الخانة <select id="drF"><option value="">كل الخانات المطابقة</option>'+FIELDS.map(function(f){return"<option value=\""+f[0]+"\">"+f[1]+"</option>"}).join("")+'</select></label><button class="btn btn-primary" id="drGo" title="استيراد من المسودة">✋ استيراد من المسودة</button><a class="btn" id="goRasd" href="../awraq/?c='+encodeURIComponent(CLS)+"&p="+S.cp+'#rasd" style="text-decoration:none">فتح المسودة ←</a></div><div id="drN" class="sub" style="text-align:right;margin-top:6px"></div><div id="drM"></div>';
+var f=document.getElementById("drF");f.value=keep;
+function cnt(){var n=drDiff(f.value).length;document.getElementById("drN").innerHTML=n?"في المسودة <b>"+n+"</b> درجة جديدة أو مختلفة بانتظار الاستيراد إلى «"+(S.cp=="2"?"الفترة الثانية":"الفترة الأولى")+"».":"لا جديد في المسودة لهذه الفترة."}
+f.onchange=cnt;cnt();
+document.getElementById("drGo").onclick=function(){var d=drDiff(f.value),m=document.getElementById("drM");if(!d.length){m.innerHTML='<div class="box">لا توجد درجات جديدة في المسودة للاستيراد.</div>';return}
+var ow=d.filter(function(x){return x.o!==""}).length;if(ow&&!confirm("سيُستبدل "+ow+" درجة موجودة في السجل بدرجات المسودة. متابعة؟"))return;
+var sts={};d.forEach(function(x){x.st.s[x.k]=x.v;sts[x.st.id]=1});save();var n=d.length,k=Object.keys(sts).length;all();
+var mm=document.getElementById("drM");if(mm)mm.innerHTML='<div class="box">✋ تم استيراد '+n+' درجة لـ '+k+' طالب إلى «'+(S.cp=="2"?"الفترة الثانية":"الفترة الأولى")+'».</div>'}}
 function updRow(st){
 var tr=document.querySelector('tr[data-id="'+st.id+'"]');if(!tr)return;
 var r=calc(st);if(!tr.querySelector(".tot"))return;
@@ -2406,7 +2418,7 @@ refreshLc(d);if(f=="nm"||f=="w")renderWk()});
 lsl.addEventListener("click",function(e){var t=e.target;if(t.hasAttribute&&(t.hasAttribute("data-oa")||t.hasAttribute("data-og")||t.hasAttribute("data-sa"))){var d=t.closest("[data-lid]");if(d)refreshLc(d)}});
 document.getElementById("addls").onclick=function(){var id=Date.now();S.ls.push({id:id,t:"",w:"",type:"",sum:"",q:"",rem:"",obj:"",str:""});save();renderLs();var n=openLc(id,1);if(n){n.scrollIntoView({behavior:"smooth",block:"center"});var i=n.querySelector('[data-f="nm"]');if(i)i.focus()}};
 load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;cfg();lvcfg();all();wInit();gResume();
-window.addEventListener("storage",function(e){if(e.key===KEY&&!ALLM){load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;all()}});
+window.addEventListener("storage",function(e){if(e.key==="bousla_draft_"+KEY&&!ALLM){drPanel();return}if(e.key===KEY&&!ALLM){load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;all()}});
 var cs=document.getElementById("cls");cs.value=CLS;cs.addEventListener("change",function(e){e.stopPropagation();localStorage.setItem("bousla_cls",cs.value);location.reload()});
 window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[];S.cs=[];S.sel=0;save();all()},cls:function(){return CLS},addNames:function(list){var base=Date.now(),nk=function(x){return String(x).replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064A ]/g," ").split(/\s+/).filter(function(w){return w&&w!="بن"&&w!="ابن"}).join(" ")},add=0,upd=0,have={};S.st=S.st.filter(function(x){return !x.ex});S.st.forEach(function(x){have[nk(x.name)]=x});list.forEach(function(nm,i){nm=nm.trim();if(!nm)return;var k=nk(nm),ex=have[k];if(ex){if(ex.name!==nm){ex.name=nm;upd++}return}var st={id:base+i,name:nm,ps:{"1":{},"2":{}}};have[k]=st;S.st.push(st);add++});bind();if(S.st.length&&!S.st.some(function(x){return x.id==S.sel}))S.sel=S.st[0].id;save();all();return{add:add,upd:upd}},students:function(){return S.st},max:function(k){return +S.max[k]},fields:FIELDS,period:function(){return PER[S.cp]},commit:function(){save();all()}};
 })();
