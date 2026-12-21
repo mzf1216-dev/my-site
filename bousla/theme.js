@@ -25,12 +25,11 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 
-/* بوصلة: تسجيل عامل الخدمة ليعمل الموقع دون إنترنت بعد أول زيارة */
+/* بوصلة: التثبيت كتطبيق متوقف مؤقتًا (PWA_ON=false) حتى تكتمل المرحلة المتوسطة.
+   الملفات (manifest.webmanifest, sw.js, icons/) محفوظة؛ لإعادة التفعيل: PWA_ON=true وإعادة وسوم الرأس. */
 (function () {
-  if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
-  var cs = document.currentScript, base = cs && cs.src ? cs.src.replace(/theme\.js.*$/, "") : null;
-  if (!base) return;
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register(base + "sw.js", { scope: base }).catch(function () {});
-  });
+  var PWA_ON = false;
+  if (PWA_ON || !("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+  if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf("bousla-") === 0) caches.delete(k); }); }).catch(function () {});
 })();
