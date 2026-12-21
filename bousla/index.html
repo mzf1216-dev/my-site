@@ -27,7 +27,7 @@ h1{margin:4px 0 0;font:700 40px/1.15 var(--disp);letter-spacing:.5px}
 .grid .tile{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:16px 14px;text-align:center;transition:transform .25s,border-color .25s,box-shadow .25s}
 .grid .tile:hover{transform:translateY(-3px)}
 .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac)}.ico svg{width:24px;height:24px}
-.grid .tile-title{margin:0;font:700 20px/1.3 var(--disp)}.grid .tile-desc{font-size:13.5px;line-height:1.7}
+.grid .tile-title{margin:0;font:700 20px/1.3 var(--disp)}.grid .tile-desc{font-size:13.5px;line-height:1.7;display:block;transition:opacity .45s ease,transform .45s ease}.grid .tile-desc.out{opacity:0;transform:translateY(6px)}
 .go{margin-top:auto;font-size:13px;font-weight:700;color:var(--ac)}
 .ft{margin:14px 0 0;color:var(--mut);font-size:13px}
 .rv{opacity:0;transform:translateY(12px);animation:rv .7s ease forwards}
@@ -49,7 +49,7 @@ h1{margin:4px 0 0;font:700 40px/1.15 var(--disp);letter-spacing:.5px}
 <h1 class="rv" style="animation-delay:.45s">بوصلة</h1>
 <p class="tag rv" style="animation-delay:.65s">اتجاهك الواضح في <b>تقويم منضبط</b> وتعليم يترك أثرًا. أدواتك كلها في مكان واحد.</p>
 <section class="tips rv" style="animation-delay:.95s" id="tp" aria-label="نصائح بوصلة"><div class="k" id="tk"></div><div class="b" id="tb"><div class="t" id="tt"></div><div class="f" id="tf"></div></div><div class="d" id="td"></div></section>
-<div class="grid"><a class="tile rv" style="animation-delay:1.3s" href="sijil/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><div><b class="tile-title">سجل المتابعة</b><span class="tile-desc">الدرجات والتحليل والخطة العلاجية، واستيراد الدرجات من المسودة</span></div><span class="go">افتح ←</span></a><a class="tile rv" style="animation-delay:1.45s" href="jadwal/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span><div><b class="tile-title">جدولي</b><span class="tile-desc">حصصك اليوم والدرس المطابق من التوزيع</span></div><span class="go">افتح ←</span></a><a class="tile rv" style="animation-delay:1.6s" href="awraq/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><div><b class="tile-title">التقويم التفاعلي</b><span class="tile-desc">أوراق عمل واختبارات أسبوعية وفترية تفاعلية، ورصد الدرجات مفصّلة في المسودة</span></div><span class="go">افتح ←</span></a></div>
+<div class="grid"><a class="tile rv" style="animation-delay:1.3s" href="sijil/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><div><b class="tile-title">سجل المتابعة</b><span class="tile-desc" data-r="رصد الاختبارات والمهام الأدائية|التحليل والرسم البياني|الخطة العلاجية للطلاب|تقارير الطلاب|استيراد الدرجات من المسودة">الدرجات والتحليل والخطة العلاجية، واستيراد الدرجات من المسودة</span></div><span class="go">افتح ←</span></a><a class="tile rv" style="animation-delay:1.45s" href="jadwal/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span><div><b class="tile-title">جدولي</b><span class="tile-desc" data-r="حصصك اليوم بالترتيب|الدرس المطابق لكل حصة من التوزيع|تعديل الحصة أو نقلها عند الحاجة">حصصك اليوم والدرس المطابق من التوزيع</span></div><span class="go">افتح ←</span></a><a class="tile rv" style="animation-delay:1.6s" href="awraq/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><div><b class="tile-title">التقويم التفاعلي</b><span class="tile-desc" data-r="أوراق عمل تفاعلية برابط للطلاب|اختبارات أسبوعية تفاعلية|اختبارات فترية تفاعلية|رصد الدرجات مفصّلة في المسودة">أوراق عمل واختبارات أسبوعية وفترية تفاعلية، ورصد الدرجات مفصّلة في المسودة</span></div><span class="go">افتح ←</span></a></div>
 <p class="ft rv" style="animation-delay:1.8s">بياناتك تبقى في جهازك وحده · أدوات بسيطة مصنوعة للمعلّم</p>
 </main><script>
 (function(){var h=new Date().getHours(),g=h<12?"صباح الخير":h<17?"طاب يومك":h<20?"مساء الخير":"مساء النور";document.getElementById("hi").textContent=g+"، أهلًا بك في بوصلة"})();
@@ -64,4 +64,15 @@ function go(k){var b=q("tb");if(rm){show(k);return}b.classList.add("out");setTim
 q("td").addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(Array.prototype.indexOf.call(q("td").children,b))});
 if(window.matchMedia&&matchMedia("(hover:hover)").matches){tp.addEventListener("mouseenter",function(){hold=true});tp.addEventListener("mouseleave",function(){hold=false})}
 show(0);if(!rm)setInterval(function(){if(!hold&&!document.hidden)go(i+1)},7000)})();
-</script></body></html>
+</script>
+<script>
+/* دورة الوصف في البطاقات: ميزة واحدة تظهر ثم تختفي وتأتي التالية (تتوقف عند المرور بالمؤشر) */
+(function(){var ds=[].slice.call(document.querySelectorAll(".tile-desc[data-r]"));if(!ds.length)return;
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm)return;
+ds.forEach(function(d,n){var L=d.getAttribute("data-r").split("|"),i=0,hov=false,tile=d.closest(".tile");
+var h=0;L.forEach(function(t){d.textContent=t;h=Math.max(h,d.offsetHeight)});d.textContent=L[0];d.style.minHeight=h+"px";
+if(tile){tile.addEventListener("mouseenter",function(){hov=true});tile.addEventListener("mouseleave",function(){hov=false})}
+function step(){if(hov||document.hidden)return;d.classList.add("out");setTimeout(function(){i=(i+1)%L.length;d.textContent=L[i];d.classList.remove("out")},450)}
+setTimeout(function(){setInterval(step,3200)},n*1000)})})();
+</script>
+</body></html>
