@@ -941,12 +941,15 @@ document.addEventListener("click",function(e){if(!e.target||e.target.id!="bkBtn"
 document.addEventListener("keydown",function(e){if(e.key!="Escape"||ALLM||document.body.classList.contains("home"))return;var t=e.target&&e.target.tagName;if(t=="INPUT"||t=="TEXTAREA"||t=="SELECT")return;wClose()});
 function wClose(){document.body.classList.remove("gating");document.getElementById("gate").classList.add("hide");["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.add("hide")});Array.prototype.forEach.call(document.getElementById("nav").children,function(b){b.classList.remove("on")});wOpen();window.scrollTo({top:0,behavior:"smooth"})}
 /* ===== بوابة الاختيار ===== */
+/* إعداد المادة: الدراسات الإسلامية = تقويم مستمر فقط (لا اختبار نهائي).
+   المواد التي يُفتح لها «رصد درجات نهاية الفصل» مباشرة عند بناء نسختها: */
+var SUBJ={name:"الدراسات الإسلامية",final:false},FINAL_SUBJECTS=["رياضيات","العلوم","اللغة الإنجليزية","اللغة العربية"];
 var GT=null;
 function gOpts(id,ph,list){var e=document.getElementById(id);e.innerHTML='<option value="" selected disabled>'+ph+'</option>'+list.map(function(o){return'<option value="'+o[0]+'"'+(o[2]?" disabled":"")+">"+o[1]+"</option>"}).join("");e.className=""}
 function gCheck(){var c=document.getElementById("gC"),ok=!!c.value&&(c.value=="الكل"||(document.getElementById("gS").value&&document.getElementById("gP").value&&document.getElementById("gE").value));["gC","gS","gP","gE"].forEach(function(i){var e=document.getElementById(i);e.classList.toggle("ok",!!e.value)});document.getElementById("gOk").disabled=!ok}
 function wGate(t){GT=t;var b=document.body;if(b.classList.contains("home")){var bn=document.querySelector(".ban");bn.classList.add("rv");setTimeout(function(){bn.classList.remove("rv")},1400)}b.classList.remove("home");b.classList.add("gating");["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.add("hide")});document.getElementById("wel").classList.add("hide");Array.prototype.forEach.call(document.getElementById("nav").children,function(x){x.classList.toggle("on",x.getAttribute("data-t")==t)});
 gOpts("gC","اختر الشعبة…",[["الكل","الكل"],["ثالث 1","ثالث 1"],["ثالث 2","ثالث 2"],["ثالث 3","ثالث 3"]]);gOpts("gS","اختر الفصل…",[["الأول","الأول"],["الثاني","الثاني"]]);gOpts("gP","اختر الفترة…",[["1","الفترة الأولى"],["2","الفترة الثانية"]]);
-gOpts("gE","اختر تقويم الطالب…",[["c","تقويم مستمر"],["f","رصد درجات نهاية الفصل (غير متاح لهذه المادة)",true]]);gCheck();document.getElementById("gate").classList.remove("hide");window.scrollTo({top:0,behavior:"smooth"})}
+gOpts("gE","اختر تقويم الطالب…",[["c","تقويم مستمر"],["f","رصد درجات نهاية الفصل"+(SUBJ.final?"":" (غير متاح لهذه المادة)"),!SUBJ.final]]);gCheck();document.getElementById("gate").classList.remove("hide");window.scrollTo({top:0,behavior:"smooth"})}
 function gApply(v,t){var h=function(id,val,ev){var e=document.getElementById(id);e.value=val;e.dispatchEvent(new Event(ev,{bubbles:true}))};h("sem",v.s,"input");h("per",v.p,"input");h("exm",v.e=="c"?"":v.e,"change");document.body.classList.remove("gating");document.getElementById("gate").classList.add("hide");document.querySelector('#nav [data-t="'+t+'"]').click()}
 document.addEventListener("change",function(e){if(e.target&&/^g[CSPE]$/.test(e.target.id))gCheck()});
 document.addEventListener("click",function(e){if(!e.target||e.target.id!="gOk")return;var v={c:document.getElementById("gC").value,s:document.getElementById("gS").value,p:document.getElementById("gP").value,e:document.getElementById("gE").value},t=GT;try{localStorage.setItem("bousla_gate_last",JSON.stringify(v))}catch(x){}if(v.c!=CLS){try{sessionStorage.setItem("bousla_gate",JSON.stringify({t:t,v:v}));localStorage.setItem("bousla_cls",v.c)}catch(x){}location.reload();return}gApply(v,t)});
@@ -2408,7 +2411,7 @@ window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[]
 <script src="names-import.js"></script>
 <script type="module" src="import-ws.js"></script>
 <script>
-(function(){var CONT=true,e=document.getElementById("exm");if(e&&CONT){e.value="";Array.prototype.forEach.call(e.options,function(o){if(o.value){o.disabled=true;o.textContent+=" (غير متاح لهذه المادة)"}})}var _x=e,n=document.getElementById("exmN"),log=document.getElementById("log");if(!e)return;
+(function(){var CONT=!SUBJ.final,e=document.getElementById("exm");if(e&&CONT){e.value="";Array.prototype.forEach.call(e.options,function(o){if(o.value){o.disabled=true;o.textContent+=" (غير متاح لهذه المادة)"}})}var _x=e,n=document.getElementById("exmN"),log=document.getElementById("log");if(!e)return;
 e.addEventListener("change",function(){var v=e.value;if(!v){n.style.display="none";return}
 n.style.display="block";n.textContent=CONT?"مادة الدراسات الإسلامية تُقوَّم بالتقويم المستمر، ولا يوجد لها اختبار نهاية "+(v=="1"?"الفترة الدراسية الأولى":"الفترة الدراسية الثانية")+". درجاتها تُرصد في سجل الدرجات (تقويم مستمر).":"اختبار نهاية الفترة"});
 })();
