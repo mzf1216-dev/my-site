@@ -24,3 +24,13 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+/* بوصلة: تسجيل عامل الخدمة ليعمل الموقع دون إنترنت بعد أول زيارة */
+(function () {
+  if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+  var cs = document.currentScript, base = cs && cs.src ? cs.src.replace(/theme\.js.*$/, "") : null;
+  if (!base) return;
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register(base + "sw.js", { scope: base }).catch(function () {});
+  });
+})();
