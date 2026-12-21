@@ -497,7 +497,7 @@ body.allmode #wel{display:none!important}
 <p class="sub">اضغط على أي بطاقة أو تقدير لتظهر أسماء الطلاب فيه.</p><div id="anl"></div>
 <div class="grid2">
 <section><h2>توزيع التقديرات</h2><div class="dn" id="donut"></div></section>
-<section><h2>متوسط الفصل في كل بند</h2><div class="bars" id="avg"></div></section>
+
 </div>
 <section><h2>نتيجة الفصل: متوسط الفترتين</h2><p class="sub" style="text-align:right">حسب اللائحة تُحسب درجة الطالب في الفصل متوسطًا لدرجات الفترات. يظهر «مؤقت» إذا لم تكتمل درجات فترة.</p><div class="scroll"><table class="sem" id="semT"></table></div></section>
 <section><h2>درجات الطلاب</h2><div class="cols" id="cols"></div><p class="sub">الخط المتقطع حد النجاح 50% حسب لائحة التقويم، ولون العمود يدل على تقدير الطالب.</p></section>
@@ -659,8 +659,6 @@ LV.forEach(function(l,i){if(!ds[i])return;var d=ds[i]/n*C;sv+='<circle cx="80" c
 sv+='<text x="80" y="80" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor">'+n+'</text><text x="80" y="102" text-anchor="middle" font-size="14" fill="currentColor">طالب</text></svg>';
 dE.innerHTML=sv+'<div class="lg">'+LV.map(function(l,i){return'<button data-k="g'+i+'"><i style="background:'+l[2]+'"></i>'+esc(l[1])+': <b>'+ds[i]+'</b> ('+Math.round(ds[i]/n*100)+'%)</button>'}).join("")+'</div>'}
 document.getElementById("cols").innerHTML=S.st.length?S.st.map(function(st){var p=calc(st).pct;return'<div class="cl" title="'+esc(st.name)+'"><b>'+(p==null?"-":Math.round(p)+"%")+'</b><div class="cb"><i style="height:'+(p||0)+'%;background:'+lvl(p)[1]+'"></i></div><span>'+esc(st.name)+'</span></div>'}).join(""):'<div class="empty">أضف طلابًا ودرجاتهم لتظهر الأعمدة.</div>';
-var a="";FIELDS.forEach(function(f){var s=0,n=0;S.st.forEach(function(st){var c=calc(st).c[f[0]];if(c!=null){s+=c;n++}});var m=n?s/n:null;a+=bar(f[1],m,m==null?"var(--mut)":lvl(m)[1],m==null?"-":Math.round(m)+"%")});
-document.getElementById("avg").innerHTML=a;
 }
 var AN={};
 function anShow(k){var e=document.getElementById("anl"),o=AN[k];if(!o||e.getAttribute("data-k")==k){e.innerHTML="";e.removeAttribute("data-k");return}e.setAttribute("data-k",k);e.innerHTML='<div class="box"><b>'+esc(o.t)+" ("+o.l.length+")</b>"+(o.l.length?"<ul>"+o.l.map(function(x){return"<li>"+esc(x.n)+": "+Math.round(x.p)+"% <button class=\"lk\" data-pl=\""+x.id+"\">خطته العلاجية</button></li>"}).join("")+"</ul>":"<div>لا يوجد طلاب في هذه الخانة.</div>")+"</div>";e.scrollIntoView({behavior:"smooth",block:"nearest"})}
@@ -829,8 +827,8 @@ function rpDraw(k){var d=RP[k],src=rpSrc(k),el=document.getElementById("rpv");if
  if(!n){el.innerHTML=h+'<div class="empty">أدخل درجات الطلاب في السجل لتظهر النتائج.</div>';return}
  /* العمود الأيمن: الدرجات */
  var tbl='<h3>الدرجات</h3><div class="scroll"><table class="rpt"><tr><th>الطالب</th>';
- if(isP){tbl+=FIELDS.map(function(f){return'<th title="'+esc(f[1])+'">'+RPS[f[0]]+" ("+src.max[f[0]]+")</th>"}).join("")+"<th>المجموع</th><th>المستوى</th></tr>";
-  rows.forEach(function(r){tbl+='<tr><td class="n">'+esc(r.n)+"</td>"+FIELDS.map(function(f){var v=r.s[f[0]];return'<td'+(v=="غ"||v=="ع"?' class="ab"':"")+">"+(v==null||v===""?"-":v)+"</td>"}).join("")+"<td>"+(r.c.p?"<b>"+r.c.e+"</b>/"+r.c.p+" ("+Math.round(r.pct)+"%)"+(r.c.p<T?'<span class="tmp">مؤقت</span>':""):"-")+"</td><td>"+tg(r.pct)+"</td></tr>"})}
+ if(isP){tbl+="<th>المجموع (من "+T+")</th><th>التقدير</th></tr>";
+  rows.forEach(function(r){tbl+='<tr><td class="n">'+esc(r.n)+"</td><td>"+(r.c.p?"<b>"+r.c.e+"</b>/"+r.c.p+" ("+Math.round(r.pct)+"%)"+(r.c.p<T?'<span class="tmp">مؤقت</span>':""):"-")+"</td><td>"+tg(r.pct)+"</td></tr>"})}
  else{tbl+="<th>الفترة الأولى</th><th>الفترة الثانية</th><th>المتوسط %</th><th>المستوى</th></tr>";
   rows.forEach(function(r){tbl+='<tr><td class="n">'+esc(r.n)+"</td><td>"+cell(r.a)+"</td><td>"+cell(r.b)+"</td><td>"+(r.pct==null?"-":(Math.round(r.pct*10)/10)+(r.part?'<span class="tmp">مؤقت</span>':""))+"</td><td>"+tg(r.pct)+"</td></tr>"})}
  tbl+="</table></div>";
@@ -843,10 +841,7 @@ function rpDraw(k){var d=RP[k],src=rpSrc(k),el=document.getElementById("rpv");if
  lef+='<div class="rpp"><h3>توزيع التقديرات</h3><div class="dn">'+sv+'<div class="lg">'+L.map(function(l,i){return'<div style="display:flex;align-items:center;gap:6px;font-size:.9rem;margin:3px 0"><i style="width:12px;height:12px;border-radius:3px;display:inline-block;background:'+l[2]+'"></i>'+esc(l[1])+': <b>'+ds[i]+"</b></div>"}).join("")+"</div></div></div>";
  lef+='<div class="rpp"><h3>درجات الطلاب</h3><div class="cols">'+rows.map(function(r){var p=r.pct;return'<div class="cl" title="'+esc(r.n)+'"><b>'+(p==null?"-":Math.round(p)+"%")+'</b><div class="cb"><i style="height:'+(p||0)+'%;background:'+(p==null?"var(--mut)":L[li(p)][2])+'"></i></div><span>'+esc(r.n)+"</span></div>"}).join("")+'</div><p class="sub" style="text-align:right;margin:6px 0 0">لون العمود يدل على تقدير الطالب.</p></div>';
  var an=[],nm=function(k){return FIELDS.filter(function(f){return f[0]==k})[0][1]};
- if(isP){var av={};FIELDS.forEach(function(f){var a=0,m=0;rows.forEach(function(r){var c=r.c.c[f[0]];if(c!=null){a+=c;m++}});av[f[0]]=m?a/m:null});
-  var ks=FIELDS.map(function(f){return f[0]}).filter(function(k){return av[k]!=null}).sort(function(x,y){return av[x]-av[y]});
-  lef+='<div class="rpp"><h3>متوسط الشعبة في كل بند</h3><div class="bars">'+FIELDS.map(function(f){var m=av[f[0]];return bar(f[1],m,m==null?"var(--mut)":L[li(m)][2],m==null?"-":Math.round(m)+"%")}).join("")+"</div></div>";
-  if(ks.length>1){an.push("أقوى بند للشعبة: "+nm(ks[ks.length-1])+" ("+Math.round(av[ks[ks.length-1]])+"%).");an.push("أضعف بند للشعبة: "+nm(ks[0])+" ("+Math.round(av[ks[0]])+"%)، ويحتاج تركيزًا في الحصص القادمة.")}}
+ if(isP){}
  else{var a1=0,a2=0,n1=0,n2=0,up=0,dn=0;rows.forEach(function(r){if(r.a.pct!=null){a1+=r.a.pct;n1++}if(r.b.pct!=null){a2+=r.b.pct;n2++}if(r.a.pct!=null&&r.b.pct!=null){if(r.b.pct>r.a.pct+1)up++;else if(r.b.pct<r.a.pct-1)dn++}});
   lef+='<div class="rpp"><h3>متوسط الشعبة في الفترتين</h3><div class="bars">'+bar("الفترة الأولى",n1?a1/n1:null,n1?L[li(a1/n1)][2]:"var(--mut)",n1?Math.round(a1/n1)+"%":"-")+bar("الفترة الثانية",n2?a2/n2:null,n2?L[li(a2/n2)][2]:"var(--mut)",n2?Math.round(a2/n2)+"%":"-")+"</div></div>";
   if(n1&&n2){an.push("ارتفع مستوى "+up+" طالبًا في الفترة الثانية، وانخفض مستوى "+dn+" طالبًا.");an.push("متوسط الشعبة "+(a2/n2>a1/n1+1?"في تحسن":a2/n2<a1/n1-1?"في تراجع":"مستقر تقريبًا")+" بين الفترتين.")}}
@@ -903,13 +898,13 @@ se.innerHTML='<option value="">اختر الطالب…</option>'+S.st.map(funct
 var st=S.st.filter(function(x){return x.id==se.value})[0],el=document.getElementById("stV");
 if(!st){el.innerHTML='<div class="empty">'+(S.st.length?"اختر الطالب من القائمة ليظهر تقريره.":"لا يوجد طلاب.")+'</div>';return}
 var h='<h3 style="text-align:center">'+esc(st.name)+" — "+esc(CLS)+"</h3>",pcts=[];
-h+='<div class="scroll"><table class="rpt"><tr><th>الفترة</th>'+FIELDS.map(function(f){return"<th>"+RPS[f[0]]+" ("+S.max[f[0]]+")</th>"}).join("")+"<th>المجموع</th><th>النسبة</th><th>التقدير</th><th>غياب بعذر</th><th>غياب بدون عذر</th><th>تأخر</th></tr>";
+h+='<div class="scroll"><table class="rpt"><tr><th>الفترة</th><th>المجموع</th><th>النسبة</th><th>التقدير</th><th>غياب بعذر</th><th>غياب بدون عذر</th><th>تأخر</th></tr></tr>';
 var cols={},tE=[],tP=[];FIELDS.forEach(function(f){cols[f[0]]=[]});
 ["1","2"].forEach(function(cp){var raw=st.ps[cp]||{},r=calcS(raw,st.id,cp);if(r.pct!=null)pcts.push(r.pct);FIELDS.forEach(function(f){var v=raw[f[0]];if(v===""||v==null||isNaN(v))return;cols[f[0]].push(f[0]=="beh"?adjBeh(raw,st.id,cp).beh:+v)});if(r.p){tE.push(r.e);tP.push(r.p)}
-h+="<tr><td class=\"n\">"+(cp=="1"?"الأولى":"الثانية")+"</td>"+FIELDS.map(function(f){var v=raw[f[0]];if(f[0]=="beh"&&v!==""&&v!=null&&!isNaN(v)){var a=adjBeh(raw,st.id,cp).beh;if(a!=+v)return"<td>"+a+'<span class="abc">(من '+v+")</span></td>"}return"<td>"+(v==null||v===""?"-":v)+"</td>"}).join("")+"<td>"+(r.p?"<b>"+r.e+"</b>/"+r.p:"-")+"</td><td>"+(r.pct==null?"-":Math.round(r.pct)+"%")+"</td><td>"+tagHtml(r.pct)+"</td><td>"+attOf(st.id,cp,"e")+"</td><td>"+attOf(st.id,cp,"u")+"</td><td>"+attOf(st.id,cp,"l")+"</td></tr>"});
+h+="<tr><td class=\"n\">"+(cp=="1"?"الأولى":"الثانية")+"</td><td>"+(r.p?"<b>"+r.e+"</b>/"+r.p:"-")+"</td><td>"+(r.pct==null?"-":Math.round(r.pct)+"%")+"</td><td>"+tagHtml(r.pct)+"</td><td>"+attOf(st.id,cp,"e")+"</td><td>"+attOf(st.id,cp,"u")+"</td><td>"+attOf(st.id,cp,"l")+"</td></tr>"});
 var avg=pcts.length?pcts.reduce(function(a,b){return a+b},0)/pcts.length:null;
 var mn=function(a){return a.length?Math.round(a.reduce(function(x,y){return x+y},0)/a.length*10)/10:null};
-h+='<tr><td class="n"><b>المعدل</b>'+(pcts.length<2&&pcts.length?' <span class="tmp">مؤقت</span>':"")+"</td>"+FIELDS.map(function(f){var m=mn(cols[f[0]]);return"<td><b>"+(m==null?"-":m)+"</b></td>"}).join("")+"<td>"+(tE.length?"<b>"+mn(tE)+"</b>/"+mn(tP):"-")+"</td><td><b>"+(avg==null?"-":Math.round(avg*10)/10+"%")+"</b></td><td>"+tagHtml(avg)+"</td><td>"+attOf(st.id,0,"e")+"</td><td>"+attOf(st.id,0,"u")+"</td><td>"+attOf(st.id,0,"l")+"</td></tr></table></div>";
+h+='<tr><td class="n"><b>المعدل</b>'+(pcts.length<2&&pcts.length?' <span class="tmp">مؤقت</span>':"")+"</td><td>"+(tE.length?"<b>"+mn(tE)+"</b>/"+mn(tP):"-")+"</td><td><b>"+(avg==null?"-":Math.round(avg*10)/10+"%")+"</b></td><td>"+tagHtml(avg)+"</td><td>"+attOf(st.id,0,"e")+"</td><td>"+attOf(st.id,0,"u")+"</td><td>"+attOf(st.id,0,"l")+"</td></tr></table></div>";
 var e=attOf(st.id,0,"e"),u=attOf(st.id,0,"u");
 h+='<h3>الحضور والغياب</h3><p class="sub" style="text-align:right">الغياب التراكمي: <b>'+(e+u)+"</b> حصة (بعذر "+e+"، بدون عذر "+u+")، والتأخر: <b>"+attOf(st.id,0,"l")+"</b> مرة."+(S.atc.on&&u?" خُصم من المشاركة والتفاعل "+Math.round(u*(+S.atc.d||0)*100)/100+" درجة (غياب بدون عذر).":"")+"</p>";
 var W=19,bw=26,H=120,mx=1;for(var w=1;w<=W;w++){["1","2"].forEach(function(cp){var c=(S.att||[]).filter(function(a){return a.sid==st.id&&a.cp==cp&&a.w==w}).length;if(c>mx)mx=c})}
@@ -951,8 +946,8 @@ var anH=h;el.innerHTML=avBar()+(AV_TAB=="at"?avAt():AV_TAB=="log"?avLog():AV_TAB
 var AV_TAB="ov",AV_P="1";
 function allRaw(){return CKEYS.map(function(c){var d=null;try{d=JSON.parse(localStorage.getItem(c[1])||"null")}catch(e){}var o={n:c[0],st:[],mx:{t1:22.5,t2:22.5,t3:15,hw:15,beh:10,rep:15},att:[]};if(!d||!d.st)return o;o.mx=migMax(d.max)||o.mx;o.att=d.att||[];o.st=d.st.filter(function(x){return !x.ex});return o})}
 function avBar(){var T=[["ov","نظرة عامة"],["at","الحضور والغياب"],["log","سجل الدرجات"],["an","التحليل والرسم البياني"]];return'<div class="avb" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px">'+T.map(function(t){return'<button type="button" class="btn'+(AV_TAB==t[0]?" on":"")+'" data-av="'+t[0]+'" style="flex:1;min-width:120px">'+t[1]+"</button>"}).join("")+"</div>"}
-function avLog(){var R=allRaw(),h='<section><h2>سجل الدرجات — كل الشعب</h2><div class="avb" style="display:flex;gap:8px;margin:6px 0">'+[["1","الفترة الأولى"],["2","الفترة الثانية"]].map(function(q){return'<button type="button" class="btn'+(AV_P==q[0]?" on":"")+'" data-avp="'+q[0]+'">'+q[1]+"</button>"}).join("")+'</div><p class="sub" style="text-align:right">عرض للقراءة فقط. للتعديل اختر شعبة محددة.</p><div class="scroll"><table class="rpt"><tr><th>الشعبة</th><th>الطالب</th>'+FIELDS.map(function(f){return"<th>"+esc(f[1])+"</th>"}).join("")+"<th>المجموع</th><th>النسبة</th><th>المستوى</th></tr>",n=0;
-R.forEach(function(o){o.st.forEach(function(st){var raw=(st.ps||{"1":st.s||{}})[AV_P]||{},r=calcM(raw,o.mx);n++;h+="<tr><td>"+esc(o.n)+'</td><td class="n">'+esc(st.name)+"</td>"+FIELDS.map(function(f){var v=raw[f[0]];return"<td>"+(v===""||v==null?"-":esc(v))+"</td>"}).join("")+"<td>"+(r.pct==null?"-":r.e)+"</td><td>"+(r.pct==null?"-":f1(r.pct))+"</td><td>"+(r.pct==null?"-":tagHtml(r.pct))+"</td></tr>"})});
+function avLog(){var R=allRaw(),h='<section><h2>سجل الدرجات — كل الشعب</h2><div class="avb" style="display:flex;gap:8px;margin:6px 0">'+[["1","الفترة الأولى"],["2","الفترة الثانية"]].map(function(q){return'<button type="button" class="btn'+(AV_P==q[0]?" on":"")+'" data-avp="'+q[0]+'">'+q[1]+"</button>"}).join("")+'</div><p class="sub" style="text-align:right">عرض للقراءة فقط. للتعديل اختر شعبة محددة.</p><div class="scroll"><table class="rpt"><tr><th>الشعبة</th><th>الطالب</th><th>المجموع</th><th>النسبة</th><th>المستوى</th></tr>',n=0;
+R.forEach(function(o){o.st.forEach(function(st){var raw=(st.ps||{"1":st.s||{}})[AV_P]||{},r=calcM(raw,o.mx);n++;h+="<tr><td>"+esc(o.n)+'</td><td class="n">'+esc(st.name)+"</td><td>"+(r.pct==null?"-":r.e)+"</td><td>"+(r.pct==null?"-":f1(r.pct))+"</td><td>"+(r.pct==null?"-":tagHtml(r.pct))+"</td></tr>"})});
 return h+(n?"":'<tr><td class="empty" colspan="20">لا يوجد طلاب محفوظون.</td></tr>')+"</table></div></section>"}
 function avAt(){var R=allRaw(),h='<section><h2>الحضور والغياب — كل الشعب</h2><p class="sub" style="text-align:right">عرض للقراءة فقط (الفترتان معًا). «الغياب التراكمي» = بعذر + بدون عذر، ولا يشمل التأخر.</p><div class="scroll"><table class="rpt"><tr><th>الشعبة</th><th>الطالب</th><th>غياب بعذر</th><th>غياب بدون عذر</th><th>الغياب التراكمي</th><th>متأخر</th></tr>',n=0;
 R.forEach(function(o){o.st.forEach(function(st){var e=0,u=0,l=0;o.att.forEach(function(a){if(a.sid==st.id){if(a.k=="u")u++;else if(a.k=="e")e++;else if(a.k=="l")l++}});n++;h+="<tr"+(e+u>=3?' style="background:color-mix(in srgb,var(--bad) 12%,transparent)"':"")+"><td>"+esc(o.n)+'</td><td class="n">'+esc(st.name)+"</td><td>"+e+"</td><td>"+u+"</td><td><b>"+(e+u)+"</b></td><td>"+l+"</td></tr>"})});
