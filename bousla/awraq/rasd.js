@@ -25,20 +25,25 @@ const q = new URLSearchParams(location.search);
 if (KEY[q.get("c")]) cls = q.get("c");
 if (q.get("p") === "1" || q.get("p") === "2") per = q.get("p");
 
-let S = null;
+/* S = سجل المتابعة (للقراءة فقط: الأسماء والحدود العليا). D = المسودة (تُحفظ وحدها ولا تمس السجل) */
+let S = null, D = { "1": {}, "2": {} };
+const DK = c => "bousla_draft_" + KEY[c];
 function load() {
   try { S = JSON.parse(localStorage.getItem(KEY[cls]) || "null"); } catch (_) { S = null; }
   if (!S || !Array.isArray(S.st)) S = { st: [], max: { ...DEFMAX } };
   S.max = { ...DEFMAX, ...(S.max || {}) };
-  S.st.forEach(st => { st.ps = st.ps || { "1": st.s || {} }; if (!st.ps["1"]) st.ps["1"] = {}; if (!st.ps["2"]) st.ps["2"] = {}; });
+  try { D = JSON.parse(localStorage.getItem(DK(cls)) || "null") || {}; } catch (_) { D = {}; }
+  if (!D["1"]) D["1"] = {}; if (!D["2"]) D["2"] = {};
 }
-function save() { try { localStorage.setItem(KEY[cls], JSON.stringify(S)); } catch (_) {} }
+function save() { try { localStorage.setItem(DK(cls), JSON.stringify(D)); } catch (_) {} }
+const val = (st, k) => { const v = D[per] && D[per][st.id] ? D[per][st.id][k] : ""; return v == null ? "" : v; };
+const put = (st, k, v) => { (D[per][st.id] = D[per][st.id] || {})[k] = v; };
 const roster = () => S.st.filter(x => !x.ex);
 const capOf = k => +S.max[k] || 0;
 const grpMax = g => rnd(FIELDS.filter(f => f[2] === g).reduce((a, f) => a + capOf(f[0]), 0));
 function grpSum(st, g) {
   let e = 0, any = false;
-  FIELDS.filter(f => f[2] === g).forEach(f => { const v = st.ps[per][f[0]]; if (v === "غ") { any = true; return; } if (v === "" || v == null || v === "ع" || isNaN(v)) return; e += +v; any = true; });
+  FIELDS.filter(f => f[2] === g).forEach(f => { const v = val(st, f[0]); if (v === "غ") { any = true; return; } if (v === "" || v == null || v === "ع" || isNaN(v)) return; e += +v; any = true; });
   return any ? rnd(e) : null;
 }
 
@@ -52,19 +57,18 @@ function drawGrid() {
   let h = '<div class="scroll"><table class="rg"><tr><th>الطالب</th>' + FIELDS.map(f => '<th title="' + esc(f[1]) + '">' + SHORT[f[0]] + '<br><span class="mut">(' + ar(capOf(f[0])) + ')</span></th>').join("")
     + '<th class="gt">الاختبارات<br><span class="mut">(' + ar(tm) + ')</span></th><th class="gp">المهام الأدائية<br><span class="mut">(' + ar(pm) + ')</span></th></tr>';
   R.forEach(st => {
-    h += '<tr data-id="' + esc(st.id) + '"><td>' + esc(st.name) + '</td>' + FIELDS.map(f => { const v = st.ps[per][f[0]]; return '<td><input type="text" inputmode="decimal" data-k="' + f[0] + '" value="' + (v == null ? "" : esc(v)) + '"' + (AB[v] ? ' class="ab"' : '') + ' aria-label="' + esc(f[1] + " - " + st.name) + '"></td>'; }).join("")
+    h += '<tr data-id="' + esc(st.id) + '"><td>' + esc(st.name) + '</td>' + FIELDS.map(f => { const v = val(st, f[0]); return '<td><input type="text" inputmode="decimal" data-k="' + f[0] + '" value="' + (v == null ? "" : esc(v)) + '"' + (AB[v] ? ' class="ab"' : '') + ' aria-label="' + esc(f[1] + " - " + st.name) + '"></td>'; }).join("")
       + '<td class="gt">' + tot(st, "t") + '</td><td class="gp">' + tot(st, "p") + '</td></tr>';
   });
-  h += '</table></div><p class="mut" style="margin:8px 0 0">الغياب: اكتب <b>غ</b> للغائب بدون عذر فتُحسب الخانة صفرًا، و<b>ع</b> للغائب بعذر فلا تدخل في الحساب حتى يُعاد الاختبار. تُحفظ الدرجات فور كتابتها.</p><div id="rm"></div>';
+  h += '</table></div><p class="mut" style="margin:8px 0 0">الغياب: اكتب <b>غ</b> للغائب بدون عذر فتُحسب الخانة صفرًا، و<b>ع</b> للغائب بعذر فلا تدخل في الحساب حتى يُعاد الاختبار. تُحفظ المسودة فور كتابتها في متصفحك.</p><div id="rm"></div>';
   box.innerHTML = h;
   box.querySelector("table").addEventListener("input", e => {
     const i = e.target, tr = i.closest("tr[data-id]"); if (!tr) return;
     const st = S.st.find(x => String(x.id) === tr.dataset.id), k = i.dataset.k, mx = capOf(k), raw = i.value.trim();
     i.classList.remove("bad"); i.classList.toggle("ab", !!AB[raw]);
-    if (raw === "") st.ps[per][k] = "";
-    else if (AB[raw]) st.ps[per][k] = AB[raw];
-    else { const v = parseFloat(nd(raw)); if (isNaN(v) || v < 0 || v > mx) { i.classList.add("bad"); $("rm").innerHTML = '<div class="msg msg-err">الدرجة أكبر من الحد الأعلى للخانة (' + ar(mx) + ') أو غير صحيحة.</div>'; return; } st.ps[per][k] = v; $("rm").innerHTML = ""; }
-    if (String(S.cp || "1") === per && st.s) st.s[k] = st.ps[per][k];
+    if (raw === "") put(st, k, "");
+    else if (AB[raw]) put(st, k, AB[raw]);
+    else { const v = parseFloat(nd(raw)); if (isNaN(v) || v < 0 || v > mx) { i.classList.add("bad"); $("rm").innerHTML = '<div class="msg msg-err">الدرجة أكبر من الحد الأعلى للخانة (' + ar(mx) + ') أو غير صحيحة.</div>'; return; } put(st, k, v); $("rm").innerHTML = ""; }
     tr.querySelector(".gt").innerHTML = tot(st, "t"); tr.querySelector(".gp").innerHTML = tot(st, "p");
     save();
   });
@@ -156,19 +160,19 @@ function preview(out) {
       if (seen[sid]) { skip.push(s.name + " (طالب السجل مكرر)"); return; }
       seen[sid] = 1;
       const st = studs2.find(x => String(x.id) === sid); if (!st) return;
-      st.ps[per][col] = calc(tr); if (String(S.cp || "1") === per && st.s) st.s[col] = st.ps[per][col];
+      put(st, col, calc(tr));
       done.push(st.name);
     });
     if (!done.length) { $("wsmsg").innerHTML = msg("لم يُحدَّد أي طالب للاعتماد." + (skip.length ? " " + skip.join("، ") : "")); return; }
     save(); drawGrid();
-    $("wsmsg").innerHTML = msg("تم رصد الدرجات في «" + cls + " · " + (per === "1" ? "الفترة الأولى" : "الفترة الثانية") + "» لـ " + done.length + " طالب. تظهر في الجدول أعلاه وفي سجل المتابعة." + (skip.length ? " لم تُرصد: " + skip.join("، ") : ""), 1);
+    $("wsmsg").innerHTML = msg("تم رصد الدرجات في «" + cls + " · " + (per === "1" ? "الفترة الأولى" : "الفترة الثانية") + "» لـ " + done.length + " طالب. تظهر في الجدول أعلاه، وتنتقل إلى سجل المتابعة حين تضغط فيه «✋ استيراد من المسودة»." + (skip.length ? " لم تُرصد: " + skip.join("، ") : ""), 1);
   };
 }
 
 function init() {
   const root = $("rasd"); if (!root) return;
   root.innerHTML = '<div class="card"><h2 style="margin:0 0 4px">🧮 رصد الدرجات (المسودة)</h2>'
-    + '<div class="mut">هنا تُرصد الدرجات بالتفصيل (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير). ويظهر مجموعها تلقائيًا في «سجل المتابعة» في خانتين فقط كما في نظام نور: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</div>'
+    + '<div class="mut">هنا تُرصد الدرجات بالتفصيل (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير). والمسودة <b>لا تنعكس مباشرة</b> على سجل المتابعة: تنتقل إليه حين تضغط هناك زر <b>✋ استيراد من المسودة</b>، فيظهر المجموع في خانتين كما في نظام نور: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</div>'
     + '<div class="row" style="margin-top:8px"><label style="margin:0">الشعبة <select id="rc" class="field" style="display:inline-block;width:auto">' + CLS.map(c => '<option>' + c + '</option>').join("") + '</select></label>'
     + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></div>'
     + '<div id="rg"></div></div>'
@@ -176,7 +180,7 @@ function init() {
   $("rc").value = cls; $("rp").value = per;
   $("rc").onchange = () => { cls = $("rc").value; localStorage.setItem("bousla_rasd_c", cls); load(); drawGrid(); resetImp(); };
   $("rp").onchange = () => { per = $("rp").value; localStorage.setItem("bousla_rasd_p", per); drawGrid(); resetImp(); };
-  window.addEventListener("storage", e => { if (e.key === KEY[cls]) { load(); drawGrid(); } });
+  window.addEventListener("storage", e => { if (e.key === KEY[cls] || e.key === DK(cls)) { load(); drawGrid(); } });
   load(); drawGrid(); resetImp();
 }
 init();
