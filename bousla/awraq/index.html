@@ -19,7 +19,7 @@ label{display:block;margin-top:8px;font-weight:700}
 .qn{background:var(--qc);color:var(--on-ac);font-weight:700;border-radius:var(--r-pill);padding:2px 14px}
 .qt{border:1px solid var(--qc);color:var(--qc);background:color-mix(in srgb,var(--qc) 10%,var(--card));border-radius:var(--r-pill);padding:2px 12px;font-size:.85rem;font-weight:700}
 .qo{background:color-mix(in srgb,var(--c-purple) 12%,var(--card));color:var(--c-purple);border:1px solid var(--c-purple);border-radius:var(--r-pill);padding:2px 12px;font-size:.85rem;font-weight:700}
-.q .del{margin-inline-start:auto;padding:3px 10px;font-size:.82rem}
+.ptl{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 0;font-weight:700;font-size:.85rem;color:var(--mut)}.ptl .field{width:64px;padding:3px 8px;text-align:center}.q .del{margin-inline-start:auto;padding:3px 10px;font-size:.82rem}
 .opt{display:flex;gap:8px;align-items:center;margin:5px 0;padding:4px 8px;border:1px solid var(--bd);border-radius:var(--r-pill);background:var(--bg)}
 .opt:has(input[type=radio]:checked){background:var(--soft);border-color:var(--ok)}
 .opt .lt{width:26px;height:26px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--bd);font-weight:700;font-size:.85rem}
@@ -30,6 +30,7 @@ table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid var(--b
 th{font-weight:500;color:var(--mut);font-size:.88rem}
 code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg);padding:4px 8px;border-radius:var(--r-sm)}
 .hide{display:none} .scroll{overflow-x:auto}
+.rg input{width:62px;text-align:center;padding:5px 4px;border:1px solid var(--bd2);border-radius:var(--r-sm);background:var(--card);color:var(--tx);font:inherit}.rg input.ab{background:var(--soft);font-weight:700}.rg input.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}.rg th{text-align:center;white-space:nowrap}.rg td{text-align:center}.rg td:first-child{text-align:right;white-space:nowrap}.rg .gt,.rg .gp{background:var(--soft)}
 
 /* تبويبات */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -64,15 +65,25 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 <body>
 <main>
 <div class="card"><h1>أوراق العمل التفاعلية</h1><div class="mut">أنشئ ورقة، وأرسل رابطها للطلاب عبر واتساب، وتابع إجاباتهم.</div></div>
+<div class="tabs" id="top" role="tablist" style="margin:10px 0"><button type="button" class="tab on" data-p="pWork">📝 أوراق العمل والاختبارات</button><button type="button" class="tab" data-p="rasd">🧮 رصد الدرجات (المسودة)</button></div>
+<div id="rasd" class="hide"></div>
+<div id="pWork">
 <div id="auth" class="card"></div>
 <div id="work" class="hide">
   <div class="card"><h2>ورقتي</h2><div id="list" class="mut">…</div></div>
   <div class="card" id="edit"></div>
   <div class="card hide" id="res"></div>
 </div>
+</div>
+<script>
+(function(){var t=document.getElementById("top");function go(p){["pWork","rasd"].forEach(function(x){document.getElementById(x).classList.toggle("hide",x!==p)});Array.prototype.forEach.call(t.children,function(b){b.classList.toggle("on",b.getAttribute("data-p")===p)});try{history.replaceState(null,"",p==="rasd"?"#rasd":location.pathname+location.search.replace(/[?&](c|p)=[^&]*/g,""))}catch(e){}}
+t.addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(b.getAttribute("data-p"))});
+if(location.hash==="#rasd"||/[?&]c=/.test(location.search))go("rasd")})();
+</script>
 <script>
 setTimeout(function(){var a=document.getElementById("auth");if(a&&!a.innerHTML.trim())a.innerHTML='<div class="msg msg-err"><b>تعذّر تحميل خدمة Firebase.</b><br>غالبًا الشبكة الحالية (مثل شبكة المدرسة) تحجب موقع www.gstatic.com أو googleapis.com. جرّب شبكة بيانات الجوال (هوت سبوت) ثم حدّث الصفحة.</div>'},5000);
 </script>
+<script type="module" src="rasd.js"></script>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -151,7 +162,7 @@ function newSheet(m) {
     +'<label>يُغلق تلقائيًا في (اختياري)<input type="datetime-local" class="field" id="ca" style="max-width:260px"></label>'
     +'<label style="font-weight:500"><input type="checkbox" id="sc"'+(d.sc?" checked":"")+'> وضع الاختبار الآمن: إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا وتُرسل إجاباته ولا يفتح مرة أخرى</label>'
     +'<label style="font-weight:500"><input type="checkbox" id="uq"> منع الدخول بنفس الاسم من جهاز آخر (يتطلب تحديث قواعد Firebase أولًا)</label></div>'
-    +'<div id="qs"></div><div class="row"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي (استنتاج/ربط)</button></div>'
+    +'<div class="card" id="ptsb" style="background:var(--soft)"></div><div id="qs"></div><div class="row"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي (استنتاج/ربط)</button></div>'
     +'<div class="row"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
   $("aq1").onclick = () => { sync(); qs.push({t:"mcq", q:"", opts:["",""], a:0}); drawQs(); };
   $("aq2").onclick = () => { sync(); qs.push({t:"text", q:""}); drawQs(); };
@@ -217,7 +228,7 @@ async function pickBank(file, dir, label, sid) {
 function drawQs() {
   const LT = ["أ","ب","ج","د","هـ","و"];
   $("qs").innerHTML = qs.map((q, i) => '<div class="q'+(q.t==="mcq"?"":" essay")+'" data-i="'+i+'"><div class="qh"><span class="qn">سؤال '+(i+1)+'</span>'
-    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<button class="btn btn-danger del" data-x="'+i+'">حذف</button></div>'
+    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<label class="ptl">الدرجة <input type="text" inputmode="decimal" class="field" data-f="pts" aria-label="درجة السؤال '+(i+1)+'" value="'+esc(q.pts==null||q.pts===""?"1":q.pts)+'"></label><button class="btn btn-danger del" data-x="'+i+'">حذف</button></div>'
     +'<textarea class="field" data-f="q" placeholder="نص السؤال">'+esc(q.q)+'</textarea>'
     +(q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><span class="lt">'+LT[j]+'</span><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
       +'<input type="text" class="field" data-f="o" data-j="'+j+'" placeholder="الخيار '+LT[j]+'" value="'+esc(o)+'"></div>').join("")
@@ -225,11 +236,25 @@ function drawQs() {
     +'</div>').join("");
   $("qs").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { sync(); qs.splice(+b.dataset.x,1); drawQs(); });
   $("qs").querySelectorAll("[data-ao]").forEach(b => b.onclick = () => { sync(); const q = qs[+b.dataset.ao]; if (q.opts.length<6) q.opts.push(""); drawQs(); });
+  $("qs").oninput = e => { if (e.target.dataset && e.target.dataset.f === "pts") { sync(); const t = qs.reduce((a, q) => a + ptsOf(q), 0); const el = $("ptsum"); if (el) el.textContent = Math.round(t*100)/100; } };
+  updPts();
+}
+const nd = v => String(v).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫،]/g, ".");
+const ptsOf = q => { if (q.pts == null || String(q.pts).trim() === "") return 1; const v = parseFloat(nd(q.pts)); return isNaN(v) || v < 0 ? 0 : Math.round(v*100)/100; };
+function updPts() {
+  const box = $("ptsb"); if (!box) return;
+  const tot = Math.round(qs.reduce((a, q) => a + ptsOf(q), 0)*100)/100;
+  const keep = $("ptt") ? $("ptt").value : "";
+  box.innerHTML = '<b>توزيع الدرجات (بيدك)</b><div class="mut">اكتب درجة كل سؤال في خانة «الدرجة» بجانب رقمه. الدرجة المبدئية 1.</div>'
+    +'<div class="row"><span>مجموع درجات الورقة الآن: <b id="ptsum">'+tot+'</b></span>'
+    +'<label style="margin:0;font-weight:500">أو وزّع على مجموع <input type="text" inputmode="decimal" class="field" id="ptt" style="width:80px;display:inline-block" value="'+esc(keep||"10")+'"> بالتساوي</label><button class="btn" id="ptd" type="button">وزّع</button></div>';
+  $("ptd").onclick = () => { sync(); const t = parseFloat(nd($("ptt").value)); if (!qs.length || isNaN(t) || t <= 0) return; const each = Math.round(t/qs.length*100)/100; qs.forEach(q => q.pts = each); drawQs(); };
 }
 function sync() {
   document.querySelectorAll("#qs .q").forEach(el => {
     const q = qs[+el.dataset.i]; if (!q) return;
     q.q = el.querySelector('[data-f="q"]').value;
+    const pe = el.querySelector('[data-f="pts"]'); if (pe) q.pts = pe.value;
     if (q.t === "mcq") {
       q.opts = [...el.querySelectorAll('[data-f="o"]')].map(x => x.value);
       const r = el.querySelector('[data-f="a"]:checked'); q.a = r ? +r.value : 0;
@@ -247,7 +272,7 @@ async function publish() {
     if (!q.q.trim()) return bad("نص السؤال "+(i+1)+" فارغ.");
     if (q.t==="mcq" && q.opts.some(o => !o.trim())) return bad("خيارات السؤال "+(i+1)+" فيها خانة فارغة.");
   }
-  const questions = qs.map(q => { const o = q.t==="mcq" ? {t:"mcq", q:q.q.trim(), opts:q.opts.map(o=>o.trim())} : {t:"text", q:q.q.trim()}; if (q.obj) o.obj = q.obj; if (q.sec) o.sec = q.sec; return o; });
+  const questions = qs.map(q => { const o = q.t==="mcq" ? {t:"mcq", q:q.q.trim(), opts:q.opts.map(o=>o.trim())} : {t:"text", q:q.q.trim()}; o.pts = ptsOf(q); if (q.obj) o.obj = q.obj; if (q.sec) o.sec = q.sec; return o; });
   const key = {}; qs.forEach((q,i) => { if (q.t==="mcq") key["q"+i] = q.a; });
   try {
     const mins = parseInt($("mn").value, 10) || 0, caV = $("ca").value, closeAt = caV ? new Date(caV).getTime() : 0;
@@ -296,7 +321,7 @@ async function results(w) {
   $("tg").onclick = async () => { await updateDoc(doc(db,"worksheets",w.id), {open:!w.open}); w.open = !w.open; results(w); };
   let key = {};
   try { const k = await getDoc(doc(db,"worksheets",w.id,"keys","answer")); key = k.exists() ? k.data().key : {}; } catch {}
-  const nM = Object.keys(key).length;
+  const nM = Math.round(w.questions.reduce((a, q, i) => a + (q.t==="mcq" && key["q"+i]!==undefined ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
   unsub = onSnapshot(collection(db,"worksheets",w.id,"subs"), snap => {
     const rows = snap.docs.map(d => d.data()).sort((a,b) => a.name.localeCompare(b.name,"ar"));
     if (!rows.length) { $("sb").textContent = "لم يصل شيء بعد."; $("obp").innerHTML = ""; return; }
@@ -304,7 +329,7 @@ async function results(w) {
     $("sb").className = "scroll";
     $("sb").innerHTML = '<table><tr><th>الطالب</th><th>الحالة</th><th>الاختيارات'+(nM?" (من "+nM+")":"")+'</th><th>الإجابات المقالية</th></tr>'
       + rows.map(s => {
-        const sc = Object.keys(key).filter(k => s.answers && s.answers[k] === key[k]).length;
+        const sc = Math.round(w.questions.reduce((a, q, i) => a + (q.t==="mcq" && key["q"+i]!==undefined && s.answers && s.answers["q"+i] === key["q"+i] ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
         const tx = w.questions.map((q,i) => q.t==="text" && s.answers?.["q"+i] ? '<div><b>'+(i+1)+'.</b> '+esc(s.answers["q"+i])+'</div>' : "").join("");
         return '<tr><td>'+esc(s.name)+'</td><td><span class="chip chip-solid" style="background:'+(s.locked?"var(--bad)":s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.locked?"قُفل: "+(REASON[s.reason]||""):s.status==="done"?"أنهى":"مسودة")+'</span></td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
       }).join("") + '</table>';
