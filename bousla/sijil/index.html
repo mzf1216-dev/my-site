@@ -472,10 +472,10 @@ body.allmode #wel{display:none!important}
 <div id="log" class="hide">
 <section>
 <h2 id="perT"></h2>
-<div id="fcb" class="hide"></div><p class="sub" id="fch" style="text-align:right;margin:0 0 6px">💡 لرصد اختبار أو بند لوحده: اضغط على عنوان العمود، فيفتح معك وحده، وتنتقل بين الطلاب بزر Enter.</p>
+<div id="fcb" class="hide"></div><div class="box" id="fch" style="margin:0 0 8px"><b>الرصد يتم من «أوراق العمل ← رصد الدرجات (المسودة)».</b> هنا يظهر المجموع تلقائيًا في خانتين كما في نظام نور: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.<div class="row" style="margin-top:8px"><a class="btn btn-primary" id="goRasd" href="../awraq/#rasd" style="text-decoration:none">افتح رصد الدرجات (المسودة) ←</a></div></div>
 <div id="grInfo"></div>
 <div id="alr" class="hide" role="alert"></div><div class="scroll"><table id="tbl"></table></div>
-<p class="sub" style="text-align:right;margin:8px 0 0">الغياب: اكتب <b>غ</b> للغائب بدون عذر، فتُحسب الخانة صفرًا ولا يُعاد له الاختبار. واكتب <b>ع</b> للغائب بعذر، فلا تدخل الخانة في الحساب حتى يُعاد له الاختبار وتكتب درجته.</p>
+<p class="sub" style="text-align:right;margin:8px 0 0">الغياب عن اختبار يُكتب في مسودة الرصد: <b>غ</b> للغائب بدون عذر فتُحسب الخانة صفرًا، و<b>ع</b> للغائب بعذر فلا تدخل الخانة في الحساب حتى يُعاد له الاختبار.</p>
 <div class="row">
 <button class="btn btn-primary" id="add">إضافة طالب</button>
 <button class="btn" id="clr">حذف أسماء الأمثلة</button>
@@ -585,19 +585,21 @@ var FOCK=null;
 function fcUpd(){var b=document.getElementById("fcb");document.getElementById("add").parentNode.style.display=FOCK?"none":"";if(!FOCK){b.classList.add("hide");b.innerHTML="";document.getElementById("fch").classList.remove("hide");return}var f=FIELDS.filter(function(x){return x[0]==FOCK})[0],n=S.st.filter(function(x){var v=x.s[FOCK];return v!==""&&v!=null}).length;b.classList.remove("hide");document.getElementById("fch").classList.add("hide");b.innerHTML='<span><b>رصد: '+esc(f[1])+" ("+S.max[FOCK]+")</b> · رُصد "+n+" من "+S.st.length+'<span class="fcm" id="fcm"></span></span><span class="row" style="margin:0"><button class="btn btn-primary" id="fcSave">حفظ</button><button class="btn" id="fcBack">↩ عودة لكل الخانات</button></span>'}
 function renderAlr(){var e=document.getElementById("alr");if(!e)return;var L=[];if(!FOCK)S.st.forEach(function(st){var r=calc(st),ab=attOf(st.id,S.cp),m=[];if(ab>=3)m.push("غاب "+ab+" مرات");if(r.pct!=null&&r.pct<50)m.push("نسبته "+Math.round(r.pct)+"%");if(m.length)L.push("<b>"+esc(st.name)+"</b>: "+m.join("، "))});
 if(!L.length){e.className="hide";e.innerHTML="";return}e.className="";e.innerHTML="⚠️ تنبيه للمعلم (غياب 3 مرات فأكثر أو نسبة أقل من 50%):<br>"+L.join("<br>")}
+function grp(st,g){var e=0,a=false;FIELDS.forEach(function(f){if(f[2]!=g)return;var v=st.s[f[0]];if(v=="غ"){a=true;return}if(v===""||v==null||v=="ع"||isNaN(v))return;e+=+v;a=true});return a?Math.round(e*100)/100:null}
+function grpMax(g){var t=0;FIELDS.forEach(function(f){if(f[2]==g)t+=+S.max[f[0]]||0});return Math.round(t*100)/100}
 function renderTable(){renderAlr();
-var FF=FOCK?FIELDS.filter(function(f){return f[0]==FOCK}):FIELDS;document.getElementById("tbl").className=FOCK?"fc":"";
-var h="<tr><th>الطالب</th>"+FF.map(function(f){return"<th class=\"h"+f[2]+"\" data-hk=\""+f[0]+"\" title=\"اضغط لرصد هذا البند وحده\">"+hdr(f[1],S.max[f[0]])+"</th>"}).join("")+(FOCK?"":"<th>المجموع</th><th>المستوى</th><th><span class=\"hl\">الغياب</span><span class=\"hl\">التراكمي</span></th><th></th>")+"</tr>";
+var tb=document.getElementById("tbl");tb.className="";
+var lk=document.getElementById("goRasd");if(lk)lk.href="../awraq/?c="+encodeURIComponent(CLS)+"&p="+S.cp+"#rasd";
+var h="<tr><th>الطالب</th><th class=\"ht\">الاختبارات<span class=\"hl\">("+grpMax("t")+")</span></th><th class=\"hp\">المهام الأدائية<span class=\"hl\">("+grpMax("p")+")</span></th><th>المجموع</th><th>المستوى</th><th><span class=\"hl\">الغياب</span><span class=\"hl\">التراكمي</span></th><th></th></tr>";
 S.st.forEach(function(st){
-h+='<tr data-id="'+st.id+'"><td class="n">'+(FOCK?esc(st.name):'<input class="nm" data-k="name" value="'+esc(st.name)+'" title="'+esc(st.name)+'" aria-label="اسم الطالب">')+'</td>';
-FF.forEach(function(f){var v=st.s[f[0]];h+='<td><input type="text" data-k="'+f[0]+'" value="'+(v==null?"":v)+'"'+(AB[v]?' class="ab"':'')+' aria-label="'+f[1]+'"></td>'});
-if(!FOCK)h+='<td class="tot"></td><td class="lv"></td><td class="abt"></td><td><button class="btn" data-del="'+st.id+'" aria-label="حذف الطالب">حذف</button></td>';h+="</tr>"});
-if(!S.st.length)h+='<tr><td colspan="'+(FOCK?2:11)+'" class="empty">لا يوجد طلاب بعد. اضغط إضافة طالب لتبدأ.</td></tr>';
-document.getElementById("tbl").innerHTML=h;
+h+='<tr data-id="'+st.id+'"><td class="n"><input class="nm" data-k="name" value="'+esc(st.name)+'" title="'+esc(st.name)+'" aria-label="اسم الطالب"></td><td class="gt"></td><td class="gp"></td><td class="tot"></td><td class="lv"></td><td class="abt"></td><td><button class="btn" data-del="'+st.id+'" aria-label="حذف الطالب">حذف</button></td></tr>'});
+if(!S.st.length)h+='<tr><td colspan="7" class="empty">لا يوجد طلاب بعد. اضغط إضافة طالب لتبدأ.</td></tr>';
+tb.innerHTML=h;
 S.st.forEach(updRow);fcUpd()}
 function updRow(st){
 var tr=document.querySelector('tr[data-id="'+st.id+'"]');if(!tr)return;
 var r=calc(st);if(!tr.querySelector(".tot"))return;
+var gt=grp(st,"t"),gp=grp(st,"p");tr.querySelector(".gt").innerHTML=gt==null?"-":gt;tr.querySelector(".gp").innerHTML=gp==null?"-":gp;
 tr.querySelector(".tot").innerHTML=r.p?r.e+" / "+r.p+(r.p<total()?'<span class="tmp">مؤقت</span>':""):"-";
 tr.querySelector(".lv").innerHTML=tagHtml(r.pct);var a=attOf(st.id),u=attOf(st.id,0,"u");tr.querySelector(".abt").innerHTML=a?a+(u?'<span class="abc">بدون عذر: '+u+"</span>":""):"0"}
 function bar(label,pct,color,val){
@@ -2404,12 +2406,13 @@ refreshLc(d);if(f=="nm"||f=="w")renderWk()});
 lsl.addEventListener("click",function(e){var t=e.target;if(t.hasAttribute&&(t.hasAttribute("data-oa")||t.hasAttribute("data-og")||t.hasAttribute("data-sa"))){var d=t.closest("[data-lid]");if(d)refreshLc(d)}});
 document.getElementById("addls").onclick=function(){var id=Date.now();S.ls.push({id:id,t:"",w:"",type:"",sum:"",q:"",rem:"",obj:"",str:""});save();renderLs();var n=openLc(id,1);if(n){n.scrollIntoView({behavior:"smooth",block:"center"});var i=n.querySelector('[data-f="nm"]');if(i)i.focus()}};
 load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;cfg();lvcfg();all();wInit();gResume();
+window.addEventListener("storage",function(e){if(e.key===KEY&&!ALLM){load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;all()}});
 var cs=document.getElementById("cls");cs.value=CLS;cs.addEventListener("change",function(e){e.stopPropagation();localStorage.setItem("bousla_cls",cs.value);location.reload()});
 window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[];S.cs=[];S.sel=0;save();all()},cls:function(){return CLS},addNames:function(list){var base=Date.now(),nk=function(x){return String(x).replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064A ]/g," ").split(/\s+/).filter(function(w){return w&&w!="بن"&&w!="ابن"}).join(" ")},add=0,upd=0,have={};S.st=S.st.filter(function(x){return !x.ex});S.st.forEach(function(x){have[nk(x.name)]=x});list.forEach(function(nm,i){nm=nm.trim();if(!nm)return;var k=nk(nm),ex=have[k];if(ex){if(ex.name!==nm){ex.name=nm;upd++}return}var st={id:base+i,name:nm,ps:{"1":{},"2":{}}};have[k]=st;S.st.push(st);add++});bind();if(S.st.length&&!S.st.some(function(x){return x.id==S.sel}))S.sel=S.st[0].id;save();all();return{add:add,upd:upd}},students:function(){return S.st},max:function(k){return +S.max[k]},fields:FIELDS,period:function(){return PER[S.cp]},commit:function(){save();all()}};
 })();
 </script>
 <script src="names-import.js"></script>
-<script type="module" src="import-ws.js"></script>
+
 <script>
 (function(){var CONT=!SUBJ.final,e=document.getElementById("exm");if(e&&CONT){e.value="";Array.prototype.forEach.call(e.options,function(o){if(o.value){o.disabled=true;o.textContent+=" (غير متاح لهذه المادة)"}})}var _x=e,n=document.getElementById("exmN"),log=document.getElementById("log");if(!e)return;
 e.addEventListener("change",function(){var v=e.value;if(!v){n.style.display="none";return}

@@ -1,0 +1,182 @@
+// رصد الدرجات (المسودة) واستيراد نتائج أوراق العمل والاختبارات الأسبوعية.
+// البيانات في متصفحك فقط (نفس مفاتيح سجل المتابعة)، ولا تُرفع لأي خادم.
+import { auth, db, esc } from "../firebase-config.js";
+import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { attachFind } from "../sijil/find-student.js";
+
+const $ = id => document.getElementById(id);
+const CLS = ["ثالث 1", "ثالث 2", "ثالث 3"];
+const KEY = { "ثالث 1": "is_g9_tracker_v1", "ثالث 2": "is_g9_tracker_v1_c2", "ثالث 3": "is_g9_tracker_v1_c3" };
+const FIELDS = [["t1", "تقويم تحريري 1", "t"], ["t2", "تقويم تحريري 2", "t"], ["t3", "تقويم شفهي", "t"], ["hw", "مهام أدائية وواجبات", "p"], ["beh", "مشاركة وتفاعل", "p"], ["rep", "تقارير ومشروعات", "p"]];
+const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
+const DEFMAX = { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
+const AB = { "غ": "غ", "ع": "ع" };
+const nd = v => String(v).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫،]/g, ".");
+const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const rnd = v => Math.round(v * 100) / 100;
+
+let cls = localStorage.getItem("bousla_cls");
+if (!KEY[cls]) { try { cls = JSON.parse(sessionStorage.getItem("bousla_gate") || "null")?.c; } catch (_) {} }
+if (!KEY[cls]) cls = localStorage.getItem("bousla_rasd_c");
+if (!KEY[cls]) cls = CLS[0];
+let per = localStorage.getItem("bousla_rasd_p") || "1";
+const q = new URLSearchParams(location.search);
+if (KEY[q.get("c")]) cls = q.get("c");
+if (q.get("p") === "1" || q.get("p") === "2") per = q.get("p");
+
+let S = null;
+function load() {
+  try { S = JSON.parse(localStorage.getItem(KEY[cls]) || "null"); } catch (_) { S = null; }
+  if (!S || !Array.isArray(S.st)) S = { st: [], max: { ...DEFMAX } };
+  S.max = { ...DEFMAX, ...(S.max || {}) };
+  S.st.forEach(st => { st.ps = st.ps || { "1": st.s || {} }; if (!st.ps["1"]) st.ps["1"] = {}; if (!st.ps["2"]) st.ps["2"] = {}; });
+}
+function save() { try { localStorage.setItem(KEY[cls], JSON.stringify(S)); } catch (_) {} }
+const roster = () => S.st.filter(x => !x.ex);
+const capOf = k => +S.max[k] || 0;
+const grpMax = g => rnd(FIELDS.filter(f => f[2] === g).reduce((a, f) => a + capOf(f[0]), 0));
+function grpSum(st, g) {
+  let e = 0, any = false;
+  FIELDS.filter(f => f[2] === g).forEach(f => { const v = st.ps[per][f[0]]; if (v === "غ") { any = true; return; } if (v === "" || v == null || v === "ع" || isNaN(v)) return; e += +v; any = true; });
+  return any ? rnd(e) : null;
+}
+
+function drawGrid() {
+  const R = roster(), box = $("rg");
+  if (!R.length) {
+    box.innerHTML = '<div class="msg" style="margin-top:8px">لا يوجد طلاب في ' + esc(cls) + ' بعد. أضف الأسماء من «سجل المتابعة ← إدخال أسماء الطلاب»، ثم عد إلى هنا.</div>';
+    return;
+  }
+  const tm = grpMax("t"), pm = grpMax("p");
+  let h = '<div class="scroll"><table class="rg"><tr><th>الطالب</th>' + FIELDS.map(f => '<th title="' + esc(f[1]) + '">' + SHORT[f[0]] + '<br><span class="mut">(' + ar(capOf(f[0])) + ')</span></th>').join("")
+    + '<th class="gt">الاختبارات<br><span class="mut">(' + ar(tm) + ')</span></th><th class="gp">المهام الأدائية<br><span class="mut">(' + ar(pm) + ')</span></th></tr>';
+  R.forEach(st => {
+    h += '<tr data-id="' + esc(st.id) + '"><td>' + esc(st.name) + '</td>' + FIELDS.map(f => { const v = st.ps[per][f[0]]; return '<td><input type="text" inputmode="decimal" data-k="' + f[0] + '" value="' + (v == null ? "" : esc(v)) + '"' + (AB[v] ? ' class="ab"' : '') + ' aria-label="' + esc(f[1] + " - " + st.name) + '"></td>'; }).join("")
+      + '<td class="gt">' + tot(st, "t") + '</td><td class="gp">' + tot(st, "p") + '</td></tr>';
+  });
+  h += '</table></div><p class="mut" style="margin:8px 0 0">الغياب: اكتب <b>غ</b> للغائب بدون عذر فتُحسب الخانة صفرًا، و<b>ع</b> للغائب بعذر فلا تدخل في الحساب حتى يُعاد الاختبار. تُحفظ الدرجات فور كتابتها.</p><div id="rm"></div>';
+  box.innerHTML = h;
+  box.querySelector("table").addEventListener("input", e => {
+    const i = e.target, tr = i.closest("tr[data-id]"); if (!tr) return;
+    const st = S.st.find(x => String(x.id) === tr.dataset.id), k = i.dataset.k, mx = capOf(k), raw = i.value.trim();
+    i.classList.remove("bad"); i.classList.toggle("ab", !!AB[raw]);
+    if (raw === "") st.ps[per][k] = "";
+    else if (AB[raw]) st.ps[per][k] = AB[raw];
+    else { const v = parseFloat(nd(raw)); if (isNaN(v) || v < 0 || v > mx) { i.classList.add("bad"); $("rm").innerHTML = '<div class="msg msg-err">الدرجة أكبر من الحد الأعلى للخانة (' + ar(mx) + ') أو غير صحيحة.</div>'; return; } st.ps[per][k] = v; $("rm").innerHTML = ""; }
+    if (String(S.cp || "1") === per && st.s) st.s[k] = st.ps[per][k];
+    tr.querySelector(".gt").innerHTML = tot(st, "t"); tr.querySelector(".gp").innerHTML = tot(st, "p");
+    save();
+  });
+}
+function tot(st, g) { const v = grpSum(st, g); return v == null ? '<span class="mut">-</span>' : '<b>' + ar(v) + '</b>'; }
+
+/* ===== الاستيراد ===== */
+let user = null, sheets = [], cur = null;
+const msg = (t, ok) => '<div class="msg ' + (ok ? "msg-ok" : "msg-err") + '">' + esc(t) + '</div>';
+const nm = s => String(s || "").replace(/[ً-ٟـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^ء-يa-z0-9 ]/gi, " ").replace(/\s+/g, " ").trim().toLowerCase();
+function match(name, studs) {
+  const n = nm(name); if (!n) return "";
+  let m = studs.filter(s => nm(s.name) === n); if (m.length === 1) return m[0].id;
+  const w = n.split(" ").slice(0, 2).join(" ");
+  m = studs.filter(s => nm(s.name).startsWith(w)); if (m.length === 1) return m[0].id;
+  return "";
+}
+function resetImp() { const b = $("ib"); if (!b) return; cur = null; drawImp(); }
+onAuthStateChanged(auth, u => { user = u && !u.isAnonymous ? u : null; drawImp(); });
+
+function drawImp() {
+  const body = $("ib"); if (!body) return;
+  if (!user) {
+    body.innerHTML = '<div class="mut">سجّل الدخول بحساب Google لعرض أوراقك واستيراد درجات الطلاب منها.</div><div class="row"><button class="btn btn-primary" id="wsin">دخول بحساب Google</button></div><div id="wse"></div>';
+    $("wsin").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => $("wse").innerHTML = msg("تعذّر الدخول (" + e.code + ")"));
+    return;
+  }
+  body.innerHTML = '<div class="mut">جارٍ تحميل أوراقك…</div>';
+  getDocs(query(collection(db, "worksheets"), where("owner", "==", user.uid))).then(s => {
+    sheets = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    step1(body);
+  }).catch(e => body.innerHTML = msg("تعذّر تحميل الأوراق (" + (e.code || e.message) + ")"));
+}
+const KIND = { ws: "ورقة عمل", weekly: "اختبار أسبوعي", exam: "اختبار فترة" };
+function step1(body) {
+  if (!sheets.length) { body.innerHTML = '<div class="mut">لا توجد أوراق بعد. أنشئ ورقة أو اختبارًا أسبوعيًا من الأعلى (تبويب «أوراق العمل والاختبارات»).</div>'; return; }
+  body.innerHTML = '<div class="mut">يستورد الدرجات إلى «' + esc(cls) + '» في «' + (per === "1" ? "الفترة الأولى" : "الفترة الثانية") + '» (غيّرهما من الأعلى).</div>'
+    + '<label>الورقة أو الاختبار<select id="wsw" class="field">' + sheets.map(w => '<option value="' + esc(w.id) + '">[' + (KIND[w.kind] || "ورقة عمل") + '] ' + esc(w.title) + '</option>').join("") + '</select></label>'
+    + '<label>الخانة التي تُرصد فيها الدرجة<select id="wsc" class="field">' + FIELDS.map(f => '<option value="' + f[0] + '">' + esc(f[1]) + ' (من ' + ar(capOf(f[0])) + ')</option>').join("") + '</select></label>'
+    + '<div class="row"><button class="btn btn-primary" id="wsl">عرض إجابات الطلاب</button></div><div id="wsr"></div>';
+  $("wsc").value = "hw"; $("wsl").onclick = loadSubs;
+}
+async function loadSubs() {
+  const wid = $("wsw").value, col = $("wsc").value, out = $("wsr");
+  out.innerHTML = '<div class="mut">جارٍ التحميل…</div>';
+  try {
+    const w = sheets.find(x => x.id === wid);
+    const k = await getDoc(doc(db, "worksheets", wid, "keys", "answer"));
+    const key = k.exists() ? k.data().key : {};
+    const pts = (w.questions || []).map(x => x.pts == null || x.pts === "" ? 1 : +x.pts);
+    const total = rnd(pts.reduce((a, b) => a + b, 0));
+    if (total <= 0) { out.innerHTML = msg("مجموع درجات الأسئلة صفر. حدّد درجات الأسئلة عند إنشاء الورقة."); return; }
+    const subs = (await getDocs(collection(db, "worksheets", wid, "subs"))).docs.map(d => d.data()).sort((a, b) => a.name.localeCompare(b.name, "ar"));
+    if (!subs.length) { out.innerHTML = msg("لم يصل أي طالب بعد."); return; }
+    cur = { w, col, key, pts, total, subs };
+    preview(out);
+  } catch (e) { out.innerHTML = msg("تعذّر التحميل (" + (e.code || e.message) + ")"); }
+}
+function preview(out) {
+  const { w, col, key, pts, total, subs } = cur, studs = roster(), mx = capOf(col);
+  const essays = (w.questions || []).map((x, i) => x.t === "text" ? i : -1).filter(i => i >= 0);
+  const mcqMax = rnd((w.questions || []).reduce((a, x, i) => a + (x.t === "mcq" && key["q" + i] !== undefined ? pts[i] : 0), 0));
+  if (!studs.length) { out.innerHTML = msg("لا يوجد طلاب في " + cls + ". أضف الأسماء من سجل المتابعة أولًا."); return; }
+  out.innerHTML = '<div class="mut">مجموع درجات الورقة: <b>' + ar(total) + '</b> ← تُحوَّل إلى ' + ar(mx) + ' (الخانة: ' + esc(FIELDS.find(f => f[0] === col)[1]) + ').</div><div class="scroll"><table><tr><th>اعتماد</th><th>الطالب في الورقة</th><th>الحالة</th><th>الاختيارات (من ' + ar(mcqMax) + ')</th>'
+    + essays.map(i => '<th>مقالي ' + ar(i + 1) + ' (من ' + ar(pts[i]) + ')</th>').join("") + '<th>الدرجة</th><th>طالب السجل</th></tr>'
+    + subs.map((s, n) => {
+      const earned = (w.questions || []).reduce((a, x, i) => a + (x.t === "mcq" && key["q" + i] !== undefined && s.answers && s.answers["q" + i] === key["q" + i] ? pts[i] : 0), 0);
+      const done = s.status === "done", sid = match(s.name, studs);
+      return '<tr data-i="' + n + '" data-c="' + rnd(earned) + '"><td><input type="checkbox" class="wsk"' + (done && sid ? " checked" : "") + '></td><td>' + esc(s.name) + '</td><td>' + (done ? "أنهى" : "مسودة") + '</td><td>' + ar(rnd(earned)) + '</td>'
+        + essays.map(i => '<td><input type="text" inputmode="decimal" class="wse field" data-i="' + i + '" value="0" style="width:64px" title="' + esc((s.answers && s.answers["q" + i]) || "") + '"></td>').join("")
+        + '<td class="wsv"><b></b></td><td class="wsf"><div class="wsr2"><input type="text" class="wsq field" placeholder="اكتب الاسم أو 🎤" autocomplete="off" style="width:130px"><button type="button" class="wsmic btn" title="بحث بالصوت">🎤</button></div><select class="wss field" style="max-width:170px">'
+        + '<option value="">— لا يوجد —</option>' + studs.map(x => '<option value="' + esc(x.id) + '"' + (String(x.id) === String(sid) ? " selected" : "") + '>' + esc(x.name) + '</option>').join("") + '</select></td></tr>';
+    }).join("") + '</table></div><div class="row"><button class="btn btn-primary" id="wsa">اعتماد الدرجات المحددة في المسودة</button></div><div id="wsmsg"></div>';
+  out.querySelectorAll("td.wsf").forEach(td => attachFind(td, studs, esc));
+  const calc = tr => {
+    let raw = +tr.dataset.c;
+    tr.querySelectorAll(".wse").forEach(inp => { const m = pts[+inp.dataset.i]; raw += Math.min(m, Math.max(0, parseFloat(nd(inp.value)) || 0)); });
+    return Math.round(raw / total * mx * 10) / 10;
+  };
+  const upd = () => out.querySelectorAll("tr[data-i]").forEach(tr => tr.querySelector(".wsv b").textContent = ar(calc(tr)));
+  out.addEventListener("input", upd); upd();
+  $("wsa").onclick = () => {
+    load();
+    const studs2 = roster(), done = [], skip = [], seen = {};
+    out.querySelectorAll("tr[data-i]").forEach(tr => {
+      if (!tr.querySelector(".wsk").checked) return;
+      const sid = tr.querySelector(".wss").value, s = subs[+tr.dataset.i];
+      if (!sid) { skip.push(s.name + " (لم يُحدَّد طالب السجل)"); return; }
+      if (seen[sid]) { skip.push(s.name + " (طالب السجل مكرر)"); return; }
+      seen[sid] = 1;
+      const st = studs2.find(x => String(x.id) === sid); if (!st) return;
+      st.ps[per][col] = calc(tr); if (String(S.cp || "1") === per && st.s) st.s[col] = st.ps[per][col];
+      done.push(st.name);
+    });
+    if (!done.length) { $("wsmsg").innerHTML = msg("لم يُحدَّد أي طالب للاعتماد." + (skip.length ? " " + skip.join("، ") : "")); return; }
+    save(); drawGrid();
+    $("wsmsg").innerHTML = msg("تم رصد الدرجات في «" + cls + " · " + (per === "1" ? "الفترة الأولى" : "الفترة الثانية") + "» لـ " + done.length + " طالب. تظهر في الجدول أعلاه وفي سجل المتابعة." + (skip.length ? " لم تُرصد: " + skip.join("، ") : ""), 1);
+  };
+}
+
+function init() {
+  const root = $("rasd"); if (!root) return;
+  root.innerHTML = '<div class="card"><h2 style="margin:0 0 4px">🧮 رصد الدرجات (المسودة)</h2>'
+    + '<div class="mut">هنا تُرصد الدرجات بالتفصيل (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير). ويظهر مجموعها تلقائيًا في «سجل المتابعة» في خانتين فقط كما في نظام نور: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</div>'
+    + '<div class="row" style="margin-top:8px"><label style="margin:0">الشعبة <select id="rc" class="field" style="display:inline-block;width:auto">' + CLS.map(c => '<option>' + c + '</option>').join("") + '</select></label>'
+    + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></div>'
+    + '<div id="rg"></div></div>'
+    + '<div class="card" id="imp"><h2 style="margin:0 0 4px">📥 استيراد درجات من ورقة عمل أو اختبار أسبوعي</h2><div id="ib"></div></div>';
+  $("rc").value = cls; $("rp").value = per;
+  $("rc").onchange = () => { cls = $("rc").value; localStorage.setItem("bousla_rasd_c", cls); load(); drawGrid(); resetImp(); };
+  $("rp").onchange = () => { per = $("rp").value; localStorage.setItem("bousla_rasd_p", per); drawGrid(); resetImp(); };
+  window.addEventListener("storage", e => { if (e.key === KEY[cls]) { load(); drawGrid(); } });
+  load(); drawGrid(); resetImp();
+}
+init();
