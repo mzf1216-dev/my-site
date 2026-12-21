@@ -20,14 +20,14 @@ h1{margin:4px 0 0;font:700 40px/1.15 var(--disp);letter-spacing:.5px}
 .tips .k{font-size:12px;font-weight:800;color:var(--ac);margin-bottom:2px;letter-spacing:.2px}
 .tips .b{min-height:84px;display:flex;flex-direction:column;justify-content:center;gap:4px;transition:opacity .7s ease,transform .7s ease}
 .tips .b.out{opacity:0;transform:translateY(8px)}
-.tips .t{font:700 22px/1.6 var(--disp)}.tips .f{font-size:15px;color:var(--mut);line-height:1.8}
+.tips .t{font:700 22px/1.6 var(--disp)}.tips .f{font:600 17px/1.8 var(--disp);color:var(--mut)}
 .tips .d{display:flex;gap:6px;justify-content:center;margin-top:6px}
 .tips .d button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:var(--bd2,var(--bd));cursor:pointer;transition:width .3s,background .3s}.tips .d button.on{width:20px;background:var(--ac)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:900px;margin:0 auto}
 .grid .tile{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:16px 14px;text-align:center;transition:transform .25s,border-color .25s,box-shadow .25s}
 .grid .tile:hover{transform:translateY(-3px)}
 .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac)}.ico svg{width:24px;height:24px}
-.grid .tile-title{margin:0;font:700 20px/1.3 var(--disp)}.grid .tile-desc{font-size:13.5px;line-height:1.7;display:block;transition:opacity .45s ease,transform .45s ease}.grid .tile-desc.out{opacity:0;transform:translateY(6px)}
+.grid .tile-title{margin:0;font:700 20px/1.3 var(--disp)}.grid .tile-desc{font:600 15.5px/1.55 var(--disp);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:fit-content;max-width:100%;margin:8px auto 0;padding:7px 18px;border-radius:999px;background:color-mix(in srgb,var(--pa) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pa) 28%,transparent);transition:opacity .45s ease,transform .45s ease}.grid .tile-desc.out{opacity:0;transform:translateY(6px)}
 .go{margin-top:auto;font-size:13px;font-weight:700;color:var(--ac)}
 .ft{margin:14px 0 0;color:var(--mut);font-size:13px}
 .rv{opacity:0;transform:translateY(12px);animation:rv .7s ease forwards}
@@ -39,7 +39,7 @@ h1{margin:4px 0 0;font:700 40px/1.15 var(--disp);letter-spacing:.5px}
 :root[data-theme="dark"]{--pn:#fff6e8;--pt:#16203a;--pm:#5d6579;--pa:#b85a34;--pb:#e3d4bd;--pi:rgba(184,90,52,.12)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pn:#fff6e8;--pt:#16203a;--pm:#5d6579;--pa:#b85a34;--pb:#e3d4bd;--pi:rgba(184,90,52,.12)}}
 .tips,.grid .tile{background:var(--pn);color:var(--pt);border-color:var(--pb);box-shadow:0 6px 18px rgba(22,32,58,.16)}
-.tips .k,.tips:before,.grid .tile-title,.go{color:var(--pa)}.tips .f,.grid .tile-desc{color:var(--pm)}
+.tips .k,.tips:before,.grid .tile-title,.go{color:var(--pa)}.tips .f,.grid .tile-desc{color:var(--pt);opacity:.9}
 .ico{background:var(--pi);color:var(--pa)}
 .tips .d button{background:var(--pb)}.tips .d button.on{background:var(--pa)}
 .grid .tile:hover{border-color:var(--pa);box-shadow:0 10px 24px rgba(22,32,58,.24)}
@@ -70,7 +70,7 @@ show(0);if(!rm)setInterval(function(){if(!hold&&!document.hidden)go(i+1)},7000)}
 (function(){var ds=[].slice.call(document.querySelectorAll(".tile-desc[data-r]"));if(!ds.length)return;
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm)return;
 ds.forEach(function(d,n){var L=d.getAttribute("data-r").split("|"),i=0,hov=false,tile=d.closest(".tile");
-var h=0;L.forEach(function(t){d.textContent=t;h=Math.max(h,d.offsetHeight)});d.textContent=L[0];d.style.minHeight=h+"px";
+var h=0;L.forEach(function(t){d.textContent=t;h=Math.max(h,d.offsetHeight)});d.textContent=L[0];var wr=document.createElement("span");wr.style.cssText="display:block;min-height:"+(h+8)+"px";d.parentNode.insertBefore(wr,d);wr.appendChild(d);
 if(tile){tile.addEventListener("mouseenter",function(){hov=true});tile.addEventListener("mouseleave",function(){hov=false})}
 function step(){if(hov||document.hidden)return;d.classList.add("out");setTimeout(function(){i=(i+1)%L.length;d.textContent=L[i];d.classList.remove("out")},450)}
 setTimeout(function(){setInterval(step,3200)},n*1000)})})();
