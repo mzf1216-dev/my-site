@@ -68,7 +68,7 @@ function drawGrid() {
     i.classList.remove("bad"); i.classList.toggle("ab", !!AB[raw]);
     if (raw === "") put(st, k, "");
     else if (AB[raw]) put(st, k, AB[raw]);
-    else { const v = parseFloat(nd(raw)); if (isNaN(v) || v < 0 || v > mx) { i.classList.add("bad"); $("rm").innerHTML = '<div class="msg msg-err">الدرجة أكبر من الحد الأعلى للخانة (' + ar(mx) + ') أو غير صحيحة.</div>'; return; } put(st, k, v); $("rm").innerHTML = ""; }
+    else { const v = parseFloat(nd(raw)); if (isNaN(v) || v < 0 || v > mx) { i.value = val(st, k); i.classList.remove("rej"); void i.offsetWidth; i.classList.add("rej"); clearTimeout(i._rj); i._rj = setTimeout(() => { i.classList.remove("rej"); $("rm").innerHTML = ""; }, 1400); $("rm").innerHTML = '<div class="msg msg-err">الدرجة أكبر من الحد الأعلى للخانة (' + ar(mx) + ') أو غير صحيحة.</div>'; return; } put(st, k, v); $("rm").innerHTML = ""; }
     tr.querySelector(".gt").innerHTML = tot(st, "t"); tr.querySelector(".gp").innerHTML = tot(st, "p");
     save();
   });
