@@ -898,8 +898,8 @@ function wSwap(i){var q=document.getElementById("wQ");if(!q)return;var rm=window
 function wTick(){if(WPAUSE||document.hidden||document.getElementById("wel").classList.contains("hide"))return;wSwap(WI+1)}
 function wNum(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
 function wWeek(){try{var now=Date.now(),cur=0;for(var w=1;w<=19;w++){var t=wkStart(S.cp,w);if(t!=null&&t<=now)cur=w}var l=wkStart(S.cp,19);return cur&&l!=null&&now<l+7*864e5?cur:0}catch(e){return 0}}
-function wStatus(){var d=new Date(),h=hjf(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))),n=(S.st||[]).filter(function(x){return !x.ex}).length,w=wWeek(),c=[];
-c.push("<span>الشعبة: <b>"+esc(CLS)+"</b></span>");c.push("<span>الطلاب: <b>"+wNum(n)+"</b></span>");c.push("<span>"+DAYS_FULL[d.getDay()]+" <b>"+wNum(h.d)+" "+HMN[h.m-1]+" "+wNum(h.y)+"هـ</b></span>");if(w)c.push("<span><b>الأسبوع "+wNum(w)+"</b> من "+wNum(19)+"</span>");
+function wStatus(){var d=new Date(),h=hjf(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))),w=wWeek(),c=[];
+c.push("<span>"+DAYS_FULL[d.getDay()]+" <b>"+wNum(h.d)+" "+HMN[h.m-1]+" "+wNum(h.y)+"هـ</b></span>");if(w){var rg=(wkLbl(w).split(" — ")[1]||"");c.push("<span><b>الأسبوع "+wNum(w)+"</b> من "+wNum(19)+(rg?" · "+wNum(rg):"")+"</span>")}
 var t=0;try{t=+localStorage.getItem("bousla_bk_at")||0}catch(e){}var bd=t?Math.floor((Date.now()-t)/864e5):-1;c.push(bd<0?'<span style="border-color:var(--l1);color:var(--l1)">⚠ لا توجد نسخة احتياطية</span>':bd>14?'<span style="border-color:var(--l1);color:var(--l1)">⚠ آخر نسخة قبل '+wNum(bd)+' يومًا</span>':"<span>آخر نسخة احتياطية: <b>"+(bd<1?"اليوم":bd==1?"أمس":"قبل "+wNum(bd)+" أيام")+"</b></span>");
 document.getElementById("wS").innerHTML=c.join("")}
 function wOpen(){var e=document.getElementById("wel");e.classList.remove("hide");e.classList.remove("in");void e.offsetWidth;e.classList.add("in");var hr=new Date().getHours();document.getElementById("wG").textContent=(hr<12?"صباح الخير":hr<18?"مساء الخير":"مساء النور")+"، "+(WNM?"أ. "+WNM:"أيها المعلّم الكريم");wStatus();document.getElementById("wGo").textContent="تابع: "+WTN[WLAST]+" ←"}
