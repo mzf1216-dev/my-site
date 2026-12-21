@@ -34,6 +34,15 @@ h1{margin:4px 0 0;font:700 40px/1.15 var(--disp);letter-spacing:.5px}
 @keyframes rv{to{opacity:1;transform:none}}
 @media (max-width:700px){main{padding:12px 12px 70px}h1{font-size:36px}.tag{font-size:15px}.tips .t{font-size:19px}.grid{grid-template-columns:1fr;gap:8px}.grid .tile{flex-direction:row;text-align:right;gap:12px;padding:12px 14px;align-items:center}.grid .tile>div{flex:1;text-align:right}.go{display:none}.orb{width:88px;height:88px}.orb img{inset:11px;width:66px;height:66px}}
 @media (prefers-reduced-motion:reduce){.orb svg{animation:none}.tips .b{transition:none}.rv{animation:none;opacity:1;transform:none}.grid .tile{transition:none}}
+/* لوحة الأيقونات والعبارات بلون معاكس للخلفية: خلفية فاتحة ← لوحات داكنة، وخلفية داكنة ← لوحات فاتحة */
+:root{--pn:#16203a;--pt:#f8eee0;--pm:#c3cadb;--pa:#eba37f;--pb:#324270;--pi:rgba(235,163,127,.16)}
+:root[data-theme="dark"]{--pn:#fff6e8;--pt:#16203a;--pm:#5d6579;--pa:#b85a34;--pb:#e3d4bd;--pi:rgba(184,90,52,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pn:#fff6e8;--pt:#16203a;--pm:#5d6579;--pa:#b85a34;--pb:#e3d4bd;--pi:rgba(184,90,52,.12)}}
+.tips,.grid .tile{background:var(--pn);color:var(--pt);border-color:var(--pb);box-shadow:0 6px 18px rgba(22,32,58,.16)}
+.tips .k,.tips:before,.grid .tile-title,.go{color:var(--pa)}.tips .f,.grid .tile-desc{color:var(--pm)}
+.ico{background:var(--pi);color:var(--pa)}
+.tips .d button{background:var(--pb)}.tips .d button.on{background:var(--pa)}
+.grid .tile:hover{border-color:var(--pa);box-shadow:0 10px 24px rgba(22,32,58,.24)}
 </style></head><body><main>
 <div class="orb rv"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity=".55"/><circle cx="56" cy="2" r="4.2" fill="currentColor"/></svg><img src="logo.svg" alt="بوصلة"></div>
 <div class="hi rv" id="hi" style="animation-delay:.25s">أهلًا بك في بوصلة</div>
