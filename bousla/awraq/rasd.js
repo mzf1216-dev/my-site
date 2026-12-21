@@ -171,15 +171,23 @@ function preview(out) {
 
 function init() {
   const root = $("rasd"); if (!root) return;
-  root.innerHTML = '<div class="card"><h2 style="margin:0 0 4px">🧮 رصد الدرجات (المسودة)</h2>'
+  root.innerHTML = '<div class="card"><div style="margin:0 0 10px"><button type="button" class="btn" id="rBack" style="border-radius:999px;padding:6px 16px;display:inline-flex;align-items:center;gap:8px;font-weight:700"><svg width="18" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg><span id="rBackT"></span></button></div><h2 style="margin:0 0 4px">🧮 رصد الدرجات (المسودة)</h2>'
     + '<div class="mut">هنا تُرصد الدرجات بالتفصيل (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير). والمسودة <b>لا تنعكس مباشرة</b> على سجل المتابعة: تنتقل إليه حين تضغط هناك زر <b>✋ استيراد من المسودة</b>، فيظهر المجموع في خانتين كما في نظام نور: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</div>'
     + '<div class="row" style="margin-top:8px"><label style="margin:0">الشعبة <select id="rc" class="field" style="display:inline-block;width:auto">' + CLS.map(c => '<option>' + c + '</option>').join("") + '</select></label>'
     + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></div>'
     + '<div id="rg"></div></div>'
     + '<div class="card" id="imp"><h2 style="margin:0 0 4px">📥 استيراد درجات من ورقة عمل أو اختبار أسبوعي أو فتري إلى المسودة</h2><div id="ib"></div></div>';
   $("rc").value = cls; $("rp").value = per;
-  $("rc").onchange = () => { cls = $("rc").value; localStorage.setItem("bousla_rasd_c", cls); load(); drawGrid(); resetImp(); };
-  $("rp").onchange = () => { per = $("rp").value; localStorage.setItem("bousla_rasd_p", per); drawGrid(); resetImp(); };
+  const backTxt = () => { $("rBackT").textContent = "عودة إلى درجات " + (per === "2" ? "الفترة الثانية" : "الفترة الأولى") + " · " + cls; };
+  backTxt();
+  $("rBack").onclick = () => {
+    let v = {}; try { v = JSON.parse(localStorage.getItem("bousla_gate_last") || "null") || {}; } catch (_) {}
+    v = { s: (S && S.sem) || v.s || "", e: v.e || "c", c: cls, p: per };
+    try { sessionStorage.setItem("bousla_gate", JSON.stringify({ t: "log", v })); localStorage.setItem("bousla_cls", cls); } catch (_) {}
+    location.href = "../sijil/";
+  };
+  $("rc").onchange = () => { cls = $("rc").value; localStorage.setItem("bousla_rasd_c", cls); backTxt(); load(); drawGrid(); resetImp(); };
+  $("rp").onchange = () => { per = $("rp").value; localStorage.setItem("bousla_rasd_p", per); backTxt(); drawGrid(); resetImp(); };
   window.addEventListener("storage", e => { if (e.key === KEY[cls] || e.key === DK(cls)) { load(); drawGrid(); } });
   load(); drawGrid(); resetImp();
 }
