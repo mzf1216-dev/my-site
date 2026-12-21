@@ -83,7 +83,7 @@ function secsHtml(ws) {
 }
 function hero(ws, nq) {
   return '<div class="hero"><small>'+esc(KIND[ws.kind]||KIND.ws)+'</small><h1>'+esc(ws.title)+'</h1>'+secsHtml(ws)
-    +'<div class="chips"><span>'+nq+' أسئلة</span>'+(+ws.mins>0?'<span>⏱ '+(+ws.mins)+' دقيقة</span>':"")+'<span>القرآن الكريم والدراسات الإسلامية</span></div></div>';
+    +'<div class="chips"><span>'+nq+' أسئلة</span>'+(+ws.mins>0?'<span>⏱ '+(+ws.mins)+' دقيقة</span>':"")+'<span>الدراسات الإسلامية</span></div></div>';
 }
 
 async function start() {
