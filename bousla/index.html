@@ -8,9 +8,33 @@
 body{font-family:var(--font);background:var(--bg);margin:0;color:var(--tx)}
 main{max-width:640px;margin:0 auto;padding:22px 14px 76px}
 h1{margin:6px 0 4px;font-size:26px}p.s{margin:0 0 18px;color:var(--mut)}
+
+.orb{position:relative;width:112px;height:112px;margin:0 auto 6px}.orb img{position:absolute;inset:14px;width:84px;height:84px}
+.orb svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ac);animation:orbs 24s linear infinite}
+@keyframes orbs{to{transform:rotate(-360deg)}}
+.tips{margin:4px 0 16px;padding:14px 16px 10px;border:1px solid var(--bd);border-radius:var(--r-md);background:var(--card);text-align:center}
+.tips .k{font-size:12px;font-weight:800;color:var(--ac);margin-bottom:4px;letter-spacing:.2px}
+.tips .b{min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:opacity .7s ease,transform .7s ease}
+.tips .b.out{opacity:0;transform:translateY(8px)}
+.tips .t{font-size:17px;font-weight:800;line-height:1.7}.tips .f{font-size:14px;color:var(--mut);line-height:1.8}
+.tips .d{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.tips .d button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:var(--bd2,var(--bd));cursor:pointer;transition:width .3s,background .3s}.tips .d button.on{width:20px;background:var(--ac)}
+@media (prefers-reduced-motion:reduce){.orb svg{animation:none}.tips .b{transition:none}}
 </style></head><body><main>
-<img src="logo.svg" alt="بوصلة" style="width:84px;height:84px;display:block;margin:0 auto 6px"><h1 style="text-align:center">بوصلة</h1><p class="s" style="text-align:center">الدراسات الإسلامية — الثالث المتوسط</p>
+<div class="orb"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity=".55"/><circle cx="56" cy="2" r="4.2" fill="currentColor"/></svg><img src="logo.svg" alt="بوصلة"></div><h1 style="text-align:center">بوصلة</h1><p class="s" style="text-align:center">الدراسات الإسلامية — الثالث المتوسط</p>
+<section class="tips" id="tp" aria-label="نصائح بوصلة"><div class="k" id="tk"></div><div class="b" id="tb"><div class="t" id="tt"></div><div class="f" id="tf"></div></div><div class="d" id="td"></div></section>
 <a class="tile" href="sijil/"><b class="tile-title">سجل المتابعة</b><span class="tile-desc">الدرجات والتحليل والخطة العلاجية واستيراد نتائج أوراق العمل</span></a>
 <a class="tile" href="jadwal/"><b class="tile-title">جدولي</b><span class="tile-desc">حصصك اليوم والدرس المطابق من التوزيع</span></a>
 <a class="tile" href="awraq/"><b class="tile-title">أوراق العمل (المعلم)</b><span class="tile-desc">إنشاء ورقة وإرسال رابطها للطلاب ومتابعة النتائج</span></a>
-</main></body></html>
+</main><script>
+/* نصائح بوصلة (تجريبي): لإيقافها اجعل TIPS_ON=false */
+(function(){var TIPS_ON=true,T=[["خطأ ١: تنتظر نهاية الفترة","راجع المستويات كل أسبوع من التحليل والرسم البياني، فيظهر المتعثّر مبكرًا."],["خطأ ٢: تجمع المجاميع يدويًا","تُحسب الدرجات والنسب والمستوى تلقائيًا في سجل المتابعة."],["خطأ ٣: تخلط الغياب بالتأخر","سجّل كل حالة على حدة، وانتبه للغياب المتكرر."],["خطأ ٤: خطتك العلاجية في رأسك","تُبنى خطة لكل طالب متعثّر من نتائجه هو."],["خطأ ٥: تؤجّل النسخة الاحتياطية","نسخة احتياطية بنقرة، مع تنبيه حين تتأخر."],["التغذية الراجعة الجيدة في وقتها","تبني الثقة ولا تُحرِج."],["بياناتك لك وحدك","تُحفظ على جهازك فقط، ولا تُرسل إلى أي خادم."]],i=0,hold=false,tp=document.getElementById("tp");
+if(!TIPS_ON){tp.style.display="none";return}
+var q=function(x){return document.getElementById(x)},ar=function(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})},rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+q("td").innerHTML=T.map(function(_,k){return'<button type="button" aria-label="نصيحة '+ar(k+1)+'"></button>'}).join("");
+function show(k){i=(k+T.length)%T.length;q("tk").textContent="نصيحة "+ar(i+1)+" من "+ar(T.length);q("tt").textContent=T[i][0];q("tf").textContent=T[i][1];Array.prototype.forEach.call(q("td").children,function(b,j){b.classList.toggle("on",j==i)})}
+function go(k){var b=q("tb");if(rm){show(k);return}b.classList.add("out");setTimeout(function(){show(k);b.classList.remove("out")},700)}
+q("td").addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(Array.prototype.indexOf.call(q("td").children,b))});
+tp.addEventListener("mouseenter",function(){hold=true});tp.addEventListener("mouseleave",function(){hold=false});tp.addEventListener("focusin",function(){hold=true});tp.addEventListener("focusout",function(){hold=false});
+show(0);if(!rm)setInterval(function(){if(!hold&&!document.hidden)go(i+1)},7000)})();
+</script></body></html>
