@@ -35,6 +35,6 @@ q("td").innerHTML=T.map(function(_,k){return'<button type="button" aria-label="�
 function show(k){i=(k+T.length)%T.length;q("tk").textContent="نصيحة "+ar(i+1)+" من "+ar(T.length);q("tt").textContent=T[i][0];q("tf").textContent=T[i][1];Array.prototype.forEach.call(q("td").children,function(b,j){b.classList.toggle("on",j==i)})}
 function go(k){var b=q("tb");if(rm){show(k);return}b.classList.add("out");setTimeout(function(){show(k);b.classList.remove("out")},700)}
 q("td").addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(Array.prototype.indexOf.call(q("td").children,b))});
-tp.addEventListener("mouseenter",function(){hold=true});tp.addEventListener("mouseleave",function(){hold=false});tp.addEventListener("focusin",function(){hold=true});tp.addEventListener("focusout",function(){hold=false});
+if(window.matchMedia&&matchMedia("(hover:hover)").matches){tp.addEventListener("mouseenter",function(){hold=true});tp.addEventListener("mouseleave",function(){hold=false})}
 show(0);if(!rm)setInterval(function(){if(!hold&&!document.hidden)go(i+1)},7000)})();
 </script></body></html>
