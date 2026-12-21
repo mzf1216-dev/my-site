@@ -61,3 +61,45 @@ opacity:.07}
 main section,main .card{background:color-mix(in srgb,var(--card) var(--cardA),transparent)}
 @media print{body::before,body::after{display:none}}
 @media (max-width:640px){body::after{width:300px;height:300px;left:-70px;bottom:-70px}}
+
+/* لوحات معاكسة للخلفية في كل المنصة (شاشة فقط): خلفية فاتحة ← لوحات داكنة، وخلفية داكنة ← لوحات فاتحة.
+   تُعاد تعريف التوكنز داخل اللوحة فتنقلب ألوان كل ما فيها معًا. لإيقافها احذف هذه الكتلة. */
+@media screen{
+  :root[data-theme="light"] main section,
+  :root[data-theme="light"] main .card,
+  :root[data-theme="light"] .tile{
+    --bg:#16203a; --card:#1d2a4d; --tx:#f8eee0; --mut:#c3cadb; --bd:#3b4a73; --bd2:#6677a1; --ac:#eba37f; --soft:#2a3961; --ac-ink:#16203a;
+    --c-blue:#8aaeea; --c-navy:#8aaeea; --c-teal:#eba37f; --c-orange:#efb36a; --c-purple:#d19bb7; --c-green:#8cc3a8; --c-red:#ef8b72;
+    --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e; --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
+    color-scheme:dark; --on-ac:#10192e; --th-bg:#3b4d80; --field:#2a3961; --field-bd:#6c7da6;
+  }
+  :root[data-theme="dark"] main section,
+  :root[data-theme="dark"] main .card,
+  :root[data-theme="dark"] .tile{
+    --bg:#fbf5ec; --card:#fff6e8; --tx:#16203a; --mut:#5d6579; --bd:#e3d4bd; --bd2:#c9b79e; --ac:#b85a34; --soft:#f6eee3; --ac-ink:#fff;
+    --c-blue:#2f4b7c; --c-navy:#1f5fa8; --c-teal:#b85a34; --c-orange:#a8641f; --c-purple:#7a4b63; --c-green:#3f6b58; --c-red:#b5482f;
+    --ok:#1f7a4d; --bad:#b3382c; --bad-soft:#fbe9e6; --l5:#1f7a4d; --l4:#3b8f9c; --l3:#b7791f; --l2:#c4622d; --l1:#b3382c;
+    color-scheme:light; --on-ac:#fff; --th-bg:#16203a; --field:#fffefb; --field-bd:#c9b79e;
+  }
+}
+@media screen and (not (prefers-color-scheme:dark)){
+  :root:not([data-theme]) main section,
+  :root:not([data-theme]) main .card,
+  :root:not([data-theme]) .tile{
+    --bg:#16203a; --card:#1d2a4d; --tx:#f8eee0; --mut:#c3cadb; --bd:#3b4a73; --bd2:#6677a1; --ac:#eba37f; --soft:#2a3961; --ac-ink:#16203a;
+    --c-blue:#8aaeea; --c-navy:#8aaeea; --c-teal:#eba37f; --c-orange:#efb36a; --c-purple:#d19bb7; --c-green:#8cc3a8; --c-red:#ef8b72;
+    --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e; --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
+    color-scheme:dark; --on-ac:#10192e; --th-bg:#3b4d80; --field:#2a3961; --field-bd:#6c7da6;
+  }
+}
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme]) main section,
+  :root:not([data-theme]) main .card,
+  :root:not([data-theme]) .tile{
+    --bg:#fbf5ec; --card:#fff6e8; --tx:#16203a; --mut:#5d6579; --bd:#e3d4bd; --bd2:#c9b79e; --ac:#b85a34; --soft:#f6eee3; --ac-ink:#fff;
+    --c-blue:#2f4b7c; --c-navy:#1f5fa8; --c-teal:#b85a34; --c-orange:#a8641f; --c-purple:#7a4b63; --c-green:#3f6b58; --c-red:#b5482f;
+    --ok:#1f7a4d; --bad:#b3382c; --bad-soft:#fbe9e6; --l5:#1f7a4d; --l4:#3b8f9c; --l3:#b7791f; --l2:#c4622d; --l1:#b3382c;
+    color-scheme:light; --on-ac:#fff; --th-bg:#16203a; --field:#fffefb; --field-bd:#c9b79e;
+  }
+}
+@media screen{main section,main .card,.tile{color:var(--tx)}}
