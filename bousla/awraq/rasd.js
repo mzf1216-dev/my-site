@@ -1,4 +1,4 @@
-// رصد الدرجات (المسودة) واستيراد نتائج أوراق العمل والاختبارات الأسبوعية.
+// رصد الدرجات (المسودة): تُستورد إليها نتائج أوراق العمل والاختبارات الأسبوعية والفترية، ومنها تُستورد إلى سجل المتابعة.
 // البيانات في متصفحك فقط (نفس مفاتيح سجل المتابعة)، ولا تُرفع لأي خادم.
 import { auth, db, esc } from "../firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -176,7 +176,7 @@ function init() {
     + '<div class="row" style="margin-top:8px"><label style="margin:0">الشعبة <select id="rc" class="field" style="display:inline-block;width:auto">' + CLS.map(c => '<option>' + c + '</option>').join("") + '</select></label>'
     + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></div>'
     + '<div id="rg"></div></div>'
-    + '<div class="card" id="imp"><h2 style="margin:0 0 4px">📥 استيراد درجات من ورقة عمل أو اختبار أسبوعي</h2><div id="ib"></div></div>';
+    + '<div class="card" id="imp"><h2 style="margin:0 0 4px">📥 استيراد درجات من ورقة عمل أو اختبار أسبوعي أو فتري إلى المسودة</h2><div id="ib"></div></div>';
   $("rc").value = cls; $("rp").value = per;
   $("rc").onchange = () => { cls = $("rc").value; localStorage.setItem("bousla_rasd_c", cls); load(); drawGrid(); resetImp(); };
   $("rp").onchange = () => { per = $("rp").value; localStorage.setItem("bousla_rasd_p", per); drawGrid(); resetImp(); };
