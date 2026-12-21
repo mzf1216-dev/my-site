@@ -372,6 +372,40 @@ nav{gap:5px;margin:8px 0}nav .btn{min-width:84px;padding:5px 8px;font-size:.9rem
 .bars .t{height:12px}.bars .r{margin:4px 0;font-size:.85rem}
 th{font-size:.82rem}td,th{padding:4px}
 .rpp{padding:9px}
+
+/* ===== الشاشة الافتتاحية ===== */
+#wel{position:relative;overflow:hidden;margin:6px 0 14px;padding:26px 18px 20px;border-radius:var(--r-md);background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 9%,var(--card)),var(--card) 62%);border:1px solid var(--bd);text-align:center;isolation:isolate}
+#wel .wc{position:absolute;inset-inline-start:-60px;top:-60px;width:240px;height:240px;opacity:.11;z-index:-1;color:var(--brand)}
+#wel .wc2{inset-inline-start:auto;inset-inline-end:-80px;top:auto;bottom:-90px;width:260px;height:260px;opacity:.07}
+#wel .wn{transform-origin:50px 50px;animation:wsw 9s ease-in-out infinite}
+@keyframes wsw{0%,100%{transform:rotate(-14deg)}35%{transform:rotate(11deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(4deg)}}
+#wel .wg{font-size:.95rem;color:var(--mut);font-weight:700;margin:0 0 4px}
+#wel .wk{display:inline-block;font-size:.8rem;font-weight:800;padding:2px 12px;border-radius:99px;margin:6px 0 0;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);transition:opacity .9s}#wel .wk.a{background:var(--brand);color:var(--on-brand)}
+#wel .wq{min-height:7.2em;display:flex;align-items:center;justify-content:center;padding:6px 10px}
+#wel .wq p{margin:0;max-width:30em;font-size:clamp(1.25rem,4.6vw,1.75rem);line-height:1.9;font-weight:800;color:var(--tx);transition:opacity .9s ease,transform .9s ease,filter .9s ease}
+#wel .wq p.out{opacity:0;transform:translateY(10px);filter:blur(4px)}
+#wel .wq p::before,#wel .wq p::after{color:var(--brand);opacity:.55;font-weight:400}
+#wel .wq p::before{content:"« "}#wel .wq p::after{content:" »"}
+#wel .wd{display:flex;gap:7px;justify-content:center;margin:2px 0 14px}
+#wel .wd button{width:8px;height:8px;padding:0;border-radius:99px;border:0;background:var(--bd2,var(--bd));cursor:pointer;transition:width .4s ease,background .4s ease}
+#wel .wd button.on{width:24px;background:var(--brand)}
+#wel .wst{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+#wel .wst span{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:4px 12px;font-size:.88rem;color:var(--tx)}
+#wel .wst span b{color:var(--brand)}
+#wel .wgo{font:inherit;font-weight:800;font-size:1rem;padding:10px 22px;border:0;border-radius:99px;background:var(--brand);color:var(--on-brand);cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--brand) 35%,transparent);transition:transform .2s ease}
+#wel .wgo:hover{transform:translateY(-2px)}
+#wel .wh{margin:12px 0 0;font-size:.82rem;color:var(--mut)}
+#wel.in{animation:wfi .7s ease both}
+@keyframes wfi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#wel .wfb{margin:14px auto 0;max-width:34em;text-align:right}
+#wel .wfb>summary{cursor:pointer;list-style:none;text-align:center;font-weight:800;font-size:.92rem;color:var(--brand)}#wel .wfb>summary::-webkit-details-marker{display:none}
+#wel .wfb form{display:grid;gap:8px;margin-top:10px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r-sm);padding:12px}
+#wel .wfb select,#wel .wfb textarea{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);width:100%;box-sizing:border-box}#wel .wfb textarea{min-height:90px;resize:vertical}
+#wel .wfb .r{display:flex;gap:8px;flex-wrap:wrap}#wel .wfb .r button{flex:1;min-width:120px;font:inherit;font-weight:700;padding:8px;border-radius:8px;border:1px solid var(--brand);background:var(--card);color:var(--brand);cursor:pointer}#wel .wfb .r button.p{background:var(--brand);color:var(--on-brand)}
+#wel .wfb small{color:var(--mut);display:block;min-height:1.2em}
+body.allmode #wel{display:none!important}
+@media (prefers-reduced-motion:reduce){#wel .wn,#wel.in{animation:none}#wel .wq p,#wel .wd button,#wel .wgo{transition:none}}
+@media print{#wel{display:none!important}}
 </style>
 </head>
 <body>
@@ -381,7 +415,7 @@ th{font-size:.82rem}td,th{padding:4px}
 <section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>الكل</option><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفصل الدراسي<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة في الفصل<select id="per"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label><label class="wlb"><span>الاختبارات</span><select id="exm"><option value="">تقويم مستمر</option><option value="1">اختبار نهاية الفترة الدراسية الأولى</option><option value="2">اختبار نهاية الفترة الدراسية الثانية</option></select></label></section><div id="exmN" class="box" style="display:none;margin:10px 0;text-align:center"></div>
 <div id="al" class="hide"></div>
 <nav id="nav">
-<button class="btn on" data-t="at">الحضور والغياب</button>
+<button class="btn" data-t="at">الحضور والغياب</button>
 <button class="btn" data-t="log">سجل الدرجات</button>
 <button class="btn" data-t="an">التحليل والرسم البياني</button>
 <button class="btn" data-t="rp">التقارير</button>
@@ -390,6 +424,19 @@ th{font-size:.82rem}td,th{padding:4px}
 <button class="btn" data-t="ls">المنهج والدروس</button>
 <button class="btn" data-t="md">مكتبة الوسائط</button>
 </nav>
+<section id="wel" aria-label="الشاشة الرئيسية" class="in">
+<svg class="wc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.5 3"/><path d="M50 4v10M50 86v10M4 50h10M86 50h10" stroke="currentColor" stroke-width="2.5"/><g class="wn"><path d="M50 16l7 34H43z" fill="currentColor"/><path d="M50 84l7-34H43z" fill="currentColor" opacity=".35"/></g><circle cx="50" cy="50" r="3.5" fill="currentColor"/></svg>
+<svg class="wc wc2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/><path d="M50 8v12M50 80v12M8 50h12M80 50h12" stroke="currentColor" stroke-width="3"/></svg>
+<p class="wg" id="wG"></p>
+<div class="wk e" id="wK"></div>
+<div class="wq" aria-live="off"><p id="wQ"></p></div>
+<div class="wd" id="wD" aria-label="العبارات"></div>
+<div class="wst" id="wS"></div>
+<button class="wgo" id="wGo" type="button"></button>
+<details class="wfb"><summary>💬 شاركنا رأيك في تطوير بوصلة</summary>
+<form id="wF" onsubmit="return false"><select id="wFt" aria-label="نوع الرأي"><option>اقتراح لتحسين شيء موجود</option><option>فكرة ميزة جديدة</option><option>مشكلة واجهتني</option><option>شيء أعجبني</option></select><textarea id="wFx" placeholder="اكتب رأيك بحرّية… ما الذي يسهّل عملك أكثر؟ (لا تكتب أسماء طلاب)"></textarea><div class="r"><button type="button" class="p" id="wFs">مشاركة (واتساب وغيره)</button><button type="button" id="wFc">نسخ الرأي</button></div><small id="wFm" role="status"></small></form></details>
+<p class="wh">أو اختر أي تبويب من الأعلى · اضغط التبويب المفتوح مرة ثانية لإغلاقه</p>
+</section>
 
 <div id="log" class="hide">
 <section>
@@ -445,7 +492,7 @@ th{font-size:.82rem}td,th{padding:4px}
 <div id="csv"></div></div>
 </section>
 </div>
-<div id="at"><section><h2>سجل الحضور والغياب</h2><p class="sub" style="text-align:right">سجّل غياب الطالب أو تأخره في حصة محددة. «الغياب التراكمي» يجمع غياب الطالب في الفترتين، أما «التأخر» فيُحسب منفصلًا ولا يدخل في الغياب ولا يخصم من المشاركة.</p>
+<div id="at" class="hide"><section><h2>سجل الحضور والغياب</h2><p class="sub" style="text-align:right">سجّل غياب الطالب أو تأخره في حصة محددة. «الغياب التراكمي» يجمع غياب الطالب في الفترتين، أما «التأخر» فيُحسب منفصلًا ولا يدخل في الغياب ولا يخصم من المشاركة.</p>
 <div id="atPv" class="box" style="margin:8px 0;text-align:right"></div>
 <div class="ar"><label>الطالب<select id="atS"></select></label><label>الأسبوع<select id="atW"></select></label><label>اليوم<select id="atY"></select></label><label>الحصة<select id="atP"></select></label><label>الحالة<select id="atK"><option value="">— اختر الحالة —</option><option value="e">غياب بعذر</option><option value="u">غياب بدون عذر</option><option value="l">متأخر</option></select></label><button class="btn btn-primary" id="atAdd">إضافة</button><button class="btn" id="atUn" disabled>↶ تراجع</button><button class="btn" id="atClr">مسح غياب الطالب</button></div><div id="atM" class="okm" role="status"></div></section>
 <section><h2>ربط الغياب بالمشاركة والتفاعل</h2><p class="sub" style="text-align:right">اختياري وبيدك: الطالب الغائب بدون عذر لم يشارك ولم يتفاعل في تلك الحصة، فتُخصم من درجة «مشاركة وتفاعل» درجة لكل غياب بدون عذر. الغياب بعذر لا يؤثر.</p>
@@ -833,7 +880,26 @@ if(ALLM){document.body.classList.add("allmode");document.addEventListener("DOMCo
 function renderGrInfo(){var e=document.getElementById("grInfo");if(!e)return;var M=S.max,w=(+M.t1)+(+M.t2),o=+M.t3,k=(+M.hw)+(+M.beh)+(+M.rep);e.innerHTML='<details class="mdBulk"><summary>ⓘ توضيح توزيع الدرجات</summary><div class="mdBr" style="text-align:right;line-height:1.9"><div><b>التقويمان التحريريان ( '+M.t1+" + "+M.t2+" = "+w+" درجة):</b> للفروع الأربعة: التوحيد، والفقه، والحديث، والتفسير.</div><div><b>التقويم الشفهي ("+o+" درجة):</b> للقرآن الكريم.</div><div><b>المهام الأدائية والمشاركة والتقارير ("+k+" درجة):</b> واجبات "+M.hw+"، ومشاركة وتفاعل "+M.beh+"، وتقارير ومشروعات "+M.rep+".</div><div><b>المجموع:</b> "+(w+o)+" للتقويمات + "+k+" = "+(w+o+k)+" درجة.</div></div></details>"}
 function all(){if(ALLM){renderAll();document.getElementById("al").classList.remove("hide");return}renderGrInfo();perTitle();renderTable();renderSem();renderAn();renderPlan();renderLs();renderLp();renderCs();renderAt()}
 
+/* ===== الشاشة الافتتاحية ===== */
+var WQ=[["a","سجل درجات يحسب المجموع والمستوى عنك، فتتفرغ لطلابك."],["e","المعلّم الناجح لا يملأ العقول، بل يوقد فيها الشغف."],["a","الحضور والغياب والتأخر في مكان واحد، مع تنبيه للغياب المتكرر."],["e","كل طالب بذرة، وحسن الرعاية يصنع الثمرة."],["a","خطة علاجية تُبنى من نتائج طلابك، وتغذية راجعة جاهزة لكل مستوى."],["e","التعلّم رحلة، والمعلّم بوصلتها."],["a","تقارير الفترة وتقرير الطالب الشامل، جاهزة للطباعة بنقرة."],["e","التقويم وسيلة لفهم الطالب، لا لتصنيفه."],["a","تحليل ورسوم بيانية تكشف المتعثّر والمتفوّق في لحظات."],["e","بالمتابعة المنتظمة يُكتشف التعثّر مبكرًا ويسهل علاجه."],["a","دليل أهداف بلوم يربط كل درس بمستويات التفكير."],["e","الكلمة الطيبة تفتح من الأبواب ما لا تفتحه الدرجات."],["a","٥٣ درسًا بعروضها في مكتبة الوسائط، تفتحها بنقرة واحدة."],["e","الاستمرار الهادئ أقوى من الحماس العابر."],["a","بياناتك تبقى على جهازك، ونسخة احتياطية بنقرة واحدة."],["e","اجعل من كل حصة فرصة يشعر فيها الطالب أنه مرئيّ."],["e","التغذية الراجعة الصادقة هدية، لا عقوبة."],["e","ما تهتمّ بقياسه ينمو."],["e","لكل طالب طريق، ومهمّتك أن تدلّه على اتجاهه."],["e","ابدأ بالممكن، ثم داوم عليه."],["a","أنت شريك في بوصلة؛ رأيك يصنع النسخة القادمة."]],WI=0,WT=null,WPAUSE=false,WLAST="at";
+var WTN={at:"الحضور والغياب",log:"سجل الدرجات",an:"التحليل والرسم البياني",rp:"التقارير",plan:"الخطة العلاجية",bl:"دليل الأهداف (بلوم)",ls:"المنهج والدروس",md:"مكتبة الوسائط"},DAYS_FULL=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function wShow(i){var q=document.getElementById("wQ");if(!q)return;WI=(i+WQ.length)%WQ.length;q.textContent=WQ[WI][1];var kk=document.getElementById("wK");kk.textContent=WQ[WI][0]=="a"?"في بوصلة تجد":"كلمة للمعلّم";kk.className="wk "+WQ[WI][0];Array.prototype.forEach.call(document.querySelectorAll("#wD button"),function(b,k){b.classList.toggle("on",k==WI)})}
+function wSwap(i){var q=document.getElementById("wQ");if(!q)return;var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm){wShow(i);return}var k=document.getElementById("wK");q.classList.add("out");k.style.opacity=0;setTimeout(function(){wShow(i);q.classList.remove("out");k.style.opacity=1},900)}
+function wTick(){if(WPAUSE||document.hidden||document.getElementById("wel").classList.contains("hide"))return;wSwap(WI+1)}
+function wNum(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+function wWeek(){try{var now=Date.now(),cur=0;for(var w=1;w<=19;w++){var t=wkStart(S.cp,w);if(t!=null&&t<=now)cur=w}var l=wkStart(S.cp,19);return cur&&l!=null&&now<l+7*864e5?cur:0}catch(e){return 0}}
+function wStatus(){var d=new Date(),h=hjf(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))),n=(S.st||[]).filter(function(x){return !x.ex}).length,w=wWeek(),c=[];
+c.push("<span>الشعبة: <b>"+esc(CLS)+"</b></span>");c.push("<span>الطلاب: <b>"+wNum(n)+"</b></span>");c.push("<span>"+DAYS_FULL[d.getDay()]+" <b>"+wNum(h.d)+" "+HMN[h.m-1]+" "+wNum(h.y)+"هـ</b></span>");if(w)c.push("<span><b>الأسبوع "+wNum(w)+"</b> من "+wNum(19)+"</span>");
+var t=0;try{t=+localStorage.getItem("bousla_bk_at")||0}catch(e){}var bd=t?Math.floor((Date.now()-t)/864e5):-1;c.push(bd<0?'<span style="border-color:var(--l1);color:var(--l1)">⚠ لا توجد نسخة احتياطية</span>':bd>14?'<span style="border-color:var(--l1);color:var(--l1)">⚠ آخر نسخة قبل '+wNum(bd)+' يومًا</span>':"<span>آخر نسخة احتياطية: <b>"+(bd<1?"اليوم":bd==1?"أمس":"قبل "+wNum(bd)+" أيام")+"</b></span>");
+document.getElementById("wS").innerHTML=c.join("")}
+function wOpen(){var e=document.getElementById("wel");e.classList.remove("hide");e.classList.remove("in");void e.offsetWidth;e.classList.add("in");var hr=new Date().getHours();document.getElementById("wG").textContent=(hr<12?"صباح الخير":hr<18?"مساء الخير":"مساء النور")+"، أيها المعلّم الكريم";wStatus();document.getElementById("wGo").textContent="تابع: "+WTN[WLAST]+" ←"}
+function wInit(){if(ALLM)return;try{WLAST=localStorage.getItem("bousla_last_tab")||"at"}catch(e){}if(!WTN[WLAST])WLAST="at";var d=document.getElementById("wD");d.innerHTML=WQ.map(function(_,k){return'<button type="button" aria-label="العبارة '+(k+1)+'"></button>'}).join("");d.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;wSwap(Array.prototype.indexOf.call(d.children,b))});WI=Math.floor(Math.random()*WQ.length);wShow(WI);var el=document.getElementById("wel");el.addEventListener("mouseenter",function(){WPAUSE=true});el.addEventListener("mouseleave",function(){WPAUSE=false});el.addEventListener("focusin",function(){WPAUSE=true});el.addEventListener("focusout",function(){WPAUSE=false});document.getElementById("wGo").addEventListener("click",function(){document.querySelector('#nav [data-t="'+WLAST+'"]').click()});clearInterval(WT);WT=setInterval(wTick,9000);wOpen()}
+function wFmsg(){var t=document.getElementById("wFx").value.trim();return t?"رأي معلّم في «بوصلة — سجل المتابعة»\nالنوع: "+document.getElementById("wFt").value+"\n\n"+t:""}
+document.addEventListener("click",function(e){var id=e.target&&e.target.id;if(id!="wFs"&&id!="wFc")return;var m=document.getElementById("wFm"),t=wFmsg();if(!t){m.textContent="اكتب رأيك أولًا.";return}var done=function(x){m.textContent=x;if(id=="wFc"||x.indexOf("نُسخ")>-1)document.getElementById("wFx").value=document.getElementById("wFx").value};var cp=function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done("نُسخ رأيك ✓ أرسله لنا بالواتساب. شكرًا لشراكتك.")},function(){done("تعذّر النسخ، حدّد النص وانسخه يدويًا.")})}else done("تعذّر النسخ، حدّد النص وانسخه يدويًا.")};if(id=="wFs"&&navigator.share){navigator.share({text:t}).then(function(){done("شكرًا لشراكتك ✓")},function(er){if(er&&er.name=="AbortError")return;cp()})}else cp()});
+function wClose(){["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.add("hide")});Array.prototype.forEach.call(document.getElementById("nav").children,function(b){b.classList.remove("on")});wOpen();window.scrollTo({top:0,behavior:"smooth"})}
 document.getElementById("nav").addEventListener("click",function(e){var tb=e.target.closest("[data-t]");var t=tb&&tb.getAttribute("data-t");if(!t)return;if(FOCK){FOCK=null;renderTable()}
+if(!ALLM&&e.isTrusted&&tb.classList.contains("on")){wClose();return}
+if(!ALLM){document.getElementById("wel").classList.add("hide");WLAST=t;try{localStorage.setItem("bousla_last_tab",t)}catch(x){}}
 ["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
 Array.prototype.forEach.call(this.children,function(b){b.classList.toggle("on",b.getAttribute("data-t")==t)});
 if(t=="an")renderAn();if(t=="rp"){rpInit()}if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl();if(t=="at")renderAt();if(t=="md")renderMd()});
@@ -2279,7 +2345,7 @@ if(f=="type"){renderLs();var n=openLc(l.id,1);if(n)n.scrollIntoView({block:"near
 refreshLc(d);if(f=="nm"||f=="w")renderWk()});
 lsl.addEventListener("click",function(e){var t=e.target;if(t.hasAttribute&&(t.hasAttribute("data-oa")||t.hasAttribute("data-og")||t.hasAttribute("data-sa"))){var d=t.closest("[data-lid]");if(d)refreshLc(d)}});
 document.getElementById("addls").onclick=function(){var id=Date.now();S.ls.push({id:id,t:"",w:"",type:"",sum:"",q:"",rem:"",obj:"",str:""});save();renderLs();var n=openLc(id,1);if(n){n.scrollIntoView({behavior:"smooth",block:"center"});var i=n.querySelector('[data-f="nm"]');if(i)i.focus()}};
-load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;cfg();lvcfg();all();
+load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;cfg();lvcfg();all();wInit();
 var cs=document.getElementById("cls");cs.value=CLS;cs.addEventListener("change",function(e){e.stopPropagation();localStorage.setItem("bousla_cls",cs.value);location.reload()});
 window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[];S.cs=[];S.sel=0;save();all()},cls:function(){return CLS},addNames:function(list){var base=Date.now(),nk=function(x){return String(x).replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064A ]/g," ").split(/\s+/).filter(function(w){return w&&w!="بن"&&w!="ابن"}).join(" ")},add=0,upd=0,have={};S.st=S.st.filter(function(x){return !x.ex});S.st.forEach(function(x){have[nk(x.name)]=x});list.forEach(function(nm,i){nm=nm.trim();if(!nm)return;var k=nk(nm),ex=have[k];if(ex){if(ex.name!==nm){ex.name=nm;upd++}return}var st={id:base+i,name:nm,ps:{"1":{},"2":{}}};have[k]=st;S.st.push(st);add++});bind();if(S.st.length&&!S.st.some(function(x){return x.id==S.sel}))S.sel=S.st[0].id;save();all();return{add:add,upd:upd}},students:function(){return S.st},max:function(k){return +S.max[k]},fields:FIELDS,period:function(){return PER[S.cp]},commit:function(){save();all()}};
 })();
