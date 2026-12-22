@@ -435,6 +435,36 @@ body.allmode #wel{display:none!important}
 @media (prefers-reduced-motion:reduce){#wel .wn,#wel.in{animation:none}#wel .wq p,#wel .wd button,#wel .wgo{transition:none}}
 @media print{#wel{display:none!important}}
 </style>
+<style>
+/* شاشة الغياب: هادئة ومرتبة (تتبع وضع الصفحة، لا اللوحات المعاكسة) */
+@media screen{
+:root:root:root main #at section{--card:#ffffff;--tx:#16203a;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--field:#fff;--th-bg:#f6eee3;--c-green:#2f7a55;--c-red:#b3382c;--c-amber:#9a6412;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(22,32,58,.07)}
+:root:root:root[data-theme="dark"] main #at section{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}
+}
+@media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #at section{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}}
+#at h2{font-size:21px;margin:0 0 10px;text-align:right}
+#at .ar{gap:10px}#at .ar label{font-size:15px;font-weight:700;color:var(--mut)}
+#at select,#at input[type=number]{font-size:16px;font-weight:700;padding:8px 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--field);color:var(--tx);max-width:100%}
+#at .atwd{margin:6px 0 0;font-size:15px;color:var(--mut);text-align:right}
+.atseg{display:flex;gap:6px;flex-wrap:wrap;padding:5px;margin:14px 0 8px;background:var(--soft);border-radius:14px}
+.atseg button{flex:1;min-width:140px;font-family:inherit;font-size:16px;font-weight:700;padding:9px 10px;border:0;border-radius:10px;background:transparent;color:var(--mut);cursor:pointer}
+.atseg button[aria-pressed="true"]{background:var(--card);color:var(--ac);box-shadow:0 2px 8px rgba(22,32,58,.14)}
+#at #atMode,#at #atUn{display:none}
+#at .atb{margin:0}#at .atb>.ar:first-child{justify-content:flex-end}#at #atAllL{flex-direction:row;align-items:center;gap:8px}
+#at #atB{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;max-height:52vh;padding:2px}
+#at .atr:not(.on) select{display:none}#at .atr{flex-wrap:wrap}#at .atr label{min-width:170px}
+#at .atr{border:1.5px solid var(--bd);padding:8px 12px;min-height:50px}#at .atr.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,transparent)}
+#at .atr label{font-size:17px;color:var(--tx)}#at .atr input{width:22px;height:22px}#at .atr select{padding:4px 8px;font-size:15px}
+#at .atf{justify-content:center;padding:8px 0;margin:0}#at #atSv{min-width:240px;border-radius:14px;font-size:18px}
+#atM{text-align:center;font-weight:700;color:var(--c-green)}#atM button{margin-inline-start:12px;font-family:inherit;font-size:16px;font-weight:700;padding:4px 16px;border-radius:99px;border:1.5px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+#at details.help{background:transparent;color:var(--tx);border:1.5px dashed var(--bd);box-shadow:none}#at details.help>summary{color:var(--ac);font-size:16px}
+#at table{border-collapse:separate;border-spacing:0;border:1px solid var(--bd);border-radius:14px}
+#at td,#at th{border:0;border-bottom:1px solid var(--bd);padding:9px 8px;background:transparent;color:var(--tx)}
+#at th{background:var(--th-bg);font-size:15px}#at tr:last-child td{border-bottom:0}#at tr:nth-child(odd) td{background:color-mix(in srgb,var(--soft) 65%,transparent)}
+#at #atT th:nth-child(2){color:var(--c-green)}#at #atT th:nth-child(3){color:var(--c-red)}#at #atT th:nth-child(5){color:var(--c-amber)}#at #atT td:first-child,#at #atT th:first-child{text-align:right;font-weight:700}
+.pl{display:inline-block;min-width:34px;padding:1px 10px;border-radius:99px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}.pz{color:var(--mut);opacity:.45}
+#at .at-e{color:var(--c-green)}#at .at-u{color:var(--c-red)}#at .at-l{color:var(--c-amber)}#at .abc{color:var(--mut)}
+</style>
 </head>
 <body>
 <main>
@@ -527,9 +557,10 @@ body.allmode #wel{display:none!important}
 <div id="csv"></div></div>
 </section>
 </div>
-<div id="at" class="hide"><section><h2>سجل الحضور والغياب</h2><p class="sub" style="text-align:right">سجّل غياب الطالب أو تأخره في حصة محددة. «الغياب التراكمي» يجمع غياب الطالب في الفترتين، أما «التأخر» فيُحسب منفصلًا ولا يدخل في الغياب ولا يخصم من المشاركة.</p>
-<div class="ar"><label>الأسبوع<select id="atW"></select></label><label>اليوم<select id="atY"></select></label><label>الحصة<select id="atP"></select></label></div>
-<div class="atb"><div class="ar"><label>اختر العمل<select id="atMode"><option value="add">تسجيل الغياب والتأخر</option><option value="del">مسح غياب هذه الحصة</option><option value="all">مسح كل غياب الطالب (الفترتين)</option></select></label><label id="atAllL">الحالة للجميع<select id="atAll"><option value="u">غياب بدون عذر</option><option value="e">غياب بعذر</option><option value="l">متأخر</option></select></label></div>
+<div id="at" class="hide"><section><h2>سجل الحضور والغياب</h2><details class="help"><summary>ⓘ كيف يُحسب الغياب والتأخر؟</summary><p style="margin:6px 0 0">سجّل غياب الطالب أو تأخره في حصة محددة. «الغياب التراكمي» يجمع غياب الطالب في الفترتين، أما «التأخر» فيُحسب منفصلًا ولا يدخل في الغياب ولا يخصم من المشاركة.</p></details>
+<div class="ar"><label>الأسبوع<select id="atW"></select></label><label>اليوم<select id="atY"></select></label><label>الحصة<select id="atP"></select></label></div><p class="atwd" id="atWd"></p>
+<div class="atseg" id="atSeg"><button type="button" data-m="add" aria-pressed="true">تسجيل الغياب</button><button type="button" data-m="del" aria-pressed="false">مسح هذه الحصة</button><button type="button" data-m="all" aria-pressed="false">مسح كل غياب الطالب</button></div>
+<div class="atb"><div class="ar"><label hidden><select id="atMode"><option value="add">تسجيل الغياب والتأخر</option><option value="del">مسح غياب هذه الحصة</option><option value="all">مسح كل غياب الطالب (الفترتين)</option></select></label><label id="atAllL">الحالة للجميع<select id="atAll"><option value="u">غياب بدون عذر</option><option value="e">غياب بعذر</option><option value="l">متأخر</option></select></label></div>
 <p class="sub" id="atHint" style="text-align:right;margin:8px 0 0"></p>
 <div id="atB"></div>
 <div class="ar atf"><button class="btn btn-primary btn-lg" id="atSv">حفظ التحضير</button><button class="btn" id="atUn" disabled>↶ تراجع</button></div></div>
@@ -860,11 +891,13 @@ function hmap(){if(HM)return HM;HM={};var b=Date.UTC(2026,5,1);for(var i=0;i<420
 function wkStart(cp,w){if(cp=="2"){var a=sem2Date().split("-");return Date.UTC(+a[0],a[1]-1,+a[2])+(w-1)*7*864e5}return hmap()[WKS[w-1]]||null}
 function dayTxt(cp,w,i){var t=wkStart(cp,w);if(t==null)return DAYS[i];var dt=new Date(t+i*864e5),h=hjf(dt);return DAYS[i]+" — "+h.d+" "+HMN[h.m-1]+" ("+dt.getUTCDate()+" "+GMN[dt.getUTCMonth()]+")"}
 function wkLbl(w,cp){cp=cp||S.cp;var t=wkStart(cp,w);if(t==null)return"الأسبوع "+w;var a=hjf(new Date(t)),b=hjf(new Date(t+4*864e5)),g=function(x){var d=new Date(x);return d.getUTCDate()+" "+GMN[d.getUTCMonth()]};return"الأسبوع "+w+" — من "+a.d+" "+HMN[a.m-1]+" إلى "+b.d+" "+HMN[b.m-1]+" ("+g(t)+" – "+g(t+4*864e5)+")"}
+function atToday(){var n=new Date(),now=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()),w=1,t0=wkStart(S.cp,1);for(var i=1;i<=19;i++){var t=wkStart(S.cp,i);if(t!=null&&now>=t){w=i;t0=t}}
+var d=t0==null?0:Math.floor((now-t0)/864e5);return{w:String(w),d:String(d<0?0:d>4?4:d)}}
 var UNDO=[];function snap(){UNDO.push(JSON.stringify(S.att));if(UNDO.length>30)UNDO.shift()}
 function renderAt(){
 var sS=document.getElementById("atS"),sW=document.getElementById("atW"),sP=document.getElementById("atP"),pv=sS.value,wv=sW.value,pp=sP.value;
 sS.innerHTML='<option value="">— اختر الطالب —</option>'+S.st.map(function(s){return'<option value="'+s.id+'">'+esc(s.name)+"</option>"}).join("");if(pv)sS.value=pv;
-var o="";for(var w=1;w<=19;w++)o+='<option value="'+w+'">'+esc(wkLbl(w))+"</option>";sW.innerHTML=o;if(wv)sW.value=wv;var sY=document.getElementById("atY"),yv=sY.value;sY.innerHTML=DAYS.map(function(n,i){return'<option value="'+i+'">'+esc(dayTxt(S.cp,+sW.value,i))+"</option>"}).join("");if(yv)sY.value=yv;
+var o="";for(var w=1;w<=19;w++)o+='<option value="'+w+'">الأسبوع '+w+"</option>";sW.innerHTML=o;var nw=atToday();sW.value=wv||nw.w;document.getElementById("atWd").textContent=wkLbl(+sW.value);var sY=document.getElementById("atY"),yv=sY.value;sY.innerHTML=DAYS.map(function(n,i){return'<option value="'+i+'">'+esc(dayTxt(S.cp,+sW.value,i).replace(" — "," ").split(" (")[0])+"</option>"}).join("");sY.value=yv||nw.d;
 o="";for(var p=1;p<=7;p++)o+='<option value="'+p+'">الحصة '+p+"</option>";sP.innerHTML=o;if(pp)sP.value=pp;
 (function(){var sid=sS.value,st=S.st.filter(function(x){return x.id==sid})[0],w=+sW.value,d=+sY.value,pr=+sP.value,k=document.getElementById("atK").value,
 day=S.att.filter(function(a){return a.cp==S.cp&&a.w==w&&a.d==d}),nm={};S.st.forEach(function(x){nm[x.id]=x.name});
@@ -873,7 +906,8 @@ document.getElementById("atUn").disabled=!UNDO.length})();
 renderAtB();
 document.getElementById("atOn").checked=!!S.atc.on;document.getElementById("atD").value=S.atc.d;
 var h="<tr><th>الطالب</th><th>بعذر</th><th>بدون عذر</th><th>الغياب التراكمي</th><th>متأخر</th><th>خصم المشاركة</th></tr>";
-S.st.forEach(function(st){var e=attOf(st.id,0,"e"),u=attOf(st.id,0,"u"),up=attOf(st.id,S.cp,"u");h+="<tr><td>"+esc(st.name)+'</td><td class="at-e">'+e+'</td><td class="at-u">'+u+"</td><td><b>"+(e+u)+'</b></td><td class="at-l">'+attOf(st.id,0,"l")+"</td><td>"+(S.atc.on&&up?"−"+Math.round(up*(+S.atc.d||0)*100)/100:"-")+"</td></tr>"});
+var pl=function(v,c){return v?'<span class="pl" style="--c:var('+c+')">'+v+"</span>":'<span class="pz">0</span>'};
+S.st.forEach(function(st){var e=attOf(st.id,0,"e"),u=attOf(st.id,0,"u"),up=attOf(st.id,S.cp,"u");h+="<tr><td>"+esc(st.name)+"</td><td>"+pl(e,"--c-green")+"</td><td>"+pl(u,"--c-red")+"</td><td>"+pl(e+u,"--ac")+"</td><td>"+pl(attOf(st.id,0,"l"),"--c-amber")+"</td><td>"+(S.atc.on&&up?"−"+Math.round(up*(+S.atc.d||0)*100)/100:'<span class="pz">-</span>')+"</td></tr>"});
 document.getElementById("atT").innerHTML=h;
 var wkN=+sW.value,L=(S.att||[]).filter(function(a){return a.cp==S.cp&&a.w==wkN}),nm={},ids=[],nod=L.some(function(a){return a.d==null});S.st.forEach(function(x){nm[x.id]=x.name});
 L.forEach(function(a){if(ids.indexOf(a.sid)<0)ids.push(a.sid)});
@@ -893,6 +927,8 @@ if(t.id=="atUn"){if(!UNDO.length)return;S.att=JSON.parse(UNDO.pop());save();m.te
 if(t.id=="atClr"){var sid=document.getElementById("atS").value,n=S.att.filter(function(a){return a.sid==sid}).length;if(!n){m.textContent="لا يوجد غياب مسجّل لهذا الطالب.";return}if(t.getAttribute("data-sure")!="1"){t.textContent="تأكيد مسح "+n+" سجل";t.setAttribute("data-sure","1");return}snap();S.att=S.att.filter(function(a){return a.sid!=sid});save();t.textContent="مسح غياب الطالب";t.removeAttribute("data-sure");m.textContent="تم مسح "+n+" سجل (يمكنك التراجع) ✓";renderAt();renderTable();renderSem();return}
 var d=t.getAttribute("data-atdel");if(!d)return;snap();S.att=S.att.filter(function(a){return a.id!=d});save();m.textContent="تم الحذف (يمكنك التراجع) ✓";renderAt();renderTable();renderSem()});
 document.getElementById("at").addEventListener("change",function(e){if(e.target.tagName=="SELECT")renderAt()});
+document.getElementById("atSeg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b)});var sel=document.getElementById("atMode");sel.value=b.getAttribute("data-m");renderAt()});
+new MutationObserver(function(){var m=document.getElementById("atM");if(!m.textContent||m.querySelector("button")||!UNDO.length||/^تم التراجع/.test(m.textContent))return;var b=document.createElement("button");b.type="button";b.textContent="↶ تراجع";b.onclick=function(ev){ev.stopPropagation();document.getElementById("atUn").click()};m.appendChild(b)}).observe(document.getElementById("atM"),{childList:true});
 /* التحضير الجماعي: تأشير على الأسماء ثم حفظ دفعة واحدة لليوم والحصة المختارين */
 function atSlot(){return{w:+document.getElementById("atW").value,d:+document.getElementById("atY").value,p:+document.getElementById("atP").value}}
 function atRecs(t){return S.att.filter(function(a){return a.cp==S.cp&&a.w==t.w&&a.p==t.p&&(a.d==null||a.d==t.d)})}
