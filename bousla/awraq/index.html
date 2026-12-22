@@ -372,7 +372,7 @@ async function publish() {
   try {
     const mins = parseInt($("mn").value, 10) || 0, caV = $("ca").value, closeAt = caV ? new Date(caV).getTime() : 0;
     const settings = {kind:mode, mins, secure:$("sc").checked, uniq:$("uq").checked, ...(closeAt ? {closeAt} : {}), ...(secsOf(bank) ? {secs:secsOf(bank)} : {})};
-    const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), ...settings, ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain}))} : {})});
+    const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), classes:(function(){var A=["ثالث 1","ثالث 2","ثالث 3","ثالث 4"];try{var m=JSON.parse(localStorage.getItem("bousla_my_cls")),r=A.filter(function(c){return m.indexOf(c)>-1});if(r.length)return r}catch(e){}return A})(), ...settings, ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain}))} : {})});
     await setDoc(doc(db, "worksheets", ref.id, "keys", "answer"), {key});
     const objs = bank ? bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain})) : [], lsn = $("ls").value.trim();
     await loadList(); newSheet();
@@ -442,19 +442,25 @@ async function results(w) {
   let key = {};
   try { const k = await getDoc(doc(db,"worksheets",w.id,"keys","answer")); key = k.exists() ? k.data().key : {}; } catch {}
   const nM = Math.round(w.questions.reduce((a, q, i) => a + (q.t==="mcq" && key["q"+i]!==undefined ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
-  unsub = onSnapshot(collection(db,"worksheets",w.id,"subs"), snap => {
-    const rows = snap.docs.map(d => d.data()).sort((a,b) => a.name.localeCompare(b.name,"ar"));
-    if (!rows.length) { $("sb").textContent = "لم يصل شيء بعد."; $("obp").innerHTML = ""; return; }
+  let fc = "", last = null;
+  const draw = snap => {
+    last = snap;
+    const all = snap.docs.map(d => d.data()).sort((a,b) => a.name.localeCompare(b.name,"ar"));
+    if (!all.length) { $("sb").textContent = "لم يصل شيء بعد."; $("obp").innerHTML = ""; return; }
+    const cl = [...new Set(all.map(s => s.cls).filter(Boolean))].sort();
+    const rows = fc ? all.filter(s => s.cls === fc) : all;
     objPanel(w, key, rows.filter(s => s.status === "done"));
     $("sb").className = "scroll";
-    $("sb").innerHTML = '<table><tr><th>الطالب</th><th>الحالة</th><th>الاختيارات'+(nM?" (من "+nM+")":"")+'</th><th>الإجابات المقالية</th></tr>'
+    $("sb").innerHTML = (cl.length ? '<label>اختر الفصل <select id="fcl" class="field field-auto"><option value="">الكل</option>' + cl.map(c => '<option'+(c===fc?" selected":"")+'>'+esc(c)+'</option>').join("") + '</select></label>' : "") + '<table><tr><th>الطالب</th>'+(cl.length?"<th>الفصل</th>":"")+'<th>الحالة</th><th>الاختيارات'+(nM?" (من "+nM+")":"")+'</th><th>الإجابات المقالية</th></tr>'
       + rows.map(s => {
         const sc = Math.round(w.questions.reduce((a, q, i) => a + (q.t==="mcq" && key["q"+i]!==undefined && s.answers && s.answers["q"+i] === key["q"+i] ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
         const tx = w.questions.map((q,i) => q.t==="text" && s.answers?.["q"+i] ? '<div><b>'+(i+1)+'.</b> '+esc(s.answers["q"+i])+'</div>' : "").join("");
-        return '<tr><td>'+esc(s.name)+'</td><td><span class="chip chip-solid" style="background:'+(s.locked?"var(--bad)":s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.locked?"قُفل: "+(REASON[s.reason]||""):s.status==="done"?"أنهى":"مسودة")+'</span>'+(w.kind==="exam"||w.kind==="weekly"?'<button type="button" class="btn redo" data-u="'+esc(s.uid)+'">↺ إعادة الاختبار</button>':"")+'</td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
+        return '<tr><td>'+esc(s.name)+'</td>'+(cl.length?'<td>'+esc(s.cls||"-")+'</td>':'')+'<td><span class="chip chip-solid" style="background:'+(s.locked?"var(--bad)":s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.locked?"قُفل: "+(REASON[s.reason]||""):s.status==="done"?"أنهى":"مسودة")+'</span>'+(w.kind==="exam"||w.kind==="weekly"?'<button type="button" class="btn redo" data-u="'+esc(s.uid)+'">↺ إعادة الاختبار</button>':"")+'</td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
       }).join("") + '</table>';
     $("sb").querySelectorAll(".redo").forEach(b => b.onclick = () => redo(w, rows.find(s => s.uid === b.dataset.u)));
-  }, e => $("sb").textContent = "تعذّر قراءة النتائج ("+e.code+")");
+    const f = $("fcl"); if (f) f.onchange = () => { fc = f.value; draw(last); };
+  };
+  unsub = onSnapshot(collection(db,"worksheets",w.id,"subs"), draw, e => $("sb").textContent = "تعذّر قراءة النتائج ("+e.code+")");
 }
 </script>
 </main>

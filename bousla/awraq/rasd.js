@@ -6,8 +6,8 @@ import { collection, doc, getDoc, getDocs, query, where } from "https://www.gsta
 import { attachFind } from "../sijil/find-student.js";
 
 const $ = id => document.getElementById(id);
-const CLS = ["ثالث 1", "ثالث 2", "ثالث 3"];
-const KEY = { "ثالث 1": "is_g9_tracker_v1", "ثالث 2": "is_g9_tracker_v1_c2", "ثالث 3": "is_g9_tracker_v1_c3" };
+const CLS = (function(){var A=["ثالث 1","ثالث 2","ثالث 3","ثالث 4"];try{var m=JSON.parse(localStorage.getItem("bousla_my_cls")),r=A.filter(function(c){return m.indexOf(c)>-1});if(r.length)return r}catch(e){}return A})();
+const KEY = { "ثالث 1": "is_g9_tracker_v1", "ثالث 2": "is_g9_tracker_v1_c2", "ثالث 3": "is_g9_tracker_v1_c3", "ثالث 4": "is_g9_tracker_v1_c4" };
 const FIELDS = [["t1", "تقويم تحريري 1", "t"], ["t2", "تقويم تحريري 2", "t"], ["t3", "تقويم شفهي", "t"], ["hw", "مهام أدائية وواجبات", "p"], ["beh", "مشاركة وتفاعل", "p"], ["rep", "تقارير ومشروعات", "p"]];
 const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
 const DEFMAX = { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
@@ -17,9 +17,9 @@ const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const rnd = v => Math.round(v * 100) / 100;
 
 let cls = localStorage.getItem("bousla_cls");
-if (!KEY[cls]) { try { cls = JSON.parse(sessionStorage.getItem("bousla_gate") || "null")?.c; } catch (_) {} }
-if (!KEY[cls]) cls = localStorage.getItem("bousla_rasd_c");
-if (!KEY[cls]) cls = CLS[0];
+if (!CLS.includes(cls)) { try { cls = JSON.parse(sessionStorage.getItem("bousla_gate") || "null")?.c; } catch (_) {} }
+if (!CLS.includes(cls)) cls = localStorage.getItem("bousla_rasd_c");
+if (!CLS.includes(cls)) cls = CLS[0];
 let per = localStorage.getItem("bousla_rasd_p") || "1";
 const q = new URLSearchParams(location.search);
 if (KEY[q.get("c")]) cls = q.get("c");
@@ -121,8 +121,8 @@ async function loadSubs() {
     const pts = (w.questions || []).map(x => x.pts == null || x.pts === "" ? 1 : +x.pts);
     const total = rnd(pts.reduce((a, b) => a + b, 0));
     if (total <= 0) { out.innerHTML = msg("مجموع درجات الأسئلة صفر. حدّد درجات الأسئلة عند إنشاء الورقة."); return; }
-    const subs = (await getDocs(collection(db, "worksheets", wid, "subs"))).docs.map(d => d.data()).sort((a, b) => a.name.localeCompare(b.name, "ar"));
-    if (!subs.length) { out.innerHTML = msg("لم يصل أي طالب بعد."); return; }
+    const subs = (await getDocs(collection(db, "worksheets", wid, "subs"))).docs.map(d => d.data()).filter(x => !x.cls || x.cls === cls).sort((a, b) => a.name.localeCompare(b.name, "ar"));
+    if (!subs.length) { out.innerHTML = msg("لم يصل أي طالب من " + cls + " بعد."); return; }
     cur = { w, col, key, pts, total, subs };
     preview(out);
   } catch (e) { out.innerHTML = msg("تعذّر التحميل (" + (e.code || e.message) + ")"); }
