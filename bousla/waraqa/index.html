@@ -99,6 +99,8 @@ async function start() {
   const sub = subSnap.exists() ? subSnap.data() : null;
 
   if (sub && sub.status === "done") return done(ws, sub);
+  // لا محاولة في الخادم (بداية جديدة أو أعادها المعلم): يُمسح أثر القفل القديم
+  if (!sub) localStorage.removeItem(LK(user.uid));
   // غادر الصفحة سابقًا ولم يُسجَّل القفل في الخادم
   const left = localStorage.getItem(LK(user.uid));
   if (left && sub) { await writeDone(subRef, user.uid, sub, left); return done(ws, {...sub, locked:true, reason:left}); }
