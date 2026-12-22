@@ -180,9 +180,13 @@ setTimeout(function(){setInterval(step,3200)},n*1000)})})();
 <script>
 /* خمس صفحات داخل الواجهة: اختيار الفترة، ثم المرحلة (#stages)، ثم الصف (#middle)، ثم المادة (#g3)، ثم أدواتها (#p1) */
 (function(){var q=function(x){return document.getElementById(x)};
-function view(){var h=location.hash;document.body.classList.toggle("inner",["#stages","#middle","#g3","#cls","#p1"].indexOf(h)>-1);var t=h=="#p1",m=h=="#stages",g=h=="#middle",j=h=="#g3",c=h=="#cls",f=!t&&!m&&!g&&!j&&!c;resume(f);q("clsp").style.display=c?"":"none";if(c)load();if(t)mine();q("g3").style.display=j?"":"none";q("mid").style.display=g?"":"none";q("home").style.display=f?"":"none";q("tp").style.display=f?"":"none";q("stg").style.display=m?"":"none";q("p1").style.display=t?"":"none";window.scrollTo(0,0)}
+function view(){var h=location.hash;document.body.classList.toggle("inner",["#stages","#middle","#g3","#cls","#p1"].indexOf(h)>-1);var t=h=="#p1",m=h=="#stages",g=h=="#middle",j=h=="#g3",c=h=="#cls",f=!t&&!m&&!g&&!j&&!c;resume(f);remember(h);q("clsp").style.display=c?"":"none";if(c)load();if(t)mine();q("g3").style.display=j?"":"none";q("mid").style.display=g?"":"none";q("home").style.display=f?"":"none";q("tp").style.display=f?"":"none";q("stg").style.display=m?"":"none";q("p1").style.display=t?"":"none";window.scrollTo(0,0)}
 function saved(){try{var a=JSON.parse(localStorage.getItem("bousla_my_cls"));return a&&a.length?a:null}catch(e){return null}}
-function resume(home){var a=home?saved():null,x=q("go2");x.style.display=a?"":"none";if(a)q("go2s").textContent="الدراسات الإسلامية · ثالث متوسط · فصولك "+a.map(function(c){return"١٢٣٤"[c.slice(-1)-1]}).join("، ")}
+/* «أكمل من حيث توقفت» يتبع آخر مادة فُتح ملفها. لإضافة مادة: سطر هنا بصفحتها ومفتاح فصولها */
+var SUBS={islamic:{name:"الدراسات الإسلامية",grade:"ثالث متوسط",page:"#p1",cls:"bousla_my_cls"}};
+function remember(h){for(var k in SUBS)if(SUBS[k].page==h){try{localStorage.setItem("bousla_last_subject",k)}catch(e){}}}
+function resume(home){var x=q("go2"),m,a=null;try{m=SUBS[localStorage.getItem("bousla_last_subject")]||SUBS.islamic;a=JSON.parse(localStorage.getItem(m.cls))}catch(e){}
+var ok=home&&a&&a.length;x.style.display=ok?"":"none";if(!ok)return;x.setAttribute("href",m.page);q("go2s").textContent=m.name+" · "+m.grade+" · فصولك "+a.map(function(c){return"١٢٣٤"[c.slice(-1)-1]}).join("، ")}
 /* البوصلة تتجه نحو البطاقة التي تقف عليها */
 var needle=document.querySelector(".orb svg"),home=q("home");
 function aim(e){var c=e.target.closest(".tile,.go2");if(!c)return;var o=needle.parentNode.getBoundingClientRect(),r=c.getBoundingClientRect();needle.classList.add("aim");needle.style.transform="rotate("+Math.atan2(r.left+r.width/2-o.left-o.width/2,o.top+o.height/2-r.top-r.height/2)*180/Math.PI+"deg)"}
