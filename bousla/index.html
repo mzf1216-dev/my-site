@@ -92,6 +92,28 @@ h1{margin:4px 0 0;font:700 40px/1.15 var(--disp);letter-spacing:.5px}
 .ph .back{position:absolute;top:14px;right:14px;z-index:5;padding:9px 22px;border:3px solid var(--pa);background:var(--pn);color:var(--pt);font-size:18px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.3);transition:transform .2s}
 .ph .back:hover,.ph .back:focus-visible{transform:translateX(4px)}
 #stg .ph{margin:0}
+/* كل شاشة تظهر كاملة بلا سحب: الصفحات الداخلية بلا ترويسة، وتنسيق أضيق */
+main{padding:10px 14px 8px}
+body.inner .orb,body.inner .hi,body.inner h1,body.inner .tag,body.inner .ft{display:none}
+body.inner .ph{margin:0 0 6px;min-height:50px;align-content:center}
+body.inner .ph .back{top:10px}
+body.inner .wel{font-size:24px;margin:0}body.inner .say{margin:0 0 8px;min-height:30px;font-size:17px}
+#mid .shelf{margin-top:30px}.shelf.subj{margin-top:30px;gap:30px 10px}.subj .folder{padding:10px 6px}.subj .folder svg{width:48px;height:48px}
+@media (min-width:900px){.shelf.subj{grid-template-columns:repeat(4,1fr)}}
+@media (max-height:760px){.orb{width:66px;height:66px}.orb img{inset:8px;width:50px;height:50px}.hi{display:none}h1{font-size:30px;margin:0}.tag{margin-bottom:6px;line-height:1.6}
+.tips{margin-bottom:8px;padding:6px 18px}.tips .b{min-height:58px}.tips .t{font-size:19px}.grid .tile{padding:10px}.ico{width:36px;height:36px}.grid .tile-desc{margin-top:2px}.ft{margin-top:6px}}
+@media (max-width:700px){
+main{padding:8px 10px 6px}.tag{margin-bottom:6px;line-height:1.6}
+body.inner .ph h2{font-size:19px;width:100%;box-sizing:border-box;padding-right:108px;padding-left:4px;line-height:1.5;text-align:center}
+body.inner .ph .back{padding:6px 16px;font-size:16px}
+#stg{padding-top:0}.grid .tile.st{display:grid;grid-template-columns:52px 1fr;column-gap:10px;row-gap:2px;padding:10px 12px;text-align:right;align-items:center;justify-items:start}
+.grid .tile.st .stl{width:52px;height:52px;grid-row:1/span 2}.st .nm{font-size:20px}.st .ds{font-size:15px;line-height:1.6}
+.st .play,.st .badge,.st .reply{grid-column:1/-1;justify-self:center}.play button{width:38px;height:38px;font-size:19px}.reply{min-height:0;font-size:15px}.reply:empty{display:none}
+#mid .shelf{gap:24px;margin-top:28px}#mid .folder{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;text-align:right;padding:12px}#mid .folder svg{width:56px;height:56px;margin:0}#mid .folder b{font-size:19px}#mid .folder span{margin:0;padding:4px 14px}
+.shelf.subj{grid-template-columns:repeat(3,1fr);gap:24px 8px;margin-top:26px}.subj .folder{padding:8px 4px}.subj .folder:before{height:16px}.subj .folder svg{width:36px;height:36px;margin-bottom:2px}.subj .folder b{font-size:15px;line-height:1.4}.subj .folder span{font-size:14px;margin-top:4px;padding:1px 10px}
+.pick{gap:8px;margin-bottom:8px}.pick button,.saveb{padding:11px 8px;font-size:19px}
+#p1 .grid .tile{padding:10px 12px}#p1 .grid .tile-desc{margin-top:2px;padding:4px 12px;font-size:15px}.mine{margin-bottom:8px;padding:5px 16px}}
+@media (max-height:500px) and (min-width:700px){.shelf.subj{grid-template-columns:repeat(6,1fr)}.subj .folder svg{display:none}.subj .folder b{font-size:16px}}
 </style></head><body><main>
 <div class="orb rv"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity=".55"/><circle cx="56" cy="2" r="4.2" fill="currentColor"/></svg><img src="logo.svg" alt="بوصلة"></div>
 <div class="hi rv" id="hi" style="animation-delay:.25s">أهلًا بك في بوصلة</div>
@@ -136,7 +158,7 @@ setTimeout(function(){setInterval(step,3200)},n*1000)})})();
 <script>
 /* خمس صفحات داخل الواجهة: اختيار الفترة، ثم المرحلة (#stages)، ثم الصف (#middle)، ثم المادة (#g3)، ثم أدواتها (#p1) */
 (function(){var q=function(x){return document.getElementById(x)};
-function view(){var h=location.hash,t=h=="#p1",m=h=="#stages",g=h=="#middle",j=h=="#g3",c=h=="#cls",f=!t&&!m&&!g&&!j&&!c;q("clsp").style.display=c?"":"none";if(c)load();if(t)mine();q("g3").style.display=j?"":"none";q("mid").style.display=g?"":"none";q("home").style.display=f?"":"none";q("tp").style.display=f?"":"none";q("stg").style.display=m?"":"none";q("p1").style.display=t?"":"none";window.scrollTo(0,0)}
+function view(){var h=location.hash;document.body.classList.toggle("inner",["#stages","#middle","#g3","#cls","#p1"].indexOf(h)>-1);var t=h=="#p1",m=h=="#stages",g=h=="#middle",j=h=="#g3",c=h=="#cls",f=!t&&!m&&!g&&!j&&!c;q("clsp").style.display=c?"":"none";if(c)load();if(t)mine();q("g3").style.display=j?"":"none";q("mid").style.display=g?"":"none";q("home").style.display=f?"":"none";q("tp").style.display=f?"":"none";q("stg").style.display=m?"":"none";q("p1").style.display=t?"":"none";window.scrollTo(0,0)}
 function saved(){try{var a=JSON.parse(localStorage.getItem("bousla_my_cls"));return a&&a.length?a:null}catch(e){return null}}
 var B=[].slice.call(q("pick").querySelectorAll("[data-c]"));
 function on(b){return b.getAttribute("aria-pressed")=="true"}
@@ -148,6 +170,11 @@ function folder(){document.querySelector("#g3 a.folder").setAttribute("href",sav
 q("pick").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.id=="allb"){var v=!B.every(on);B.forEach(function(x){set(x,v)})}else set(b,!on(b));sync()});
 q("saveb").addEventListener("click",function(){try{localStorage.setItem("bousla_my_cls",JSON.stringify(B.filter(on).map(function(b){return b.getAttribute("data-c")})))}catch(e){alert("تعذّر الحفظ في هذا المتصفح.");return}folder();location.hash="#p1"});
 folder();addEventListener("hashchange",view);view();
+/* إن بقيت الشاشة أطول من النافذة تُصغَّر قليلًا لتظهر كلها */
+var M=document.querySelector("main");
+function fit(){M.style.zoom="";for(var i=0,z=1;i<4;i++){var over=document.documentElement.scrollHeight-innerHeight;if(over<=0||z<=.72)break;var H=M.getBoundingClientRect().height;z=Math.max(.72,z*(H-over)/H-.005);M.style.zoom=z}}
+var T;function later(){clearTimeout(T);T=setTimeout(fit,60)}
+addEventListener("hashchange",fit);addEventListener("resize",later);addEventListener("load",fit);if(document.fonts)document.fonts.ready.then(fit);fit();setTimeout(fit,900);
 /* تفاعل بطاقتي الابتدائية والثانوية (لا تفتحان بعد) */
 var W=["أحسنت!","رائع!","ممتاز يا بطل!","نجمة لك ⭐"],n=0;
 q("s1").addEventListener("click",function(e){var b=e.target.closest(".play button");if(b){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");q("r1").textContent=W[n++%W.length]}else q("r1").textContent="الابتدائية تُفتح قريبًا"});
