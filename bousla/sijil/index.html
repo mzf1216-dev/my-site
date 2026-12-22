@@ -503,6 +503,11 @@ body:not(.home) nav#nav .btn::before{width:26px;height:26px}
 @media (max-width:600px){nav#nav .btn::before{width:30px;height:30px}}
 @media (prefers-reduced-motion:reduce){nav#nav .btn::before{transition:none}}
 </style>
+<style>
+/* شاشة الترحيب في الوضع الفاتح: لوحة فاتحة حتى يظهر الزران السفليان */
+@media screen{:root[data-theme="light"] main #wel{--card:#ffffff;--tx:#16203a;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--bg:#fbf5ec;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:0 4px 16px rgba(22,32,58,.07)}:root[data-theme="light"] main #wel .wgo{background:var(--soft);color:var(--ac);border:1.5px solid var(--ac);font-size:1rem}:root[data-theme="light"] main #wel .wfb>summary{color:var(--tx);background:var(--soft);border:1px solid var(--bd);border-radius:999px;padding:5px 16px;width:max-content;max-width:100%;margin:0 auto;font-size:1rem}}
+@media screen and (not (prefers-color-scheme:dark)){:root:not([data-theme]) main #wel{--card:#ffffff;--tx:#16203a;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--bg:#fbf5ec;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:0 4px 16px rgba(22,32,58,.07)}:root:not([data-theme]) main #wel .wgo{background:var(--soft);color:var(--ac);border:1.5px solid var(--ac);font-size:1rem}:root:not([data-theme]) main #wel .wfb>summary{color:var(--tx);background:var(--soft);border:1px solid var(--bd);border-radius:999px;padding:5px 16px;width:max-content;max-width:100%;margin:0 auto;font-size:1rem}}
+</style>
 </head>
 <body>
 <main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
