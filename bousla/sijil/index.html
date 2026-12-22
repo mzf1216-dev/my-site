@@ -572,6 +572,13 @@ body:not(.home) #bkRow .bkx>span:not(.bkc){position:absolute;width:1px;height:1p
 <style>
 @media screen{:root:root:root main section th{color:var(--tx)}:root:root:root main section th[style],:root:root:root main section th.ht,:root:root:root main section th.hp{color:#fff}:root:root:root main section .ng{background:var(--soft)}}
 </style>
+<style>
+/* شاشة الترحيب في الوضع الداكن: زر المتابعة ورأي المعلم واضحان */
+@media screen{:root:root[data-theme="dark"] main #wel .wk,:root:root[data-theme="dark"] main #wel .wst b,:root:root[data-theme="dark"] main #wel .wq p::before,:root:root[data-theme="dark"] main #wel .wq p::after{color:#eba37f}}
+@media screen and (prefers-color-scheme:dark){:root:root:not([data-theme="light"]) main #wel .wk,:root:root:not([data-theme="light"]) main #wel .wst b,:root:root:not([data-theme="light"]) main #wel .wq p::before,:root:root:not([data-theme="light"]) main #wel .wq p::after{color:#eba37f}}
+@media screen{:root:root[data-theme="dark"] main #wel .wgo{background:#eba37f;color:#16203a;border:0;font-size:1rem}:root:root[data-theme="dark"] main #wel .wfb>summary{color:#f8eee0;background:#2a3961;border:1px solid #6677a1;border-radius:999px;padding:5px 16px;width:max-content;max-width:100%;margin-inline:auto}}
+@media screen and (prefers-color-scheme:dark){:root:root:not([data-theme="light"]) main #wel .wgo{background:#eba37f;color:#16203a;border:0;font-size:1rem}:root:root:not([data-theme="light"]) main #wel .wfb>summary{color:#f8eee0;background:#2a3961;border:1px solid #6677a1;border-radius:999px;padding:5px 16px;width:max-content;max-width:100%;margin-inline:auto}}
+</style>
 </head>
 <body>
 <main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
