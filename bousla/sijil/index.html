@@ -430,7 +430,7 @@ body.gating #hdr,body.gating #exmN{display:none!important}
 #bkRow{margin:18px 0 8px;text-align:center}
 body:not(.home) #bkRow{display:block}body.home #bkRow{display:none}body.home #bkRow.hide,#bkRow.hide{display:none}
 
-@media print{#bkRow,#fileRow{display:none!important}}#fileRow{text-align:center;margin:18px 0 8px}body:not(.home) #fileRow{display:none}
+@media print{#bkRow{display:none!important}}body:not(.home) .homeback{display:none}body:not(.home) #bkRow{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:0;z-index:60;pointer-events:none}#bkRow .bkx{pointer-events:auto}body:not(.home) main{padding-bottom:92px}
 body.allmode #wel{display:none!important}
 @media (prefers-reduced-motion:reduce){#wel .wn,#wel.in{animation:none}#wel .wq p,#wel .wd button,#wel .wgo{transition:none}}
 @media print{#wel{display:none!important}}
@@ -487,7 +487,8 @@ select.rpc option{background:var(--card);color:var(--tx)}
 </style>
 </head>
 <body>
-<main>
+<main><a class="homeback" href="../#p1">→ عودة للملف الرئيسي</a>
+
 <header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><div class="brand">بوصلة</div><h1>سجل المتابعة</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
 <section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>الكل</option><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفترة الدراسية<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة<select id="per"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label><label class="wlb"><span>تقويم الطالب</span><select id="exm"><option value="">تقويم مستمر</option><option value="1">اختبار نهاية الفترة الدراسية الأولى</option><option value="2">اختبار نهاية الفترة الدراسية الثانية</option></select></label></section><div id="exmN" class="box" style="display:none;margin:10px 0;text-align:center"></div>
@@ -599,8 +600,7 @@ select.rpc option{background:var(--card);color:var(--tx)}
 <div id="lsl"></div>
 <section><details class="wkd"><summary>توزيع الدروس على الأسابيع</summary><div id="wk"></div></details></section>
 </div>
-<div id="bkRow" class="hide"><button type="button" id="bkBtn" class="bkx"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للرئيسية</span></button></div>
-<div id="fileRow"><a class="bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a></div>
+<div id="bkRow" class="hide"><button type="button" id="bkBtn" class="bkx"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة</span></button></div>
 </main>
 <aside id="dr" class="dr hide" aria-label="توزيع المنهج"><div class="drh"><b>توزيع المنهج: الدراسات الإسلامية، الثالث المتوسط، الفصل الأول 1448/1449</b><button class="btn" id="drx">إغلاق</button></div><div id="drb" class="drg"></div></aside>
 
