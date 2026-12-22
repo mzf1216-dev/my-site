@@ -526,6 +526,38 @@ body.blm #hdr,body.blm .ban,body.blm main>.sub{display:none!important}
 @media (prefers-reduced-motion:reduce){#blQ,#blGo{transition:none}.bls li{animation:none}}
 @media print{#blIntro{display:none!important}#bl.intro>*:not(#blIntro){display:block}}
 </style>
+<style>
+/* دليل الأهداف بألوان بوصلة */
+@media screen{:root:root:root main #bl>section:not(#blIntro){--card:#ffffff;--tx:#16203a;--mut:#5d6579;--bd:#e8dccb;--soft:#fbf3e8;--field:#fff;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:20px}
+:root:root:root[data-theme="dark"] main #bl>section:not(#blIntro){--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--soft:#2a3961;--field:#1d2a4d;color-scheme:dark}}
+@media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #bl>section:not(#blIntro){--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--soft:#2a3961;--field:#1d2a4d;color-scheme:dark}}
+#bl h2{color:var(--tx);text-align:right;font-size:21px}#bl .sub{color:var(--mut)}
+.bhint{margin:4px 0 8px;font-weight:800;text-align:center;color:var(--tx)}
+#bl .bd{border:1.5px solid var(--bd);border-radius:18px;background:var(--card)}
+#bl .bd>summary{background:linear-gradient(105deg,var(--dc),color-mix(in srgb,var(--dc) 68%,#c8663f));color:#fff;font-size:1.2rem}
+#bl .bd>summary small{color:#fff;font-weight:800}
+#bl .bi{color:var(--mut);line-height:1.9}
+#bl .bg{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+#bl .bk{border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--bd));border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 4px 14px rgba(22,32,58,.07);animation:blUp .45s ease calc(var(--k)*.07s) both;transition:transform .2s,box-shadow .2s}
+#bl .bk:hover{transform:translateY(-3px);box-shadow:0 10px 24px color-mix(in srgb,var(--c) 26%,transparent)}
+#bl .bh{background:var(--c);color:#fff;font-size:1.15rem;font-weight:800;gap:10px;padding:8px 12px}
+#bl .bn{display:grid;place-items:center;width:42px;height:42px;padding:0;background:none;border-radius:50%;animation:blPulse 2.8s ease-out calc(var(--k)*.3s) infinite}#bl .bn svg{width:42px;height:42px;display:block}
+@keyframes blPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}45%,100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
+#bl .bdf{color:var(--tx);font-weight:700;line-height:1.8}
+#bl .bvb{font-family:inherit;font-size:15px;font-weight:700;padding:3px 12px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 11%,var(--card));color:var(--tx);cursor:pointer;transition:transform .15s}
+#bl .bvb:hover{transform:scale(1.07)}
+#bl .bvb[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;animation:blBeat .6s ease}
+@keyframes blBeat{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}40%{transform:scale(1.14)}100%{box-shadow:0 0 0 12px transparent}}
+#bl .bcp{margin:0 0 8px;padding:10px 12px;border-radius:14px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--card));color:var(--tx)}#bl .bcp.go{animation:blIn .35s ease}
+@keyframes blIn{from{opacity:0;transform:translateY(8px)}}
+#bl .bcp p{margin:4px 0 8px;font-weight:800;font-size:1.05rem}#bl .bcp mark{background:var(--c);color:#fff;border-radius:8px;padding:0 8px}
+#bl .bcp input{width:100%;box-sizing:border-box;font-family:inherit;font-size:15px;font-weight:700;padding:8px 10px;border:1.5px solid var(--bd);border-radius:10px;background:var(--field);color:var(--tx)}
+#bl .bcb{margin-top:8px;font-family:inherit;font-weight:800;padding:6px 18px;border:0;border-radius:999px;background:var(--c);color:#fff;cursor:pointer}
+#bl .bcp small{display:block;margin-top:6px;font-weight:700}
+#bl .be{background:var(--soft);color:var(--tx);border-inline-start:4px solid var(--c);border-radius:12px}
+@media (prefers-reduced-motion:reduce){#bl .bn,#bl .bk,#bl .bvb,#bl .bcp{animation:none!important;transition:none}}
+@media print{#bl .bcp,.bhint{display:none!important}#bl .bk{animation:none}}
+</style>
 </head>
 <body>
 <main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
@@ -1322,7 +1354,16 @@ var BLQ=["هدفٌ واضح… درسٌ ناجح.","من التذكر إلى ا�
 function blStart(){document.getElementById("bl").classList.add("intro");clearInterval(blT);var q=document.getElementById("blQ");blI=0;q.textContent=BLQ[0];q.classList.remove("out");
 blT=setInterval(function(){var b=document.getElementById("bl");if(b.classList.contains("hide")||!b.classList.contains("intro")){clearInterval(blT);return}q.classList.add("out");setTimeout(function(){blI=(blI+1)%BLQ.length;q.textContent=BLQ[blI];q.classList.remove("out")},450)},3800)}
 document.getElementById("blGo").addEventListener("click",function(){document.getElementById("bl").classList.remove("intro");clearInterval(blT);window.scrollTo({top:0,behavior:"smooth"})});
-function renderBl(){document.getElementById("blb").innerHTML=BLOOM.map(function(d,i){var dc=BLD[i%BLD.length];return'<details class="bd"'+(i==0?" open":"")+' style="--dc:'+dc+'"><summary>المجال '+esc(d.n)+'<small>'+d.lv.length+' مستويات</small></summary><p class="bi">'+esc(d.intro)+'</p><div class="bg">'+d.lv.map(function(l,k){var c=BLC[k%BLC.length];return'<div class="bk" style="--c:'+c+'"><div class="bh"><span class="bn">'+(k+1)+'</span>'+esc(l.n)+'</div><div class="bb"><div class="bdf">'+esc(l.def)+'</div><div class="bv">'+l.v.map(function(v){return'<span>'+esc(v)+'</span>'}).join("")+'</div><div class="be"><b>مثال:</b> '+esc(l.ex)+'</div></div></div>'}).join("")+'</div></details>'}).join("")}
+function renderBl(){var DC=["#22336b","#a84a32","#5a3d66"],LC=["#8f611c","#ad5a27","#a84a32","#8a3f4f","#5a3d66","#22336b"];
+var badge=function(n){return'<span class="bn" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M9 21C9 38 39 38 39 21" fill="none" stroke="#c8663f" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="39" r="2.6" fill="#c8663f"/><text x="24" y="28" text-anchor="middle" font-size="21" font-weight="900" fill="#16203a">'+n+'</text></svg></span>'};
+document.getElementById("blb").innerHTML='<p class="bhint">👆 اضغط على أي فعل لتصوغ به هدفك</p>'+BLOOM.map(function(d,i){return'<details class="bd"'+(i==0?" open":"")+' style="--dc:'+DC[i%3]+'"><summary>المجال '+esc(d.n)+'<small>'+d.lv.length+' مستويات</small></summary><p class="bi">'+esc(d.intro)+'</p><div class="bg">'+d.lv.map(function(l,k){return'<div class="bk" style="--c:'+LC[k%6]+';--k:'+k+'"><div class="bh">'+badge(k+1)+esc(l.n)+'</div><div class="bb"><div class="bdf">'+esc(l.def)+'</div><div class="bv">'+l.v.map(function(v){return'<button type="button" class="bvb" aria-pressed="false">'+esc(v)+'</button>'}).join("")+'</div><div class="bcp" hidden><b>هدفك:</b><p>أن <mark></mark> <span class="blr"></span></p><input type="text" placeholder="اكتب الموضوع… مثل: أركان الإيمان" aria-label="موضوع الهدف"><button type="button" class="bcb">نسخ الهدف</button><small role="status"></small></div><div class="be"><b>مثال:</b> '+esc(l.ex)+'</div></div></div>'}).join("")+'</div></details>'}).join("")}
+/* صياغة الهدف من الفعل المضغوط */
+function blShow(c){var g=blGoal(c),h=c.querySelector("mark").textContent;c.querySelector(".blr").textContent=g.slice(("أن "+h+" ").length)}
+document.getElementById("blb").addEventListener("input",function(e){var c=e.target.closest(".bk");if(c)blShow(c)});
+function blGoal(c){var v=c.querySelector('.bvb[aria-pressed="true"]').textContent.split(" "),rest=v.slice(1).join(" "),t=c.querySelector("input").value.trim();if(/ـ$/.test(rest)){rest=rest.replace(/ـ$/,"");if(/ل$/.test(rest)&&/^ال/.test(t))t=t.slice(1);return"أن "+v[0]+" الطالبُ "+rest+(t||"…")}return"أن "+v[0]+" الطالبُ "+(rest?rest+" ":"")+(t||"…")}
+document.getElementById("blb").addEventListener("click",function(e){var vb=e.target.closest(".bvb"),cp=e.target.closest(".bcb");
+if(vb){var c=vb.closest(".bk");[].forEach.call(c.querySelectorAll(".bvb"),function(x){x.setAttribute("aria-pressed",x===vb)});var w=vb.textContent.split(" "),box=c.querySelector(".bcp");box.hidden=false;box.querySelector("mark").textContent=w[0];blShow(c);box.querySelector("small").textContent="";box.classList.remove("go");void box.offsetWidth;box.classList.add("go");if(matchMedia("(pointer:fine)").matches)box.querySelector("input").focus({preventScroll:true})}
+if(cp){var k=cp.closest(".bk"),txt=blGoal(k),m=k.querySelector(".bcp small");if(!k.querySelector("input").value.trim()){m.textContent="اكتب الموضوع أولًا.";k.querySelector("input").focus();return}var no=function(){m.textContent=txt};try{navigator.clipboard.writeText(txt).then(function(){m.textContent="نُسخ ✓ "+txt},no)}catch(x){no()}}});
 var GEN={c:["المجال المعرفي",[["يذكر","المعلومات الأساسية الواردة في درس «T»"],["يشرح","المفاهيم الرئيسة في درس «T» بأسلوبه"],["يطبّق","ما تعلّمه في درس «T» في مواقف من حياته"],["يحلّل","العلاقة بين عناصر درس «T»"],["يقوّم","المواقف المتصلة بدرس «T» في ضوء ما تعلّمه"],["يبتكر","نموذجًا أو مشروعًا مرتبطًا بدرس «T»"]]],a:["المجال الوجداني",[["يصغي","باهتمام إلى شرح درس «T»"],["يشارك","في أنشطة درس «T»"],["يقدّر","قيمة ما تعلّمه في درس «T»"],["يوازن","بين ما تعلّمه في درس «T» وسلوكياته اليومية"],["يتمثّل","قيم درس «T» في سلوكه"]]],p:["المجال النفس حركي",[["يلاحظ","المهارة المتصلة بدرس «T»"],["يتهيّأ","لأداء المهارة المتصلة بدرس «T»"],["يقلّد","أداء المعلم للمهارة المتصلة بدرس «T»"],["يؤدي","المهارة المتصلة بدرس «T» بثقة"],["يؤدي","المهارة المتصلة بدرس «T» بدقة وسلاسة"],["يعدّل","أداءه ليناسب موقفًا جديدًا في درس «T»"],["يبتكر","أسلوبًا جديدًا لأداء مهارة درس «T»"]]]};
 var GB={"توحيد":{c:[["يعرّف","مفهوم «T»"],["يذكر","الأدلة الشرعية الواردة في «T»"],["يوضّح","حكم «T» مع التعليل"],["يميّز","بين ما يوافق التوحيد وما يخالفه في «T»"],["يستنبط","الآثار المترتبة على «T» في حياة المسلم"],["يحكم","على مواقف من الواقع متصلة بـ«T» في ضوء ما تعلّمه"]],a:[["يقدّر","أهمية تحقيق التوحيد من خلال درس «T»"],["يحرص","على حفظ عقيدته بما تعلّمه في «T»"],["يتمثّل","ما تعلّمه في «T» في أقواله وأفعاله"]],p:[["يؤدي","نشاطًا عمليًا يعرض فيه أبرز ما تعلّمه في «T»"]]},
 "تفسير":{c:[["يوضّح","معاني المفردات الغريبة في T"],["يشرح","المعنى الإجمالي لهذه T"],["يستنبط","الفوائد والهدايات من T"],["يربط","بين هدايات T وواقع حياته"],["يقوّم","مواقف من الواقع في ضوء هدايات T"]],a:[["يصغي","باهتمام إلى تلاوة T"],["يقدّر","عظمة القرآن الكريم وهداياته من خلال T"],["يتمثّل","الهدايات المستفادة من T في سلوكه"]],p:[["يتلو","T تلاوة مجوّدة مراعيًا أحكام التجويد"]]},
