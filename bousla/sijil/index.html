@@ -801,7 +801,7 @@ function sem2Date(){try{return localStorage.getItem(SEM2K)||SEM2D}catch(e){retur
 function rpInit(){var h="";
  ["1"].forEach(function(sm){var on=rpCur&&RP[rpCur][3]==sm,src=on?rpSrc(rpCur):null,
   sub=on&&RP[rpCur][1]=="st"?"اختر الطالب من القائمة":on?(src?(src.live?"من البيانات الحالية":"من نسخة محفوظة"):"لا توجد بيانات محفوظة"):"اختر الفترة من القائمة";
-  h+='<div class="rpc'+(on?" on":"")+'" data-sem="'+sm+'">'+RPI+'<b>'+SEMN[sm]+'</b><select class="rps" data-sem="'+sm+'"'+' aria-label="تقرير '+SEMN[sm]+'"><option value="">اختر التقرير…</option>'+
+  h+='<div class="rpc'+(on?" on":"")+'" data-sem="'+sm+'">'+RPI+'<b>الفترة الدراسية الأولى</b><select class="rps" data-sem="'+sm+'"'+' aria-label="تقرير الفترة الدراسية الأولى"><option value="">اختر التقرير…</option>'+
   [["p1","الفترة الأولى"],["p2","الفترة الثانية"],["s","نهاية الفصل"],["st","تقرير الطالب الشامل"]].map(function(o){return'<option value="'+sm+o[0]+'"'+(rpCur==sm+o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select><small>'+sub+'</small></div>'});
  document.getElementById("rpk").innerHTML=h;if(rpCur)rpDraw(rpCur);else document.getElementById("rpv").innerHTML=""}
 document.addEventListener("change",function(e){var t=e.target;if(t.classList&&t.classList.contains("rps")){rpCur=t.value||null;rpInit();if(rpCur)document.getElementById("rpv").scrollIntoView({behavior:"smooth",block:"start"})}});
