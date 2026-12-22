@@ -187,13 +187,13 @@ function newSheet(m) {
   const bindTabs = () => e.querySelectorAll(".tab").forEach(b => b.onclick = () => newSheet(b.dataset.m));
   if (mode === "bank") {
     e.innerHTML = tabsHtml()+'<div class="card" style="background:var(--soft)"><b>بنك الأسئلة</b><div class="mut">تصفّح الأسئلة وإجاباتها الصحيحة (لك وحدك). ولإنشاء ورقة أو اختبار منها اختر «استخدام».</div>'
-      +'<label>دروس</label>'+ddHtml("bl","— اختر درسًا —")+'<label>أسئلة الأسابيع</label>'+ddHtml("bw","— اختر أسبوعًا —")+'<label>اختبارات الفترة</label>'+ddHtml("be","— اختر اختبارًا —")+'</div><div id="bv"></div>';
+      +'<label>دروس</label>'+ddHtml("bl","— اختر الأسئلة —")+'<label>أسئلة الأسابيع</label>'+ddHtml("bw","— اختر الأسئلة —")+'<label>اختبارات الفترة</label>'+ddHtml("be","— اختر الأسئلة —")+'</div><div id="bv"></div>';
     bindTabs(); loadBankBrowser(); return;
   }
   const d = DEF[mode], sid = SEL[mode];
   const pickBox = mode === "ws"
-    ? '<b>ابدأ من درس جاهز (اختياري)</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، أو اتركها فارغة واكتب أسئلتك.</div>'+ddHtml(sid, "— ورقة فارغة —")
-    : '<b>'+(mode==="weekly"?"اختر الأسبوع":"اختر اختبار الفترة")+'</b><div class="mut">'+(mode==="weekly"?"8 أسئلة من الأقسام الأربعة: 6 اختيار من متعدد وسؤالان مقاليان.":"30 سؤالًا موزعة على الأقسام الأربعة.")+' راجعها وعدّل ما تشاء قبل النشر.</div>'+ddHtml(sid, "— اختر —");
+    ? '<b>ابدأ من درس جاهز (اختياري)</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، أو اتركها فارغة واكتب أسئلتك.</div>'+ddHtml(sid, "— اختر الورقة —")
+    : '<b>'+(mode==="weekly"?"اختر الأسبوع":"اختبار الفترة الأولى")+'</b><div class="mut">'+(mode==="weekly"?"8 أسئلة من الأقسام الأربعة: 6 اختيار من متعدد وسؤالان مقاليان.":"30 سؤالًا موزعة على الأقسام الأربعة.")+' راجعها وعدّل ما تشاء قبل النشر.</div>'+ddHtml(sid, "— اختر الاختبار —");
   e.innerHTML = tabsHtml()
     +'<div class="pbx">'+pickBox+'<div id="ob"></div></div>'
     +'<label>عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'<input type="text" class="field" id="ti" maxlength="100" placeholder="مثال: الإيمان بالقدر: فهم قرائي"></label>'
@@ -218,7 +218,7 @@ function newSheet(m) {
   (async () => {
     try {
       if (mode === "ws") bindDD(sid, ["<div class=\"dd-i dd-empty\" data-f=\"\">— ورقة فارغة —</div>"].concat(lessonItems(await getIdx("../manhaj/bank/index.json"))), (f, it) => pickBank(f, "bank", it.dataset.t, sid));
-      else bindDD(sid, weeklyItems((await getIdx("../manhaj/weekly/index.json")).filter(x => x.kind === mode)), (f, it) => pickBank(f, "weekly", it.dataset.t, sid));
+      else bindDD(sid, weeklyItems((await getIdx("../manhaj/weekly/index.json")).filter(x => x.kind === mode && x.file !== "p2.json")), (f, it) => pickBank(f, "weekly", it.dataset.t, sid));
     } catch { const ob = $("ob"); if (ob) ob.innerHTML = '<div class="mut">تعذّر تحميل البنك.</div>'; }
   })();
 }
@@ -229,7 +229,7 @@ async function loadBankBrowser() {
     const show = async (f, dir, t) => { const b = await (await fetch("../manhaj/"+dir+"/"+f, {cache:"no-store"})).json(); bankView(b, f, dir, t); };
     bindDD("bl", lessonItems(L), (f, it) => show(f, "bank", it.dataset.t));
     bindDD("bw", weeklyItems(W.filter(x => x.kind === "weekly")), (f, it) => show(f, "weekly", it.dataset.t));
-    bindDD("be", weeklyItems(W.filter(x => x.kind === "exam")), (f, it) => show(f, "weekly", it.dataset.t));
+    bindDD("be", weeklyItems(W.filter(x => x.kind === "exam" && x.file !== "p2.json")), (f, it) => show(f, "weekly", it.dataset.t));
   } catch { $("bv").innerHTML = '<div class="msg msg-err">تعذّر تحميل البنك.</div>'; }
 }
 function bankView(b, f, dir, t) {
@@ -250,7 +250,7 @@ function secsOf(b) {
 }
 async function pickBank(file, dir, label, sid) {
   dir = dir || "bank";
-  if (!file) { bank = null; const t = $(sid+"t"); if (t) t.textContent = "— ورقة فارغة —"; $("ob").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
+  if (!file) { bank = null; const t = $(sid+"t"); if (t) t.textContent = "— اختر الورقة —"; $("ob").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
   if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) return;
   const b = await (await fetch("../manhaj/"+dir+"/"+file, {cache:"no-store"})).json(); bank = b;
   const t = $(sid+"t"); if (t) t.textContent = label || b.title;
