@@ -476,18 +476,9 @@ body.allmode #wel{display:none!important}
 select.rpc option{background:var(--card);color:var(--tx)}
 #at .at-e{color:var(--c-green)}#at .at-u{color:var(--c-red)}#at .at-l{color:var(--c-amber)}#at .abc{color:var(--mut)}
 </style>
-<style>
-/* زر العودة: بطاقة هادئة بإبرة البوصلة */
-.bkx{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 26px;font-family:inherit;font-size:17px;font-weight:700;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:0 6px 18px rgba(22,32,58,.10);text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s}
-.bkc{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tx);color:var(--card)}
-.bkx>*{pointer-events:none}
-.bkn{transform-origin:12px 12px;transition:transform .35s}
-.bkx:hover,.bkx:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(22,32,58,.18)}.bkx:hover .bkn{transform:rotate(-18deg)}
-@media (prefers-reduced-motion:reduce){.bkx,.bkn{transition:none}}
-</style>
 </head>
 <body>
-<main><a class="homeback" href="../#p1">→ عودة للملف الرئيسي</a>
+<main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
 
 <header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><div class="brand">بوصلة</div><h1>سجل المتابعة</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
@@ -645,7 +636,7 @@ function tagHtml(pct){var l=lvl(pct);return'<span class="tag" style="background:
 function total(){var t=0;for(var k in S.max)t+=+S.max[k];return t}
 
 var FOCK=null;
-function fcUpd(){var b=document.getElementById("fcb");document.getElementById("add").parentNode.style.display=FOCK?"none":"";if(!FOCK){b.classList.add("hide");b.innerHTML="";document.getElementById("fch").classList.remove("hide");return}var f=FIELDS.filter(function(x){return x[0]==FOCK})[0],n=S.st.filter(function(x){var v=x.s[FOCK];return v!==""&&v!=null}).length;b.classList.remove("hide");document.getElementById("fch").classList.add("hide");b.innerHTML='<span><b>رصد: '+esc(f[1])+" ("+S.max[FOCK]+")</b> · رُصد "+n+" من "+S.st.length+'<span class="fcm" id="fcm"></span></span><span class="row" style="margin:0"><button class="btn btn-primary" id="fcSave">حفظ</button><button class="btn" id="fcBack">↩ عودة لكل الخانات</button></span>'}
+function fcUpd(){var b=document.getElementById("fcb");document.getElementById("add").parentNode.style.display=FOCK?"none":"";if(!FOCK){b.classList.add("hide");b.innerHTML="";document.getElementById("fch").classList.remove("hide");return}var f=FIELDS.filter(function(x){return x[0]==FOCK})[0],n=S.st.filter(function(x){var v=x.s[FOCK];return v!==""&&v!=null}).length;b.classList.remove("hide");document.getElementById("fch").classList.add("hide");b.innerHTML='<span><b>رصد: '+esc(f[1])+" ("+S.max[FOCK]+")</b> · رُصد "+n+" من "+S.st.length+'<span class="fcm" id="fcm"></span></span><span class="row" style="margin:0"><button class="btn btn-primary" id="fcSave">حفظ</button><button type="button" class="bkx" id="fcBack"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة لكل الخانات</span></button></span>'}
 function renderAlr(){var e=document.getElementById("alr");if(!e)return;var L=[];if(!FOCK)S.st.forEach(function(st){var r=calc(st),ab=attOf(st.id,S.cp),m=[];if(ab>=3)m.push("غاب "+ab+" مرات");if(r.pct!=null&&r.pct<50)m.push("نسبته "+Math.round(r.pct)+"%");if(m.length)L.push("<b>"+esc(st.name)+"</b>: "+m.join("، "))});
 if(!L.length){e.className="hide";e.innerHTML="";return}e.className="";e.innerHTML="⚠️ تنبيه للمعلم (غياب 3 مرات فأكثر أو نسبة أقل من 50%):<br>"+L.join("<br>")}
 function grp(st,g){var e=0,a=false;FIELDS.forEach(function(f){if(f[2]!=g)return;var v=st.s[f[0]];if(v=="غ"){a=true;return}if(v===""||v==null||v=="ع"||isNaN(v))return;e+=+v;a=true});return a?Math.round(e*100)/100:null}
