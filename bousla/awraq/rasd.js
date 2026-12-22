@@ -165,20 +165,20 @@ function preview(out) {
     });
     if (!done.length) { $("wsmsg").innerHTML = msg("لم يُحدَّد أي طالب للاعتماد." + (skip.length ? " " + skip.join("، ") : "")); return; }
     save(); drawGrid();
-    $("wsmsg").innerHTML = msg("تم رصد الدرجات في «" + cls + " · " + (per === "1" ? "الفترة الأولى" : "الفترة الثانية") + "» لـ " + done.length + " طالب. تظهر في الجدول أعلاه، وتنتقل إلى سجل المتابعة حين تضغط فيه «✋ استيراد من المسودة»." + (skip.length ? " لم تُرصد: " + skip.join("، ") : ""), 1);
+    $("wsmsg").innerHTML = msg("تم رصد الدرجات في «" + cls + " · " + (per === "1" ? "الفترة الأولى" : "الفترة الثانية") + "» لـ " + done.length + " طالب. تظهر في الجدول أعلاه، وتنتقل إلى سجل المتابعة حين تضغط فيه «المسودة ← السجل»." + (skip.length ? " لم تُرصد: " + skip.join("، ") : ""), 1);
   };
 }
 
 function init() {
   const root = $("rasd"); if (!root) return;
-  root.innerHTML = '<div class="card"><div style="margin:0 0 10px"><button type="button" class="btn" id="rBack" style="border-radius:999px;padding:6px 16px;display:inline-flex;align-items:center;gap:8px;font-weight:700"><svg width="18" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg><span id="rBackT"></span></button></div><h2 style="margin:0 0 4px">🧮 رصد الدرجات (المسودة)</h2>'
-    + '<div class="mut">هنا تُرصد الدرجات بالتفصيل (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير). والمسودة <b>لا تنعكس مباشرة</b> على سجل المتابعة: تنتقل إليه حين تضغط هناك زر <b>✋ استيراد من المسودة</b>، فيظهر المجموع في خانتين كما في نظام نور: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</div>'
+  root.innerHTML = '<div class="card"><button type="button" class="bkbar" id="rBack"><i><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg></i><span><b id="rBackT"></b><small id="rBackS"></small></span></button><h2 style="margin:0 0 4px">🧮 رصد الدرجات (المسودة)</h2>'
+    + '<details class="help"><summary>ⓘ محتار؟ كيف أرصد الدرجات</summary><ol><li>اختر <b>الشعبة</b> و<b>الفترة</b>.</li><li>اكتب الدرجات في الجدول (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير)، وتُحفظ فور كتابتها.</li><li>اكتب <b>غ</b> للغائب بدون عذر، و<b>ع</b> للغائب بعذر.</li><li>المسودة <b>لا تنعكس مباشرة</b> على سجل المتابعة: افتح السجل واضغط <b>المسودة ← السجل</b>، فيظهر المجموع في خانتين: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</li></ol></details>'
     + '<div class="row" style="margin-top:8px"><label style="margin:0">الشعبة <select id="rc" class="field" style="display:inline-block;width:auto">' + CLS.map(c => '<option>' + c + '</option>').join("") + '</select></label>'
     + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></div>'
     + '<div id="rg"></div></div>'
     + '<div class="card" id="imp"><h2 style="margin:0 0 4px">📥 استيراد درجات من ورقة عمل أو اختبار أسبوعي أو فتري إلى المسودة</h2><div id="ib"></div></div>';
   $("rc").value = cls; $("rp").value = per;
-  const backTxt = () => { $("rBackT").textContent = "عودة إلى درجات " + (per === "2" ? "الفترة الثانية" : "الفترة الأولى") + " · " + cls; };
+  const backTxt = () => { $("rBackT").textContent = "عودة إلى درجات " + (per === "2" ? "الفترة الثانية" : "الفترة الأولى"); $("rBackS").textContent = cls + " · سجل المتابعة"; };
   backTxt();
   $("rBack").onclick = () => {
     let v = {}; try { v = JSON.parse(localStorage.getItem("bousla_gate_last") || "null") || {}; } catch (_) {}
