@@ -105,7 +105,7 @@ async function start() {
   if (ws.secure && sub) { await writeDone(subRef, user.uid, sub, "reopen"); return done(ws, {...sub, locked:true, reason:"reopen"}); }
   if (ws.closeAt && Date.now() > ws.closeAt && !sub) return err("انتهى وقت إتاحة هذه الورقة.");
   if (!ws.open) return err("أُغلقت هذه الورقة ولم تعد تستقبل إجابات.");
-  if (!sub && (ws.secure || +ws.mins > 0)) return intro(ws, subRef, user.uid);
+  if (!sub && (ws.secure || +ws.mins > 0 || ws.uniq)) return intro(ws, subRef, user.uid);
   let skew = 0;
   if (sub && +ws.mins > 0) skew = await calibrate(subRef);
   render(ws, sub, subRef, user.uid, skew);
@@ -163,7 +163,7 @@ function render(ws, sub, subRef, uid, skew) {
   const nq = (ws.questions||[]).length, LET = ["أ","ب","ج","د","هـ","و"];
   const timed = +ws.mins > 0 && sub && sub.startedAt, secure = !!ws.secure;
   let h = hero(ws, nq)
-    +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة" value="'+esc(sub?sub.name:"")+'"'+(sub&&(secure||timed)?" readonly":"")+'></div>'
+    +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة" value="'+esc(sub?sub.name:"")+'"'+(sub&&(secure||timed||ws.uniq)?" readonly":"")+'></div>'
     +'<div class="prog"><div class="t"><span id="pt">لم تجب بعد</span>'+(timed?'<span id="tm" class="tm">--:--</span>':"")+'<span id="pc">0 / '+nq+'</span></div><div class="bar"><i id="pb"></i></div></div>';
   (ws.questions||[]).forEach((q, i) => {
     const k = "q"+i;
