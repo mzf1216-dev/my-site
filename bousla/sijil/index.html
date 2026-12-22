@@ -437,6 +437,7 @@ body.allmode #wel{display:none!important}
 </head>
 <body>
 <main>
+<a class="homeback" href="../#p1">→ الفترة الدراسية الأولى</a>
 <header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><div class="brand">بوصلة</div><h1>سجل المتابعة</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
 <section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>الكل</option><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفترة الدراسية<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة<select id="per"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label><label class="wlb"><span>تقويم الطالب</span><select id="exm"><option value="">تقويم مستمر</option><option value="1">اختبار نهاية الفترة الدراسية الأولى</option><option value="2">اختبار نهاية الفترة الدراسية الثانية</option></select></label></section><div id="exmN" class="box" style="display:none;margin:10px 0;text-align:center"></div>
@@ -469,6 +470,7 @@ body.allmode #wel{display:none!important}
 
 <section id="gate" class="hide" aria-live="polite"><h2>قبل أن تبدأ: اختر بياناتك</h2><p id="gHint"></p><div class="gg"><label>الشعبة<select id="gC"></select></label><label>الفترة الدراسية<select id="gS"></select></label><label>الفترة<select id="gP"></select></label><label>تقويم الطالب<select id="gE"></select></label></div><button type="button" id="gOk" disabled>ابدأ</button></section>
 <div id="log" class="hide">
+<details class="help"><summary>ⓘ محتار؟ كيف أستخدم سجل الدرجات</summary><ol><li>أضف طلابك بزر <b>إضافة طالب</b>.</li><li>ارصد الدرجات التفصيلية في <b>المسودة</b> (في التقويم التفاعلي)، ثم انقلها هنا بزر <b>المسودة ← السجل</b>.</li><li>احفظ <b>نسخة احتياطية</b> من أسفل الصفحة بين حين وآخر، لأن بياناتك في هذا المتصفح فقط.</li></ol></details>
 <section>
 <h2 id="perT"></h2>
 <div id="fcb" class="hide"></div><div class="box" id="fch" style="margin:0 0 8px"></div>
@@ -492,6 +494,7 @@ body.allmode #wel{display:none!important}
 </div>
 
 <div id="an" class="hide">
+<details class="help"><summary>ⓘ محتار؟ كيف أقرأ التحليل</summary><ol><li>اضغط على أي بطاقة أو تقدير لتظهر أسماء الطلاب فيه.</li><li>تتحدث الرسوم تلقائيًا من درجات السجل.</li></ol></details>
 <div class="kpis" id="kpi"></div>
 <p class="sub">اضغط على أي بطاقة أو تقدير لتظهر أسماء الطلاب فيه.</p><div id="anl"></div>
 <div class="grid2">
@@ -503,11 +506,12 @@ body.allmode #wel{display:none!important}
 </div>
 
 <div id="rp" class="hide">
-<section><h2>التقارير</h2></section>
+<section><h2>التقارير</h2><details class="help"><summary>ⓘ محتار؟ كيف أطبع التقرير</summary><ol><li>يظهر هنا تقرير الفترة الأولى للشعبة المختارة.</li><li>اضغط <b>طباعة / حفظ PDF</b>.</li></ol></details></section>
 <section id="rpv"></section>
 </div>
 
 <div id="plan" class="hide">
+<details class="help"><summary>ⓘ محتار؟ كيف أعمل خطة علاجية</summary><ol><li>تظهر قائمة الطلاب المحتاجين للخطة تلقائيًا من درجاتهم.</li><li>اضغط <b>عرض خطته</b> لتظهر تغذيته الراجعة وخطته.</li><li>لإضافة حالة: اختر الطالب والدرس ثم اضغط <b>إضافة حالة</b>.</li></ol></details>
 <section><h2>الطلاب المحتاجون للخطة العلاجية</h2><p class="sub" style="text-align:right">تتحدث القائمة تلقائيًا من درجات السجل ونتائج التحليل، وفق لائحة التقويم: حد النجاح 50%، ويُعد المعلم برنامجًا علاجيًا للطالب الذي لم يتقن معيارًا أو أكثر. اضغط «عرض خطته» لتظهر تغذيته الراجعة وخطته أدناه.</p><div id="need"></div></section>
 <section>
 <h2>تغذية راجعة وخطة علاجية لطالب</h2>
