@@ -133,6 +133,10 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 .wsi .del{background:linear-gradient(180deg,#e5574a,#b3261e);box-shadow:0 5px 14px rgba(179,38,30,.35),inset 0 1px 0 rgba(255,255,255,.35)}
 .wsi .btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(120%);animation:shine 4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.wsi .btn::after{display:none}}
+.ost{margin:0 0 10px;padding:10px 16px;border-radius:14px;font-weight:800;border:2px solid}
+.ost.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.ost.off{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+#tg{border-width:2px;border-radius:999px;font-weight:700}
 @media (max-width:560px){.addq{grid-template-columns:1fr}#edit>.tabs{grid-template-columns:repeat(2,1fr)}#top .tab{font-size:.95rem}}
 </style>
 </head>
@@ -404,11 +408,25 @@ async function results(w) {
   const r = $("res"); r.classList.remove("hide");
   const url = link(w.id);
   const wa = "https://wa.me/?text="+encodeURIComponent("ورقة عمل: "+w.title+"\nافتح الرابط واكتب اسمك وأجب ثم اضغط إنهاء:\n"+url);
-  r.innerHTML = '<h2>'+esc(w.title)+'</h2><div class="row"><a href="'+esc(url)+'" target="_blank" rel="noopener"><code id="ln">'+esc(url)+'</code></a></div>'
+  r.innerHTML = '<h2>'+esc(w.title)+'</h2><div id="ost" role="status"></div><div class="row"><a href="'+esc(url)+'" target="_blank" rel="noopener"><code id="ln">'+esc(url)+'</code></a></div>'
     +'<div class="row"><button class="btn" id="cp">نسخ الرابط</button><a href="'+esc(url)+'" target="_blank" rel="noopener"><button class="btn">فتح الورقة (معاينة)</button></a><a href="'+wa+'" target="_blank" rel="noopener"><button class="btn btn-primary">إرسال عبر واتساب</button></a>'
-    +'<button class="btn" id="tg">'+(w.open?"إغلاق الورقة":"إعادة فتح الورقة")+'</button></div><div id="cm"></div><div id="obp"></div><div id="sb" class="scroll mut">جارٍ التحميل…</div>';
+    +'<button class="btn" id="tg" type="button"></button></div><div id="cm"></div><details class="help"><summary>ⓘ ماذا يعني إغلاق الورقة؟</summary><ol><li>من يفتح الرابط بعد الإغلاق لا يستطيع الحل.</li><li>النتائج التي وصلت تبقى كما هي.</li><li>من حفظ مسودة وصفحته ما زالت مفتوحة يستطيع إرسالها.</li><li>تقدر تعيد فتحها بالزر نفسه متى شئت.</li></ol></details><div id="obp"></div><div id="sb" class="scroll mut">جارٍ التحميل…</div>';
   $("cp").onclick = async () => { await navigator.clipboard.writeText(url); $("cm").innerHTML = '<div class="msg msg-ok">تم نسخ الرابط.</div>'; };
-  $("tg").onclick = async () => { await updateDoc(doc(db,"worksheets",w.id), {open:!w.open}); w.open = !w.open; results(w); };
+  const paint = () => {
+    $("ost").className = "ost "+(w.open?"on":"off");
+    $("ost").textContent = w.open ? "🟢 الورقة مفتوحة: تستقبل إجابات الطلاب" : "🔴 الورقة مغلقة: لا يستطيع الطلاب فتحها";
+    $("tg").textContent = w.open ? "🔒 إغلاق الورقة" : "🔓 إعادة فتح الورقة";
+  };
+  paint();
+  // يتغيّر الزر وشريط الحالة في مكانهما، دون إعادة رسم النتائج
+  $("tg").onclick = async () => {
+    const b = $("tg"), to = !w.open; b.disabled = true; b.textContent = "لحظة…";
+    try {
+      await updateDoc(doc(db,"worksheets",w.id), {open:to}); w.open = to;
+      $("cm").innerHTML = '<div class="msg msg-ok">'+(to?"✓ أُعيد فتح الورقة.":"✓ أُغلقت الورقة.")+'</div>';
+    } catch (e) { $("cm").innerHTML = '<div class="msg msg-err">تعذّر التغيير ('+esc(e.code||e.message)+'). حاول مرة أخرى.</div>'; }
+    b.disabled = false; paint();
+  };
   let key = {};
   try { const k = await getDoc(doc(db,"worksheets",w.id,"keys","answer")); key = k.exists() ? k.data().key : {}; } catch {}
   const nM = Math.round(w.questions.reduce((a, q, i) => a + (q.t==="mcq" && key["q"+i]!==undefined ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
