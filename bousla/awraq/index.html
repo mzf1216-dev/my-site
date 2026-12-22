@@ -118,6 +118,21 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 .del .dot{width:9px;height:9px;border-radius:50%;background:#ffd23f;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(255,210,63,.45),0 0 10px #ffd23f}50%{opacity:.2;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){#ptd::after,#qs .qn::after,#qs .qt::after,#qs .opt::after{display:none}.del .dot{animation:none}}
+/* لون معاكس للخلفية: شريط التبويبين */
+#top{background:var(--tx);border:2px solid var(--ac);padding:6px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+#top .tab{color:var(--bg)}#top .tab:not(.on):hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+#top .tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on-ac)}
+/* الترحيب وأوراقي */
+.ok-mark{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font-weight:800;box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+#auth .row .btn{border-radius:999px;border-width:2px;font-weight:700}
+#list:has(.wsi){flex-basis:100%}
+.wsi{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px;padding:12px 16px;border-radius:16px;border:1px solid var(--bd);border-inline-start:6px solid var(--ac);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,var(--card)),var(--card));box-shadow:0 4px 14px rgba(22,32,58,.1)}
+.wsi-t{flex:1;min-width:200px}.wsi-t b{display:block;font:700 1.15rem/1.6 "El Messiri",var(--font);color:var(--tx)}.wsi-t span{display:block}
+.wsi .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:9px 20px;font:700 1.05rem "El Messiri",var(--font);color:#fff}
+.wsi .res-b{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on-ac);box-shadow:0 5px 14px color-mix(in srgb,var(--ac) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+.wsi .del{background:linear-gradient(180deg,#e5574a,#b3261e);box-shadow:0 5px 14px rgba(179,38,30,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.wsi .btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(120%);animation:shine 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.wsi .btn::after{display:none}}
 @media (max-width:560px){.addq{grid-template-columns:1fr}#edit>.tabs{grid-template-columns:repeat(2,1fr)}#top .tab{font-size:.95rem}}
 </style>
 </head>
@@ -158,7 +173,7 @@ onAuthStateChanged(auth, u => {
   uid = teacher ? u.uid : null;
   $("work").classList.toggle("hide", !teacher);
   $("auth").innerHTML = teacher
-    ? '<div class="row">مرحبًا <b>'+esc(u.displayName||u.email)+'</b> <button class="btn" id="out">خروج</button></div>'
+    ? '<div class="row"><span class="ok-mark" aria-hidden="true">✓</span><span>مرحبًا <b>'+esc(u.displayName||u.email)+'</b></span><button class="btn" id="out"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H10"/></svg>خروج</button></div>'
     : '<p>سجّل الدخول بحساب Google لإنشاء أوراق العمل ومتابعة النتائج.</p><button class="btn btn-primary" id="in">دخول بحساب Google</button><div id="ae"></div>';
   if (teacher) { $("out").onclick = () => signOut(auth); newSheet("ws"); loadList(); }
   else { $("in").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => $("ae").innerHTML = '<div class="msg msg-err">تعذّر الدخول ('+esc(e.code)+')</div>'); }
@@ -170,8 +185,8 @@ async function loadList() {
   const s = await getDocs(query(collection(db, "worksheets"), where("owner", "==", uid)));
   const a = s.docs.map(d => ({id:d.id, ...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
   $("list").innerHTML = a.length ? a.map(w =>
-    '<div class="row"><b>'+esc(w.title)+'</b><span class="mut">'+esc(w.lesson||"")+'</span>'
-    +'<button class="btn" data-r="'+w.id+'">النتائج والرابط</button><button class="btn btn-danger" data-d="'+w.id+'">حذف</button></div>').join("") : "لا توجد أوراق بعد.";
+    '<div class="wsi"><div class="wsi-t"><b>'+esc(w.title)+'</b><span class="mut">'+esc(w.lesson||"")+'</span></div>'
+    +'<button class="btn res-b" data-r="'+w.id+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>النتائج والرابط</button><button class="btn del" data-d="'+w.id+'"><i class="dot" aria-hidden="true"></i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>').join("") : "لا توجد أوراق بعد.";
   $("list").querySelectorAll("[data-r]").forEach(b => b.onclick = () => results(a.find(w => w.id === b.dataset.r)));
   $("list").querySelectorAll("[data-d]").forEach(b => b.onclick = async () => {
     if (!confirm("حذف الورقة؟ ستبقى إجابات الطلاب محفوظة في قاعدة البيانات دون ظهور.")) return;
