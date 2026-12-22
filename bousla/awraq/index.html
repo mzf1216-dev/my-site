@@ -91,7 +91,18 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 #edit>.pbx>b{display:block;font-size:1.05rem}#edit>.pbx>.mut{margin:2px 0 10px;font-size:.9rem}#edit>.pbx .dd{max-width:none}
 #top .tab,#edit>.tabs .tab,#pWork>.help>summary,#work>.card:first-child h2,#edit>.pbx>b,#auth b,label{font-family:"El Messiri",var(--font)}
 #top .tab,#edit>.tabs .tab{font-size:1.08rem}#work>.card:first-child h2,#edit>.pbx>b{font-size:1.2rem}label{font-size:1.05rem}
-@media (max-width:560px){#edit>.tabs{grid-template-columns:repeat(2,1fr)}#top .tab{font-size:.95rem}}
+/* توزيع الدرجات وبطاقة السؤال */
+.stg .help{margin:0 14px 14px}
+#ptsb{border:1px solid var(--bd);padding:14px 16px}#ptsb .help{margin:12px 0 0}
+.pt-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.pt-h>b{font:700 1.2rem "El Messiri",var(--font)}
+.pt-t{display:inline-flex;align-items:center;gap:8px;padding:4px 16px;border-radius:999px;background:var(--ac);color:var(--on-ac);font-weight:700}.pt-t strong{font-size:1.35rem}
+.pt-r{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.pt-r label{margin:0}.pt-r .field{width:80px;text-align:center}
+#qs .q{padding:14px 16px;box-shadow:0 4px 14px rgba(22,32,58,.07)}
+#qs .qh{gap:10px;margin-bottom:12px}#qs .ptl{margin-inline-start:auto;font-size:1rem}#qs .q .del{margin:0}
+#qs textarea.field{margin-bottom:6px}#qs .opt{margin:8px 0;padding:6px 10px}#qs .opt input[type=radio]{width:20px;height:20px;accent-color:var(--ok)}
+.addq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.addq .btn{border:2px dashed var(--ac);border-radius:var(--r-md);padding:14px;font-weight:700}
+.pubw .btn{width:100%;padding:14px;border-radius:var(--r-md);font:700 1.15rem "El Messiri",var(--font)}
+@media (max-width:560px){.addq{grid-template-columns:1fr}#edit>.tabs{grid-template-columns:repeat(2,1fr)}#top .tab{font-size:.95rem}}
 </style>
 </head>
 <body>
@@ -204,11 +215,11 @@ function newSheet(m) {
     +'<input type="number" class="field" id="mn" min="1" max="240" value="'+d.mn+'" placeholder="أو اكتب المدة" aria-label="مدة الحل بالدقائق"></div>'
     +'<div class="stg-c"><div class="stg-t"><span class="ci">'+IC.cal+'</span><div><b>الإغلاق التلقائي</b><small>اختياري: يُقفل الرابط في هذا الموعد</small></div></div>'
     +'<input type="datetime-local" class="field" id="ca" aria-label="موعد الإغلاق التلقائي"><button type="button" class="btn" id="cax" style="align-self:flex-start">مسح الموعد</button></div>'
-    +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.shield+'</span><div><b>وضع الاختبار الآمن</b><small>إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا وتُرسل إجاباته ولا يُفتح مرة أخرى</small></div></div><span class="sw"><input type="checkbox" id="sc"'+(d.sc?" checked":"")+'><i></i></span></label>'
-    +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.user+'</span><div><b>منع الدخول بنفس الاسم</b><small>من جهاز آخر (يتطلب تحديث قواعد Firebase أولًا)</small></div></div><span class="sw"><input type="checkbox" id="uq"><i></i></span></label>'
-    +'</div></section>'
-    +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="row"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي (استنتاج/ربط)</button></div>'
-    +'<div class="row"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
+    +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.shield+'</span><div><b>وضع الاختبار الآمن</b><small>يُقفل الرابط إذا غادر الطالب الصفحة</small></div></div><span class="sw"><input type="checkbox" id="sc"'+(d.sc?" checked":"")+'><i></i></span></label>'
+    +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.user+'</span><div><b>منع الدخول بنفس الاسم</b><small>من جهاز آخر</small></div></div><span class="sw"><input type="checkbox" id="uq"><i></i></span></label>'
+    +'</div><details class="help"><summary>ⓘ ما معنى وضع الاختبار الآمن ومنع الاسم؟</summary><ol><li><b>الاختبار الآمن:</b> إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا، وتُرسل إجاباته، ولا يُفتح مرة أخرى.</li><li><b>منع الاسم المكرر:</b> يمنع الدخول بالاسم نفسه من جهاز آخر، ويتطلب تحديث قواعد Firebase أولًا.</li></ol></details></section>'
+    +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button></div>'
+    +'<div class="pubw"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
   $("aq1").onclick = () => { sync(); qs.push({t:"mcq", q:"", opts:["",""], a:0}); drawQs(); };
   $("aq2").onclick = () => { sync(); qs.push({t:"text", q:""}); drawQs(); };
   $("pub").onclick = publish; bindTabs(); drawQs();
@@ -276,11 +287,11 @@ async function pickBank(file, dir, label, sid) {
 function drawQs() {
   const LT = ["أ","ب","ج","د","هـ","و"];
   $("qs").innerHTML = qs.map((q, i) => '<div class="q'+(q.t==="mcq"?"":" essay")+'" data-i="'+i+'"><div class="qh"><span class="qn">سؤال '+(i+1)+'</span>'
-    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<label class="ptl">الدرجة <input type="text" inputmode="decimal" class="field" data-f="pts" aria-label="درجة السؤال '+(i+1)+'" value="'+esc(q.pts==null||q.pts===""?"1":q.pts)+'"></label><button class="btn btn-danger del" data-x="'+i+'">حذف</button></div>'
+    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<label class="ptl">الدرجة <input type="text" inputmode="decimal" class="field" data-f="pts" aria-label="درجة السؤال '+(i+1)+'" value="'+esc(q.pts==null||q.pts===""?"1":q.pts)+'"></label><button class="btn btn-danger del" data-x="'+i+'" aria-label="حذف السؤال '+(i+1)+'">🗑 حذف</button></div>'
     +'<textarea class="field" data-f="q" placeholder="نص السؤال">'+esc(q.q)+'</textarea>'
     +(q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><span class="lt">'+LT[j]+'</span><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
       +'<input type="text" class="field" data-f="o" data-j="'+j+'" placeholder="الخيار '+LT[j]+'" value="'+esc(o)+'"></div>').join("")
-      +'<div class="row"><button class="btn" data-ao="'+i+'">+ خيار</button><span class="mut">حدّد الدائرة بجانب الإجابة الصحيحة (تتلوّن بالأخضر)</span></div>') : (q.m ? '<div class="qm"><b>إجابة نموذجية (لك فقط، لا تظهر للطالب):</b> '+esc(q.m)+'</div>' : ""))
+      +'<div class="row"><button class="btn" data-ao="'+i+'">+ إضافة خيار</button><span class="mut">علّم دائرة الإجابة الصحيحة</span></div>') : (q.m ? '<div class="qm"><b>إجابة نموذجية (لك فقط، لا تظهر للطالب):</b> '+esc(q.m)+'</div>' : ""))
     +'</div>').join("");
   $("qs").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { sync(); qs.splice(+b.dataset.x,1); drawQs(); });
   $("qs").querySelectorAll("[data-ao]").forEach(b => b.onclick = () => { sync(); const q = qs[+b.dataset.ao]; if (q.opts.length<6) q.opts.push(""); drawQs(); });
@@ -293,9 +304,9 @@ function updPts() {
   const box = $("ptsb"); if (!box) return;
   const tot = Math.round(qs.reduce((a, q) => a + ptsOf(q), 0)*100)/100;
   const keep = $("ptt") ? $("ptt").value : "";
-  box.innerHTML = '<b>توزيع الدرجات (بيدك)</b><div class="mut">اكتب درجة كل سؤال في خانة «الدرجة» بجانب رقمه. الدرجة المبدئية 1.</div>'
-    +'<div class="row"><span>مجموع درجات الورقة الآن: <b id="ptsum">'+tot+'</b></span>'
-    +'<label style="margin:0;font-weight:500">أو وزّع على مجموع <input type="text" inputmode="decimal" class="field" id="ptt" style="width:80px;display:inline-block" value="'+esc(keep||"10")+'"> بالتساوي</label><button class="btn" id="ptd" type="button">وزّع</button></div>';
+  box.innerHTML = '<div class="pt-h"><b>توزيع الدرجات</b><span class="pt-t">المجموع <strong id="ptsum">'+tot+'</strong></span></div>'
+    +'<div class="pt-r"><label for="ptt">وزّع على مجموع</label><input type="text" inputmode="decimal" class="field" id="ptt" value="'+esc(keep||"10")+'"><button class="btn btn-primary" id="ptd" type="button">وزّع بالتساوي</button></div>'
+    +'<details class="help"><summary>ⓘ كيف أغيّر درجة سؤال واحد؟</summary><ol><li>اكتب الدرجة في خانة <b>الدرجة</b> أعلى السؤال.</li><li>الدرجة المبدئية لكل سؤال 1.</li></ol></details>';
   $("ptd").onclick = () => { sync(); const t = parseFloat(nd($("ptt").value)); if (!qs.length || isNaN(t) || t <= 0) return; const each = Math.round(t/qs.length*100)/100; qs.forEach(q => q.pts = each); drawQs(); };
 }
 function sync() {
