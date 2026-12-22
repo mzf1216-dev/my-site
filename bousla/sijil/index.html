@@ -798,6 +798,7 @@ function rpSrc(k){var d=RP[k],cs=semKey(S.sem);if(d[1]=="st")return{st:S.st,max:
  var a=S.arch[d[2]];return a?{st:a.st,max:a.max,lv:a.lv,live:false,at:a.at}:null}
 var SEM2K="bousla_sem2_start",SEM2D="2027-01-17";
 function sem2Date(){try{return localStorage.getItem(SEM2K)||SEM2D}catch(e){return SEM2D}}
+function rpInit(){rpCur="1p1";rpDraw(rpCur)}
 document.addEventListener("click",function(e){if(e.target.id=="rpPrint"){var pg=document.createElement("style");pg.textContent="@page{size:A4 landscape;margin:10mm}";document.head.appendChild(pg);window.print();setTimeout(function(){pg.remove()},500)}});
 function rpDraw(k){var d=RP[k],src=rpSrc(k),el=document.getElementById("rpv");if(d[1]=="st"){el.innerHTML=STR_HTML;renderStR();return}
  if(!src){el.innerHTML='<div class="empty">لا توجد نتائج محفوظة لهذا الفصل. تُحفظ نتائج الفصل تلقائيًا عند تغيير خانة «الفصل الدراسي» في أعلى الصفحة.</div>';return}
@@ -985,7 +986,7 @@ if(!ALLM&&(e.isTrusted||window.__gt)){window.__gt=0;wGate(t);return}
 if(!ALLM){if(document.body.classList.contains("home")){var bn=document.querySelector(".ban");bn.classList.add("rv");setTimeout(function(){bn.classList.remove("rv")},1400)}document.body.classList.remove("home");document.getElementById("wel").classList.add("hide");WLAST=t;try{localStorage.setItem("bousla_last_tab",t)}catch(x){}}
 ["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
 Array.prototype.forEach.call(this.children,function(b){b.classList.toggle("on",b.getAttribute("data-t")==t)});
-if(t=="an")renderAn();if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl();if(t=="at")renderAt();if(t=="md")renderMd()});
+if(t=="an")renderAn();if(t=="rp")rpInit();if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl();if(t=="at")renderAt();if(t=="md")renderMd()});
 function badMsg(i,t){var b=document.getElementById("badm");if(!b){b=document.createElement("div");b.id="badm";b.setAttribute("role","alert");var tb=document.getElementById("tbl");tb.parentNode.insertBefore(b,tb.nextSibling)}b.textContent=t;b.style.display=t?"block":"none";i.title=t}
 document.getElementById("tbl").addEventListener("click",function(e){var th=e.target.closest("th[data-hk]");if(!th||FOCK)return;FOCK=th.getAttribute("data-hk");renderTable();var i=document.querySelector("#tbl td input:not(.nm)");var all=document.querySelectorAll("#tbl td input:not(.nm)"),pick=null;for(var q=0;q<all.length;q++)if(!all[q].value){pick=all[q];break}(pick||i)&&(pick||i).focus();var sc=document.getElementById("fcb");if(sc)sc.scrollIntoView({behavior:"smooth",block:"nearest"})});
 document.getElementById("tbl").addEventListener("focusin",function(e){if(FOCK&&e.target.tagName=="INPUT")e.target.select()});
