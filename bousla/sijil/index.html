@@ -898,11 +898,17 @@ function dayTxt(cp,w,i){var t=wkStart(cp,w);if(t==null)return DAYS[i];var dt=new
 function wkLbl(w,cp){cp=cp||S.cp;var t=wkStart(cp,w);if(t==null)return"الأسبوع "+w;var a=hjf(new Date(t)),b=hjf(new Date(t+4*864e5)),g=function(x){var d=new Date(x);return d.getUTCDate()+" "+GMN[d.getUTCMonth()]};return"الأسبوع "+w+" — من "+a.d+" "+HMN[a.m-1]+" إلى "+b.d+" "+HMN[b.m-1]+" ("+g(t)+" – "+g(t+4*864e5)+")"}
 function atToday(){var n=new Date(),now=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()),w=1,t0=wkStart(S.cp,1);for(var i=1;i<=19;i++){var t=wkStart(S.cp,i);if(t!=null&&now>=t){w=i;t0=t}}
 var d=t0==null?0:Math.floor((now-t0)/864e5);return{w:String(w),d:String(d<0?0:d>4?4:d)}}
+/* الحصة: من جدول المعلم لهذا اليوم والفصل، وإلا آخر حصة استعملها مع الفصل */
+function atTable(w,d){var out=[];try{var j=JSON.parse(localStorage.getItem("bousla_jadwal_v1"))||{};for(var p=1;p<=7;p++){var c=(j.ov||{})[w+"-"+d+"-"+p]||(j.cells||{})[d+"-"+p];if(c&&c.cls===CLS)out.push(String(p))}}catch(e){}return out}
+function atLast(){try{return JSON.parse(localStorage.getItem("bousla_at_p"))||{}}catch(e){return{}}}
+function atKeep(){try{var l=atLast();l[CLS]=document.getElementById("atP").value;localStorage.setItem("bousla_at_p",JSON.stringify(l))}catch(e){}}
+document.addEventListener("change",function(e){if(e.target&&e.target.id=="atP")atKeep()});
 var UNDO=[];function snap(){UNDO.push(JSON.stringify(S.att));if(UNDO.length>30)UNDO.shift()}
 function renderAt(){
 var sW=document.getElementById("atW"),sP=document.getElementById("atP"),wv=sW.value,pp=sP.value;
 var o="";for(var w=1;w<=19;w++)o+='<option value="'+w+'">الأسبوع '+w+"</option>";sW.innerHTML=o;var nw=atToday();sW.value=wv||nw.w;document.getElementById("atWd").textContent=wkLbl(+sW.value);var sY=document.getElementById("atY"),yv=sY.value;sY.innerHTML=DAYS.map(function(n,i){return'<option value="'+i+'">'+esc(dayTxt(S.cp,+sW.value,i).replace(" — "," ").split(" (")[0])+"</option>"}).join("");sY.value=yv||nw.d;
-o="";for(var p=1;p<=7;p++)o+='<option value="'+p+'">الحصة '+p+"</option>";sP.innerHTML=o;if(pp)sP.value=pp;
+o="";for(var p=1;p<=7;p++)o+='<option value="'+p+'">الحصة '+p+"</option>";sP.innerHTML=o;var pk=[CLS,sW.value,sY.value].join("|"),tp=atTable(sW.value,sY.value);if(sP.getAttribute("data-k")===pk&&pp)sP.value=pp;else{var lp=atLast()[CLS];sP.value=tp.length?(tp.indexOf(lp)>-1?lp:tp[0]):(lp||"1");sP.setAttribute("data-k",pk)}
+if(tp.indexOf(sP.value)>-1)document.getElementById("atWd").textContent+=" · الحصة من جدولك";
 document.getElementById("atUn").disabled=!UNDO.length;
 renderAtB();
 document.getElementById("atOn").checked=!!S.atc.on;document.getElementById("atD").value=S.atc.d;
@@ -937,7 +943,7 @@ box.innerHTML=S.st.length?S.st.map(function(x){var r=R.filter(function(a){return
 function atCount(){var n=document.querySelectorAll("#atB .atr.on").length;var w=atMode()=="add"?"حفظ التحضير":"مسح المؤشَّرين";document.getElementById("atSv").textContent=n?w+" ("+n+")":w}
 document.getElementById("atB").addEventListener("change",function(e){if(e.target.type!="checkbox")return;var r=e.target.closest(".atr");r.classList.toggle("on",e.target.checked);if(e.target.checked&&atMode()=="add")r.querySelector("select").value=document.getElementById("atAll").value;atCount()});
 document.getElementById("atAll").addEventListener("change",function(e){[].forEach.call(document.querySelectorAll("#atB select:not([disabled])"),function(x){x.value=e.target.value})});
-document.getElementById("atSv").addEventListener("click",function(){var m=document.getElementById("atM"),t=atSlot(),R=atRecs(t),add=[],chg=[],del=[];
+document.getElementById("atSv").addEventListener("click",function(){atKeep();var m=document.getElementById("atM"),t=atSlot(),R=atRecs(t),add=[],chg=[],del=[];
 if(atMode()!="add"){var ids=[].map.call(document.querySelectorAll("#atB .atr.on"),function(r){return r.getAttribute("data-sid")});del=(atMode()=="all"?S.att:R).filter(function(a){return ids.indexOf(String(a.sid))>-1});
 if(!del.length){m.textContent="أشّر على من تريد مسح غيابه أولًا.";return}
 if(!confirm("سيُمسح "+del.length+" من سجلات الغياب والتأخر لعدد "+ids.length+" من الطلاب. متابعة؟"))return;
@@ -1049,10 +1055,12 @@ gOpts("gE","اختر تقويم الطالب…",[["c","تقويم مستمر"],
 function gApply(v,t){var h=function(id,val,ev){var e=document.getElementById(id);e.value=val;e.dispatchEvent(new Event(ev,{bubbles:true}))};h("sem",v.s,"input");h("per",v.p,"input");h("exm",v.e=="c"?"":v.e,"change");document.body.classList.remove("gating");document.getElementById("gate").classList.add("hide");document.querySelector('#nav [data-t="'+t+'"]').click()}
 document.addEventListener("change",function(e){if(e.target&&/^g[CSPE]$/.test(e.target.id))gCheck()});
 document.addEventListener("click",function(e){if(!e.target||e.target.id!="gOk")return;var v={c:document.getElementById("gC").value,s:document.getElementById("gS").value,p:document.getElementById("gP").value,e:document.getElementById("gE").value},t=GT;try{localStorage.setItem("bousla_gate_last",JSON.stringify(v))}catch(x){}if(v.c!=CLS){try{sessionStorage.setItem("bousla_gate",JSON.stringify({t:t,v:v}));localStorage.setItem("bousla_cls",v.c)}catch(x){}location.reload();return}gApply(v,t)});
+/* تغيير الشعبة أثناء التحضير يبقيك في الغياب */
+window.addEventListener("change",function(e){if(!e.target||e.target.id!="cls"||document.getElementById("at").classList.contains("hide"))return;try{var g=JSON.parse(localStorage.getItem("bousla_gate_last")||"null");if(g&&g.s&&g.p&&g.e)sessionStorage.setItem("bousla_gate",JSON.stringify({t:"at",v:{c:e.target.value,s:g.s,p:g.p,e:g.e}}))}catch(x){}},true);
 function gResume(){var r=null;try{r=JSON.parse(sessionStorage.getItem("bousla_gate")||"null");sessionStorage.removeItem("bousla_gate")}catch(x){}if(r&&r.t&&r.v){if(ALLM){AV_TAB={at:"at",log:"log",an:"an"}[r.t]||"ov";AV_P=r.v.p=="2"?"2":"1";renderAll()}else gApply(r.v,r.t)}}
 document.getElementById("nav").addEventListener("click",function(e){var tb=e.target.closest("[data-t]");var t=tb&&tb.getAttribute("data-t");if(!t)return;if(FOCK){FOCK=null;renderTable()}
 if(!ALLM&&e.isTrusted&&tb.classList.contains("on")){wClose();return}
-if(!ALLM&&(e.isTrusted||window.__gt)){window.__gt=0;wGate(t);return}
+if(!ALLM&&(e.isTrusted||window.__gt)){window.__gt=0;if(t=="at"){var gl=null;try{gl=JSON.parse(localStorage.getItem("bousla_gate_last")||"null")}catch(x){}if(gl&&gl.s&&gl.p&&gl.e){gApply({c:CLS,s:gl.s,p:gl.p,e:gl.e},t);return}}wGate(t);return}
 if(!ALLM){if(document.body.classList.contains("home")){var bn=document.querySelector(".ban");bn.classList.add("rv");setTimeout(function(){bn.classList.remove("rv")},1400)}document.body.classList.remove("home");document.getElementById("wel").classList.add("hide");WLAST=t;try{localStorage.setItem("bousla_last_tab",t)}catch(x){}}
 ["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
 Array.prototype.forEach.call(this.children,function(b){b.classList.toggle("on",b.getAttribute("data-t")==t)});
