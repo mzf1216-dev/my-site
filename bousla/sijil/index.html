@@ -427,10 +427,10 @@ body.gating #hdr,body.gating #exmN{display:none!important}
 #gate label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:.9rem}
 #gate select{font:inherit;padding:8px;border:1.5px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}#gate select.ok{border-color:var(--brand)}
 #gate button{font:inherit;font-weight:800;padding:9px 28px;border:0;border-radius:99px;background:var(--brand);color:var(--on-brand);cursor:pointer}#gate button:disabled{opacity:.4;cursor:not-allowed}
-#bkRow{margin:18px 0 8px;text-align:center}#bkRow .btn{font:inherit;font-weight:700;padding:6px 16px;border-radius:99px;border:1.5px solid var(--brand);background:var(--card);color:var(--brand);cursor:pointer}
+#bkRow{margin:18px 0 8px;text-align:center}
 body:not(.home) #bkRow{display:block}body.home #bkRow{display:none}body.home #bkRow.hide,#bkRow.hide{display:none}
-@media (max-width:600px){#bkRow .btn{width:100%;padding:10px}}
-@media print{#bkRow{display:none!important}}
+
+@media print{#bkRow,#fileRow{display:none!important}}#fileRow{text-align:center;margin:18px 0 8px}body:not(.home) #fileRow{display:none}
 body.allmode #wel{display:none!important}
 @media (prefers-reduced-motion:reduce){#wel .wn,#wel.in{animation:none}#wel .wq p,#wel .wd button,#wel .wgo{transition:none}}
 @media print{#wel{display:none!important}}
@@ -476,10 +476,18 @@ body.allmode #wel{display:none!important}
 select.rpc option{background:var(--card);color:var(--tx)}
 #at .at-e{color:var(--c-green)}#at .at-u{color:var(--c-red)}#at .at-l{color:var(--c-amber)}#at .abc{color:var(--mut)}
 </style>
+<style>
+/* زر العودة: بطاقة هادئة بإبرة البوصلة */
+.bkx{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 26px;font-family:inherit;font-size:17px;font-weight:700;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:0 6px 18px rgba(22,32,58,.10);text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.bkc{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tx);color:var(--card)}
+.bkx>*{pointer-events:none}
+.bkn{transform-origin:12px 12px;transition:transform .35s}
+.bkx:hover,.bkx:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(22,32,58,.18)}.bkx:hover .bkn{transform:rotate(-18deg)}
+@media (prefers-reduced-motion:reduce){.bkx,.bkn{transition:none}}
+</style>
 </head>
 <body>
 <main>
-<a class="homeback" href="../#p1">→ عودة للملف الرئيسي</a>
 <header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><div class="brand">بوصلة</div><h1>سجل المتابعة</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
 <section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>الكل</option><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفترة الدراسية<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأول"><option value="الثاني"></datalist></label><label>الفترة<select id="per"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label><label class="wlb"><span>تقويم الطالب</span><select id="exm"><option value="">تقويم مستمر</option><option value="1">اختبار نهاية الفترة الدراسية الأولى</option><option value="2">اختبار نهاية الفترة الدراسية الثانية</option></select></label></section><div id="exmN" class="box" style="display:none;margin:10px 0;text-align:center"></div>
@@ -591,7 +599,8 @@ select.rpc option{background:var(--card);color:var(--tx)}
 <div id="lsl"></div>
 <section><details class="wkd"><summary>توزيع الدروس على الأسابيع</summary><div id="wk"></div></details></section>
 </div>
-<div id="bkRow" class="hide"><button type="button" id="bkBtn" class="btn">← عودة للرئيسية</button></div>
+<div id="bkRow" class="hide"><button type="button" id="bkBtn" class="bkx"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للرئيسية</span></button></div>
+<div id="fileRow"><a class="bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a></div>
 </main>
 <aside id="dr" class="dr hide" aria-label="توزيع المنهج"><div class="drh"><b>توزيع المنهج: الدراسات الإسلامية، الثالث المتوسط، الفصل الأول 1448/1449</b><button class="btn" id="drx">إغلاق</button></div><div id="drb" class="drg"></div></aside>
 
