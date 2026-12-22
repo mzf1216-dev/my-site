@@ -438,10 +438,10 @@ body.allmode #wel{display:none!important}
 <style>
 /* شاشة الغياب: هادئة ومرتبة (تتبع وضع الصفحة، لا اللوحات المعاكسة) */
 @media screen{
-:root:root:root main #at section,:root:root:root main #atR,:root:root:root main #rp section{--card:#ffffff;--tx:#16203a;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--field:#fff;--th-bg:#f6eee3;--c-green:#2f7a55;--c-red:#b3382c;--c-amber:#9a6412;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(22,32,58,.07)}
-:root:root:root[data-theme="dark"] main #at section,:root:root:root[data-theme="dark"] main #atR,:root:root:root[data-theme="dark"] main #rp section{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}
+:root:root:root main #gate,:root:root:root main #at section,:root:root:root main #atR,:root:root:root main #rp section{--card:#ffffff;--tx:#16203a;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--field:#fff;--th-bg:#f6eee3;--c-green:#2f7a55;--c-red:#b3382c;--c-amber:#9a6412;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(22,32,58,.07)}
+:root:root:root[data-theme="dark"] main #gate,:root:root:root[data-theme="dark"] main #at section,:root:root:root[data-theme="dark"] main #atR,:root:root:root[data-theme="dark"] main #rp section{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}
 }
-@media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #at section,:root:root:root:not([data-theme="light"]) main #atR,:root:root:root:not([data-theme="light"]) main #rp section{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}}
+@media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #gate,:root:root:root:not([data-theme="light"]) main #at section,:root:root:root:not([data-theme="light"]) main #atR,:root:root:root:not([data-theme="light"]) main #rp section{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}}
 #at h2{font-size:21px;margin:0 0 10px;text-align:right}
 #at .ar{gap:10px}#at .ar label{font-size:15px;font-weight:700;color:var(--mut)}
 #at #atLink input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);margin-inline-end:8px}
@@ -475,6 +475,32 @@ body.allmode #wel{display:none!important}
 .rpc:hover{border-color:var(--ac)}.rpc[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
 select.rpc option{background:var(--card);color:var(--tx)}
 #at .at-e{color:var(--c-green)}#at .at-u{color:var(--c-red)}#at .at-l{color:var(--c-amber)}#at .abc{color:var(--mut)}
+</style>
+<style>
+/* شاشة «قبل أن تبدأ» */
+main #gate{text-align:center;padding:10px 14px 12px}body.gating .ban,body.gating main>.sub{display:none!important}body.gating nav#nav .btn::before{width:24px;height:24px}
+#gate h2{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font-size:20px;color:var(--tx)}
+#gate h2::before{content:"";width:38px;height:38px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2256%22%20fill%3D%22%2316203a%22%20stroke%3D%22%23eba37f%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M22%2046C22%2086%2098%2086%2098%2046%22%20fill%3D%22none%22%20stroke%3D%22%23eba37f%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2299%22%20r%3D%226.5%22%20fill%3D%22%23eba37f%22/%3E%3Cpath%20d%3D%22M47%2024V68M47%2024H62C77%2024%2077%2045%2062%2045H47M47%2045H65C82%2045%2082%2068%2065%2068H47%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center/contain no-repeat;animation:gSpin .7s ease both}
+@keyframes gSpin{from{transform:rotate(-120deg) scale(.6);opacity:0}}
+#gate #gHint{color:var(--mut)}#gate #gHint:empty{display:none}
+#gate .gg{display:flex;flex-direction:column;gap:6px;max-width:640px;margin:8px auto}
+#gate .gg label{display:none}
+.gq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;text-align:right;padding:5px 8px;border:1px solid var(--bd);border-radius:14px;background:var(--soft)}
+.gq>b{flex:0 0 118px;font-size:15px;color:var(--mut)}
+.gq>div{flex:1;display:flex;gap:6px;flex-wrap:wrap}
+#gate .gq button{flex:1;min-width:74px;white-space:nowrap;line-height:1.4;margin:0;font-family:inherit;font-size:16px;font-weight:700;padding:6px 10px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);cursor:pointer;transition:transform .15s,background .15s}
+#gate .gq button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+#gate .gq button:hover:not(:disabled){transform:translateY(-2px)}#gate .gq button:disabled{opacity:.4;cursor:not-allowed}
+#gate #gOk{min-width:220px;font-size:18px;padding:7px 28px;border-radius:999px;background:var(--ac);color:var(--ac-ink)}
+@media (max-width:600px){.gq>b{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){#gate h2::before{animation:none}.gq button{transition:none}}
+/* شعار بوصلة على أيقونات الأقسام */
+nav#nav .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-top:5px;padding-bottom:5px;line-height:1.35}
+nav#nav .btn::before{content:"";flex:none;width:28px;height:28px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2256%22%20fill%3D%22%2316203a%22%20stroke%3D%22%23eba37f%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M22%2046C22%2086%2098%2086%2098%2046%22%20fill%3D%22none%22%20stroke%3D%22%23eba37f%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2299%22%20r%3D%226.5%22%20fill%3D%22%23eba37f%22/%3E%3Cpath%20d%3D%22M47%2024V68M47%2024H62C77%2024%2077%2045%2062%2045H47M47%2045H65C82%2045%2082%2068%2065%2068H47%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .25s}
+nav#nav .btn:hover::before{transform:rotate(-10deg) scale(1.08)}
+body:not(.home) nav#nav .btn::before{width:26px;height:26px}
+@media (max-width:600px){nav#nav .btn::before{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){nav#nav .btn::before{transition:none}}
 </style>
 </head>
 <body>
@@ -1069,10 +1095,13 @@ function wClose(){document.body.classList.remove("gating");document.getElementBy
 var SUBJ=window.SUBJ={name:"الدراسات الإسلامية",final:false},FINAL_SUBJECTS=["رياضيات","العلوم","اللغة الإنجليزية","اللغة العربية"];
 var GT=null;
 function gOpts(id,ph,list){var e=document.getElementById(id);e.innerHTML='<option value="" selected disabled>'+ph+'</option>'+list.map(function(o){return'<option value="'+o[0]+'"'+(o[2]?" disabled":"")+">"+o[1]+"</option>"}).join("");e.className=""}
+function gChips(){var g=document.querySelector("#gate .gg"),N={gC:"الشعبة",gS:"الفترة الدراسية",gP:"الفترة",gE:"تقويم الطالب"};[].forEach.call(g.querySelectorAll(".gq"),function(x){x.remove()});["gC","gS","gP","gE"].forEach(function(id){var sel=document.getElementById(id),q=document.createElement("div");q.className="gq";q.setAttribute("role","group");q.setAttribute("aria-label",N[id]);var b=document.createElement("b");b.textContent=N[id];var box=document.createElement("div");[].forEach.call(sel.options,function(o){if(!o.value)return;var c=document.createElement("button");c.type="button";c.textContent=o.value=="f"?"نهاية الفصل":o.textContent;if(o.value=="f")c.title=o.textContent;c.disabled=o.disabled;c.setAttribute("aria-pressed",sel.value==o.value);c.onclick=function(){sel.value=o.value;[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x===c)});gCheck()};box.appendChild(c)});q.appendChild(b);q.appendChild(box);g.appendChild(q)})}
+/* تعبئة مسبقة من آخر اختيار حتى يكفي ضغط «ابدأ» */
+function gFill(){var g={};try{g=JSON.parse(localStorage.getItem("bousla_gate_last")||"{}")||{}}catch(x){}var set=function(id,v){var e=document.getElementById(id);[].forEach.call(e.options,function(o){if(o.value===v&&!o.disabled)e.value=v})};set("gC",CLS);set("gS",g.s||"الأول");set("gP",g.p||"1");set("gE",g.e||"c")}
 function gCheck(){var c=document.getElementById("gC"),ok=!!c.value&&(c.value=="الكل"||(document.getElementById("gS").value&&document.getElementById("gP").value&&document.getElementById("gE").value));["gC","gS","gP","gE"].forEach(function(i){var e=document.getElementById(i);e.classList.toggle("ok",!!e.value)});document.getElementById("gOk").disabled=!ok}
 function wGate(t){GT=t;var b=document.body;if(b.classList.contains("home")){var bn=document.querySelector(".ban");bn.classList.add("rv");setTimeout(function(){bn.classList.remove("rv")},1400)}b.classList.remove("home");b.classList.add("gating");["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.add("hide")});document.getElementById("wel").classList.add("hide");Array.prototype.forEach.call(document.getElementById("nav").children,function(x){x.classList.toggle("on",x.getAttribute("data-t")==t)});
 gOpts("gC","اختر الشعبة…",(MYC.length>1?["الكل"]:[]).concat(MYC).map(function(c){return[c,c]}));gOpts("gS","اختر الفترة الدراسية…",[["الأول","الأول"],["الثاني","الثاني"]]);gOpts("gP","اختر الفترة…",[["1","الفترة الأولى"],["2","الفترة الثانية"]]);
-gOpts("gE","اختر تقويم الطالب…",[["c","تقويم مستمر"],["f","رصد درجات نهاية الفصل"+(SUBJ.final?"":" (غير متاح لهذه المادة)"),!SUBJ.final]]);gCheck();document.getElementById("gate").classList.remove("hide");window.scrollTo({top:0,behavior:"smooth"})}
+gOpts("gE","اختر تقويم الطالب…",[["c","تقويم مستمر"],["f","رصد درجات نهاية الفصل"+(SUBJ.final?"":" (غير متاح لهذه المادة)"),!SUBJ.final]]);gFill();gCheck();gChips();document.getElementById("gate").classList.remove("hide");window.scrollTo({top:0,behavior:"smooth"})}
 function gApply(v,t){var h=function(id,val,ev){var e=document.getElementById(id);e.value=val;e.dispatchEvent(new Event(ev,{bubbles:true}))};h("sem",v.s,"input");h("per",v.p,"input");h("exm",v.e=="c"?"":v.e,"change");document.body.classList.remove("gating");document.getElementById("gate").classList.add("hide");document.querySelector('#nav [data-t="'+t+'"]').click()}
 document.addEventListener("change",function(e){if(e.target&&/^g[CSPE]$/.test(e.target.id))gCheck()});
 document.addEventListener("click",function(e){if(!e.target||e.target.id!="gOk")return;var v={c:document.getElementById("gC").value,s:document.getElementById("gS").value,p:document.getElementById("gP").value,e:document.getElementById("gE").value},t=GT;try{localStorage.setItem("bousla_gate_last",JSON.stringify(v))}catch(x){}if(v.c!=CLS){try{sessionStorage.setItem("bousla_gate",JSON.stringify({t:t,v:v}));localStorage.setItem("bousla_cls",v.c)}catch(x){}location.reload();return}gApply(v,t)});
