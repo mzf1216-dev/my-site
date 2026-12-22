@@ -41,6 +41,7 @@ var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","�
 var st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!st)st={cells:{}};if(!st.cells)st.cells={};
 if(!st.classes){st.classes=[];Object.keys(st.cells).forEach(function(k){var c=st.cells[k].cls;if(c&&c!="انتظار"&&st.classes.indexOf(c)<0)st.classes.push(c)})}
+if(!st.classes.length){try{st.classes=(JSON.parse(localStorage.getItem("bousla_my_cls"))||[]).slice()}catch(e){}}
 if(!st.ov)st.ov={};if(!st.off)st.off={};
 function CLS(){return st.classes}function CLX(){return st.classes.concat(["انتظار"])}
 function eff(w,d,p){var o=st.ov[w+"-"+d+"-"+p];return o||st.cells[d+"-"+p]||{}}

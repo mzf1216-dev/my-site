@@ -82,6 +82,12 @@ function secsHtml(ws) {
   if (!s || !s.length) return ws.lesson ? '<div class="ls">'+esc(ws.lesson)+'</div>' : "";
   return '<div class="secs">'+s.map(x => '<span class="sc" style="--uc:'+(UCOL[x.unit]||"var(--c-blue)")+'"><b>'+esc(x.unit)+'</b> / '+esc((x.lessons||[]).join("، "))+'</span>').join("")+'</div>';
 }
+function clsBox(ws, cur) {
+  const L = ws.classes || []; if (!L.length) return "";
+  const one = cur || (L.length === 1 ? L[0] : "");
+  return '<label for="cl">فصلك</label><select class="field field-lg" id="cl"'+(cur?" disabled":"")+'><option value="">اختر فصلك</option>'+L.map(c => '<option'+(c===one?" selected":"")+'>'+esc(c)+'</option>').join("")+'</select>';
+}
+const clsVal = () => document.getElementById("cl")?.value || "";
 function hero(ws, nq) {
   return '<div class="hero"><small>'+esc(KIND[ws.kind]||KIND.ws)+'</small><h1>'+esc(ws.title)+'</h1>'+secsHtml(ws)
     +'<div class="chips"><span>'+nq+' أسئلة</span>'+(+ws.mins>0?'<span>⏱ '+(+ws.mins)+' دقيقة</span>':"")+'<span>الدراسات الإسلامية</span></div></div>';
@@ -140,22 +146,24 @@ function intro(ws, subRef, uid) {
   if (ws.secure) rules += '<li>لا تغادر هذه الصفحة ولا تبدّل التطبيق ولا تصوّر الشاشة. إن فعلت <b>يُقفل الرابط فورًا</b> وتُرسل إجاباتك كما هي ولا يفتح مرة أخرى.</li><li>لا يمكن اللصق ولا النسخ داخل الاختبار.</li>';
   rules += '<li>بعد «إنهاء وإرسال» لا يمكنك التعديل.</li>';
   show(hero(ws, nq)
-    +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة"></div>'
+    +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة">'+clsBox(ws)+'</div>'
     +'<div class="card card-lg"><b>تعليمات</b><ul style="margin:6px 18px 0;padding:0">'+rules+'</ul><div id="st"></div><div class="row"><button class="btn btn-lg btn-primary" id="go">ابدأ الحل</button></div></div>');
   const st = (t, c) => document.getElementById("st").innerHTML = '<div class="msg msg-'+c+'">'+esc(t)+'</div>';
   document.getElementById("go").onclick = async () => {
     const name = document.getElementById("nm").value.trim();
     if (!name) return st("اكتب اسمك أولًا.", "err");
+    const cls = clsVal();
+    if (ws.classes?.length && !cls) return st("اختر فصلك أولًا.", "err");
     const b = document.getElementById("go"); b.disabled = true;
     try {
       if (ws.uniq) {
         try { await setDoc(doc(db, "worksheets", wid, "names", normName(name)), { uid, t: serverTimestamp() }); }
         catch (e) { b.disabled = false; return st("هذا الاسم بدأ الحل من جهاز آخر. إن كنت صاحب الاسم فراجع معلمك.", "err"); }
       }
-      await setDoc(subRef, { uid, name, answers: {}, status: "draft", startedAt: serverTimestamp(), seen: serverTimestamp(), updatedAt: serverTimestamp() });
+      await setDoc(subRef, { uid, name, ...(cls ? {cls} : {}), answers: {}, status: "draft", startedAt: serverTimestamp(), seen: serverTimestamp(), updatedAt: serverTimestamp() });
       const d = (await getDoc(subRef)).data();
       const skew = Date.now() - d.seen.toMillis();
-      render(ws, { name, answers: {}, startedAt: d.startedAt }, subRef, uid, skew);
+      render(ws, { name, cls, answers: {}, startedAt: d.startedAt }, subRef, uid, skew);
     } catch (e) { b.disabled = false; st("تعذّر البدء ("+(e.code||e.message)+"). حاول مرة أخرى.", "err"); }
   };
 }
@@ -165,7 +173,7 @@ function render(ws, sub, subRef, uid, skew) {
   const nq = (ws.questions||[]).length, LET = ["أ","ب","ج","د","هـ","و"];
   const timed = +ws.mins > 0 && sub && sub.startedAt, secure = !!ws.secure;
   let h = hero(ws, nq)
-    +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة" value="'+esc(sub?sub.name:"")+'"'+(sub&&(secure||timed||ws.uniq)?" readonly":"")+'></div>'
+    +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة" value="'+esc(sub?sub.name:"")+'"'+(sub&&(secure||timed||ws.uniq)?" readonly":"")+'>'+clsBox(ws, sub&&sub.cls)+'</div>'
     +'<div class="prog"><div class="t"><span id="pt">لم تجب بعد</span>'+(timed?'<span id="tm" class="tm">--:--</span>':"")+'<span id="pc">0 / '+nq+'</span></div><div class="bar"><i id="pb"></i></div></div>';
   (ws.questions||[]).forEach((q, i) => {
     const k = "q"+i;
@@ -200,9 +208,11 @@ function render(ws, sub, subRef, uid, skew) {
   async function save(status, extra) {
     const name = document.getElementById("nm").value.trim();
     if (!name) { st("اكتب اسمك أولًا.", "err"); return false; }
+    const cls = clsVal();
+    if (ws.classes?.length && !cls) { st("اختر فصلك أولًا.", "err"); return false; }
     const btns = app.querySelectorAll("button"); btns.forEach(b => b.disabled = true);
     try {
-      await setDoc(subRef, { uid, name, answers: collect(), status, updatedAt: serverTimestamp(), ...(extra||{}) }, { merge: true });
+      await setDoc(subRef, { uid, name, ...(cls ? {cls} : {}), answers: collect(), status, updatedAt: serverTimestamp(), ...(extra||{}) }, { merge: true });
       return true;
     } catch (e) {
       st("تعذّر الحفظ ("+(e.code||e.message)+"). حاول مرة أخرى.", "err");
