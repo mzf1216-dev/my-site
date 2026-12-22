@@ -114,11 +114,26 @@ body.inner .ph .back{padding:6px 16px;font-size:16px}
 .pick{gap:8px;margin-bottom:8px}.pick button,.saveb{padding:11px 8px;font-size:19px}
 #p1 .grid .tile{padding:10px 12px}#p1 .grid .tile-desc{margin-top:2px;padding:4px 12px;font-size:15px}.mine{margin-bottom:8px;padding:5px 16px}}
 @media (max-height:500px) and (min-width:700px){.shelf.subj{grid-template-columns:repeat(6,1fr)}.subj .folder svg{display:none}.subj .folder b{font-size:16px}}
+/* الترحيب الشخصي، و«أكمل من حيث توقفت»، وحركة البوصلة والمجلد */
+button.hi{display:inline-block;cursor:pointer;font-family:inherit}body.inner button.hi{display:none}
+.hi .pen{opacity:.75;margin-inline-start:8px}
+#nmi{font:700 17px/1.6 inherit;padding:4px 16px;border-radius:99px;border:2px solid var(--ac);background:var(--card);color:var(--tx);text-align:center;width:min(280px,90%)}
+.go2{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(520px,100%);margin:0 auto 10px;padding:10px 20px;box-sizing:border-box;border-radius:18px;background:var(--pa);color:var(--pn);text-decoration:none;text-align:right;font-weight:800;box-shadow:0 8px 20px rgba(22,32,58,.25);transition:transform .2s;animation:glow 2.6s ease-in-out infinite}
+.go2:hover,.go2:focus-visible{transform:translateY(-3px)}.go2 b{display:block;font:800 21px/1.4 var(--disp)}.go2 small{display:block}.go2 i{font-style:normal;font-size:28px}
+@keyframes glow{50%{box-shadow:0 8px 28px color-mix(in srgb,var(--pa) 70%,transparent)}}
+.orb svg.aim{animation:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+a.folder:hover>svg,a.st:hover>.stl{animation:needle .9s ease}
+@keyframes needle{20%{transform:rotate(-22deg)}45%{transform:rotate(14deg)}70%{transform:rotate(-7deg)}}
+a.folder.opening{animation:opening .45s ease forwards}a.folder.opening:before{transform-origin:bottom;animation:flap .45s ease forwards}
+@keyframes opening{60%{transform:translateY(-8px) scale(1.06)}100%{transform:scale(1.14);opacity:0}}
+@keyframes flap{to{transform:perspective(300px) rotateX(70deg)}}
+@media (prefers-reduced-motion:reduce){.go2{animation:none;transition:none}a.folder:hover>svg,a.st:hover>.stl{animation:none}.orb svg.aim{transition:none}}
 </style></head><body><main>
 <div class="orb rv"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity=".55"/><circle cx="56" cy="2" r="4.2" fill="currentColor"/></svg><img src="logo.svg" alt="بوصلة"></div>
-<div class="hi rv" id="hi" style="animation-delay:.25s">أهلًا بك في بوصلة</div>
+<button type="button" class="hi rv" id="hi" style="animation-delay:.25s" title="اضغط لكتابة اسمك">أهلًا بك في بوصلة</button>
 <h1 class="rv" style="animation-delay:.45s">بوصلة</h1>
 <p class="tag rv" style="animation-delay:.65s">اتجاهك الواضح في <b>تقويم منضبط</b> وتعليم يترك أثرًا. أدواتك كلها في مكان واحد.</p>
+<a class="go2" id="go2" href="#p1" style="display:none"><span><b>أكمل من حيث توقفت</b><small id="go2s"></small></span><i aria-hidden="true">←</i></a>
 <section class="tips rv" style="animation-delay:.95s" id="tp" aria-label="نصائح بوصلة"><div class="k" id="tk"></div><div class="b" id="tb"><div class="t" id="tt"></div><div class="f" id="tf"></div></div><div class="d" id="td"></div></section>
 <div class="grid two" id="home"><a class="tile rv" style="animation-delay:1.3s" href="#stages"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a3 3 0 0 1 3-2h13v16H7a3 3 0 0 0-3 2z"/><path d="M4 21V5"/></svg></span><div><b class="tile-title">الفترة الدراسية الأولى</b><span class="tile-desc">اختر المرحلة الدراسية</span></div><span class="go">افتح ←</span></a><div class="tile rv lk" style="animation-delay:1.45s" aria-disabled="true"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b class="tile-title">الفترة الدراسية الثانية</b><span class="tile-desc">مغلقة حاليًا</span></div></div></div>
 <div id="stg"><div class="ph"><a class="back" href="#">→ رجوع</a></div><p class="wel">حيّاك الله، اختر مرحلتك</p><p class="say" id="say">معلّم واثق، وطالب يحب الحصة</p><div class="grid"><div class="tile st soon" id="s1"><svg class="stl" aria-hidden="true"><use href="#bl"/></svg><b class="nm">المرحلة الابتدائية</b><p class="ds">عالم من الحروف والأرقام والنجوم</p><div class="play"><button type="button" style="--c:#ffc857;--d:0s" aria-label="حرف الألف">أ</button><button type="button" style="--c:#7fd1b9;--d:0.4s" aria-label="العدد ثلاثة">٣</button><button type="button" style="--c:#ff9b85;--d:0.8s" aria-label="نجمة">★</button><button type="button" style="--c:#a8c5ff;--d:1.2s" aria-label="حرف الباء">ب</button></div><p class="reply" id="r1" aria-live="polite">المس الدوائر</p><span class="badge">قريبًا</span></div><a class="tile st open" href="#middle"><svg class="stl" aria-hidden="true"><use href="#bl"/></svg><b class="nm">المرحلة المتوسطة</b><p class="ds">أول وثاني وثالث متوسط</p><span class="badge on">متاحة الآن · ادخل ←</span></a><button type="button" class="tile st soon" id="s3"><svg class="stl" aria-hidden="true"><use href="#bl"/></svg><b class="nm">المرحلة الثانوية</b><p class="ds">طريقك إلى الجامعة</p><p class="reply" id="r3" aria-live="polite"></p><span class="badge">قريبًا</span></button></div></div>
@@ -132,7 +147,14 @@ body.inner .ph .back{padding:6px 16px;font-size:16px}
 </div>
 <p class="ft rv" style="animation-delay:1.8s">بياناتك تبقى في جهازك وحده · أدوات بسيطة مصنوعة للمعلّم</p>
 </main><script>
-(function(){var h=new Date().getHours(),g=h<12?"صباح الخير":h<17?"طاب يومك":h<20?"مساء الخير":"مساء النور";document.getElementById("hi").textContent=g+"، أهلًا بك في بوصلة"})();
+/* ترحيب باسم المعلّم (يُحفظ على هذا الجهاز) */
+(function(){var h=new Date().getHours(),g=h<12?"صباح الخير":h<17?"طاب يومك":h<20?"مساء الخير":"مساء النور",b=document.getElementById("hi");
+function get(){try{return localStorage.getItem("bousla_name")||""}catch(e){return""}}
+function show(){var n=get();b.textContent=n?g+"، "+n:g+"، أهلًا بك في بوصلة";var p=document.createElement("span");p.className="pen";p.textContent=n?"✎":"✎ اكتب اسمك";b.appendChild(p)}
+b.addEventListener("click",function(){var i=document.createElement("input"),done=false;i.id="nmi";i.maxLength=30;i.value=get();i.placeholder="اكتب اسمك ثم اضغط Enter";i.setAttribute("aria-label","اسمك");b.style.display="none";b.parentNode.insertBefore(i,b);i.focus();
+function end(save){if(done)return;done=true;if(save){try{localStorage.setItem("bousla_name",i.value.trim())}catch(e){}}i.remove();b.style.display="";show()}
+i.addEventListener("keydown",function(e){if(e.key=="Enter")end(true);if(e.key=="Escape")end(false)});i.addEventListener("blur",function(){end(true)})});
+show()})();
 </script><script>
 /* نصائح بوصلة (تجريبي): لإيقافها اجعل TIPS_ON=false */
 (function(){var TIPS_ON=true,T=[["خطأ ١: تنتظر نهاية الفترة","راجع المستويات كل أسبوع من التحليل والرسم البياني، فيظهر المتعثّر مبكرًا."],["خطأ ٢: تجمع المجاميع يدويًا","تُحسب الدرجات والنسب والمستوى تلقائيًا في سجل المتابعة."],["خطأ ٣: تخلط الغياب بالتأخر","سجّل كل حالة على حدة، وانتبه للغياب المتكرر."],["خطأ ٤: خطتك العلاجية في رأسك","تُبنى خطة لكل طالب متعثّر من نتائجه هو."],["خطأ ٥: تؤجّل النسخة الاحتياطية","نسخة احتياطية بنقرة، مع تنبيه حين تتأخر."],["التغذية الراجعة الجيدة في وقتها","تبني الثقة ولا تُحرِج."],["بياناتك لك وحدك","تُحفظ على جهازك فقط، ولا تُرسل إلى أي خادم."]],i=0,hold=false,tp=document.getElementById("tp");
@@ -158,8 +180,16 @@ setTimeout(function(){setInterval(step,3200)},n*1000)})})();
 <script>
 /* خمس صفحات داخل الواجهة: اختيار الفترة، ثم المرحلة (#stages)، ثم الصف (#middle)، ثم المادة (#g3)، ثم أدواتها (#p1) */
 (function(){var q=function(x){return document.getElementById(x)};
-function view(){var h=location.hash;document.body.classList.toggle("inner",["#stages","#middle","#g3","#cls","#p1"].indexOf(h)>-1);var t=h=="#p1",m=h=="#stages",g=h=="#middle",j=h=="#g3",c=h=="#cls",f=!t&&!m&&!g&&!j&&!c;q("clsp").style.display=c?"":"none";if(c)load();if(t)mine();q("g3").style.display=j?"":"none";q("mid").style.display=g?"":"none";q("home").style.display=f?"":"none";q("tp").style.display=f?"":"none";q("stg").style.display=m?"":"none";q("p1").style.display=t?"":"none";window.scrollTo(0,0)}
+function view(){var h=location.hash;document.body.classList.toggle("inner",["#stages","#middle","#g3","#cls","#p1"].indexOf(h)>-1);var t=h=="#p1",m=h=="#stages",g=h=="#middle",j=h=="#g3",c=h=="#cls",f=!t&&!m&&!g&&!j&&!c;resume(f);q("clsp").style.display=c?"":"none";if(c)load();if(t)mine();q("g3").style.display=j?"":"none";q("mid").style.display=g?"":"none";q("home").style.display=f?"":"none";q("tp").style.display=f?"":"none";q("stg").style.display=m?"":"none";q("p1").style.display=t?"":"none";window.scrollTo(0,0)}
 function saved(){try{var a=JSON.parse(localStorage.getItem("bousla_my_cls"));return a&&a.length?a:null}catch(e){return null}}
+function resume(home){var a=home?saved():null,x=q("go2");x.style.display=a?"":"none";if(a)q("go2s").textContent="الدراسات الإسلامية · ثالث متوسط · فصولك "+a.map(function(c){return"١٢٣٤"[c.slice(-1)-1]}).join("، ")}
+/* البوصلة تتجه نحو البطاقة التي تقف عليها */
+var needle=document.querySelector(".orb svg"),home=q("home");
+function aim(e){var c=e.target.closest(".tile,.go2");if(!c)return;var o=needle.parentNode.getBoundingClientRect(),r=c.getBoundingClientRect();needle.classList.add("aim");needle.style.transform="rotate("+Math.atan2(r.left+r.width/2-o.left-o.width/2,o.top+o.height/2-r.top-r.height/2)*180/Math.PI+"deg)"}
+function rest(){needle.classList.remove("aim");needle.style.transform=""}
+[home,q("go2")].forEach(function(el){el.addEventListener("mouseover",aim);el.addEventListener("focusin",aim);el.addEventListener("mouseleave",rest);el.addEventListener("focusout",rest)});
+/* المجلد ينفتح ثم يدخل */
+document.addEventListener("click",function(e){var a=e.target.closest("a.folder");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))return;e.preventDefault();if(a.classList.contains("opening"))return;a.classList.add("opening");setTimeout(function(){a.classList.remove("opening");location.hash=a.getAttribute("href")},430)});
 var B=[].slice.call(q("pick").querySelectorAll("[data-c]"));
 function on(b){return b.getAttribute("aria-pressed")=="true"}
 function set(b,v){b.setAttribute("aria-pressed",v)}
