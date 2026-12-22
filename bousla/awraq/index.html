@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بوصلة: التقويم التفاعلي</title>
 <link rel="stylesheet" href="../tokens.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="../components.css">
 <script src="../theme.js"></script>
 <style>
@@ -78,6 +78,20 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 .obd{flex:none;font-size:.78rem;font-weight:700;color:var(--dc);background:color-mix(in srgb,var(--dc) 12%,var(--card));border:1px solid var(--dc);border-radius:var(--r-pill);padding:0 9px}
 .obt{flex:1;min-width:200px}
 .obf{padding:6px 12px 10px}
+/* ترتيب أعلى الصفحة: التبويبان، وشريط الحساب، وأوراقي، وأنواع الورقة، والدرس الجاهز */
+#top,#edit>.tabs{display:grid;gap:4px;padding:5px;background:var(--card);border:1px solid var(--bd);border-radius:16px}
+#top{grid-template-columns:repeat(2,1fr)}#edit>.tabs{grid-template-columns:repeat(4,1fr);margin-bottom:14px;background:var(--bg)}
+#top .tab,#edit>.tabs .tab{border:0;border-radius:12px;background:transparent;padding:10px 6px;font-weight:700;line-height:1.5}
+#top .tab.on,#edit>.tabs .tab.on{background:var(--ac);color:var(--on-ac);box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 35%,transparent)}
+#pWork>.help{margin:0 0 10px}
+#auth,#work>.card:first-child{padding:10px 16px;margin-bottom:10px}
+#auth .row{display:flex;align-items:center;gap:8px;margin:0}#auth .row .btn{margin-inline-start:auto;padding:4px 14px;font-size:.88rem}
+#work>.card:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}#work>.card:first-child h2{margin:0}#list{flex:1;min-width:180px}
+#edit>.pbx{margin-top:0;border:1px solid var(--bd);background:var(--bg);padding:14px 16px}
+#edit>.pbx>b{display:block;font-size:1.05rem}#edit>.pbx>.mut{margin:2px 0 10px;font-size:.9rem}#edit>.pbx .dd{max-width:none}
+#top .tab,#edit>.tabs .tab,#pWork>.help>summary,#work>.card:first-child h2,#edit>.pbx>b,#auth b,label{font-family:"El Messiri",var(--font)}
+#top .tab,#edit>.tabs .tab{font-size:1.08rem}#work>.card:first-child h2,#edit>.pbx>b{font-size:1.2rem}label{font-size:1.05rem}
+@media (max-width:560px){#edit>.tabs{grid-template-columns:repeat(2,1fr)}#top .tab{font-size:.95rem}}
 </style>
 </head>
 <body>
