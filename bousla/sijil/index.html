@@ -570,8 +570,7 @@ body.allmode #wel{display:none!important}
 <p class="sub" id="atHint" style="text-align:right;margin:8px 0 0"></p>
 <div id="atB"></div>
 <div class="ar atf"><button class="btn btn-primary btn-lg" id="atSv">حفظ التحضير</button><button class="btn" id="atUn" disabled>↶ تراجع</button></div></div>
-<details class="help"><summary>تسجيل طالب واحد</summary><div id="atPv" class="box" style="margin:8px 0;text-align:right"></div>
-<div class="ar"><label>الطالب<select id="atS"></select></label><label>الحالة<select id="atK"><option value="">— اختر الحالة —</option><option value="e">غياب بعذر</option><option value="u">غياب بدون عذر</option><option value="l">متأخر</option></select></label><button class="btn btn-primary" id="atAdd">إضافة</button></div></details><div id="atM" class="okm" role="status"></div></section>
+<div id="atM" class="okm" role="status"></div></section>
 <section id="atLink"><h2>ربط الغياب بالمشاركة والتفاعل</h2><details class="atmore"><summary><span class="atopt">اختياري</span><span class="atgo">للتفاصيل اضغط هنا</span></summary><p>الطالب الغائب بدون عذر لم يشارك ولم يتفاعل في تلك الحصة، فيُخصم من درجة «مشاركة وتفاعل» المقدار الذي تحدده لكل غياب. أما الغياب بعذر والتأخر فلا يؤثران.</p></details>
 <div class="ar"><label style="flex-direction:row;align-items:center"><input type="checkbox" id="atOn"> تفعيل الربط</label><label>الخصم لكل غياب بدون عذر<input type="number" id="atD" min="0" step="0.25" style="width:90px"></label></div></section>
 <section><h2>ملخص الغياب</h2><div class="scroll"><table id="atT"></table></div></section>
@@ -901,14 +900,10 @@ function atToday(){var n=new Date(),now=Date.UTC(n.getFullYear(),n.getMonth(),n.
 var d=t0==null?0:Math.floor((now-t0)/864e5);return{w:String(w),d:String(d<0?0:d>4?4:d)}}
 var UNDO=[];function snap(){UNDO.push(JSON.stringify(S.att));if(UNDO.length>30)UNDO.shift()}
 function renderAt(){
-var sS=document.getElementById("atS"),sW=document.getElementById("atW"),sP=document.getElementById("atP"),pv=sS.value,wv=sW.value,pp=sP.value;
-sS.innerHTML='<option value="">— اختر الطالب —</option>'+S.st.map(function(s){return'<option value="'+s.id+'">'+esc(s.name)+"</option>"}).join("");if(pv)sS.value=pv;
+var sW=document.getElementById("atW"),sP=document.getElementById("atP"),wv=sW.value,pp=sP.value;
 var o="";for(var w=1;w<=19;w++)o+='<option value="'+w+'">الأسبوع '+w+"</option>";sW.innerHTML=o;var nw=atToday();sW.value=wv||nw.w;document.getElementById("atWd").textContent=wkLbl(+sW.value);var sY=document.getElementById("atY"),yv=sY.value;sY.innerHTML=DAYS.map(function(n,i){return'<option value="'+i+'">'+esc(dayTxt(S.cp,+sW.value,i).replace(" — "," ").split(" (")[0])+"</option>"}).join("");sY.value=yv||nw.d;
 o="";for(var p=1;p<=7;p++)o+='<option value="'+p+'">الحصة '+p+"</option>";sP.innerHTML=o;if(pp)sP.value=pp;
-(function(){var sid=sS.value,st=S.st.filter(function(x){return x.id==sid})[0],w=+sW.value,d=+sY.value,pr=+sP.value,k=document.getElementById("atK").value,
-day=S.att.filter(function(a){return a.cp==S.cp&&a.w==w&&a.d==d}),nm={};S.st.forEach(function(x){nm[x.id]=x.name});
-document.getElementById("atPv").innerHTML="<b>معاينة (لم تُحفظ بعد، تُحفظ عند الضغط على «إضافة»):</b><br>"+(st?esc(st.name):"<i>لم يُختر طالب</i>")+" · "+esc(dayTxt(S.cp,w,d))+" · الحصة "+pr+" · <span class=\"at-"+k+"\">"+(k?atLbl(k):"<i>لم تُختر الحالة</i>")+"</span><br><small>المسجّل فعليًا في هذا اليوم: "+(day.length?day.map(function(a){return esc(nm[a.sid]||"؟")+" (ح"+a.p+" "+atLbl(a.k)+")"}).join("، "):"لا يوجد")+"</small>";
-document.getElementById("atUn").disabled=!UNDO.length})();
+document.getElementById("atUn").disabled=!UNDO.length;
 renderAtB();
 document.getElementById("atOn").checked=!!S.atc.on;document.getElementById("atD").value=S.atc.d;
 var h="<tr><th>الطالب</th><th>بعذر</th><th>بدون عذر</th><th>الغياب التراكمي</th><th>متأخر</th><th>خصم المشاركة</th></tr>";
@@ -924,13 +919,8 @@ h+="<tr><td class=\"n\">"+esc(nm[id]||"(محذوف)")+"</td>"+DAYS.map(function(
 if(!ids.length)h+='<tr><td colspan="'+(nod?10:9)+'" class="empty">لا يوجد غياب أو تأخر مسجّل في هذا الأسبوع.</td></tr>';
 document.getElementById("atL").innerHTML=h;document.getElementById("atRt").textContent="الصف الثالث المتوسط — "+CLS+" — "+(S.cp=="2"?"الفترة الثانية":"الفترة الأولى")+" — "+wkLbl(wkN)+" · الغائبون: "+ids.filter(function(id){return L.some(function(a){return a.sid==id&&a.k!="l"})}).length+"، المتأخرون: "+ids.filter(function(id){return L.some(function(a){return a.sid==id&&a.k=="l"})}).length;
 }
-document.getElementById("atAdd").onclick=function(){var sid=document.getElementById("atS").value,m=document.getElementById("atM");if(!sid){m.textContent="اختر الطالب أولًا.";return}
-var kk=document.getElementById("atK").value;if(!kk){m.textContent="اختر الحالة: غياب بعذر، أو بدون عذر، أو متأخر.";return}var d=document.getElementById("atY").value,w=document.getElementById("atW").value,p=document.getElementById("atP").value,k=document.getElementById("atK").value;
-if(S.att.some(function(a){return a.sid==sid&&a.cp==S.cp&&a.w==w&&a.p==p&&(a.d==null||a.d==d)})){m.textContent="هذا الطالب مسجّل مسبقًا (غياب أو تأخر) لنفس اليوم والحصة.";return}
-snap();S.att.push({id:Date.now(),sid:isNaN(sid)?sid:+sid,cp:S.cp,w:+w,d:+d,p:+p,k:k});save();m.textContent="تم التسجيل وحُفظ تلقائيًا في هذا المتصفح ✓";document.getElementById("atS").value="";document.getElementById("atK").value="";renderAt();renderTable();renderSem()};
 document.getElementById("at").addEventListener("click",function(e){var t=e.target,m=document.getElementById("atM");
 if(t.id=="atUn"){if(!UNDO.length)return;S.att=JSON.parse(UNDO.pop());save();m.textContent="تم التراجع ✓";renderAt();renderTable();renderSem();return}
-if(t.id=="atClr"){var sid=document.getElementById("atS").value,n=S.att.filter(function(a){return a.sid==sid}).length;if(!n){m.textContent="لا يوجد غياب مسجّل لهذا الطالب.";return}if(t.getAttribute("data-sure")!="1"){t.textContent="تأكيد مسح "+n+" سجل";t.setAttribute("data-sure","1");return}snap();S.att=S.att.filter(function(a){return a.sid!=sid});save();t.textContent="مسح غياب الطالب";t.removeAttribute("data-sure");m.textContent="تم مسح "+n+" سجل (يمكنك التراجع) ✓";renderAt();renderTable();renderSem();return}
 var d=t.getAttribute("data-atdel");if(!d)return;snap();S.att=S.att.filter(function(a){return a.id!=d});save();m.textContent="تم الحذف (يمكنك التراجع) ✓";renderAt();renderTable();renderSem()});
 document.getElementById("at").addEventListener("change",function(e){if(e.target.tagName=="SELECT")renderAt()});
 document.getElementById("atSeg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b)});var sel=document.getElementById("atMode");sel.value=b.getAttribute("data-m");renderAt()});
