@@ -645,7 +645,7 @@ body:not(.home) #bkRow .bkx>span:not(.bkc){position:absolute;width:1px;height:1p
 <div id="rp" class="hide">
 <section id="rpHead"><h2>التقارير</h2><div id="rpHub" role="group" aria-label="اختر التقرير"><select id="rpPer" class="rpc" aria-label="تقارير الفترة"><option value="" disabled selected hidden>تقارير الفترة</option><option value="p1">تقرير الفترة الأولى</option><option value="p2">تقرير الفترة الثانية</option></select><button type="button" class="rpc" data-rc="s">نهاية الفترة الدراسية</button><button type="button" class="rpc" data-rc="ab">تقارير الغياب</button></div></section>
 <section id="rpv"></section>
-<section id="atR"><div class="rph"><div><h2>تقرير الغياب الأسبوعي</h2><p class="sub" style="text-align:right" id="atRt"></p></div><button class="btn btn-primary" id="atPrint">حفظ PDF / طباعة</button></div><label class="arw">الأسبوع<select id="arW"></select></label><div class="scroll"><table class="rpt" id="atL"></table></div></section>
+<section id="atR"><div class="rph"><div><h2>تقرير الغياب الأسبوعي</h2><p class="sub" style="text-align:right" id="atRt"></p></div><button class="btn btn-primary" id="atPrint">حفظ PDF / طباعة</button></div><label class="arw">الأسبوع<select id="arW"></select></label><div class="scroll"><table class="rpt" id="atL"></table></div><h2 style="margin-top:18px">ملخص الغياب الإجمالي</h2><div class="scroll"><table class="rpt" id="atS2"></table></div></section>
 </div>
 
 <div id="plan" class="hide">
@@ -1023,13 +1023,16 @@ if(tp.indexOf(sP.value)>-1)document.getElementById("atWd").textContent+=" · ا�
 document.getElementById("atUn").disabled=!UNDO.length;
 renderAtB();
 document.getElementById("atOn").checked=!!S.atc.on;document.getElementById("atD").value=S.atc.d;
+document.getElementById("atT").innerHTML=atSumHtml();
+renderAtWeek();
+}
+function atSumHtml(){
 var h="<tr><th>الطالب</th><th>بعذر</th><th>بدون عذر</th><th>الغياب التراكمي</th><th>متأخر</th><th>خصم المشاركة</th></tr>";
 var pl=function(v,c){return v?'<span class="pl" style="--c:var('+c+')">'+v+"</span>":'<span class="pz">0</span>'};
 S.st.forEach(function(st){var e=attOf(st.id,0,"e"),u=attOf(st.id,0,"u"),up=attOf(st.id,S.cp,"u");h+="<tr><td>"+esc(st.name)+"</td><td>"+pl(e,"--c-green")+"</td><td>"+pl(u,"--c-red")+"</td><td>"+pl(e+u,"--ac")+"</td><td>"+pl(attOf(st.id,0,"l"),"--c-amber")+"</td><td>"+(S.atc.on&&up?"−"+Math.round(up*(+S.atc.d||0)*100)/100:'<span class="pz">-</span>')+"</td></tr>"});
-document.getElementById("atT").innerHTML=h;
-renderAtWeek();
-}
+return h}
 function renderAtWeek(){
+document.getElementById("atS2").innerHTML=atSumHtml();
 var aw=document.getElementById("arW");if(!aw.options.length){var o="";for(var w=1;w<=19;w++)o+='<option value="'+w+'">الأسبوع '+w+"</option>";aw.innerHTML=o;aw.value=atToday().w}
 var wkN=+aw.value,L=(S.att||[]).filter(function(a){return a.cp==S.cp&&a.w==wkN}),nm={},ids=[],nod=L.some(function(a){return a.d==null});S.st.forEach(function(x){nm[x.id]=x.name});
 L.forEach(function(a){if(ids.indexOf(a.sid)<0)ids.push(a.sid)});
