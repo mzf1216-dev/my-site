@@ -61,3 +61,9 @@ textarea.field{min-height:70px;resize:vertical}
 .bkbar b{display:block;font-size:1.05rem;line-height:1.5}.bkbar small{display:block;opacity:.85}
 @media print{.homeback,.help{display:none!important}}
 @media (prefers-reduced-motion:reduce){.bkbar,.bkbar i{transition:none}}
+
+/* لا خط نحيف ولا صغير: النص أثقل وأكبر في كل الصفحات */
+:root body{font-weight:500;font-size:17px}
+:root body :is(small,.mut,.muted,.sub,.hs,.ft,.go,.chip,.chip-b,th){font-size:max(.95rem,15px);font-weight:700;line-height:1.7}
+:root body :is(.help li,.help summary,.field,.btn,td){font-size:max(1rem,16px)}
+:root body .field::placeholder{font-weight:500;opacity:.9}
