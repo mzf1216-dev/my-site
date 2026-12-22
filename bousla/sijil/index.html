@@ -503,7 +503,7 @@ body.allmode #wel{display:none!important}
 </div>
 
 <div id="rp" class="hide">
-<section><h2>التقارير</h2><p class="sub" style="text-align:right">اختر الفصل الدراسي ثم الفترة (الأولى أو الثانية أو نهاية الفصل) من القائمة المنسدلة، فيظهر تقرير لكل طلاب الشعبة. تظهر الدرجات على اليمين، ويظهر على اليسار الرسم البياني لتحليل الدرجات والمستوى العام في المادة. يمكن طباعة التقرير أو حفظه PDF.</p><div class="rpk" id="rpk"></div></section>
+<section><h2>التقارير</h2></section>
 <section id="rpv"></section>
 </div>
 
@@ -798,13 +798,6 @@ function rpSrc(k){var d=RP[k],cs=semKey(S.sem);if(d[1]=="st")return{st:S.st,max:
  var a=S.arch[d[2]];return a?{st:a.st,max:a.max,lv:a.lv,live:false,at:a.at}:null}
 var SEM2K="bousla_sem2_start",SEM2D="2027-01-17";
 function sem2Date(){try{return localStorage.getItem(SEM2K)||SEM2D}catch(e){return SEM2D}}
-function rpInit(){var h="";
- ["1"].forEach(function(sm){var on=rpCur&&RP[rpCur][3]==sm,src=on?rpSrc(rpCur):null,
-  sub=on&&RP[rpCur][1]=="st"?"اختر الطالب من القائمة":on?(src?(src.live?"من البيانات الحالية":"من نسخة محفوظة"):"لا توجد بيانات محفوظة"):"اختر الفترة من القائمة";
-  h+='<div class="rpc'+(on?" on":"")+'" data-sem="'+sm+'">'+RPI+'<b>الفترة الدراسية الأولى</b><select class="rps" data-sem="'+sm+'"'+' aria-label="تقرير الفترة الدراسية الأولى"><option value="">اختر التقرير…</option>'+
-  [["p1","الفترة الأولى"],["p2","الفترة الثانية"],["s","نهاية الفصل"],["st","تقرير الطالب الشامل"]].map(function(o){return'<option value="'+sm+o[0]+'"'+(rpCur==sm+o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select><small>'+sub+'</small></div>'});
- document.getElementById("rpk").innerHTML=h;if(rpCur)rpDraw(rpCur);else document.getElementById("rpv").innerHTML=""}
-document.addEventListener("change",function(e){var t=e.target;if(t.classList&&t.classList.contains("rps")){rpCur=t.value||null;rpInit();if(rpCur)document.getElementById("rpv").scrollIntoView({behavior:"smooth",block:"start"})}});
 document.addEventListener("click",function(e){if(e.target.id=="rpPrint"){var pg=document.createElement("style");pg.textContent="@page{size:A4 landscape;margin:10mm}";document.head.appendChild(pg);window.print();setTimeout(function(){pg.remove()},500)}});
 function rpDraw(k){var d=RP[k],src=rpSrc(k),el=document.getElementById("rpv");if(d[1]=="st"){el.innerHTML=STR_HTML;renderStR();return}
  if(!src){el.innerHTML='<div class="empty">لا توجد نتائج محفوظة لهذا الفصل. تُحفظ نتائج الفصل تلقائيًا عند تغيير خانة «الفصل الدراسي» في أعلى الصفحة.</div>';return}
@@ -992,7 +985,7 @@ if(!ALLM&&(e.isTrusted||window.__gt)){window.__gt=0;wGate(t);return}
 if(!ALLM){if(document.body.classList.contains("home")){var bn=document.querySelector(".ban");bn.classList.add("rv");setTimeout(function(){bn.classList.remove("rv")},1400)}document.body.classList.remove("home");document.getElementById("wel").classList.add("hide");WLAST=t;try{localStorage.setItem("bousla_last_tab",t)}catch(x){}}
 ["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
 Array.prototype.forEach.call(this.children,function(b){b.classList.toggle("on",b.getAttribute("data-t")==t)});
-if(t=="an")renderAn();if(t=="rp"){rpInit()}if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl();if(t=="at")renderAt();if(t=="md")renderMd()});
+if(t=="an")renderAn();if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl();if(t=="at")renderAt();if(t=="md")renderMd()});
 function badMsg(i,t){var b=document.getElementById("badm");if(!b){b=document.createElement("div");b.id="badm";b.setAttribute("role","alert");var tb=document.getElementById("tbl");tb.parentNode.insertBefore(b,tb.nextSibling)}b.textContent=t;b.style.display=t?"block":"none";i.title=t}
 document.getElementById("tbl").addEventListener("click",function(e){var th=e.target.closest("th[data-hk]");if(!th||FOCK)return;FOCK=th.getAttribute("data-hk");renderTable();var i=document.querySelector("#tbl td input:not(.nm)");var all=document.querySelectorAll("#tbl td input:not(.nm)"),pick=null;for(var q=0;q<all.length;q++)if(!all[q].value){pick=all[q];break}(pick||i)&&(pick||i).focus();var sc=document.getElementById("fcb");if(sc)sc.scrollIntoView({behavior:"smooth",block:"nearest"})});
 document.getElementById("tbl").addEventListener("focusin",function(e){if(FOCK&&e.target.tagName=="INPUT")e.target.select()});
