@@ -438,10 +438,10 @@ body.allmode #wel{display:none!important}
 <style>
 /* شاشة الغياب: هادئة ومرتبة (تتبع وضع الصفحة، لا اللوحات المعاكسة) */
 @media screen{
-:root:root:root main #gate,:root:root:root main #at section,:root:root:root main #atR,:root:root:root main #rp section{--card:#ffffff;--tx:#16203a;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--field:#fff;--th-bg:#f6eee3;--c-green:#2f7a55;--c-red:#b3382c;--c-amber:#9a6412;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(22,32,58,.07)}
-:root:root:root[data-theme="dark"] main #gate,:root:root:root[data-theme="dark"] main #at section,:root:root:root[data-theme="dark"] main #atR,:root:root:root[data-theme="dark"] main #rp section{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}
+:root:root:root main #gate,:root:root:root main #at section,:root:root:root main #atR,:root:root:root main section,:root:root:root main .card,:root:root:root main details.help{--bad:#b3382c;--bad-soft:#fbe9e6;--ok:#1f7a4d;--l1:#b3382c;--l2:#c4622d;--card:#ffffff;--tx:#16203a;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--field:#fff;--th-bg:#f6eee3;--c-green:#2f7a55;--c-red:#b3382c;--c-amber:#9a6412;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(22,32,58,.07)}
+:root:root:root[data-theme="dark"] main #gate,:root:root:root[data-theme="dark"] main #at section,:root:root:root[data-theme="dark"] main #atR,:root:root:root[data-theme="dark"] main section,:root:root:root[data-theme="dark"] main .card,:root:root:root[data-theme="dark"] main details.help{--bad:#ef8b72;--bad-soft:#3a2a2e;--ok:#4cc08a;--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}
 }
-@media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #gate,:root:root:root:not([data-theme="light"]) main #at section,:root:root:root:not([data-theme="light"]) main #atR,:root:root:root:not([data-theme="light"]) main #rp section{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}}
+@media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #gate,:root:root:root:not([data-theme="light"]) main #at section,:root:root:root:not([data-theme="light"]) main #atR,:root:root:root:not([data-theme="light"]) main section,:root:root:root:not([data-theme="light"]) main .card,:root:root:root:not([data-theme="light"]) main details.help{--bad:#ef8b72;--bad-soft:#3a2a2e;--ok:#4cc08a;--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}}
 #at h2{font-size:21px;margin:0 0 10px;text-align:right}
 #at .ar{gap:10px}#at .ar label{font-size:15px;font-weight:700;color:var(--mut)}
 #at #atLink input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);margin-inline-end:8px}
@@ -557,6 +557,20 @@ body.blm #hdr,body.blm .ban,body.blm main>.sub{display:none!important}
 #bl .be{background:var(--soft);color:var(--tx);border-inline-start:4px solid var(--c);border-radius:12px}
 @media (prefers-reduced-motion:reduce){#bl .bn,#bl .bk,#bl .bvb,#bl .bcp{animation:none!important;transition:none}}
 @media print{#bl .bcp,.bhint{display:none!important}#bl .bk{animation:none}}
+</style>
+<style>
+/* «عودة» في الركن خارج المحتوى حتى لا يغطي الكلام؛ وعلى الشاشات الضيقة إبرة فقط */
+@media screen{
+body:not(.home) #bkRow{left:auto!important;right:14px;text-align:right}
+body:not(.home) #bkRow .bkx{padding:5px 5px 5px 18px}
+}
+@media screen and (max-width:1150px){
+body:not(.home) #bkRow .bkx{padding:4px;gap:0}
+body:not(.home) #bkRow .bkx>span:not(.bkc){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+</style>
+<style>
+@media screen{:root:root:root main section th{color:var(--tx)}:root:root:root main section th[style],:root:root:root main section th.ht,:root:root:root main section th.hp{color:#fff}:root:root:root main section .ng{background:var(--soft)}}
 </style>
 </head>
 <body>
