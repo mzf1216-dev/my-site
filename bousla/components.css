@@ -50,7 +50,7 @@ textarea.field{min-height:70px;resize:vertical}
 /* رجوع إلى أدوات الفترة، وشروحات تُفتح وتُقفل بالضغط */
 .homeback{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 24px;border-radius:999px;border:2px solid var(--ac);background:var(--tx);color:var(--bg);font:700 1.08rem "El Messiri",var(--font);text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
 .homeback:hover,.homeback:focus-visible{transform:translateX(4px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
-.help{margin:8px 0 12px;border:1.5px solid var(--bd2,var(--bd));border-radius:12px;padding:8px 14px;background:var(--card);color:var(--tx);text-align:right}
+.help{margin:8px 0 12px;border:2px solid var(--ac);border-radius:14px;padding:10px 16px;background:var(--tx);color:var(--bg);text-align:right;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .help>summary{cursor:pointer;font-weight:800;color:var(--ac)}
 .help ol{margin:8px 0 2px;padding-inline-start:22px;line-height:1.9}
 .bkbar{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:0 0 14px;padding:12px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--ac2));color:var(--on-brand);font:inherit;text-align:right;cursor:pointer;box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 28%,transparent);transition:transform .2s,box-shadow .2s}

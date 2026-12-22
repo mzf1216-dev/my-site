@@ -133,6 +133,11 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 .wsi .del{background:linear-gradient(180deg,#e5574a,#b3261e);box-shadow:0 5px 14px rgba(179,38,30,.35),inset 0 1px 0 rgba(255,255,255,.35)}
 .wsi .btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(120%);animation:shine 4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.wsi .btn::after{display:none}}
+.ost{margin:0 0 10px;padding:10px 16px;border-radius:14px;font-weight:800;border:2px solid}
+.ost.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.ost.off{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.redo{display:block;margin-top:6px;padding:5px 14px;border-radius:999px;border-width:2px;font-weight:700;white-space:nowrap}
+#tg{border-width:2px;border-radius:999px;font-weight:700}
 @media (max-width:560px){.addq{grid-template-columns:1fr}#edit>.tabs{grid-template-columns:repeat(2,1fr)}#top .tab{font-size:.95rem}}
 </style>
 </head>
@@ -198,7 +203,7 @@ let mode = "ws", bank = null;
 const UC = {"التوحيد":"var(--c-blue)","التفسير":"var(--c-teal)","الحديث":"var(--c-green)","الفقه":"var(--c-purple)"};
 const ORD = ["التوحيد","التفسير","الحديث","الفقه"];
 const MODES = {ws:["📝","ورقة عمل"], weekly:["📅","اختبار أسبوعي"], exam:["🧪","اختبار فترة"], bank:["🗂️","بنك الأسئلة"]};
-const DEF = {ws:{mn:"", sc:false}, weekly:{mn:15, sc:true}, exam:{mn:45, sc:true}};
+const DEF = {ws:{mn:"", sc:false}, weekly:{mn:15, sc:true}, exam:{mn:45, sc:true, uq:true}};
 const SEL = {ws:"bk", weekly:"wk", exam:"ex"};
 const REASON = {leave:"غادر الصفحة", time:"انتهى الوقت", reopen:"أعاد فتح الرابط", key:"محاولة تصوير/طباعة"};
 
@@ -247,7 +252,7 @@ function newSheet(m) {
     +'<div class="stg-c"><div class="stg-t"><span class="ci">'+IC.cal+'</span><div><b>الإغلاق التلقائي</b><small>اختياري: يُقفل الرابط في هذا الموعد</small></div></div>'
     +'<input type="datetime-local" class="field" id="ca" aria-label="موعد الإغلاق التلقائي"><button type="button" class="btn" id="cax" style="align-self:flex-start">مسح الموعد</button></div>'
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.shield+'</span><div><b>وضع الاختبار الآمن</b><small>يُقفل الرابط إذا غادر الطالب الصفحة</small></div></div><span class="sw"><input type="checkbox" id="sc"'+(d.sc?" checked":"")+'><i></i></span></label>'
-    +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.user+'</span><div><b>منع الدخول بنفس الاسم</b><small>من جهاز آخر</small></div></div><span class="sw"><input type="checkbox" id="uq"><i></i></span></label>'
+    +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.user+'</span><div><b>منع الدخول بنفس الاسم</b><small>من جهاز آخر</small></div></div><span class="sw"><input type="checkbox" id="uq"'+(d.uq?" checked":"")+'><i></i></span></label>'
     +'</div><details class="help"><summary>ⓘ ما معنى وضع الاختبار الآمن ومنع الاسم؟</summary><ol><li><b>الاختبار الآمن:</b> إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا، وتُرسل إجاباته، ولا يُفتح مرة أخرى.</li><li><b>منع الاسم المكرر:</b> يمنع الدخول بالاسم نفسه من جهاز آخر، ويتطلب تحديث قواعد Firebase أولًا.</li></ol></details></section>'
     +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button></div>'
     +'<div class="pubw"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
@@ -399,16 +404,41 @@ function objPanel(w, key, done) {
   $("obp").innerHTML = h.join("");
 }
 
+// يمسح محاولة الطالب وحجز اسمه ليبدأ الاختبار من جديد
+async function redo(w, s) {
+  if (!confirm("إعادة الاختبار للطالب: "+s.name+"\nستُمسح محاولته وإجاباته ولا يمكن استرجاعها. هل تريد المتابعة؟")) return;
+  try {
+    const names = await getDocs(query(collection(db,"worksheets",w.id,"names"), where("uid","==",s.uid)));
+    for (const d of names.docs) await deleteDoc(d.ref);
+    await deleteDoc(doc(db,"worksheets",w.id,"subs",s.uid));
+    $("cm").innerHTML = '<div class="msg msg-ok">'+esc("✓ صار بإمكان "+s.name+" إعادة الاختبار: يفتح الرابط نفسه من جهازه.")+'</div>';
+  } catch (e) { $("cm").innerHTML = '<div class="msg msg-err">تعذّرت الإعادة ('+esc(e.code||e.message)+'). حاول مرة أخرى.</div>'; }
+}
+
 async function results(w) {
   cur = w; if (unsub) unsub();
   const r = $("res"); r.classList.remove("hide");
   const url = link(w.id);
   const wa = "https://wa.me/?text="+encodeURIComponent("ورقة عمل: "+w.title+"\nافتح الرابط واكتب اسمك وأجب ثم اضغط إنهاء:\n"+url);
-  r.innerHTML = '<h2>'+esc(w.title)+'</h2><div class="row"><a href="'+esc(url)+'" target="_blank" rel="noopener"><code id="ln">'+esc(url)+'</code></a></div>'
+  r.innerHTML = '<h2>'+esc(w.title)+'</h2><div id="ost" role="status"></div><div class="row"><a href="'+esc(url)+'" target="_blank" rel="noopener"><code id="ln">'+esc(url)+'</code></a></div>'
     +'<div class="row"><button class="btn" id="cp">نسخ الرابط</button><a href="'+esc(url)+'" target="_blank" rel="noopener"><button class="btn">فتح الورقة (معاينة)</button></a><a href="'+wa+'" target="_blank" rel="noopener"><button class="btn btn-primary">إرسال عبر واتساب</button></a>'
-    +'<button class="btn" id="tg">'+(w.open?"إغلاق الورقة":"إعادة فتح الورقة")+'</button></div><div id="cm"></div><div id="obp"></div><div id="sb" class="scroll mut">جارٍ التحميل…</div>';
+    +'<button class="btn" id="tg" type="button"></button></div><div id="cm"></div><details class="help"><summary>ⓘ ماذا يعني إغلاق الورقة؟</summary><ol><li>من يفتح الرابط بعد الإغلاق لا يستطيع الحل.</li><li>النتائج التي وصلت تبقى كما هي.</li><li>من حفظ مسودة وصفحته ما زالت مفتوحة يستطيع إرسالها.</li><li>تقدر تعيد فتحها بالزر نفسه متى شئت.</li></ol></details><div id="obp"></div><div id="sb" class="scroll mut">جارٍ التحميل…</div>';
   $("cp").onclick = async () => { await navigator.clipboard.writeText(url); $("cm").innerHTML = '<div class="msg msg-ok">تم نسخ الرابط.</div>'; };
-  $("tg").onclick = async () => { await updateDoc(doc(db,"worksheets",w.id), {open:!w.open}); w.open = !w.open; results(w); };
+  const paint = () => {
+    $("ost").className = "ost "+(w.open?"on":"off");
+    $("ost").textContent = w.open ? "🟢 الورقة مفتوحة: تستقبل إجابات الطلاب" : "🔴 الورقة مغلقة: لا يستطيع الطلاب فتحها";
+    $("tg").textContent = w.open ? "🔒 إغلاق الورقة" : "🔓 إعادة فتح الورقة";
+  };
+  paint();
+  // يتغيّر الزر وشريط الحالة في مكانهما، دون إعادة رسم النتائج
+  $("tg").onclick = async () => {
+    const b = $("tg"), to = !w.open; b.disabled = true; b.textContent = "لحظة…";
+    try {
+      await updateDoc(doc(db,"worksheets",w.id), {open:to}); w.open = to;
+      $("cm").innerHTML = '<div class="msg msg-ok">'+(to?"✓ أُعيد فتح الورقة.":"✓ أُغلقت الورقة.")+'</div>';
+    } catch (e) { $("cm").innerHTML = '<div class="msg msg-err">تعذّر التغيير ('+esc(e.code||e.message)+'). حاول مرة أخرى.</div>'; }
+    b.disabled = false; paint();
+  };
   let key = {};
   try { const k = await getDoc(doc(db,"worksheets",w.id,"keys","answer")); key = k.exists() ? k.data().key : {}; } catch {}
   const nM = Math.round(w.questions.reduce((a, q, i) => a + (q.t==="mcq" && key["q"+i]!==undefined ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
@@ -421,8 +451,9 @@ async function results(w) {
       + rows.map(s => {
         const sc = Math.round(w.questions.reduce((a, q, i) => a + (q.t==="mcq" && key["q"+i]!==undefined && s.answers && s.answers["q"+i] === key["q"+i] ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
         const tx = w.questions.map((q,i) => q.t==="text" && s.answers?.["q"+i] ? '<div><b>'+(i+1)+'.</b> '+esc(s.answers["q"+i])+'</div>' : "").join("");
-        return '<tr><td>'+esc(s.name)+'</td><td><span class="chip chip-solid" style="background:'+(s.locked?"var(--bad)":s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.locked?"قُفل: "+(REASON[s.reason]||""):s.status==="done"?"أنهى":"مسودة")+'</span></td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
+        return '<tr><td>'+esc(s.name)+'</td><td><span class="chip chip-solid" style="background:'+(s.locked?"var(--bad)":s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.locked?"قُفل: "+(REASON[s.reason]||""):s.status==="done"?"أنهى":"مسودة")+'</span>'+(w.kind==="exam"||w.kind==="weekly"?'<button type="button" class="btn redo" data-u="'+esc(s.uid)+'">↺ إعادة الاختبار</button>':"")+'</td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
       }).join("") + '</table>';
+    $("sb").querySelectorAll(".redo").forEach(b => b.onclick = () => redo(w, rows.find(s => s.uid === b.dataset.u)));
   }, e => $("sb").textContent = "تعذّر قراءة النتائج ("+e.code+")");
 }
 </script>
