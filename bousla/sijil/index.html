@@ -151,6 +151,7 @@ nav .btn[data-t="md"]{--c:var(--c-cyan)}
 :root[data-theme="dark"] #alr{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:color-mix(in srgb,var(--bad) 55%,var(--bd))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav .btn[data-t="md"]{--c:var(--c-green)}:root:not([data-theme="light"]) nav .btn:not(.on){color:var(--tx);border-color:color-mix(in srgb,var(--c) 60%,var(--bd2));background:color-mix(in srgb,var(--c) 7%,var(--card))}:root:not([data-theme="light"]) nav .btn.on{background:color-mix(in srgb,var(--c) 88%,#16203a);color:#16203a}:root:not([data-theme="light"]) #alr{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:color-mix(in srgb,var(--bad) 55%,var(--bd))}}
 body.allmode #nav,body.allmode #log,body.allmode #an,body.allmode #rp,body.allmode #plan,body.allmode #at,body.allmode #bl,body.allmode #ls,body.allmode #md,body.allmode #hdr label:not(:first-child),body.allmode #exmN{display:none!important}body.allmode #al{display:block}
+.atb{margin:10px 0}#atB{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px;max-height:55vh;overflow:auto;margin:8px 0}.atr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border:2px solid var(--bd);border-radius:12px}.atr.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,transparent)}.atr label{display:flex;flex-direction:row!important;align-items:center;gap:10px;flex:1;cursor:pointer;font-weight:700;text-align:right}.atr input{width:26px;height:26px;flex:none;accent-color:var(--ac)}.atr:not(.on) select{visibility:hidden}.atf{margin-top:6px}
 #at .ar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}#at .ar label{display:flex;flex-direction:column;gap:3px;font-size:.9rem}#at select,#at input[type=number]{font:inherit;padding:6px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}.at-e{color:var(--c-green);font-weight:700}.at-u{color:var(--c-red);font-weight:700}
 .at-l{color:var(--c-amber,#b7791f);font-weight:700}#at table{width:100%;border-collapse:collapse}#at td,#at th{border:1px solid var(--bd);padding:6px;text-align:center}.abc{font-size:.8rem;display:block;color:var(--c-red)}
 .brand{display:inline-block;font-size:1.05rem;font-weight:700;margin-bottom:6px;padding:2px 14px;border-radius:var(--r-sm);background:rgba(255,255,255,.22)}
@@ -527,8 +528,12 @@ body.allmode #wel{display:none!important}
 </section>
 </div>
 <div id="at" class="hide"><section><h2>سجل الحضور والغياب</h2><p class="sub" style="text-align:right">سجّل غياب الطالب أو تأخره في حصة محددة. «الغياب التراكمي» يجمع غياب الطالب في الفترتين، أما «التأخر» فيُحسب منفصلًا ولا يدخل في الغياب ولا يخصم من المشاركة.</p>
-<div id="atPv" class="box" style="margin:8px 0;text-align:right"></div>
-<div class="ar"><label>الطالب<select id="atS"></select></label><label>الأسبوع<select id="atW"></select></label><label>اليوم<select id="atY"></select></label><label>الحصة<select id="atP"></select></label><label>الحالة<select id="atK"><option value="">— اختر الحالة —</option><option value="e">غياب بعذر</option><option value="u">غياب بدون عذر</option><option value="l">متأخر</option></select></label><button class="btn btn-primary" id="atAdd">إضافة</button><button class="btn" id="atUn" disabled>↶ تراجع</button><button class="btn" id="atClr">مسح غياب الطالب</button></div><div id="atM" class="okm" role="status"></div></section>
+<div class="ar"><label>الأسبوع<select id="atW"></select></label><label>اليوم<select id="atY"></select></label><label>الحصة<select id="atP"></select></label></div>
+<div class="atb"><div class="ar"><b>أشّر على الغائبين والمتأخرين ثم احفظ دفعة واحدة</b><label>الحالة للجميع<select id="atAll"><option value="u">غياب بدون عذر</option><option value="e">غياب بعذر</option><option value="l">متأخر</option></select></label></div>
+<div id="atB"></div>
+<div class="ar atf"><button class="btn btn-primary btn-lg" id="atSv">حفظ التحضير</button><button class="btn" id="atUn" disabled>↶ تراجع</button></div></div>
+<details class="help"><summary>تسجيل طالب واحد، أو مسح كل غياب طالب</summary><div id="atPv" class="box" style="margin:8px 0;text-align:right"></div>
+<div class="ar"><label>الطالب<select id="atS"></select></label><label>الحالة<select id="atK"><option value="">— اختر الحالة —</option><option value="e">غياب بعذر</option><option value="u">غياب بدون عذر</option><option value="l">متأخر</option></select></label><button class="btn btn-primary" id="atAdd">إضافة</button><button class="btn" id="atClr">مسح غياب الطالب</button></div></details><div id="atM" class="okm" role="status"></div></section>
 <section><h2>ربط الغياب بالمشاركة والتفاعل</h2><p class="sub" style="text-align:right">اختياري وبيدك: الطالب الغائب بدون عذر لم يشارك ولم يتفاعل في تلك الحصة، فتُخصم من درجة «مشاركة وتفاعل» درجة لكل غياب بدون عذر. الغياب بعذر لا يؤثر.</p>
 <div class="ar"><label style="flex-direction:row;align-items:center"><input type="checkbox" id="atOn"> تفعيل الربط</label><label>الخصم لكل غياب بدون عذر<input type="number" id="atD" min="0" step="0.25" style="width:90px"></label></div></section>
 <section><h2>ملخص الغياب</h2><div class="scroll"><table id="atT"></table></div></section>
@@ -864,6 +869,7 @@ o="";for(var p=1;p<=7;p++)o+='<option value="'+p+'">الحصة '+p+"</option>";s
 day=S.att.filter(function(a){return a.cp==S.cp&&a.w==w&&a.d==d}),nm={};S.st.forEach(function(x){nm[x.id]=x.name});
 document.getElementById("atPv").innerHTML="<b>معاينة (لم تُحفظ بعد، تُحفظ عند الضغط على «إضافة»):</b><br>"+(st?esc(st.name):"<i>لم يُختر طالب</i>")+" · "+esc(dayTxt(S.cp,w,d))+" · الحصة "+pr+" · <span class=\"at-"+k+"\">"+(k?atLbl(k):"<i>لم تُختر الحالة</i>")+"</span><br><small>المسجّل فعليًا في هذا اليوم: "+(day.length?day.map(function(a){return esc(nm[a.sid]||"؟")+" (ح"+a.p+" "+atLbl(a.k)+")"}).join("، "):"لا يوجد")+"</small>";
 document.getElementById("atUn").disabled=!UNDO.length})();
+renderAtB();
 document.getElementById("atOn").checked=!!S.atc.on;document.getElementById("atD").value=S.atc.d;
 var h="<tr><th>الطالب</th><th>بعذر</th><th>بدون عذر</th><th>الغياب التراكمي</th><th>متأخر</th><th>خصم المشاركة</th></tr>";
 S.st.forEach(function(st){var e=attOf(st.id,0,"e"),u=attOf(st.id,0,"u"),up=attOf(st.id,S.cp,"u");h+="<tr><td>"+esc(st.name)+'</td><td class="at-e">'+e+'</td><td class="at-u">'+u+"</td><td><b>"+(e+u)+'</b></td><td class="at-l">'+attOf(st.id,0,"l")+"</td><td>"+(S.atc.on&&up?"−"+Math.round(up*(+S.atc.d||0)*100)/100:"-")+"</td></tr>"});
@@ -886,6 +892,22 @@ if(t.id=="atUn"){if(!UNDO.length)return;S.att=JSON.parse(UNDO.pop());save();m.te
 if(t.id=="atClr"){var sid=document.getElementById("atS").value,n=S.att.filter(function(a){return a.sid==sid}).length;if(!n){m.textContent="لا يوجد غياب مسجّل لهذا الطالب.";return}if(t.getAttribute("data-sure")!="1"){t.textContent="تأكيد مسح "+n+" سجل";t.setAttribute("data-sure","1");return}snap();S.att=S.att.filter(function(a){return a.sid!=sid});save();t.textContent="مسح غياب الطالب";t.removeAttribute("data-sure");m.textContent="تم مسح "+n+" سجل (يمكنك التراجع) ✓";renderAt();renderTable();renderSem();return}
 var d=t.getAttribute("data-atdel");if(!d)return;snap();S.att=S.att.filter(function(a){return a.id!=d});save();m.textContent="تم الحذف (يمكنك التراجع) ✓";renderAt();renderTable();renderSem()});
 document.getElementById("at").addEventListener("change",function(e){if(e.target.tagName=="SELECT")renderAt()});
+/* التحضير الجماعي: تأشير على الأسماء ثم حفظ دفعة واحدة لليوم والحصة المختارين */
+function atSlot(){return{w:+document.getElementById("atW").value,d:+document.getElementById("atY").value,p:+document.getElementById("atP").value}}
+function atRecs(t){return S.att.filter(function(a){return a.cp==S.cp&&a.w==t.w&&a.p==t.p&&(a.d==null||a.d==t.d)})}
+function renderAtB(){var box=document.getElementById("atB"),t=atSlot(),R=atRecs(t),key=JSON.stringify([S.cp,t,S.st.map(function(x){return[x.id,x.name]}),R]);if(box.getAttribute("data-k")===key)return;box.setAttribute("data-k",key);
+var all=document.getElementById("atAll").value,opt=function(k){return[["u","بدون عذر"],["e","بعذر"],["l","متأخر"]].map(function(o){return'<option value="'+o[0]+'"'+(o[0]==k?" selected":"")+">"+o[1]+"</option>"}).join("")};
+box.innerHTML=S.st.length?S.st.map(function(x){var r=R.filter(function(a){return a.sid==x.id})[0],old=r&&r.d==null;return'<div class="atr'+(r?" on":"")+'" data-sid="'+esc(String(x.id))+'"><label><input type="checkbox"'+(r?" checked":"")+(old?" disabled":"")+"> <span>"+esc(x.name)+(old?" (مسجّل سابقًا بلا يوم)":"")+'</span></label><select class="ats" aria-label="حالة الطالب"'+(old?" disabled":"")+">"+opt(r?r.k:all)+"</select></div>"}).join(""):'<p class="empty">لا يوجد طلاب في هذه الشعبة. أضف الأسماء من سجل الدرجات أولًا.</p>';atCount()}
+function atCount(){var n=document.querySelectorAll("#atB .atr.on").length;document.getElementById("atSv").textContent=n?"حفظ التحضير ("+n+")":"حفظ التحضير"}
+document.getElementById("atB").addEventListener("change",function(e){if(e.target.type!="checkbox")return;var r=e.target.closest(".atr");r.classList.toggle("on",e.target.checked);if(e.target.checked)r.querySelector("select").value=document.getElementById("atAll").value;atCount()});
+document.getElementById("atAll").addEventListener("change",function(e){[].forEach.call(document.querySelectorAll("#atB select:not([disabled])"),function(x){x.value=e.target.value})});
+document.getElementById("atSv").addEventListener("click",function(){var m=document.getElementById("atM"),t=atSlot(),R=atRecs(t),add=[],chg=[],del=[];
+[].forEach.call(document.querySelectorAll("#atB .atr"),function(row,i){var c=row.querySelector("input");if(c.disabled)return;var sid=row.getAttribute("data-sid"),k=row.querySelector("select").value,mine=R.filter(function(a){return String(a.sid)==sid});
+if(c.checked){if(!mine.length)add.push({id:Date.now()+i,sid:isNaN(sid)?sid:+sid,cp:S.cp,w:t.w,d:t.d,p:t.p,k:k});else if(mine[0].k!=k)chg.push([mine[0],k])}else del=del.concat(mine)});
+if(!add.length&&!chg.length&&!del.length){m.textContent="لا يوجد تغيير للحفظ. أشّر على الغائبين أولًا.";return}
+if(del.length&&!confirm("سيُحذف تسجيل "+del.length+" ممن أزلت التأشير عنهم. متابعة؟"))return;
+snap();chg.forEach(function(c){c[0].k=c[1]});S.att=S.att.filter(function(a){return del.indexOf(a)<0}).concat(add);save();
+m.textContent="حُفظ ✓ أضيف "+add.length+"، عُدّل "+chg.length+"، حُذف "+del.length;renderAt();renderTable();renderSem()});
 document.getElementById("at").addEventListener("input",function(e){var t=e.target;
 if(t.id=="atOn"){S.atc.on=t.checked}else if(t.id=="atD"){S.atc.d=Math.max(0,parseFloat(nd(t.value))||0)}else return;
 save();renderAt();renderTable();renderSem();renderAn()});
