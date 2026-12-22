@@ -444,6 +444,7 @@ body.allmode #wel{display:none!important}
 @media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #at section{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}}
 #at h2{font-size:21px;margin:0 0 10px;text-align:right}
 #at .ar{gap:10px}#at .ar label{font-size:15px;font-weight:700;color:var(--mut)}
+#at #atLink input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);margin-inline-end:8px}
 #at select,#at input[type=number]{font-size:16px;font-weight:700;padding:8px 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--field);color:var(--tx);max-width:100%}
 #at .atwd{margin:6px 0 0;font-size:15px;color:var(--mut);text-align:right}
 .atseg{display:flex;gap:6px;flex-wrap:wrap;padding:5px;margin:14px 0 8px;background:var(--soft);border-radius:14px}
@@ -463,6 +464,11 @@ body.allmode #wel{display:none!important}
 #at th{background:var(--th-bg);font-size:15px}#at tr:last-child td{border-bottom:0}#at tr:nth-child(odd) td{background:color-mix(in srgb,var(--soft) 65%,transparent)}
 #at #atT th:nth-child(2){color:var(--c-green)}#at #atT th:nth-child(3){color:var(--c-red)}#at #atT th:nth-child(5){color:var(--c-amber)}#at #atT td:first-child,#at #atT th:first-child{text-align:right;font-weight:700}
 .pl{display:inline-block;min-width:34px;padding:1px 10px;border-radius:99px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}.pz{color:var(--mut);opacity:.45}
+#at #atLink h2{margin-bottom:8px}.atmore summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;list-style:none;cursor:pointer}.atmore summary::-webkit-details-marker{display:none}
+.atopt{padding:2px 14px;border-radius:99px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font-weight:800;font-size:15px}
+.atgo{padding:3px 16px;border-radius:99px;border:1.5px solid var(--ac);color:var(--ac);font-weight:700;font-size:15px}.atmore[open] .atgo{background:var(--ac);color:var(--ac-ink)}
+.atmore p{margin:10px 0;padding:12px 16px;border-radius:12px;background:var(--soft);color:var(--tx);line-height:1.9;text-align:right}
+#at #atLink .ar{margin-top:12px;align-items:center}#at #atLink .ar label{color:var(--tx)}
 #at .at-e{color:var(--c-green)}#at .at-u{color:var(--c-red)}#at .at-l{color:var(--c-amber)}#at .abc{color:var(--mut)}
 </style>
 </head>
@@ -566,7 +572,7 @@ body.allmode #wel{display:none!important}
 <div class="ar atf"><button class="btn btn-primary btn-lg" id="atSv">حفظ التحضير</button><button class="btn" id="atUn" disabled>↶ تراجع</button></div></div>
 <details class="help"><summary>تسجيل طالب واحد</summary><div id="atPv" class="box" style="margin:8px 0;text-align:right"></div>
 <div class="ar"><label>الطالب<select id="atS"></select></label><label>الحالة<select id="atK"><option value="">— اختر الحالة —</option><option value="e">غياب بعذر</option><option value="u">غياب بدون عذر</option><option value="l">متأخر</option></select></label><button class="btn btn-primary" id="atAdd">إضافة</button></div></details><div id="atM" class="okm" role="status"></div></section>
-<section><h2>ربط الغياب بالمشاركة والتفاعل</h2><p class="sub" style="text-align:right">اختياري وبيدك: الطالب الغائب بدون عذر لم يشارك ولم يتفاعل في تلك الحصة، فتُخصم من درجة «مشاركة وتفاعل» درجة لكل غياب بدون عذر. الغياب بعذر لا يؤثر.</p>
+<section id="atLink"><h2>ربط الغياب بالمشاركة والتفاعل</h2><details class="atmore"><summary><span class="atopt">اختياري</span><span class="atgo">للتفاصيل اضغط هنا</span></summary><p>الطالب الغائب بدون عذر لم يشارك ولم يتفاعل في تلك الحصة، فيُخصم من درجة «مشاركة وتفاعل» المقدار الذي تحدده لكل غياب. أما الغياب بعذر والتأخر فلا يؤثران.</p></details>
 <div class="ar"><label style="flex-direction:row;align-items:center"><input type="checkbox" id="atOn"> تفعيل الربط</label><label>الخصم لكل غياب بدون عذر<input type="number" id="atD" min="0" step="0.25" style="width:90px"></label></div></section>
 <section><h2>ملخص الغياب</h2><div class="scroll"><table id="atT"></table></div></section>
 <section id="atR"><div class="rph"><div><h2>تقرير الغياب الأسبوعي</h2><p class="sub" style="text-align:right" id="atRt"></p></div><button class="btn btn-primary" id="atPrint">حفظ PDF / طباعة</button></div><div class="scroll"><table class="rpt" id="atL"></table></div><p class="sub atx" style="text-align:right">يتبع الأسبوع المختار في الأعلى. اضغط ✕ بجانب أي حصة لحذفها (ويمكنك التراجع).</p></section></div>
