@@ -353,7 +353,7 @@ button.dr2:hover{outline:2px solid var(--bc)}
 .rpn{margin:8px 0 0;padding-inline-start:20px}.rpn li{margin:4px 0}
 .rpp{border:1px solid var(--bd);border-radius:var(--r-md);padding:12px;margin-bottom:12px;background:var(--card)}
 @media (max-width:760px){.rpg{grid-template-columns:minmax(0,1fr)}}
-@media print{body.pat main>*:not(#at){display:none!important}body.pat #at>section:not(#atR){display:none!important}body.pat .atx{display:none!important}body.pst #rpk{display:none}body.pst #stR .ar{display:none}:root{--bg:#fff!important;--card:#fff!important;--tx:#17262b!important;--mut:#5d6f73!important;--bd:#d6e0dd!important;--soft:#fbeadc!important;--ac:#b85a34!important;--l5:#1f7a4d!important;--l4:#3b8f9c!important;--l3:#b7791f!important;--l2:#c4622d!important;--l1:#b3382c!important;color-scheme:light}.rpk,.ban,#hdr,.theme-toggle,#rp>section:first-child{display:none}body:not(.pst) #stR{display:none!important}#rpv .scroll{overflow:visible}#rpv .rpt{width:100%;font-size:.74rem}#rpv .rpt th,#rpv .rpt td{padding:4px 3px}body.pst #stR .ar,body.pst #stR select,body.pst #stR .btn{display:none!important}body.pst #stV .scroll{overflow:visible}body.pst .rpt{width:100%;font-size:.74rem}body.pst .rpt th,body.pst .rpt td{padding:4px 3px}.rpg{grid-template-columns:minmax(0,1fr)!important}.rpg>*{min-width:0}.rpp{break-inside:avoid}.rph .btn{display:none!important}.rpg svg,.rpg canvas,.rpg img{max-width:100%;height:auto}}
+@media print{body.pat main>*:not(#rp){display:none!important}body.pat #rp>section:not(#atR){display:none!important}body.pat .arw{display:none}body.pat .atx{display:none!important}body.pst #rpk{display:none}body.pst #stR .ar{display:none}:root{--bg:#fff!important;--card:#fff!important;--tx:#17262b!important;--mut:#5d6f73!important;--bd:#d6e0dd!important;--soft:#fbeadc!important;--ac:#b85a34!important;--l5:#1f7a4d!important;--l4:#3b8f9c!important;--l3:#b7791f!important;--l2:#c4622d!important;--l1:#b3382c!important;color-scheme:light}.rpk,.ban,#hdr,.theme-toggle,#rp>section:first-child{display:none}body:not(.pst) #stR{display:none!important}#rpv .scroll{overflow:visible}#rpv .rpt{width:100%;font-size:.74rem}#rpv .rpt th,#rpv .rpt td{padding:4px 3px}body.pst #stR .ar,body.pst #stR select,body.pst #stR .btn{display:none!important}body.pst #stV .scroll{overflow:visible}body.pst .rpt{width:100%;font-size:.74rem}body.pst .rpt th,body.pst .rpt td{padding:4px 3px}.rpg{grid-template-columns:minmax(0,1fr)!important}.rpg>*{min-width:0}.rpp{break-inside:avoid}.rph .btn{display:none!important}.rpg svg,.rpg canvas,.rpg img{max-width:100%;height:auto}}
 @media print{nav,.row,button,details{display:none}body{background:#fff;color:#000}}
 /* ===== تصغير الواجهة (مدمج) ===== */
 .lg0{width:54px;height:54px;display:block;margin:0 auto 4px;border-radius:50%}
@@ -427,7 +427,7 @@ body.gating #hdr,body.gating #exmN{display:none!important}
 #gate label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:.9rem}
 #gate select{font:inherit;padding:8px;border:1.5px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}#gate select.ok{border-color:var(--brand)}
 #gate button{font:inherit;font-weight:800;padding:9px 28px;border:0;border-radius:99px;background:var(--brand);color:var(--on-brand);cursor:pointer}#gate button:disabled{opacity:.4;cursor:not-allowed}
-#bkRow{margin:0 0 10px}#bkRow .btn{font:inherit;font-weight:700;padding:6px 16px;border-radius:99px;border:1.5px solid var(--brand);background:var(--card);color:var(--brand);cursor:pointer}
+#bkRow{margin:18px 0 8px;text-align:center}#bkRow .btn{font:inherit;font-weight:700;padding:6px 16px;border-radius:99px;border:1.5px solid var(--brand);background:var(--card);color:var(--brand);cursor:pointer}
 body:not(.home) #bkRow{display:block}body.home #bkRow{display:none}body.home #bkRow.hide,#bkRow.hide{display:none}
 @media (max-width:600px){#bkRow .btn{width:100%;padding:10px}}
 @media print{#bkRow{display:none!important}}
@@ -438,10 +438,10 @@ body.allmode #wel{display:none!important}
 <style>
 /* شاشة الغياب: هادئة ومرتبة (تتبع وضع الصفحة، لا اللوحات المعاكسة) */
 @media screen{
-:root:root:root main #at section{--card:#ffffff;--tx:#16203a;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--field:#fff;--th-bg:#f6eee3;--c-green:#2f7a55;--c-red:#b3382c;--c-amber:#9a6412;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(22,32,58,.07)}
-:root:root:root[data-theme="dark"] main #at section{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}
+:root:root:root main #at section,:root:root:root main #atR{--card:#ffffff;--tx:#16203a;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--field:#fff;--th-bg:#f6eee3;--c-green:#2f7a55;--c-red:#b3382c;--c-amber:#9a6412;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(22,32,58,.07)}
+:root:root:root[data-theme="dark"] main #at section,:root:root:root[data-theme="dark"] main #atR{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}
 }
-@media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #at section{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}}
+@media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #at section,:root:root:root:not([data-theme="light"]) main #atR{--card:#222f55;--tx:#f8eee0;--mut:#c3cadb;--bd:#3b4a73;--bd2:#6677a1;--ac:#eba37f;--soft:#2a3961;--ac-ink:#16203a;--field:#1d2a4d;--th-bg:#2a3961;--c-green:#8cc3a8;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}}
 #at h2{font-size:21px;margin:0 0 10px;text-align:right}
 #at .ar{gap:10px}#at .ar label{font-size:15px;font-weight:700;color:var(--mut)}
 #at #atLink input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);margin-inline-end:8px}
@@ -469,6 +469,7 @@ body.allmode #wel{display:none!important}
 .atgo{padding:3px 16px;border-radius:99px;border:1.5px solid var(--ac);color:var(--ac);font-weight:700;font-size:15px}.atmore[open] .atgo{background:var(--ac);color:var(--ac-ink)}
 .atmore p{margin:10px 0;padding:12px 16px;border-radius:12px;background:var(--soft);color:var(--tx);line-height:1.9;text-align:right}
 #at #atLink .ar{margin-top:12px;align-items:center}#at #atLink .ar label{color:var(--tx)}
+#atR table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--bd);border-radius:14px}#atR .rpt{min-width:0}#atR td,#atR th{font-size:14px;border:0;border-bottom:1px solid var(--bd);padding:8px 4px;text-align:center;background:transparent;color:var(--tx)}#atR th{background:var(--th-bg)}#atR tr:last-child td{border-bottom:0}#atR td.at-e{color:var(--c-green)}#atR td.at-u{color:var(--c-red)}#atR td.at-l{color:var(--c-amber)}.arw{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin:4px 0 10px}.arw select{font:inherit;padding:6px 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}
 #at .at-e{color:var(--c-green)}#at .at-u{color:var(--c-red)}#at .at-l{color:var(--c-amber)}#at .abc{color:var(--mut)}
 </style>
 </head>
@@ -489,7 +490,6 @@ body.allmode #wel{display:none!important}
 <button class="btn" data-t="ls">المنهج والدروس</button>
 <button class="btn" data-t="md">مكتبة الوسائط</button>
 </nav>
-<div id="bkRow" class="hide"><button type="button" id="bkBtn" class="btn">← عودة للرئيسية</button></div>
 <section id="wel" aria-label="الشاشة الرئيسية" class="in">
 <svg class="wc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.5 3"/><path d="M50 4v10M50 86v10M4 50h10M86 50h10" stroke="currentColor" stroke-width="2.5"/><g class="wn"><path d="M50 16l7 34H43z" fill="currentColor"/><path d="M50 84l7-34H43z" fill="currentColor" opacity=".35"/></g><circle cx="50" cy="50" r="3.5" fill="currentColor"/></svg>
 <svg class="wc wc2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/><path d="M50 8v12M50 80v12M8 50h12M80 50h12" stroke="currentColor" stroke-width="3"/></svg>
@@ -545,6 +545,7 @@ body.allmode #wel{display:none!important}
 <div id="rp" class="hide">
 <section><h2>التقارير</h2><details class="help"><summary>ⓘ محتار؟ كيف أطبع التقرير</summary><ol><li>يظهر هنا تقرير الفترة الأولى للشعبة المختارة.</li><li>اضغط <b>طباعة / حفظ PDF</b>.</li></ol></details></section>
 <section id="rpv"></section>
+<section id="atR"><div class="rph"><div><h2>تقرير الغياب الأسبوعي</h2><p class="sub" style="text-align:right" id="atRt"></p></div><button class="btn btn-primary" id="atPrint">حفظ PDF / طباعة</button></div><label class="arw">الأسبوع<select id="arW"></select></label><div class="scroll"><table class="rpt" id="atL"></table></div></section>
 </div>
 
 <div id="plan" class="hide">
@@ -574,7 +575,7 @@ body.allmode #wel{display:none!important}
 <section id="atLink"><h2>ربط الغياب بالمشاركة والتفاعل</h2><details class="atmore"><summary><span class="atopt">اختياري</span><span class="atgo">للتفاصيل اضغط هنا</span></summary><p>الطالب الغائب بدون عذر لم يشارك ولم يتفاعل في تلك الحصة، فيُخصم من درجة «مشاركة وتفاعل» المقدار الذي تحدده لكل غياب.</p></details>
 <div class="ar"><label style="flex-direction:row;align-items:center"><input type="checkbox" id="atOn"> تفعيل الربط</label><label>الخصم لكل غياب بدون عذر<input type="number" id="atD" min="0" step="0.25" style="width:90px"></label></div></section>
 <section><h2>ملخص الغياب</h2><div class="scroll"><table id="atT"></table></div></section>
-<section id="atR"><div class="rph"><div><h2>تقرير الغياب الأسبوعي</h2><p class="sub" style="text-align:right" id="atRt"></p></div><button class="btn btn-primary" id="atPrint">حفظ PDF / طباعة</button></div><div class="scroll"><table class="rpt" id="atL"></table></div><p class="sub atx" style="text-align:right">يتبع الأسبوع المختار في الأعلى. اضغط ✕ بجانب أي حصة لحذفها (ويمكنك التراجع).</p></section></div>
+</div>
 <div id="bl" class="hide"><section><h2>دليل الأهداف السلوكية (تصنيف بلوم)</h2><p class="sub">مرجع للمعلم في المجالات الثلاثة: المعرفي والوجداني والنفس حركي، بمستوياتها وأفعالها وأمثلتها. وهي نفسها التي تُستخدم في مولّد الأهداف داخل بطاقة كل درس.</p><div id="blb"></div></section></div>
 <div id="md" class="hide"><section><h2>مكتبة الوسائط</h2><p class="sub" style="text-align:right">بنك واحد لعروض الباوربوينت ومقاطع الفيديو لكل الدروس. نحفظ الرابط فقط (Google Drive أو Slides أو يوتيوب) فلا يثقل الموقع، ويدخل في النسخ الاحتياطي.</p>
 <div class="mdT"><button class="btn on" data-mk="p">العروض (باوربوينت)</button><button class="btn" data-mk="v">مقاطع الفيديو</button><button class="btn" data-mk="t">ربط الروابط بالدروس (جدول)</button></div>
@@ -586,6 +587,7 @@ body.allmode #wel{display:none!important}
 <div id="lsl"></div>
 <section><details class="wkd"><summary>توزيع الدروس على الأسابيع</summary><div id="wk"></div></details></section>
 </div>
+<div id="bkRow" class="hide"><button type="button" id="bkBtn" class="btn">← عودة للرئيسية</button></div>
 </main>
 <aside id="dr" class="dr hide" aria-label="توزيع المنهج"><div class="drh"><b>توزيع المنهج: الدراسات الإسلامية، الثالث المتوسط، الفصل الأول 1448/1449</b><button class="btn" id="drx">إغلاق</button></div><div id="drb" class="drg"></div></aside>
 
@@ -916,15 +918,21 @@ var h="<tr><th>الطالب</th><th>بعذر</th><th>بدون عذر</th><th>ا�
 var pl=function(v,c){return v?'<span class="pl" style="--c:var('+c+')">'+v+"</span>":'<span class="pz">0</span>'};
 S.st.forEach(function(st){var e=attOf(st.id,0,"e"),u=attOf(st.id,0,"u"),up=attOf(st.id,S.cp,"u");h+="<tr><td>"+esc(st.name)+"</td><td>"+pl(e,"--c-green")+"</td><td>"+pl(u,"--c-red")+"</td><td>"+pl(e+u,"--ac")+"</td><td>"+pl(attOf(st.id,0,"l"),"--c-amber")+"</td><td>"+(S.atc.on&&up?"−"+Math.round(up*(+S.atc.d||0)*100)/100:'<span class="pz">-</span>')+"</td></tr>"});
 document.getElementById("atT").innerHTML=h;
-var wkN=+sW.value,L=(S.att||[]).filter(function(a){return a.cp==S.cp&&a.w==wkN}),nm={},ids=[],nod=L.some(function(a){return a.d==null});S.st.forEach(function(x){nm[x.id]=x.name});
+renderAtWeek();
+}
+function renderAtWeek(){
+var aw=document.getElementById("arW");if(!aw.options.length){var o="";for(var w=1;w<=19;w++)o+='<option value="'+w+'">الأسبوع '+w+"</option>";aw.innerHTML=o;aw.value=atToday().w}
+var wkN=+aw.value,L=(S.att||[]).filter(function(a){return a.cp==S.cp&&a.w==wkN}),nm={},ids=[],nod=L.some(function(a){return a.d==null});S.st.forEach(function(x){nm[x.id]=x.name});
 L.forEach(function(a){if(ids.indexOf(a.sid)<0)ids.push(a.sid)});
 h="<tr><th>الطالب</th>"+DAYS.map(function(n,i){return"<th>"+n+'<span class="abc" style="color:var(--mut)">'+esc(dayTxt(S.cp,wkN,i).split(" — ")[1]||"")+"</span></th>"}).join("")+(nod?"<th>بدون يوم</th>":"")+"<th>بعذر</th><th>بدون عذر</th><th>متأخر</th></tr>";
-var chip=function(a){return'<span class="at-'+a.k+'" style="white-space:nowrap">ح'+a.p+" ("+atLbl(a.k)+")"+'<button class="atx" data-atdel="'+a.id+'" title="حذف" aria-label="حذف" style="border:0;background:none;color:var(--mut);cursor:pointer">✕</button></span>'};
+var chip=function(a){return'<span class="at-'+a.k+'" style="white-space:nowrap">ح'+a.p+" ("+atLbl(a.k)+")</span>"};
 ids.forEach(function(id){var mine=L.filter(function(a){return a.sid==id}).sort(function(x,y){return x.p-y.p});
 h+="<tr><td class=\"n\">"+esc(nm[id]||"(محذوف)")+"</td>"+DAYS.map(function(n,i){return"<td>"+mine.filter(function(a){return a.d==i}).map(chip).join("<br>")+"</td>"}).join("")+(nod?"<td>"+mine.filter(function(a){return a.d==null}).map(chip).join("<br>")+"</td>":"")+'<td class="at-e">'+mine.filter(function(a){return a.k=="e"}).length+'</td><td class="at-u">'+mine.filter(function(a){return a.k=="u"}).length+'</td><td class="at-l">'+mine.filter(function(a){return a.k=="l"}).length+"</td></tr>"});
 if(!ids.length)h+='<tr><td colspan="'+(nod?10:9)+'" class="empty">لا يوجد غياب أو تأخر مسجّل في هذا الأسبوع.</td></tr>';
 document.getElementById("atL").innerHTML=h;document.getElementById("atRt").textContent="الصف الثالث المتوسط — "+CLS+" — "+(S.cp=="2"?"الفترة الثانية":"الفترة الأولى")+" — "+wkLbl(wkN)+" · الغائبون: "+ids.filter(function(id){return L.some(function(a){return a.sid==id&&a.k!="l"})}).length+"، المتأخرون: "+ids.filter(function(id){return L.some(function(a){return a.sid==id&&a.k=="l"})}).length;
 }
+document.getElementById("arW").addEventListener("change",renderAtWeek);
+["sem","per"].forEach(function(i){var e=document.getElementById(i);if(e)["input","change"].forEach(function(v){e.addEventListener(v,function(){setTimeout(renderAtWeek,0)})})});
 document.getElementById("at").addEventListener("click",function(e){var t=e.target,m=document.getElementById("atM");
 if(t.id=="atUn"){if(!UNDO.length)return;S.att=JSON.parse(UNDO.pop());save();m.textContent="تم التراجع ✓";renderAt();renderTable();renderSem();return}
 var d=t.getAttribute("data-atdel");if(!d)return;snap();S.att=S.att.filter(function(a){return a.id!=d});save();m.textContent="تم الحذف (يمكنك التراجع) ✓";renderAt();renderTable();renderSem()});
@@ -1064,7 +1072,7 @@ if(!ALLM&&(e.isTrusted||window.__gt)){window.__gt=0;if(t=="at"){var gl=null;try{
 if(!ALLM){if(document.body.classList.contains("home")){var bn=document.querySelector(".ban");bn.classList.add("rv");setTimeout(function(){bn.classList.remove("rv")},1400)}document.body.classList.remove("home");document.getElementById("wel").classList.add("hide");WLAST=t;try{localStorage.setItem("bousla_last_tab",t)}catch(x){}}
 ["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
 Array.prototype.forEach.call(this.children,function(b){b.classList.toggle("on",b.getAttribute("data-t")==t)});
-if(t=="an")renderAn();if(t=="rp")rpInit();if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl();if(t=="at")renderAt();if(t=="md")renderMd()});
+if(t=="an")renderAn();if(t=="rp"){rpInit();renderAtWeek()}if(t=="plan"){renderPlan();renderLp();renderCs()}if(t=="ls")renderLs();if(t=="bl")renderBl();if(t=="at")renderAt();if(t=="md")renderMd()});
 function badMsg(i,t){var b=document.getElementById("badm");if(!b){b=document.createElement("div");b.id="badm";b.setAttribute("role","alert");var tb=document.getElementById("tbl");tb.parentNode.insertBefore(b,tb.nextSibling)}b.textContent=t;b.style.display=t?"block":"none";i.title=t}
 document.getElementById("tbl").addEventListener("click",function(e){var th=e.target.closest("th[data-hk]");if(!th||FOCK)return;FOCK=th.getAttribute("data-hk");renderTable();var i=document.querySelector("#tbl td input:not(.nm)");var all=document.querySelectorAll("#tbl td input:not(.nm)"),pick=null;for(var q=0;q<all.length;q++)if(!all[q].value){pick=all[q];break}(pick||i)&&(pick||i).focus();var sc=document.getElementById("fcb");if(sc)sc.scrollIntoView({behavior:"smooth",block:"nearest"})});
 document.getElementById("tbl").addEventListener("focusin",function(e){if(FOCK&&e.target.tagName=="INPUT")e.target.select()});
