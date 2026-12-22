@@ -102,6 +102,22 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 #qs textarea.field{margin-bottom:6px}#qs .opt{margin:8px 0;padding:6px 10px}#qs .opt input[type=radio]{width:20px;height:20px;accent-color:var(--ok)}
 .addq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.addq .btn{border:2px dashed var(--ac);border-radius:var(--r-md);padding:14px;font-weight:700}
 .pubw .btn{width:100%;padding:14px;border-radius:var(--r-md);font:700 1.15rem "El Messiri",var(--font)}
+/* لمعة وانعكاس: زر التوزيع، ورقم السؤال ونوعه، والخيارات، وتنبيه الحذف */
+#ptd,#qs .qn,#qs .qt{position:relative;overflow:hidden;font-family:"El Messiri",var(--font)}
+#ptd::after,#qs .qn::after,#qs .qt::after,#qs .opt::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(120%);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(120%)}85%,100%{transform:translateX(-120%)}}
+#ptd{border:0;border-radius:999px;padding:10px 26px;font-size:1.1rem!important;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .2s}
+#ptd:hover{transform:translateY(-2px)}
+#qs .qn{font-size:1.1rem;padding:5px 18px;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 80%,#fff),var(--qc) 55%);box-shadow:0 4px 12px color-mix(in srgb,var(--qc) 45%,transparent)}
+#qs .qt{font-size:1rem!important;padding:5px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 26%,var(--card)),color-mix(in srgb,var(--qc) 8%,var(--card)));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#qs .opt{position:relative;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 12%,var(--card)),var(--card) 60%);box-shadow:0 3px 10px rgba(22,32,58,.1),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .2s,border-color .2s}
+#qs .opt::after{opacity:.35;animation-duration:6s}
+#qs .opt:hover{transform:translateY(-2px);border-color:var(--qc)}
+#qs .opt:has(input[type=radio]:checked){background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 24%,var(--card)),color-mix(in srgb,var(--ok) 8%,var(--card)));border:2px solid var(--ok)}
+#qs .q .del{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:7px 18px;color:#fff;background:linear-gradient(180deg,#e5574a,#b3261e);font:700 1.05rem "El Messiri",var(--font);box-shadow:0 4px 12px rgba(179,38,30,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.del .dot{width:9px;height:9px;border-radius:50%;background:#ffd23f;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(255,210,63,.45),0 0 10px #ffd23f}50%{opacity:.2;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){#ptd::after,#qs .qn::after,#qs .qt::after,#qs .opt::after{display:none}.del .dot{animation:none}}
 @media (max-width:560px){.addq{grid-template-columns:1fr}#edit>.tabs{grid-template-columns:repeat(2,1fr)}#top .tab{font-size:.95rem}}
 </style>
 </head>
@@ -287,7 +303,7 @@ async function pickBank(file, dir, label, sid) {
 function drawQs() {
   const LT = ["أ","ب","ج","د","هـ","و"];
   $("qs").innerHTML = qs.map((q, i) => '<div class="q'+(q.t==="mcq"?"":" essay")+'" data-i="'+i+'"><div class="qh"><span class="qn">سؤال '+(i+1)+'</span>'
-    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<label class="ptl">الدرجة <input type="text" inputmode="decimal" class="field" data-f="pts" aria-label="درجة السؤال '+(i+1)+'" value="'+esc(q.pts==null||q.pts===""?"1":q.pts)+'"></label><button class="btn btn-danger del" data-x="'+i+'" aria-label="حذف السؤال '+(i+1)+'">🗑 حذف</button></div>'
+    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<label class="ptl">الدرجة <input type="text" inputmode="decimal" class="field" data-f="pts" aria-label="درجة السؤال '+(i+1)+'" value="'+esc(q.pts==null||q.pts===""?"1":q.pts)+'"></label><button class="btn btn-danger del" data-x="'+i+'" aria-label="حذف السؤال '+(i+1)+'"><i class="dot" aria-hidden="true"></i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>'
     +'<textarea class="field" data-f="q" placeholder="نص السؤال">'+esc(q.q)+'</textarea>'
     +(q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><span class="lt">'+LT[j]+'</span><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
       +'<input type="text" class="field" data-f="o" data-j="'+j+'" placeholder="الخيار '+LT[j]+'" value="'+esc(o)+'"></div>').join("")
