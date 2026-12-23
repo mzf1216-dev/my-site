@@ -332,9 +332,9 @@ g.forEach(show);step();
 })();
 </script>
 <script>
-/* بطاقتا الفترتين: أوراق العمل والجدول تفتح على الفترة المختارة. والأولى تنتهي بعد 29/7/1448 */
-(function(){var t=document.querySelectorAll("#home>a.tile");[].forEach.call(t,function(a,i){a.addEventListener("click",function(){try{localStorage.setItem("bousla_term",String(i+1))}catch(e){}})});
-if(Date.now()>=new Date(2027,0,8).getTime()&&t[0]){t[0].removeAttribute("href");t[0].style.opacity=".55";t[0].querySelector(".tile-desc").textContent="انتهت";var g=t[0].querySelector(".go");if(g)g.remove()}})();
+/* الفترة الأولى مقفلة، وأوراق العمل والجدول على الفترة الثانية */
+(function(){var t=document.querySelectorAll("#home>a.tile");[].forEach.call(t,function(a,i){a.addEventListener("click",function(){try{if(i)localStorage.setItem("bousla_term","2")}catch(e){}})});
+if(t[0]){t[0].removeAttribute("href");t[0].style.opacity=".55";t[0].querySelector(".tile-desc").textContent="مغلقة";t[0].style.cursor="not-allowed";var g=t[0].querySelector(".go");if(g)g.remove()}})();
 </script>
 <script src="contrast.js"></script>
 </body></html>

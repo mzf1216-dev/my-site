@@ -273,10 +273,10 @@ let mode = "ws", bank = null;
 // الفصل الدراسي المختار: يحدد مجلدي بنك الدروس والأسابيع
 const TERM2_OPEN = true; // لإقفال الفترة الثانية: false هنا وفي jadwal
 /* الفترة الأولى تُقفل تلقائيًا بعد انتهاء اختباراتها يوم الخميس 29/7/1448 (7 يناير 2027): أي من 8 يناير */
-const T1_CLOSED = Date.now() >= new Date(2027,0,8).getTime();
+const T1_CLOSED = true; // الفترة الأولى مقفلة
 let TERM = AR4 || T1_CLOSED || (TERM2_OPEN && localStorage.getItem("bousla_term") === "2") ? 2 : 1;
 const BK = () => AR4 ? "bank-ar4-f2" : "bank" + (TERM === 2 ? "-f2" : ""), WKD = () => AR4 ? "weekly-ar4-f2" : "weekly" + (TERM === 2 ? "-f2" : "");
-function paintTerm() { $("termsw").querySelectorAll("button").forEach(b => { const on = +b.dataset.term === TERM; b.classList.toggle("btn-primary", on); b.setAttribute("aria-pressed", on); if (b.dataset.term === "1" && T1_CLOSED) { b.disabled=true;b.textContent="🔒 الفترة الدراسية الأولى (انتهت)";b.style.opacity=".55";b.style.cursor="not-allowed"; } if (b.dataset.term === "2" && !TERM2_OPEN) { b.disabled = true; b.textContent = "🔒 الفترة الدراسية الثانية (مغلقة)"; b.style.opacity = ".55"; b.style.cursor = "not-allowed"; } }); }
+function paintTerm() { $("termsw").querySelectorAll("button").forEach(b => { const on = +b.dataset.term === TERM; b.classList.toggle("btn-primary", on); b.setAttribute("aria-pressed", on); if (b.dataset.term === "1" && T1_CLOSED) { b.disabled=true;b.textContent="🔒 الفترة الدراسية الأولى (مغلقة)";b.style.opacity=".55";b.style.cursor="not-allowed"; } if (b.dataset.term === "2" && !TERM2_OPEN) { b.disabled = true; b.textContent = "🔒 الفترة الدراسية الثانية (مغلقة)"; b.style.opacity = ".55"; b.style.cursor = "not-allowed"; } }); }
 const UC = {"التوحيد":"var(--c-blue)","التفسير":"var(--c-teal)","الحديث":"var(--c-green)","الفقه":"var(--c-purple)"};
 const ORD = AR4 ? ["التهيئة","الاستماع","الفهم القرائي","الإملاء","النحو","الرسم الكتابي","النص الشعري","التواصل الشفهي","التواصل الكتابي"] : ["التوحيد","التفسير","الحديث","الفقه"];
 if (AR4) ORD.forEach((u, i) => UC[u] = ["var(--c-blue)","var(--c-teal)","var(--c-green)","var(--c-purple)"][i % 4]);
