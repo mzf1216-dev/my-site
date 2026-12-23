@@ -131,11 +131,14 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 #tg{border-width:2px;border-radius:999px;font-weight:700}
 /* الرئيسية: بوصلة في الوسط، ثم خانتان. وما عداهما لا يظهر إلا بعد الاختيار */
 .hello{display:flex;justify-content:center;margin:0 0 6px}
-.hello.hide,#mine.hide{display:none}
+.hello.hide,#mine.hide,#toR.hide{display:none}
+#pubc .chip-b,#awc .chip-b{font-size:1.1rem;font-weight:700;padding:8px 18px}.clsbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0 0 16px}.clsbar b,#edit .pbx>b{font:700 1.2rem "El Messiri",var(--font)}.clsbar b{margin-inline-end:6px}#pubc{margin-top:8px}
+#clp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}#clp b{font:700 1.2rem "El Messiri",var(--font);margin-inline-end:6px}#clp .chip-b{font-size:1.1rem;font-weight:700;padding:8px 20px}
+#toR{display:block;width:100%;margin:12px 0;padding:14px;border-radius:16px;font:700 1.25rem "El Messiri",var(--font)}
 .sign{text-align:center;padding:4px 18px 14px;background:var(--card);border:1px solid var(--bd);border-radius:18px}
 .hello .me{display:inline-flex;align-items:center;gap:10px;padding:5px 8px 5px 18px;background:var(--card);border:1px solid var(--bd);border-radius:999px;font-size:1.1rem;font-weight:700}
 .hello .btn{padding:2px 14px;font-size:.9rem;border-radius:999px}
-.brand{text-align:center;margin:0 0 20px}
+.brand{text-align:center;margin:0 0 12px}
 .brand img{display:block;margin:0 auto;width:96px;height:96px}
 .brand .bn{font:700 2.7rem/1.3 "El Messiri",var(--font);color:var(--tx)}
 .brand h1{margin:0;font:700 2rem/1.3 "El Messiri",var(--font);color:var(--ac)}
@@ -164,6 +167,7 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 <div id="home">
 <header class="brand"><img src="../logo.svg" alt="" width="96" height="96"><div class="bn">بوصلة</div><h1>التقويم التفاعلي</h1>
 <ul><li><span aria-hidden="true">📝</span>أوراق عمل واختبارات أسبوعية وفترية</li><li><span aria-hidden="true">🔗</span>تنشرها للطلاب برابط</li><li><span aria-hidden="true">📥</span>ترصد درجاتها في المسودة، ثم تستوردها إلى السجل</li></ul></header>
+<div class="clsbar" id="awc" role="group" aria-label="الفصل"></div>
 <nav class="doors"><a class="door" href="#sheets" style="--dc:var(--ac)"><i aria-hidden="true">📝</i>أوراق العمل والاختبارات<small>أنشئ وانشر وتابع النتائج</small></a><a class="door" href="#rasd" style="--dc:var(--c-green)"><i aria-hidden="true">🧮</i>رصد الدرجات (المسودة)<small>رصد الفصول ودرجات الأوراق</small></a></nav>
 </div>
 <div id="rasd" class="hide"></div>
@@ -207,13 +211,31 @@ onAuthStateChanged(auth, u => {
 });
 
 function firstName(u) { const w = String(u.displayName||u.email).trim().split(/[\s@]+/); return /^(عبد|أبو|ابو)$/.test(w[0]) && w[1] ? w[0]+" "+w[1] : w[0]; }
+/* الفصول من ١ إلى ٥ والكل. اختيار الرئيسية («» = الكل) يسري على النشر والنتائج والمسودة */
+const ALL5 = [1,2,3,4,5].map(n => "ثالث "+n);
+const clsName = c => c.replace(/^ثالث (\d)$/, (m,n) => "الفصل "+"١٢٣٤٥"[n-1]);
+const chips = (list, on) => list.map(([v,t]) => '<button type="button" class="chip-b'+(on(v)?" on":"")+'" data-c="'+esc(v)+'" aria-pressed="'+on(v)+'">'+esc(t)+'</button>').join("");
+let awc = ""; try { awc = localStorage.getItem("bousla_aw_cls") || ""; } catch {}
+if (!ALL5.includes(awc)) awc = "";
+let pubSel = new Set();
+function paintAwc() { $("awc").innerHTML = '<b>الفصل</b>' + chips(ALL5.map(c => [c, clsName(c)]).concat([["","الكل"]]), v => v === awc); }
+$("awc").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  awc = b.dataset.c; try { localStorage.setItem("bousla_aw_cls", awc); } catch {}
+  paintAwc(); if ($("pubc")) { pubSel = new Set(awc ? [awc] : []); paintPub(); }
+  window.dispatchEvent(new CustomEvent("bousla-cls", { detail: awc || "الكل" }));
+};
+paintAwc();
+function paintPub() {
+  $("pubc").innerHTML = chips(ALL5.map(c => [c, clsName(c)]), v => pubSel.has(v)) + chips([["*","الكل"]], () => pubSel.size === ALL5.length);
+}
 function link(id) { return new URL("../waraqa/?w="+id, location.href).href; }
 
 async function loadList() {
   const s = await getDocs(query(collection(db, "worksheets"), where("owner", "==", uid)));
   const a = s.docs.map(d => ({id:d.id, ...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
   $("list").innerHTML = a.length ? a.map(w =>
-    '<div class="wsi"><div class="wsi-t"><b>'+esc(w.title)+'</b><span class="mut">'+esc(w.lesson||"")+'</span></div>'
+    '<div class="wsi"><div class="wsi-t"><b>'+esc(w.title)+'</b><span class="mut">'+esc(w.lesson||"")+'</span><span class="mut">'+esc((w.classes||[]).map(clsName).join("، "))+'</span></div>'
     +'<button class="btn res-b" data-r="'+w.id+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>النتائج والرابط</button><button class="btn del" data-d="'+w.id+'"><i class="dot" aria-hidden="true"></i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>').join("") : "";
   $("mine").classList.toggle("hide", !a.length);
   $("list").querySelectorAll("[data-r]").forEach(b => b.onclick = () => results(a.find(w => w.id === b.dataset.r)));
@@ -286,10 +308,15 @@ function newSheet(m) {
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.user+'</span><div><b>منع الدخول بنفس الاسم</b><small>من جهاز آخر</small></div></div><span class="sw"><input type="checkbox" id="uq"'+(d.uq?" checked":"")+'><i></i></span></label>'
     +'</div><details class="help"><summary>ⓘ ما معنى وضع الاختبار الآمن ومنع الاسم؟</summary><ol><li><b>الاختبار الآمن:</b> إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا، وتُرسل إجاباته، ولا يُفتح مرة أخرى.</li><li><b>منع الاسم المكرر:</b> يمنع الدخول بالاسم نفسه من جهاز آخر، ويتطلب تحديث قواعد Firebase أولًا.</li></ol></details></section>'
     +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button></div>'
+    +'<div class="pbx"><b>أرسلها إلى أي فصل؟</b><div class="chp" id="pubc"></div></div>'
     +'<div class="pubw"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
   $("aq1").onclick = () => { sync(); qs.push({t:"mcq", q:"", opts:["",""], a:0}); drawQs(); };
   $("aq2").onclick = () => { sync(); qs.push({t:"text", q:""}); drawQs(); };
   $("pub").onclick = publish; drawQs();
+  pubSel = new Set(awc ? [awc] : []); paintPub();
+  $("pubc").onclick = e => { const b = e.target.closest("button"); if (!b) return; const c = b.dataset.c;
+    if (c === "*") pubSel = new Set(pubSel.size === ALL5.length ? [] : ALL5); else if (!pubSel.delete(c)) pubSel.add(c);
+    paintPub(); $("em").innerHTML = ""; };
   const mnc = $("mnc"), sync_ = () => mnc.querySelectorAll(".chip-b").forEach(b => b.classList.toggle("on", String(b.dataset.v) === String($("mn").value)));
   mnc.onclick = ev => { const b = ev.target.closest(".chip-b"); if (!b) return; $("mn").value = b.dataset.v; sync_(); };
   $("mn").oninput = sync_; sync_(); $("cax").onclick = () => { $("ca").value = ""; };
@@ -398,12 +425,13 @@ async function publish() {
     if (!q.q.trim()) return bad("نص السؤال "+(i+1)+" فارغ.");
     if (q.t==="mcq" && q.opts.some(o => !o.trim())) return bad("خيارات السؤال "+(i+1)+" فيها خانة فارغة.");
   }
+  if (!pubSel.size) return bad("اختر الفصل الذي ترسلها إليه.");
   const questions = qs.map(q => { const o = q.t==="mcq" ? {t:"mcq", q:q.q.trim(), opts:q.opts.map(o=>o.trim())} : {t:"text", q:q.q.trim()}; o.pts = ptsOf(q); if (q.obj) o.obj = q.obj; if (q.sec) o.sec = q.sec; return o; });
   const key = {}; qs.forEach((q,i) => { if (q.t==="mcq") key["q"+i] = q.a; });
   try {
     const mins = parseInt($("mn").value, 10) || 0, caV = $("ca").value, closeAt = caV ? new Date(caV).getTime() : 0;
     const settings = {kind:mode, mins, secure:$("sc").checked, uniq:$("uq").checked, ...(closeAt ? {closeAt} : {}), ...(secsOf(bank) ? {secs:secsOf(bank)} : {})};
-    const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), classes:(function(){var A=["ثالث 1","ثالث 2","ثالث 3","ثالث 4"];try{var m=JSON.parse(localStorage.getItem("bousla_my_cls")),r=A.filter(function(c){return m.indexOf(c)>-1});if(r.length)return r}catch(e){}return A})(), ...settings, ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain}))} : {})});
+    const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), classes:[...pubSel].sort(), ...settings, ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain}))} : {})});
     await setDoc(doc(db, "worksheets", ref.id, "keys", "answer"), {key});
     const objs = bank ? bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain})) : [], lsn = $("ls").value.trim();
     await loadList(); newSheet();
@@ -453,7 +481,7 @@ async function results(w) {
   const wa = "https://wa.me/?text="+encodeURIComponent("ورقة عمل: "+w.title+"\nافتح الرابط واكتب اسمك وأجب ثم اضغط إنهاء:\n"+url);
   r.innerHTML = '<h2>'+esc(w.title)+'</h2><div id="ost" role="status"></div><div class="row"><a href="'+esc(url)+'" target="_blank" rel="noopener"><code id="ln">'+esc(url)+'</code></a></div>'
     +'<div class="row"><button class="btn" id="cp">نسخ الرابط</button><a href="'+esc(url)+'" target="_blank" rel="noopener"><button class="btn">فتح الورقة (معاينة)</button></a><a href="'+wa+'" target="_blank" rel="noopener"><button class="btn btn-primary">إرسال عبر واتساب</button></a>'
-    +'<button class="btn" id="tg" type="button"></button></div><div id="cm"></div><details class="help"><summary>ⓘ ماذا يعني إغلاق الورقة؟</summary><ol><li>من يفتح الرابط بعد الإغلاق لا يستطيع الحل.</li><li>النتائج التي وصلت تبقى كما هي.</li><li>من حفظ مسودة وصفحته ما زالت مفتوحة يستطيع إرسالها.</li><li>تقدر تعيد فتحها بالزر نفسه متى شئت.</li></ol></details><div id="obp"></div><div id="sb" class="scroll mut">جارٍ التحميل…</div>';
+    +'<button class="btn" id="tg" type="button"></button></div><div id="cm"></div><details class="help"><summary>ⓘ ماذا يعني إغلاق الورقة؟</summary><ol><li>من يفتح الرابط بعد الإغلاق لا يستطيع الحل.</li><li>النتائج التي وصلت تبقى كما هي.</li><li>من حفظ مسودة وصفحته ما زالت مفتوحة يستطيع إرسالها.</li><li>تقدر تعيد فتحها بالزر نفسه متى شئت.</li></ol></details><div id="clp" role="group" aria-label="اختر الفصل"></div><button class="btn btn-primary hide" id="toR" type="button">📥 صحّح وارصد هذه الدرجات في المسودة</button><div id="obp"></div><div id="sb" class="scroll mut">جارٍ التحميل…</div>';
   $("cp").onclick = async () => { await navigator.clipboard.writeText(url); $("cm").innerHTML = '<div class="msg msg-ok">تم نسخ الرابط.</div>'; };
   const paint = () => {
     $("ost").className = "ost "+(w.open?"on":"off");
@@ -473,23 +501,35 @@ async function results(w) {
   let key = {};
   try { const k = await getDoc(doc(db,"worksheets",w.id,"keys","answer")); key = k.exists() ? k.data().key : {}; } catch {}
   const nM = Math.round(w.questions.reduce((a, q, i) => a + (q.t==="mcq" && key["q"+i]!==undefined ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
-  let fc = "", last = null;
+  let fc = awc, last = null, classes = [];
+  // أزرار الفصل أعلى النتائج: من ١ إلى ٥ والكل
+  const pickCls = () => {
+    const list = [...new Set(ALL5.concat(classes))].sort();
+    $("clp").innerHTML = '<b>اختر الفصل</b>' + chips(list.map(c => [c, clsName(c)]).concat([["","الكل"]]), v => v === fc);
+  };
+  $("clp").onclick = e => { const b = e.target.closest("button"); if (!b) return; fc = b.dataset.c; if (last) draw(last); else pickCls(); };
+  // ينقل إلى المسودة والورقة والفصل مختاران، دون أن يبحث المعلم عن الاستيراد
+  $("toR").onclick = () => {
+    window.dispatchEvent(new CustomEvent("bousla-import", { detail: { wid: w.id, classes: fc ? [fc] : classes } }));
+    location.hash = "rasd";
+  };
   const draw = snap => {
     last = snap;
     const all = snap.docs.map(d => d.data()).sort((a,b) => a.name.localeCompare(b.name,"ar"));
+    $("toR").classList.toggle("hide", !all.length);
+    classes = [...new Set(all.map(s => s.cls).filter(Boolean))].sort(); pickCls();
     if (!all.length) { $("sb").textContent = "لم يصل شيء بعد."; $("obp").innerHTML = ""; return; }
-    const cl = [...new Set(all.map(s => s.cls).filter(Boolean))].sort();
+    const cl = classes;
     const rows = fc ? all.filter(s => s.cls === fc) : all;
     objPanel(w, key, rows.filter(s => s.status === "done"));
     $("sb").className = "scroll";
-    $("sb").innerHTML = (cl.length ? '<label>اختر الفصل <select id="fcl" class="field field-auto"><option value="">الكل</option>' + cl.map(c => '<option'+(c===fc?" selected":"")+'>'+esc(c)+'</option>').join("") + '</select></label>' : "") + '<table><tr><th>الطالب</th>'+(cl.length?"<th>الفصل</th>":"")+'<th>الحالة</th><th>الاختيارات'+(nM?" (من "+nM+")":"")+'</th><th>الإجابات المقالية</th></tr>'
+    $("sb").innerHTML = (rows.length ? "" : '<div class="msg">لم يصل أحد من هذا الفصل بعد.</div>') + '<table><tr><th>الطالب</th>'+(cl.length?"<th>الفصل</th>":"")+'<th>الحالة</th><th>الاختيارات'+(nM?" (من "+nM+")":"")+'</th><th>الإجابات المقالية</th></tr>'
       + rows.map(s => {
         const sc = Math.round(w.questions.reduce((a, q, i) => a + (q.t==="mcq" && key["q"+i]!==undefined && s.answers && s.answers["q"+i] === key["q"+i] ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
         const tx = w.questions.map((q,i) => q.t==="text" && s.answers?.["q"+i] ? '<div><b>'+(i+1)+'.</b> '+esc(s.answers["q"+i])+'</div>' : "").join("");
         return '<tr><td>'+esc(s.name)+'</td>'+(cl.length?'<td>'+esc(s.cls||"-")+'</td>':'')+'<td><span class="chip chip-solid" style="background:'+(s.locked?"var(--bad)":s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.locked?"قُفل: "+(REASON[s.reason]||""):s.status==="done"?"أنهى":"مسودة")+'</span>'+(w.kind==="exam"||w.kind==="weekly"?'<button type="button" class="btn redo" data-u="'+esc(s.uid)+'">↺ إعادة الاختبار</button>':"")+'</td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
       }).join("") + '</table>';
     $("sb").querySelectorAll(".redo").forEach(b => b.onclick = () => redo(w, rows.find(s => s.uid === b.dataset.u)));
-    const f = $("fcl"); if (f) f.onchange = () => { fc = f.value; draw(last); };
   };
   unsub = onSnapshot(collection(db,"worksheets",w.id,"subs"), draw, e => $("sb").textContent = "تعذّر قراءة النتائج ("+e.code+")");
 }

@@ -17,8 +17,8 @@ document.getElementById("nmb").onclick=function(){
 };
 
 // نقل طلاب الشعبة المفتوحة إلى شعبة أخرى (مع التراجع)
-var CLS=(function(){var A=["ثالث 1","ثالث 2","ثالث 3","ثالث 4"];try{var m=JSON.parse(localStorage.getItem("bousla_my_cls")),r=A.filter(function(c){return m.indexOf(c)>-1});if(r.length)return r}catch(e){}return A})(),KB="is_g9_tracker_v1",UK="bousla_move_undo";
-function keyOf(c){return KB+(c=="ثالث 2"?"_c2":c=="ثالث 3"?"_c3":c=="ثالث 4"?"_c4":"")}
+var CLS=(function(){var A=["ثالث 1","ثالث 2","ثالث 3","ثالث 4","ثالث 5"];try{var m=JSON.parse(localStorage.getItem("bousla_my_cls")),r=A.filter(function(c){return m.indexOf(c)>-1});if(r.length)return r}catch(e){}return A})(),KB="is_g9_tracker_v1",UK="bousla_move_undo";
+function keyOf(c){return KB+(c=="ثالث 2"?"_c2":c=="ثالث 3"?"_c3":c=="ثالث 4"?"_c4":c=="ثالث 5"?"_c5":"")}
 function nk(x){return String(x).replace(/[ً-ٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^ء-ي ]/g," ").split(/\s+/).filter(function(w){return w&&w!="بن"&&w!="ابن"}).join(" ")}
 var mv=document.createElement("section");mv.id="mvst";
 mv.innerHTML='<details><summary><b>نقل طلاب الشعبة المفتوحة إلى شعبة أخرى</b></summary><div style="margin-top:10px">'

@@ -1,6 +1,8 @@
 /* بوصلة: تبديل الوضع الفاتح والداكن. يُحفظ الاختيار في هذا الجهاز فقط. */
 (function () {
   var K = "bousla_theme", root = document.documentElement;
+  // من كان قد اختار «الكل» حين كانت الفصول أربعة يُضاف له الفصل الخامس مرة واحدة
+  try { if (!localStorage.getItem("bousla_cls5")) { var m = JSON.parse(localStorage.getItem("bousla_my_cls") || "null"); if (m && m.length === 4) localStorage.setItem("bousla_my_cls", JSON.stringify(m.concat("ثالث 5"))); localStorage.setItem("bousla_cls5", "1"); } } catch (e) {}
   try { var saved = localStorage.getItem(K); if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved); } catch (e) {}
   function current() {
     return root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
