@@ -17,6 +17,15 @@ if (window.AR4) FIELDS.splice(3, 0, ["fin", "اختبار نهاية الفتر�
 const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", fin: "نهائي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
 const DEFMAX = window.AR4 ? { t1: 7, t2: 7, t3: 6, fin: 40, hw: 20, beh: 10, rep: 10 } : { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
 const AB = { "غ": "غ", "ع": "ع" };
+/* لغتي: المعلم يسمي الخانات ويوزع درجاتها؛ الاختبارات 60 والمهام الأدائية 40 */
+const NAME0 = Object.fromEntries(FIELDS.map(f => [f[0], f[1]])), SHORT0 = { ...SHORT }, TARGET = { t: 60, p: 40 };
+const PRESETS = { t: ["تقويم تحريري 1", "تقويم تحريري 2", "تقويم شفهي", "القراءة", "الإملاء", "الخط", "التعبير", "الفهم القرائي", "اختبار قصير", "اختبار نهاية الفترة"], p: ["مهام أدائية وواجبات", "واجبات", "مشاركة وتفاعل", "تقارير ومشروعات", "ملف الإنجاز", "أنشطة صفية", "مشروع"] };
+function applyCols() {
+  if (!window.AR4) return null;
+  const c = window.ar4Cols();
+  FIELDS.forEach(f => { const k = f[0]; f[1] = c.nm[k] || NAME0[k]; SHORT[k] = c.nm[k] || SHORT0[k]; });
+  return c;
+}
 const nd = v => String(v).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫،]/g, ".");
 const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const rnd = v => Math.round(v * 100) / 100;
@@ -38,6 +47,7 @@ function load() {
   if (!S || !Array.isArray(S.st)) S = { st: [], max: { ...DEFMAX } };
   if (window.AR4 && S.max && S.max.fin == null) S.max = null;
   S.max = { ...DEFMAX, ...(S.max || {}) };
+  const c = applyCols(); if (c && c.max) S.max = { ...c.max };
   try { D = JSON.parse(localStorage.getItem(DK(cls)) || "null") || {}; } catch (_) { D = {}; }
   if (!D["1"]) D["1"] = {}; if (!D["2"]) D["2"] = {};
 }
@@ -56,6 +66,7 @@ function grpSum(st, g) {
 /* «الكل»: جدول لكل فصل فيه طلاب، وكل جدول يحفظ في مسودة فصله */
 function drawGrid() {
   const box = $("rg"), sel = cls;
+  colsUI(box);
   if (sel !== ALL) { load(); drawOne(box); return; }
   box.innerHTML = ""; const empty = [];
   CLS.forEach(c => {
@@ -67,6 +78,59 @@ function drawGrid() {
   cls = sel;
   if (empty.length) box.insertAdjacentHTML("beforeend", '<div class="msg" style="margin-top:8px">لا توجد أسماء بعد في: ' + esc(empty.join("، ")) + '. أضفها من سجل المتابعة.</div>');
 }
+/* لوحة «مسميات الخانات وتوزيع الدرجات» */
+function colsUI(box) {
+  if (!window.AR4 || $("colb")) return;
+  box.insertAdjacentHTML("beforebegin", '<button type="button" class="btn btn-primary" id="colb" style="margin-top:10px;width:100%">✏️ مسميات الخانات وتوزيع الدرجات</button><div id="colp" hidden></div>');
+  $("colb").onclick = () => $("colp").hidden ? openCols() : ($("colp").hidden = true);
+  box.addEventListener("click", e => { const b = e.target.closest(".colh"); if (b) openCols(b.dataset.col); });
+}
+const recOf = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { return null; } };
+/* أعلى درجة مرصودة في خانة، في السجل أو المسودة، لكل فصول المعلم */
+function topScore(k) {
+  let top = 0; const see = o => { const v = o && parseFloat(o[k]); if (v > top) top = v; };
+  CLS.forEach(c => {
+    const r = recOf(KEY[c]), d = recOf(DK(c));
+    (r && r.st || []).filter(x => !x.ex).forEach(x => { see(x.s); see(x.ps && x.ps["1"]); see(x.ps && x.ps["2"]); });
+    ["1", "2"].forEach(p => Object.values(d && d[p] || {}).forEach(see));
+  });
+  return top;
+}
+function openCols(focus) {
+  const box = $("colp"), c = applyCols(), mx = c.max || (load(), S.max);
+  const row = f => { const k = f[0], n = c.nm[k] || NAME0[k], list = PRESETS[f[2]];
+    return '<div class="colr" data-k="' + k + '" data-g="' + f[2] + '"><select class="field colsel" aria-label="اختر مسمى"><option value="">اختر مسمى جاهزًا…</option>' + list.map(x => '<option>' + esc(x) + '</option>').join("") + '</select>'
+      + '<div class="colr2"><input type="text" class="field colnm" maxlength="25" value="' + esc(n) + '" aria-label="اسم الخانة"><input type="text" inputmode="decimal" class="field colmx" value="' + esc(mx[k]) + '" aria-label="درجة الخانة"></div></div>'; };
+  const grp = (g, title) => '<h4>' + title + ' <span class="colsum" data-g="' + g + '"></span></h4>' + FIELDS.filter(f => f[2] === g).map(row).join("");
+  box.innerHTML = '<style>.colh{background:none;border:1px solid currentColor;border-radius:10px;color:inherit;font:inherit;padding:2px 8px;max-width:110px;white-space:normal;cursor:pointer}#colp{margin-top:8px}.colr{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:12px}.colr select{width:100%}.colr2{display:flex;gap:6px;margin-top:6px}.colr2 .colnm{flex:1;min-width:0}.colr2 .colmx{width:72px;text-align:center}.colsum.bad{color:#ffb4a8}</style>'
+    + '<div class="mut">اختر مسمى من القائمة أو اكتب ما تريد، ووزّع الدرجات كما تريد بشرط: الاختبارات ٦٠ والمهام الأدائية ٤٠. يُطبَّق على كل فصولك وينعكس في سجل المتابعة.</div>'
+    + grp("t", "الاختبارات") + grp("p", "المهام الأدائية")
+    + '<div id="colm"></div><div class="row"><button type="button" class="btn btn-primary" id="cols">حفظ</button><button type="button" class="btn" id="cold">استرجاع الأصل</button><button type="button" class="btn" id="colx">إغلاق</button></div>';
+  box.hidden = false;
+  const rows = [...box.querySelectorAll(".colr")];
+  const read = () => rows.map(r => ({ k: r.dataset.k, g: r.dataset.g, n: r.querySelector(".colnm").value.replace(/[<>"'&`\\]/g, "").trim(), m: parseFloat(nd(r.querySelector(".colmx").value)) }));
+  const check = () => { const v = read(); let ok = v.every(x => x.m > 0);
+    box.querySelectorAll(".colsum").forEach(el => { const g = el.dataset.g, t = rnd(v.filter(x => x.g === g).reduce((a, x) => a + (x.m || 0), 0)); el.textContent = "(" + ar(t) + " من " + ar(TARGET[g]) + ")"; el.classList.toggle("bad", t !== TARGET[g]); if (t !== TARGET[g]) ok = false; });
+    $("cols").disabled = !ok; return ok; };
+  box.oninput = check;
+  box.onchange = e => { const s = e.target.closest(".colsel"); if (s && s.value) { s.closest(".colr").querySelector(".colnm").value = s.value; s.value = ""; } };
+  $("colx").onclick = () => box.hidden = true;
+  $("cold").onclick = () => { rows.forEach(r => { r.querySelector(".colnm").value = NAME0[r.dataset.k]; r.querySelector(".colmx").value = DEFMAX[r.dataset.k]; }); check(); };
+  $("cols").onclick = () => {
+    if (!check()) return;
+    const v = read(), over = v.filter(x => topScore(x.k) > x.m);
+    if (over.length) { $("colm").innerHTML = msg("توجد درجات مرصودة أعلى من الحد الجديد في: " + over.map(x => (x.n || NAME0[x.k]) + " (أعلى درجة " + topScore(x.k) + ")").join("، ") + ". عدّل الدرجات أولًا أو ارفع الحد."); return; }
+    const data = { nm: Object.fromEntries(v.filter(x => x.n && x.n !== NAME0[x.k]).map(x => [x.k, x.n])), max: Object.fromEntries(v.map(x => [x.k, x.m])) };
+    try {
+      localStorage.setItem(window.AR4_COLS, JSON.stringify(data));
+      CLS.forEach(cl => { const r = recOf(KEY[cl]); if (r) { r.max = data.max; localStorage.setItem(KEY[cl], JSON.stringify(r)); } });
+    } catch (_) { $("colm").innerHTML = msg("تعذّر الحفظ في هذا المتصفح."); return; }
+    box.hidden = true; applyCols(); drawGrid(); drawImp();
+  };
+  check();
+  const target = focus && box.querySelector('.colr[data-k="' + focus + '"]');
+  (target || box).scrollIntoView({ behavior: "smooth", block: "center" });
+}
 function drawOne(box, own) {
   const R = roster();
   if (!R.length) {
@@ -74,7 +138,7 @@ function drawOne(box, own) {
     return;
   }
   const tm = grpMax("t"), pm = grpMax("p");
-  let h = '<div class="scroll"><table class="rg"><tr><th>الطالب</th>' + FIELDS.map(f => '<th title="' + esc(f[1]) + '">' + SHORT[f[0]] + '<br><span class="mut">(' + ar(capOf(f[0])) + ')</span></th>').join("")
+  let h = '<div class="scroll"><table class="rg"><tr><th>الطالب</th>' + FIELDS.map(f => '<th title="' + esc(f[1]) + '">' + (window.AR4 ? '<button type="button" class="colh" data-col="' + f[0] + '">' + esc(SHORT[f[0]]) + ' ▾</button>' : SHORT[f[0]]) + '<br><span class="mut">(' + ar(capOf(f[0])) + ')</span></th>').join("")
     + '<th class="gt">الاختبارات<br><span class="mut">(' + ar(tm) + ')</span></th><th class="gp">المهام الأدائية<br><span class="mut">(' + ar(pm) + ')</span></th></tr>';
   R.forEach(st => {
     h += '<tr data-id="' + esc(st.id) + '"><td>' + esc(st.name) + '</td>' + FIELDS.map(f => { const v = val(st, f[0]); return '<td><input type="text" inputmode="decimal" data-k="' + f[0] + '" value="' + (v == null ? "" : esc(v)) + '"' + (AB[v] ? ' class="ab"' : '') + ' aria-label="' + esc(f[1] + " - " + st.name) + '"></td>'; }).join("")

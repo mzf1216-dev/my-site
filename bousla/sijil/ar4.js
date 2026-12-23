@@ -48,3 +48,13 @@ if (window.AR4) (function () {
     var h = document.querySelector("a.homeback"); if (h) h.setAttribute("href", "../#p2");
   };
 })();
+
+/* مسميات خانات الدرجات وتوزيعها كما يختارها المعلم: إعداد واحد لكل فصوله */
+window.AR4_COLS = "bousla_cols_ar4";
+window.ar4Cols = function () {
+  var c = null; try { c = JSON.parse(localStorage.getItem(window.AR4_COLS) || "null"); } catch (_) {}
+  var out = { nm: {}, max: null };
+  if (c && c.nm) Object.keys(c.nm).forEach(function (k) { var v = String(c.nm[k]).replace(/[<>"'&`\\]/g, "").trim().slice(0, 25); if (v) out.nm[k] = v; });
+  if (c && c.max && Object.keys(c.max).every(function (k) { return +c.max[k] > 0; })) out.max = c.max;
+  return out;
+};
