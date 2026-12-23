@@ -1231,9 +1231,15 @@ gOpts("gE","اختر تقويم الطالب…",[["c","تقويم مستمر"],
 function gApply(v,t){var h=function(id,val,ev){var e=document.getElementById(id);e.value=val;e.dispatchEvent(new Event(ev,{bubbles:true}))};h("sem",v.s,"input");h("per",v.p,"input");h("exm",v.e=="c"?"":v.e=="f"?(v.s=="الثانية"?"2":"1"):v.e,"change");document.body.classList.remove("gating");document.getElementById("gate").classList.add("hide");document.querySelector('#nav [data-t="'+t+'"]').click();if(window.AR4&&v.e=="f"&&t=="log"){FOCK="fin";renderTable()}}
 document.addEventListener("change",function(e){if(e.target&&/^g[CSPE]$/.test(e.target.id))gCheck()});
 document.addEventListener("click",function(e){if(!e.target||e.target.id!="gOk")return;var v={c:document.getElementById("gC").value,s:document.getElementById("gS").value,p:document.getElementById("gP").value,e:document.getElementById("gE").value},t=GT;try{localStorage.setItem("bousla_gate_last",JSON.stringify(v))}catch(x){}if(v.c!=CLS){try{sessionStorage.setItem("bousla_gate",JSON.stringify({t:t,v:v}));localStorage.setItem("bousla_cls",v.c)}catch(x){}location.reload();return}gApply(v,t)});
-/* تغيير الشعبة أثناء التحضير يبقيك في الغياب */
-window.addEventListener("change",function(e){if(!e.target||e.target.id!="cls"||document.getElementById("at").classList.contains("hide"))return;try{var g=JSON.parse(localStorage.getItem("bousla_gate_last")||"null");if(g&&g.s&&g.p&&g.e)sessionStorage.setItem("bousla_gate",JSON.stringify({t:"at",v:{c:e.target.value,s:g.s,p:g.p,e:g.e}}))}catch(x){}},true);
-function gResume(){var r=null;try{r=JSON.parse(sessionStorage.getItem("bousla_gate")||"null");sessionStorage.removeItem("bousla_gate")}catch(x){}if(r&&r.t&&r.v){if(ALLM){AV_TAB={at:"at",log:"log",an:"an"}[r.t]||"ov";AV_P=r.v.p=="2"?"2":"1";renderAll()}else gApply(r.v,r.t)}}
+/* تغيير الشعبة يبقيك في القسم المفتوح، بالاختيارات نفسها */
+window.addEventListener("change",function(e){if(!e.target||e.target.id!="cls")return;
+var g={};try{g=JSON.parse(localStorage.getItem("bousla_gate_last")||"{}")||{}}catch(x){}
+var t="",gate=!ALLM&&!document.getElementById("gate").classList.contains("hide");
+if(gate)t=GT;else if(ALLM)t={at:"at",an:"an"}[AV_TAB]||"log";else["log","an","rp","plan","ls","bl","at","md"].some(function(k){if(!document.getElementById(k).classList.contains("hide")){t=k;return true}return false});
+if(!t)return;var val=function(id){var x=document.getElementById(id);return x?x.value:""};
+var v={c:e.target.value,s:(ALLM?g.s:val("sem"))||"الثانية",p:(ALLM?AV_P:val("per"))||"1",e:typeof FOCK!="undefined"&&FOCK=="fin"?"f":(ALLM?"c":val("exm")||"c")};
+try{sessionStorage.setItem("bousla_gate",JSON.stringify({t:t,v:v,gate:gate}))}catch(x){}},true);
+function gResume(){var r=null;try{r=JSON.parse(sessionStorage.getItem("bousla_gate")||"null");sessionStorage.removeItem("bousla_gate")}catch(x){}if(r&&r.t&&r.v){if(ALLM){AV_TAB={at:"at",log:"log",an:"an"}[r.t]||"ov";AV_P=r.v.p=="2"?"2":"1";renderAll()}else if(r.gate)wGate(r.t);else gApply(r.v,r.t)}}
 document.getElementById("nav").addEventListener("click",function(e){var tb=e.target.closest("[data-t]");var t=tb&&tb.getAttribute("data-t");if(!t)return;if(FOCK){FOCK=null;renderTable()}
 if(!ALLM&&e.isTrusted&&tb.classList.contains("on")){wClose();return}
 if(!ALLM&&t=="bl"){window.__gt=0;document.body.classList.remove("gating");document.getElementById("gate").classList.add("hide")}
