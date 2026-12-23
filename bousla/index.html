@@ -175,13 +175,13 @@ body.inner .say{margin-bottom:18px}
 .pick button[data-c][aria-pressed="true"]{background:#a84e2b;color:#fff;border-color:var(--tx)}.pick button[data-c][aria-pressed="true"]:before{color:#fff}.pick button[data-c][aria-pressed="true"] .bnum{color:#fff;--bnum:#fff}
 </style>
 <style>
-#scg{max-width:520px;margin:6px auto 22px;text-align:center}
+#scg{max-width:520px;margin:6px auto 40px;text-align:center}
 #scg label{display:block;font:800 19px/1.8 var(--disp);color:var(--tx)}
 html body #scg input{width:100%;box-sizing:border-box;text-align:center;font:700 26px/1.6 "Aref Ruqaa",var(--disp);padding:8px 22px;border-radius:99px;border:3px solid #cb6e47;background:#fff8ee;color:#2a4170;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 html body #scg input::placeholder{font:700 18px/1.6 var(--disp);opacity:.8}
 #scg input:focus{outline:4px solid rgba(203,110,71,.45);outline-offset:2px}
 #scg.need input{animation:shake .45s ease 2}
-#scm{margin:6px 0 0;min-height:22px;font-weight:800;color:var(--ac)}
+#scm{margin:10px 0 0;min-height:26px;font:800 18px/1.6 var(--disp);color:var(--ac)}
 @keyframes shake{25%{transform:translateX(9px)}75%{transform:translateX(-9px)}}
 .grd{display:inline-block;min-width:150px;padding:3px 18px;border-radius:99px;background:linear-gradient(135deg,#a84e2b,#c96a40);color:#fff;font-weight:800;animation:beat 2.8s ease-in-out infinite;transition:opacity .5s}
 .grd.off{opacity:0}
@@ -295,10 +295,12 @@ var inp=document.getElementById("scn"),box=document.getElementById("scg"),msg=do
 function read(k){try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return{}}}
 function clean(v){return String(v||"").replace(/[<>"'&`\\]/g,"").slice(0,60)}
 inp.value=clean(read(KEYS[0]).n||read(KEYS[1]).n);
-inp.addEventListener("input",function(){var n=clean(inp.value);KEYS.forEach(function(k){var o=read(k);o.n=n;try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}});if(n.trim()){msg.textContent="";box.classList.remove("need")}});
-inp.addEventListener("keydown",function(e){if(e.key=="Enter"){inp.blur();if(inp.value.trim())msg.textContent="تم الحفظ ✓ اختر مرحلتك"}});
+inp.addEventListener("input",function(){var n=clean(inp.value);KEYS.forEach(function(k){var o=read(k);o.n=n;try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}});if(n.trim())box.classList.remove("need");hint()});
+function hint(){msg.textContent=inp.value.trim()?"✓ اختر مرحلتك":"سجّل اسم المدرسة حتى تستطيع اختيار المرحلة"}
+hint();
+inp.addEventListener("keydown",function(e){if(e.key=="Enter"){inp.blur();}});
 document.getElementById("stg").addEventListener("click",function(e){if(!e.target.closest(".st")||inp.value.trim())return;
-e.preventDefault();e.stopPropagation();msg.textContent="اكتب اسم مدرستك أولًا";box.classList.remove("need");void box.offsetWidth;box.classList.add("need");box.scrollIntoView({block:"center",behavior:"smooth"});inp.focus()},true);
+e.preventDefault();e.stopPropagation();hint();box.classList.remove("need");void box.offsetWidth;box.classList.add("need");box.scrollIntoView({block:"center",behavior:"smooth"});inp.focus()},true);
 /* تعاقب الصفوف: «متاحة الآن» لا تظهر إلا مع الصف المتوفر، وغيره معه «قريبًا» */
 var OK={"الصف الرابع":1,"الثالث المتوسط":1},k=0,g=[].slice.call(document.querySelectorAll(".grd")).map(function(x){var l=x.getAttribute("data-g").split("|"),f=0;l.forEach(function(v,i){if(OK[v])f=i});return{el:x,l:l,f:f,b:x.closest(".st").querySelector(".badge")}});
 function show(o){var v=o.l[(o.f+k)%o.l.length],av=!!OK[v];o.el.textContent=v;if(!o.b)return;o.b.textContent=av?"متاحة الآن · ادخل ←":"قريبًا";o.b.classList.toggle("av",av);o.b.classList.toggle("sn",!av)}
