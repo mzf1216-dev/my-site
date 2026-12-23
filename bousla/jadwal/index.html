@@ -70,13 +70,13 @@ html body main #chk .warn{color:var(--bad)}
 /* الجوال: «عودة» في آخر الصفحة لا تطفو فوق البطاقات */
 @media screen and (max-width:899px){html body main a.homeback.bkx.bkx{position:static!important;width:max-content;max-width:100%;margin:20px auto 0}html body:has(.bkx) main{padding-bottom:80px}}
 .qsm{display:inline-grid;vertical-align:middle;text-align:center;padding:2px 20px;border-radius:50%/50%;background:#a84e2b;color:#fff;border:2px solid #f6b897;line-height:1.7}
-.qsm span{grid-area:1/1;white-space:nowrap;animation:qsm 4s ease-in-out infinite}.qsm span+span{animation-delay:-2s}
-@keyframes qsm{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.qsm{display:inline-block}.qsm span{animation:none}.qsm span+span::before{content:" "}.qsm span+span{white-space:normal}}
+.qsm span{grid-area:1/1;white-space:nowrap;animation:qsm 5.4s ease-in-out infinite}.qsm span:nth-child(2){animation-delay:-3.6s}.qsm span:nth-child(3){animation-delay:-1.8s}
+@keyframes qsm{0%{opacity:0;transform:translateY(9px) scale(.8)}6%,29%{opacity:1;transform:none}35%,100%{opacity:0;transform:translateY(-9px) scale(.8)}}
+@media (prefers-reduced-motion:reduce){.qsm{display:inline-block}.qsm span{animation:none}.qsm span+span::before{content:" "}}
 </style></head><body><main>
 <div class="jc"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1.5 6.8"/><path d="M56 0l6 13H50z" fill="currentColor"/></svg><img src="../logo.svg" alt="بوصلة"></div>
 <h1 style="text-align:center">جدولي — الدراسات الإسلامية، الثالث المتوسط</h1>
-<details class="help"><summary>ⓘ محتار؟ من أين أبدأ في جدولي</summary><ol><li>اضغط على <b>اليوم</b>.</li><li>اختر <b>الحصة</b>، ثم <b>الفصل</b> و<b class="qsm"><span>القسم</span><span>خاص بالدراسات الإسلامية</span></b>.</li><li>يظهر <b>الدرس</b> حسب الأسبوع، ولك أن تغيّره من القائمة.</li><li>اضغط <b>حفظ</b>، فينتقل اليوم إلى <b>الشامل</b>؛ اضغط بطاقته ليُفتح كبيرًا.</li><li>إذا عدّلت يومًا محفوظًا ظهر فيه <b>العودة للأصل</b>.</li><li>فصولك هي التي اخترتها من البداية، وتغيّرها من <b>تعديل فصولي</b>.</li></ol></details>
+<details class="help"><summary>ⓘ محتار؟ من أين أبدأ في جدولي</summary><ol><li>اضغط على <b>اليوم</b>.</li><li>اختر <b>الحصة</b>، ثم <b>الفصل</b> و<b class="qsm"><span>القسم</span><span>خاص</span><span>الدراسات الإسلامية</span></b>.</li><li>يظهر <b>الدرس</b> حسب الأسبوع، ولك أن تغيّره من القائمة.</li><li>اضغط <b>حفظ</b>، فينتقل اليوم إلى <b>الشامل</b>؛ اضغط بطاقته ليُفتح كبيرًا.</li><li>إذا عدّلت يومًا محفوظًا ظهر فيه <b>العودة للأصل</b>.</li><li>فصولك هي التي اخترتها من البداية، وتغيّرها من <b>تعديل فصولي</b>.</li></ol></details>
 <div class="top">الأسبوع: <select class="field field-auto" id="wk"></select> <a href="../#cls">تعديل فصولي</a></div>
 <div id="need"></div>
 <div class="days" id="days"></div>
