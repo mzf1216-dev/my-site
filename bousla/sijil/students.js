@@ -48,7 +48,6 @@
     if (!st) return "لم يعد الطالب في " + from + ".";
     if (!dst) { dst = JSON.parse(JSON.stringify(src)); dst.st = []; dst.att = []; dst.cs = []; dst.del = []; dst.arch = {}; dst.sel = 0; }
     dst.st = dst.st.filter(function (s) { return !s.ex; });
-    if (dst.st.some(function (s) { return nk(s.name) === nk(st.name); })) return "في " + to + " طالب بالاسم نفسه. لم يُنقل شيء.";
     var nid = st.id;
     while (dst.st.some(function (s) { return String(s.id) === String(nid); })) nid = +nid + 1;
     var take = function (list) { return (list || []).filter(function (x) { return String(x.sid) === String(st.id); }); };
@@ -140,7 +139,10 @@
     else if (a === "close") return close();
     else if (a === "move") {
       var to = document.getElementById("stTo").value, s = rec(cls).st.filter(function (x) { return String(x.id) === String(sid); })[0];
-      if (!s || !confirm("نقل " + s.name + " من " + cls + " إلى " + to + "؟ ينتقل معه درجاته وغيابه.")) return;
+      if (!s) return;
+      var t = rec(to), same = t ? t.st.filter(function (x) { return !x.ex && nk(x.name) === nk(s.name); })[0] : null;
+      var warn = same ? "\n\nتنبيه: في " + to + " طالب بالاسم نفسه برقم " + pad(same.no) + ". تأكد أنهما طالبان مختلفان." : "";
+      if (!confirm("نقل " + s.name + " (" + pad(s.no) + ") من " + cls + " إلى " + to + "؟ ينتقل معه درجاته وغيابه." + warn)) return;
       note = move(sid, cls, to);
       if (!note) return;
     }
