@@ -3,6 +3,11 @@
    تعمل مرة واحدة لكل فصل. رابع ابتدائي لا يُلمس. */
 (function () {
   if (/[?&]s=ar4(&|$)/.test(location.search)) return;
+  /* الفترة الدراسية الأولى مقفلة: شاشة «اختر بياناتك» تبدأ على الثانية، الفترة الأولى منها */
+  try {
+    var g = JSON.parse(localStorage.getItem("bousla_gate_last") || "{}") || {};
+    if (g.s !== "الثانية") { g.s = "الثانية"; g.p = "1"; g.e = "c"; localStorage.setItem("bousla_gate_last", JSON.stringify(g)); }
+  } catch (_) {}
   var KEYS = ["is_g9_tracker_v1", "is_g9_tracker_v1_c2", "is_g9_tracker_v1_c3", "is_g9_tracker_v1_c4", "is_g9_tracker_v1_c5"];
   KEYS.forEach(function (k) {
     try {
@@ -23,7 +28,7 @@
       S.st.forEach(empty);
       (S.del || []).forEach(function (d) { if (d.st) empty(d.st); });
       S.att = []; S.cs = [];
-      S.sem = "الثاني"; S.cp = "1"; delete S.per;
+      S.sem = "الثانية"; S.cp = "1"; delete S.per;
       localStorage.setItem(k, JSON.stringify(S));
       localStorage.removeItem(dk);
       localStorage.setItem(mark, "1");
