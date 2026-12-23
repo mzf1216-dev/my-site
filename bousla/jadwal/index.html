@@ -23,7 +23,10 @@ td .field{width:100%;margin:1px 0;font-size:12px;padding:5px;border-radius:var(-
 .days{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px}
 .day,.full{background:var(--tx);color:var(--bg);border:3px solid #b85a34;border-radius:22px;box-shadow:0 10px 24px rgba(0,0,0,.2);text-align:center}
 .day{width:calc(50% - 8px);min-width:0;box-sizing:border-box;padding:0 12px 12px;scroll-margin:12px}
-.day .open-b{min-height:96px}
+.day .open-b{min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ph1{font:700 23px/1.5 "El Messiri",var(--font)}.sum{font-size:16px}.now{font-style:normal;font-size:15px;font-weight:800;color:#b85a34}.open-b .bnum{--bnum:#b85a34}
+.open-b small.tap{display:inline-block;margin-top:auto;font-size:13px;padding:1px 14px;border-radius:99px;background:#a84e2b;color:#fff;opacity:1;animation:tap 1.8s ease-in-out infinite}
+@keyframes tap{50%{transform:scale(1.1)}}@media (prefers-reduced-motion:reduce){.open-b small.tap{animation:none}}
 .full[open]{position:fixed;inset:0;margin:auto;width:min(820px,94vw);max-width:94vw;max-height:94vh;box-sizing:border-box;overflow:auto;cursor:pointer}
 .full::backdrop{background:rgba(10,16,32,.75)}
 .full table{width:100%}.mk{position:absolute;top:8px;right:14px;width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #b85a34}@media (max-width:700px){.mk{width:34px;height:34px;right:10px}}.full[open] td{height:clamp(38px,6.5vh,56px)}
@@ -90,7 +93,7 @@ function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function save(){localStorage.setItem(KEY,JSON.stringify(st))}
 var D=null;
 function el(i){return document.getElementById(i)}
-var ORD=["","الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة"],OPEN=-1,DR={},MSG={};
+var ORD=["","الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة"],OPEN=-1,DR={},MSG={},PHR=["🌅 استمتع بأسبوعك","🌱 أبدع في حصصك","🔥 واصل تألقك","✨ اصنع أثرك","🏁 اختم بإبداع"];
 function rowsOf(d){var a=[];for(var p=1;p<=NP;p++){var c=st.cells[d+"-"+p];if(seen(c))a.push({p:p,cls:c.cls||"",sub:c.sub||""})}return a}
 function lessonText(r){if(!D||!r.cls||!r.sub||r.cls=="انتظار")return"";var w=+el("wk").value,wk=D.weeks.filter(function(x){return x.week==w})[0];if(!wk||!wk.days)return wk&&wk.title||"";var L=lessonFor(r.cls,r.sub,w),it=L.it;if(!it)return"";var pg=it.book&&it.book.start?" — ص "+it.book.start+(it.book.end?"–"+it.book.end:""):"";return it.title+pg}
 function steps(r){if(!D||!r.cls||!r.sub||r.cls=="انتظار")return"";var w=+el("wk").value,wk=D.weeks.filter(function(x){return x.week==w})[0];if(!wk||!wk.days)return"";var L=lessonFor(r.cls,r.sub,w),key=esc(r.cls)+"|"+r.sub;
@@ -102,7 +105,8 @@ function menu(d,i,r){var h='<details class="pick"><summary>'+(r.cls?esc(clsName(
  [1,2,3,4,5].forEach(function(n){var c="ثالث "+n,ok=MINE.indexOf(c)>-1;h+='<button type="button" data-pick="'+d+"|"+i+"|"+c+'"'+(ok?"":' disabled title="ليس من فصولك"')+'><span>الفصل '+B(n)+'</span>'+(ok?"":'<span aria-label="ممنوع">🚫</span>')+'</button>'});
  return h+'<button type="button" data-pick="'+d+"|"+i+'|انتظار"><span>حصة انتظار</span></button></div></details>'}
 function days(){var g=new Date().getDay();el("days").innerHTML=DAYS.map(function(name,d){var saved=rowsOf(d),open=OPEN==d,h='<section class="day'+(g==d?" today":"")+'" data-day="'+d+'"><span class="tag">'+name+'</span>';
- if(!open){h+='<button type="button" class="open-b" data-open="'+d+'">'+(DR[d]?"✎ تعديلات لم تُحفظ — اضغط للإكمال":saved.length?"✓ عدد حصصك: "+B(saved.length)+(st.orig[d]?" · معدّل":""):g==d?"يومك الحالي، ماذا عندك؟":"ماذا عندك اليوم؟")+'<small>'+(saved.length||DR[d]?"اضغط للعرض والتعديل":"اضغط لإضافة حصصك")+'</small></button>';return h+'</section>'}
+ if(!open){var subs=saved.map(function(r){return r.cls=="انتظار"?"انتظار":r.sub}).filter(function(x,n,a){return x&&a.indexOf(x)==n});
+  h+='<button type="button" class="open-b" data-open="'+d+'">'+(g==d?'<em class="now">⭐ يومك الآن</em>':"")+'<span class="ph1">'+PHR[d]+'</span>'+(DR[d]?'<span class="sum">✎ تعديلات لم تُحفظ بعد</span>':saved.length?'<span class="sum">'+subs.join(" · ")+'<br>عدد حصصك: '+B(saved.length)+(st.orig[d]?" · معدّل":"")+'</span>':"")+'<small class="tap">اضغط هنا</small></button>';return h+'</section>'}
  var rows=DR[d]||saved;
  rows.forEach(function(r,i){var les=lessonText(r);h+='<div class="ln"><span class="bnum" title="الحصة '+ORD[r.p]+'">'+AR(r.p)+'</span>'+menu(d,i,r)+
   '<select data-sub="'+d+"|"+i+'" aria-label="القسم"'+(r.cls=="انتظار"?" disabled":"")+'><option value="">اختر القسم</option>'+SUBS.map(function(x){return'<option'+(r.sub==x?" selected":"")+'>'+x+'</option>'}).join("")+'</select>'+
@@ -110,7 +114,7 @@ function days(){var g=new Date().getDay();el("days").innerHTML=DAYS.map(function
  h+='<details class="pick addp"><summary>＋ اختر الحصة</summary><div class="menu grid7">';
  for(var p=1;p<=NP;p++){var used=rows.some(function(r){return r.p==p});h+='<button type="button" data-add="'+d+"|"+p+'"'+(used?' disabled title="مضافة"':"")+'><span>الحصة '+B(p)+'</span>'+(used?"<span>✓</span>":"")+'</button>'}
  return h+'</div></details><div class="acts"><button type="button" data-save="'+d+'">حفظ</button><button type="button" class="x" data-close="'+d+'">إغلاق</button></div>'+(st.orig[d]?'<button type="button" class="back-o" data-back="'+d+'">العودة للأصل</button><button type="button" class="keep" data-keep="'+d+'">اجعل هذا هو الأصل</button>':'')+'<div class="msg" role="status">'+(MSG[d]||"")+'</div></section>'}).join("")+allCard()}
-function allCard(){var n=0;for(var d=0;d<5;d++)n+=rowsOf(d).length;return'<section class="day allc"><span class="tag">الشامل</span><button type="button" class="open-b" data-all="1">'+(n?"🗓 حصص أسبوعك: "+B(n):"🗓 أسبوعك كله في نظرة")+'<small>اضغط ليُفتح كبيرًا</small></button></section>'}
+function allCard(){var n=0;for(var d=0;d<5;d++)n+=rowsOf(d).length;return'<section class="day allc"><span class="tag">الشامل</span><button type="button" class="open-b" data-all="1"><span class="ph1">🗓 أسبوعك كله في لمحة</span>'+(n?'<span class="sum">حصص أسبوعك: '+B(n)+'</span>':"")+'<small class="tap">اضغط هنا</small></button></section>'}
 function draft(d){return DR[d]||(DR[d]=rowsOf(d))}
 function full(){var h='<table><tr><th>الحصة</th>'+DAYS.map(function(d){return'<th>'+d+'</th>'}).join('')+'</tr>';
  for(var p=1;p<=NP;p++){h+='<tr><th>'+B(p)+'</th>';for(var d=0;d<5;d++){var c=st.cells[d+"-"+p];h+=seen(c)?'<td class="on"><b>'+esc(c.cls=="انتظار"?"انتظار":c.sub||"—")+'</b>'+(c.cls&&c.cls!="انتظار"?esc(clsName(c.cls)):"")+'</td>':'<td class="emp">—</td>'}h+='</tr>'}
