@@ -205,7 +205,7 @@ view()})();
 <script>
 setTimeout(function(){var a=document.getElementById("auth");if(a&&!a.innerHTML.trim())a.innerHTML='<div class="msg msg-err"><b>تعذّر تحميل خدمة Firebase.</b><br>غالبًا الشبكة الحالية (مثل شبكة المدرسة) تحجب موقع www.gstatic.com أو googleapis.com. جرّب شبكة بيانات الجوال (هوت سبوت) ثم حدّث الصفحة.</div>'},5000);
 </script>
-<script src="../plan-ar4.js"></script>
+<script src="../plan.js"></script>
 <script type="module">if (!/[?&]s=ar4(&|$)/.test(location.search)) import("./rasd.js");</script>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";
@@ -299,9 +299,9 @@ function bindDD(id, items, onPick) {
   pn.onclick = e => { const it = e.target.closest(".dd-i"); if (!it) return; pn.classList.add("hide"); onPick(it.dataset.f, it); };
   document.addEventListener("click", e => { if (!e.target.closest(".dd")) pn.classList.add("hide"); });
 }
-const myPlan = () => AR4 && ARPLAN.get();
-const getIdx = async u => myPlan() && u.includes("weekly-ar4") ? ARPLAN.index() : (await fetch(u+"?v="+Date.now(), {cache:"no-store"})).json();
-const getBank = async (dir, f) => f.startsWith("plan:") ? ARPLAN.test(f) : (await fetch("../manhaj/"+dir+"/"+f, {cache:"no-store"})).json();
+const planCfg = () => AR4 ? "ar4" : "f" + TERM;
+const getIdx = async u => u.includes("weekly") && PLAN.get(planCfg()) ? PLAN.index(planCfg()) : (await fetch(u+"?v="+Date.now(), {cache:"no-store"})).json();
+const getBank = async (dir, f) => f.startsWith("plan:") ? PLAN.test(f) : (await fetch("../manhaj/"+dir+"/"+f, {cache:"no-store"})).json();
 const lessonItems = list => list.map((x, n) => '<div class="dd-i" data-f="'+esc(x.file)+'" data-t="'+esc(x.title)+'" style="--uc:'+(UC[x.unit]||"var(--c-blue)")+'"><span class="dd-n">'+(n+1)+'</span>'+(x.unit?'<span class="dd-u">'+esc(x.unit)+'</span>':"")+'<span class="dd-t">'+esc(x.title).replace(/\(([\d\-–]+)\)/g,'(<span class="dd-v">$1</span>)')+'</span>'+(x.page?'<span class="dd-p2">ص '+x.page+(x.end&&x.end!==x.page?"–"+x.end:"")+'</span>':"")+'</div>');
 const weeklyItems = list => list.map(x => '<div class="dd-i" data-f="'+esc(x.file)+'" data-t="'+esc(x.title)+'" style="--uc:'+(x.kind==="exam"?"var(--c-purple)":"var(--c-teal)")+'"><span class="dd-u">'+(x.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="dd-t">'+esc(x.title)+'</span><span class="dd-p2">'+esc(x.sub||"")+'</span></div>');
 
@@ -354,7 +354,7 @@ function newSheet(m) {
   (async () => {
     try {
       if (mode === "ws") bindDD(sid, ["<div class=\"dd-i dd-empty\" data-f=\"\">— ورقة فارغة —</div>"].concat(lessonItems(await getIdx("../manhaj/"+BK()+"/index.json"))), (f, it) => pickBank(f, BK(), it.dataset.t, sid));
-      else bindDD(sid, weeklyItems((await getIdx("../manhaj/"+WKD()+"/index.json")).filter(x => x.kind === mode && (TERM === 2 || x.file !== "p2.json"))), (f, it) => pickBank(f, WKD(), it.dataset.t, sid));
+      else bindDD(sid, weeklyItems((await getIdx("../manhaj/"+WKD()+"/index.json")).filter(x => x.kind === mode && (TERM === 2 || !/p2(\.json)?$/.test(x.file)))), (f, it) => pickBank(f, WKD(), it.dataset.t, sid));
     } catch { const ob = $("ob"); if (ob) ob.innerHTML = '<div class="mut">تعذّر تحميل البنك.</div>'; }
   })();
 }
@@ -365,7 +365,7 @@ async function loadBankBrowser() {
     const show = async (f, dir, t) => { const b = await getBank(dir, f); bankView(b, f, dir, t); };
     bindDD("bl", lessonItems(L), (f, it) => show(f, BK(), it.dataset.t));
     bindDD("bw", weeklyItems(W.filter(x => x.kind === "weekly")), (f, it) => show(f, WKD(), it.dataset.t));
-    bindDD("be", weeklyItems(W.filter(x => x.kind === "exam" && (TERM === 2 || x.file !== "p2.json"))), (f, it) => show(f, WKD(), it.dataset.t));
+    bindDD("be", weeklyItems(W.filter(x => x.kind === "exam" && (TERM === 2 || !/p2(\.json)?$/.test(x.file)))), (f, it) => show(f, WKD(), it.dataset.t));
   } catch { $("bv").innerHTML = '<div class="msg msg-err">تعذّر تحميل البنك.</div>'; }
 }
 function bankView(b, f, dir, t) {
