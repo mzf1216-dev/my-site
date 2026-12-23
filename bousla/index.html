@@ -127,18 +127,29 @@ a.folder.opening{animation:opening .45s ease forwards}a.folder.opening:before{tr
 @keyframes opening{60%{transform:translateY(-8px) scale(1.06)}100%{transform:scale(1.14);opacity:0}}
 @keyframes flap{to{transform:perspective(300px) rotateX(70deg)}}
 @media (prefers-reduced-motion:reduce){.go2{animation:none;transition:none}a.folder:hover>svg,a.st:hover>.stl{animation:none}.orb svg.aim{transition:none}}
-/* «أين توقفت؟»: زر صغير ينبض في الزاوية العلوية اليمنى للأيقونة المتحركة */
-.orbw{position:relative}
-.orbw .go2{position:absolute;left:calc(50% + 58px);right:auto;top:0;z-index:4;display:block;width:max-content;margin:0;padding:6px 16px;border-radius:18px 18px 18px 4px;text-align:center;line-height:1.45;animation:beat 1.6s ease-in-out infinite}
-.orbw .go2 b{font:800 17px/1.45 var(--disp)}.orbw .go2 span{display:block;font-weight:700;font-size:15px}.orbw .go2 small{display:none}
-.orbw .go2:hover,.orbw .go2:focus-visible{transform:scale(1.08);animation:none}
-@keyframes beat{0%,100%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--pa) 70%,transparent)}50%{transform:scale(1.07);box-shadow:0 0 0 10px transparent}}
-@media (prefers-reduced-motion:reduce){.orbw .go2{animation:none}}
+/* الرئيسية: شعار كبير بارز، والمحتوى ينزل معه */
+body:not(.inner) main{padding-top:26px}
+body:not(.inner) .orb{width:clamp(160px,26vh,200px);height:clamp(160px,26vh,200px);margin:0 auto 10px}
+body:not(.inner) .orb img{inset:12%;width:76%;height:76%}
+body:not(.inner) .hd h1{font-size:46px}body:not(.inner) .hd .tag{margin-bottom:28px}
+body:not(.inner) .tips{margin-bottom:24px}
+.hd{position:relative}
+/* «أين توقفت؟»: حلقة بوصلة تدور إبرتها، في يمين الرأس بمحاذاة السطر التعريفي */
+.hd .go2{position:absolute;right:0;bottom:6px;z-index:4;display:grid;place-items:center;place-content:center;gap:0;width:144px;height:144px;margin:0;padding:0;border-radius:50%;background:none;box-shadow:none;color:#fff;text-align:center;animation:none}
+.hd .go2 svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ac);animation:spin 4s linear infinite}
+.hd .go2 .in{position:relative;display:grid;place-content:center;width:108px;height:108px;border-radius:50%;background:linear-gradient(135deg,#a84e2b,#c96a40);box-shadow:0 0 0 3px #fff,0 8px 22px rgba(0,0,0,.3);line-height:1.5;animation:beat 1.8s ease-in-out infinite}
+.hd .go2 b{font:800 17px/1.5 var(--disp);color:#fff}.hd .go2 .in span{font-weight:700;font-size:14px}.hd .go2 small{display:none}
+.hd .go2:hover,.hd .go2:focus-visible{transform:scale(1.08)}.hd .go2:hover svg{animation-duration:1.2s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat{50%{transform:scale(1.06)}}
+@media (max-width:700px){body:not(.inner) main{padding-top:14px}body:not(.inner) .hd h1{font-size:38px}body:not(.inner) .orb{width:150px;height:150px}
+.hd .go2{bottom:auto;top:0;right:-4px;width:108px;height:108px}.hd .go2 .in{width:86px;height:86px}.hd .go2 b{font-size:13px}.hd .go2 .in span{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.hd .go2 .in{animation:none}.hd .go2 svg{animation-duration:12s}}
 </style></head><body><main>
-<div class="orbw"><div class="orb rv"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity=".55"/><circle cx="56" cy="2" r="4.2" fill="currentColor"/></svg><img src="logo.svg" alt="بوصلة"></div><a class="go2" id="go2" href="#p1" style="display:none"><b>أين توقفت؟</b><span>عُد من هنا</span><small id="go2s"></small></a></div>
+<div class="hd"><div class="orbw"><div class="orb rv"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="54" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity=".55"/><circle cx="56" cy="2" r="4.2" fill="currentColor"/></svg><img src="logo.svg" alt="بوصلة"></div></div>
 <button type="button" class="hi rv" id="hi" style="animation-delay:.25s" title="اضغط لكتابة اسمك">أهلًا بك في بوصلة</button>
 <h1 class="rv" style="animation-delay:.45s">بوصلة</h1>
-<p class="tag rv" style="animation-delay:.65s">اتجاهك الواضح في <b>تقويم منضبط</b> وتعليم يترك أثرًا. أدواتك كلها في مكان واحد.</p>
+<p class="tag rv" style="animation-delay:.65s">اتجاهك الواضح في <b>تقويم منضبط</b> وتعليم يترك أثرًا. أدواتك كلها في مكان واحد.</p><a class="go2" id="go2" href="#p1" style="display:none"><svg viewBox="0 0 144 144" aria-hidden="true"><circle cx="72" cy="72" r="64" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="72" cy="72" r="68" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="1.5 9.2" opacity=".7"/><path d="M72 0l8 18H64z" fill="currentColor"/><circle cx="72" cy="136" r="5" fill="currentColor"/></svg><span class="in"><b>أين توقفت؟</b><span>عُد من هنا</span></span><small id="go2s"></small></a></div>
 
 <section class="tips rv" style="animation-delay:.95s" id="tp" aria-label="نصائح بوصلة"><div class="k" id="tk"></div><div class="b" id="tb"><div class="t" id="tt"></div><div class="f" id="tf"></div></div><div class="d" id="td"></div></section>
 <div class="grid two" id="home"><a class="tile rv" style="animation-delay:1.3s" href="#stages"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a3 3 0 0 1 3-2h13v16H7a3 3 0 0 0-3 2z"/><path d="M4 21V5"/></svg></span><div><b class="tile-title">الفترة الدراسية الأولى</b><span class="tile-desc">اختر المرحلة الدراسية</span></div><span class="go">افتح ←</span></a><div class="tile rv lk" style="animation-delay:1.45s" aria-disabled="true"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b class="tile-title">الفترة الدراسية الثانية</b><span class="tile-desc">مغلقة حاليًا</span></div></div></div>
@@ -212,7 +223,7 @@ q("saveb").addEventListener("click",function(){try{localStorage.setItem("bousla_
 folder();addEventListener("hashchange",view);view();
 /* إن بقيت الشاشة أطول من النافذة تُصغَّر قليلًا لتظهر كلها */
 var M=document.querySelector("main");
-function fit(){M.style.zoom="";for(var i=0,z=1;i<4;i++){var over=document.documentElement.scrollHeight-innerHeight;if(over<=0||z<=.72)break;var H=M.getBoundingClientRect().height;z=Math.max(.72,z*(H-over)/H-.005);M.style.zoom=z}}
+function fit(){M.style.zoom="";if(!document.body.classList.contains("inner"))return;for(var i=0,z=1;i<4;i++){var over=document.documentElement.scrollHeight-innerHeight;if(over<=0||z<=.72)break;var H=M.getBoundingClientRect().height;z=Math.max(.72,z*(H-over)/H-.005);M.style.zoom=z}}
 var T;function later(){clearTimeout(T);T=setTimeout(fit,60)}
 addEventListener("hashchange",fit);addEventListener("resize",later);addEventListener("load",fit);if(document.fonts)document.fonts.ready.then(fit);fit();setTimeout(fit,900);
 /* تفاعل بطاقتي الابتدائية والثانوية (لا تفتحان بعد) */
