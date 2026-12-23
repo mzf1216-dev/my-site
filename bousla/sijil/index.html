@@ -707,10 +707,10 @@ nav#nav .btn.wlit{transform:translateY(-5px);box-shadow:0 0 0 3px color-mix(in s
 
 <script>
 (function(){
-var MYC=(function(){var A=["ثالث 1","ثالث 2","ثالث 3","ثالث 4"];try{var m=JSON.parse(localStorage.getItem("bousla_my_cls")),r=A.filter(function(c){return m.indexOf(c)>-1});if(r.length)return r}catch(e){}return A})();
+var MYC=(function(){var A=["ثالث 1","ثالث 2","ثالث 3","ثالث 4","ثالث 5"];try{var m=JSON.parse(localStorage.getItem("bousla_my_cls")),r=A.filter(function(c){return m.indexOf(c)>-1});if(r.length)return r}catch(e){}return A})();
 var CLS=localStorage.getItem("bousla_cls")||MYC[0];if(CLS=="الكل"?MYC.length<2:MYC.indexOf(CLS)<0){CLS=MYC[0];localStorage.setItem("bousla_cls",CLS)}
 document.getElementById("cls").innerHTML=(MYC.length>1?["الكل"]:[]).concat(MYC).map(function(c){return"<option>"+c+"</option>"}).join("");
-var ALLM=CLS=="الكل",KEY="is_g9_tracker_v1"+(CLS=="ثالث 2"?"_c2":CLS=="ثالث 3"?"_c3":CLS=="ثالث 4"?"_c4":"");
+var ALLM=CLS=="الكل",KEY="is_g9_tracker_v1"+(CLS=="ثالث 2"?"_c2":CLS=="ثالث 3"?"_c3":CLS=="ثالث 4"?"_c4":CLS=="ثالث 5"?"_c5":"");
 function hdr(n,m){var w=n.split(' '),b=0,bd=1e9,i,l,d;for(i=1;i<w.length;i++){l=w.slice(0,i).join(' ').length;d=Math.abs(l-(n.length-l));if(d<bd){bd=d;b=i}}var a=w.slice(0,b).join(' '),c=w.slice(b).join(' ')+' ('+m+')';return '<span class="hl">'+esc(a)+'</span><span class="hl">'+esc(c).replace(/(قصير\s*\d)/,'<span class="hs">$1</span>')+'</span>'}
 var FIELDS=[["t1","تقويم تحريري 1","t"],["t2","تقويم تحريري 2","t"],["t3","تقويم شفهي","t"],["hw","مهام أدائية وواجبات","p"],["beh","مشاركة وتفاعل","p"],["rep","تقارير ومشروعات","p"]];
 var OFF=[{min:90,name:"ممتاز (أ)"},{min:80,name:"جيد جدًا (ب)"},{min:70,name:"جيد (ج)"},{min:50,name:"مقبول (د)"},{min:0,name:"راسب (ر)"}];
@@ -896,7 +896,7 @@ document.addEventListener("click",function(e){var t=e.target,m=document.getEleme
 if(t.getAttribute&&t.getAttribute("data-mk")){MDK=t.getAttribute("data-mk");renderMd();return}
 if(t.id=="mdAdd"){if(ALLM){m.textContent="اختر شعبة محددة أولًا.";return}var ti=document.getElementById("mdT").value.trim(),u=document.getElementById("mdU").value.trim();if(!ti){m.textContent="اكتب عنوانًا.";return}if(!/^https:\/\//i.test(u)){m.textContent="الرابط يجب أن يبدأ بـ https://";return}
 S.md.push({id:Date.now(),k:MDK,t:ti,u:u,ln:(document.getElementById("mdS").value=="__other"?document.getElementById("mdL").value:document.getElementById("mdS").value).trim(),n:document.getElementById("mdN").value.trim()});save();["mdT","mdU","mdN"].forEach(function(i){document.getElementById(i).value=""});m.textContent="تمت الإضافة ✓";renderMd();return}
-if(t.id=="mdCp"){if(ALLM)return;var keys=["is_g9_tracker_v1","is_g9_tracker_v1_c2","is_g9_tracker_v1_c3","is_g9_tracker_v1_c4"].filter(function(k){return k!=KEY}),n=0;keys.forEach(function(k){try{var raw=localStorage.getItem(k);if(!raw)return;var o=JSON.parse(raw);o.md=o.md||[];S.md.forEach(function(x){if(!o.md.some(function(y){return y.id==x.id})){o.md.push(x);n++}});localStorage.setItem(k,JSON.stringify(o))}catch(x){}});m.textContent=n?"تم النسخ إلى الشعب الأخرى ✓":"لا جديد للنسخ.";return}
+if(t.id=="mdCp"){if(ALLM)return;var keys=["is_g9_tracker_v1","is_g9_tracker_v1_c2","is_g9_tracker_v1_c3","is_g9_tracker_v1_c4","is_g9_tracker_v1_c5"].filter(function(k){return k!=KEY}),n=0;keys.forEach(function(k){try{var raw=localStorage.getItem(k);if(!raw)return;var o=JSON.parse(raw);o.md=o.md||[];S.md.forEach(function(x){if(!o.md.some(function(y){return y.id==x.id})){o.md.push(x);n++}});localStorage.setItem(k,JSON.stringify(o))}catch(x){}});m.textContent=n?"تم النسخ إلى الشعب الأخرى ✓":"لا جديد للنسخ.";return}
 var d=t.getAttribute&&t.getAttribute("data-md");if(d){if(t.getAttribute("data-sure")!="1"){t.textContent="تأكيد الحذف";t.setAttribute("data-sure","1");return}S.md=S.md.filter(function(x){return x.id!=d});save();renderMd();return}
 var pl=t.getAttribute&&t.getAttribute("data-mp");if(pl){var x=S.md.filter(function(y){return y.id==pl})[0],h=document.getElementById("mdp"+pl),y=x&&ytId(x.u);if(!y)return;h.innerHTML=h.innerHTML?"":'<iframe src="https://www.youtube-nocookie.com/embed/'+y+'" allowfullscreen loading="lazy" title="'+esc(x.t)+'"></iframe>';t.textContent=h.innerHTML?"إخفاء":"تشغيل"}});
 document.addEventListener("input",function(e){if(e.target.id=="mdQ")renderMd()});
@@ -1133,7 +1133,7 @@ document.addEventListener("click",function(e){var t=e.target,m=document.getEleme
 if(t.id=="mdEx"){var x=mdExport();if(!x.n){m.textContent="لا توجد روابط للتصدير.";return}m.textContent=dl(bkName("json").replace("sijil-","bousla-links-"),x.text,"application/json")?"تم تنزيل ملف الروابط ✓ فيه "+x.n+" رابطًا.":"تعذّر التنزيل في هذا المتصفح."}
 if(t.id=="mdIm")document.getElementById("mdFile").click()});
 document.addEventListener("change",function(e){if(e.target.id!=="mdFile")return;var inp=e.target,f=inp.files&&inp.files[0],m=document.getElementById("mdM");if(!f||ALLM)return;var rd=new FileReader();rd.onload=function(){inp.value="";var r=mdImport(rd.result);if(!r){m.textContent="هذا ليس ملف روابط. اختر الملف الناتج من «تصدير الروابط».";return}renderMd();m.textContent=(r.add?"تمت إضافة "+r.add+" رابطًا ✓":r.old?"كل الروابط موجودة من قبل.":"لا توجد روابط في الملف.")+(r.bad?" وتعذّر الحفظ لبعض الشعب.":"")};rd.readAsText(f)});
-var CKEYS=[["ثالث 1","is_g9_tracker_v1"],["ثالث 2","is_g9_tracker_v1_c2"],["ثالث 3","is_g9_tracker_v1_c3"],["ثالث 4","is_g9_tracker_v1_c4"]];
+var CKEYS=[["ثالث 1","is_g9_tracker_v1"],["ثالث 2","is_g9_tracker_v1_c2"],["ثالث 3","is_g9_tracker_v1_c3"],["ثالث 4","is_g9_tracker_v1_c4"],["ثالث 5","is_g9_tracker_v1_c5"]];
 function myKeys(){return CKEYS.filter(function(c){return MYC.indexOf(c[0])>-1})}
 function allData(){return myKeys().map(function(c){var d=null;try{d=JSON.parse(localStorage.getItem(c[1])||"null")}catch(e){}
 var o={n:c[0],cnt:0,p:{"1":[],"2":[]},av:[],e:0,u:0,dist:LV.map(function(){return 0})};if(!d||!d.st)return o;

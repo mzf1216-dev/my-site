@@ -6,8 +6,8 @@ import { collection, doc, getDoc, getDocs, query, where } from "https://www.gsta
 import { attachFind } from "../sijil/find-student.js";
 
 const $ = id => document.getElementById(id);
-const CLS = (function(){var A=["ثالث 1","ثالث 2","ثالث 3","ثالث 4"];try{var m=JSON.parse(localStorage.getItem("bousla_my_cls")),r=A.filter(function(c){return m.indexOf(c)>-1});if(r.length)return r}catch(e){}return A})();
-const KEY = { "ثالث 1": "is_g9_tracker_v1", "ثالث 2": "is_g9_tracker_v1_c2", "ثالث 3": "is_g9_tracker_v1_c3", "ثالث 4": "is_g9_tracker_v1_c4" };
+const CLS = (function(){var A=["ثالث 1","ثالث 2","ثالث 3","ثالث 4","ثالث 5"];try{var m=JSON.parse(localStorage.getItem("bousla_my_cls")),r=A.filter(function(c){return m.indexOf(c)>-1});if(r.length)return r}catch(e){}return A})();
+const KEY = { "ثالث 1": "is_g9_tracker_v1", "ثالث 2": "is_g9_tracker_v1_c2", "ثالث 3": "is_g9_tracker_v1_c3", "ثالث 4": "is_g9_tracker_v1_c4", "ثالث 5": "is_g9_tracker_v1_c5" };
 const FIELDS = [["t1", "تقويم تحريري 1", "t"], ["t2", "تقويم تحريري 2", "t"], ["t3", "تقويم شفهي", "t"], ["hw", "مهام أدائية وواجبات", "p"], ["beh", "مشاركة وتفاعل", "p"], ["rep", "تقارير ومشروعات", "p"]];
 const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
 const DEFMAX = { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
@@ -102,6 +102,12 @@ function drawImp() {
     step1(body);
   }).catch(e => body.innerHTML = msg("تعذّر تحميل الأوراق (" + (e.code || e.message) + ")"));
 }
+let want = null, auto = false;
+window.addEventListener("bousla-import", e => {
+  const { wid, classes } = e.detail, c = classes.includes(cls) ? cls : classes.find(x => CLS.includes(x));
+  want = wid; auto = true;
+  if (c && c !== cls) { $("rc").value = c; $("rc").onchange(); } else resetImp();
+});
 const KIND = { ws: "ورقة عمل", weekly: "اختبار أسبوعي", exam: "اختبار فترة" };
 function step1(body) {
   if (!sheets.length) { body.innerHTML = '<div class="mut">لا توجد أوراق بعد. أنشئ ورقة أو اختبارًا أسبوعيًا من الأعلى (تبويب «أوراق العمل والاختبارات»).</div>'; return; }
@@ -110,6 +116,9 @@ function step1(body) {
     + '<label>الخانة التي تُرصد فيها الدرجة<select id="wsc" class="field">' + FIELDS.map(f => '<option value="' + f[0] + '">' + esc(f[1]) + ' (من ' + ar(capOf(f[0])) + ')</option>').join("") + '</select></label>'
     + '<div class="row"><button class="btn btn-primary" id="wsl">عرض إجابات الطلاب</button></div><div id="wsr"></div>';
   $("wsc").value = "hw"; $("wsl").onclick = loadSubs;
+  if (want && sheets.some(w => w.id === want)) $("wsw").value = want;
+  $("wsw").onchange = () => { want = $("wsw").value; };
+  if (auto) { auto = false; loadSubs().then(() => $("imp").scrollIntoView({ block: "start" })); }
 }
 async function loadSubs() {
   const wid = $("wsw").value, col = $("wsc").value, out = $("wsr");
@@ -138,7 +147,7 @@ function preview(out) {
       const earned = (w.questions || []).reduce((a, x, i) => a + (x.t === "mcq" && key["q" + i] !== undefined && s.answers && s.answers["q" + i] === key["q" + i] ? pts[i] : 0), 0);
       const done = s.status === "done", sid = match(s.name, studs);
       return '<tr data-i="' + n + '" data-c="' + rnd(earned) + '"><td><input type="checkbox" class="wsk"' + (done && sid ? " checked" : "") + '></td><td>' + esc(s.name) + '</td><td>' + (done ? "أنهى" : "مسودة") + '</td><td>' + ar(rnd(earned)) + '</td>'
-        + essays.map(i => '<td><input type="text" inputmode="decimal" class="wse field" data-i="' + i + '" value="0" style="width:64px" title="' + esc((s.answers && s.answers["q" + i]) || "") + '"></td>').join("")
+        + essays.map(i => '<td><div style="min-width:140px;max-width:240px;white-space:normal">' + esc((s.answers && s.answers["q" + i]) || "—") + '</div><input type="text" inputmode="decimal" class="wse field" data-i="' + i + '" value="0" style="width:64px" aria-label="درجة المقالي ' + (i + 1) + '"></td>').join("")
         + '<td class="wsv"><b></b></td><td class="wsf"><div class="wsr2"><input type="text" class="wsq field" placeholder="اكتب الاسم أو 🎤" autocomplete="off" style="width:130px"><button type="button" class="wsmic btn" title="بحث بالصوت">🎤</button></div><select class="wss field" style="max-width:170px">'
         + '<option value="">— لا يوجد —</option>' + studs.map(x => '<option value="' + esc(x.id) + '"' + (String(x.id) === String(sid) ? " selected" : "") + '>' + esc(x.name) + '</option>').join("") + '</select></td></tr>';
     }).join("") + '</table></div><div class="row"><button class="btn btn-primary" id="wsa">اعتماد الدرجات المحددة في المسودة</button></div><div id="wsmsg"></div>';
