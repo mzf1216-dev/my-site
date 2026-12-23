@@ -35,3 +35,12 @@
   navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
   if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf("bousla-") === 0) caches.delete(k); }); }).catch(function () {});
 })();
+
+/* يلف أرقام الفصول والحصص والأسئلة والنصائح بشارة الباء */
+(function(){var SEL=".chip-b,button[data-c],.qn,#grid th,.p,#tk",R=/(الحصة |سؤال |الفصل |نصيحة | من |^\s*)([0-9\u0660-\u0669]{1,2})(?![0-9\u0660-\u0669\/])/g;
+function wrap(el){var w=document.createTreeWalker(el,4),n,a=[];while(n=w.nextNode())if(!n.parentNode.closest(".bnum,option,select,textarea"))a.push(n);
+a.forEach(function(t){var s=t.nodeValue,m,last=0,f=null;R.lastIndex=0;while(m=R.exec(s)){f=f||document.createDocumentFragment();var i=m.index+m[1].length;f.appendChild(document.createTextNode(s.slice(last,i)));var b=document.createElement("span");b.className="bnum";b.textContent=m[2];f.appendChild(b);last=i+m[2].length}
+if(f){f.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(f,t)}})}
+function run(){[].forEach.call(document.querySelectorAll(SEL),wrap)}
+function start(){run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})}
+if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",start);else start()})();
