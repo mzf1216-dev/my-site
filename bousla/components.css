@@ -49,10 +49,10 @@ textarea.field{min-height:70px;resize:vertical}
 
 /* رجوع إلى أدوات الفترة، وشروحات تُفتح وتُقفل بالضغط */
 /* زر العودة الموحّد (هوية بوصلة): بطاقة مدوّرة بإبرة البوصلة */
-.bkx{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 24px;font-family:inherit;font-size:17px;font-weight:700;line-height:1.5;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:0 6px 18px rgba(22,32,58,.14);text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.bkx{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 24px;font-family:inherit;font-size:17px;font-weight:700;line-height:1.5;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:0 6px 18px rgba(42,65,112,.14);text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s}
 .bkc{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--tx);color:var(--card)}
 .bkx>*{pointer-events:none}.bkn{transform-origin:12px 12px;transition:transform .35s}
-.bkx:hover,.bkx:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(22,32,58,.22)}.bkx:hover .bkn{transform:rotate(-18deg)}
+.bkx:hover,.bkx:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(42,65,112,.22)}.bkx:hover .bkn{transform:rotate(-18deg)}
 @media (prefers-reduced-motion:reduce){.bkx,.bkn{transition:none}}
 html body a.bkx,html body button.bkx{color:var(--tx)}
 .homeback{margin:0 0 12px}
@@ -96,3 +96,29 @@ html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{backgrou
 html body .bkx .bkc{background:#fff!important;color:#a84e2b!important;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
 }
 html body .theme-toggle{background:var(--tx);color:var(--bg);border:2px solid var(--ac)}
+
+/* «الباء تحتضن الرقم»: شارة الترقيم الموحدة في بوصلة */
+.bnum,html body .no,html body .obn,html body .dd-n,html body .mxn{position:relative;display:inline-block;flex:none;box-sizing:border-box;min-width:2.2em;width:auto;height:2.2em;padding:0 .2em;margin-inline:.12em;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font-weight:800;line-height:1.55em;text-align:center;vertical-align:middle}
+html body .mxn,html body .dd-n,html body .obn,html body .no{font-size:1.05rem}
+.bnum::after,
+html body .no::after,
+html body .obn::after,
+html body .dd-n::after,
+html body .mxn::after{content:"";position:absolute;left:50%;top:0;width:2.2em;height:2.2em;transform:translateX(-50%);background:var(--bnum,var(--ac));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M4 17C2 39 42 39 40 17' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='40.5' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M4 17C2 39 42 39 40 17' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='40.5' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.chip-b .bnum,button[data-c] .bnum,.qn .bnum,.mxn{--bnum:currentColor}
+@media print{.bnum::after,
+html body .no::after,
+html body .obn::after,
+html body .dd-n::after,
+html body .mxn::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* وضوح الكتابة فوق الأزرق: عناوين المساعدة والتنبيهات والاختيار المحدد */
+.help>summary{color:inherit}
+html body .chip-b.on{background:#a84e2b!important;border-color:#a84e2b!important;color:#fff!important}
+html body main .warn{color:color-mix(in srgb,var(--bad) 40%,var(--tx))}
+
+/* الحاسب: «عودة» في هامش خاص بها يمين الشاشة، فلا تدخل على الجداول أبدًا */
+@media screen and (min-width:900px){
+html body:has(.bkx){padding-inline:112px}
+html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{flex-direction:column;justify-content:center;align-items:center;gap:4px;width:92px;right:10px;padding:8px 6px!important;border-radius:26px;font-size:15px!important;line-height:1.35;white-space:normal;text-align:center}
+}

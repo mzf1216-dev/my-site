@@ -22,7 +22,7 @@ label{display:block;margin-top:8px;font-weight:700}
 .qo{background:color-mix(in srgb,var(--c-purple) 12%,var(--card));color:var(--c-purple);border:1px solid var(--c-purple);border-radius:var(--r-pill);padding:2px 12px;font-size:.85rem;font-weight:700}
 .ptl{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 0;font-weight:700;font-size:.85rem;color:var(--mut)}.ptl .field{width:64px;padding:3px 8px;text-align:center}
 .pbx{margin:12px 0;padding:12px 14px;border:1px solid var(--bd);border-inline-start:4px solid var(--ac);border-radius:var(--r-md);background:var(--card)}
-.stg{margin:14px 0;border:1px solid var(--bd);border-radius:var(--r-lg);overflow:hidden;background:var(--card);box-shadow:0 4px 14px rgba(22,32,58,.07)}
+.stg{margin:14px 0;border:1px solid var(--bd);border-radius:var(--r-lg);overflow:hidden;background:var(--card);box-shadow:0 4px 14px rgba(42,65,112,.07)}
 .stg-h{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,var(--brand),var(--ac2) 160%);color:#fff}.stg-h b{display:block;font:700 1.15rem/1.3 "El Messiri",var(--font)}.stg-h small{display:block;color:rgba(255,255,255,.8);font-size:.82rem}
 .stg-i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.16)}.stg-i svg{width:22px;height:22px}
 .stg-g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:14px}
@@ -56,7 +56,7 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 /* قائمة الدروس المرقمة */
 .dd{position:relative;max-width:460px}
 .dd-b{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font-weight:300;text-align:right}
-.dd-p{background-clip:padding-box;position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:20;max-height:360px;overflow:auto;background:var(--card);border:1px solid var(--bd2);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(22,32,58,.18)}
+.dd-p{background-clip:padding-box;position:absolute;inset-inline:0;top:calc(100% + 4px);z-index:20;max-height:360px;overflow:auto;background:var(--card);border:1px solid var(--bd2);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(42,65,112,.18)}
 .dd-i{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--bd);cursor:pointer;font-weight:300;font-size:.95rem}
 .dd-i:hover{background:var(--soft)}
 .dd-empty{color:var(--mut)}
@@ -92,7 +92,7 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 .pt-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.pt-h>b{font:700 1.2rem "El Messiri",var(--font)}
 .pt-t{display:inline-flex;align-items:center;gap:8px;padding:4px 16px;border-radius:999px;background:var(--ac);color:var(--on-ac);font-weight:700}.pt-t strong{font-size:1.35rem}
 .pt-r{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.pt-r label{margin:0}.pt-r .field{width:80px;text-align:center}
-#qs .q{padding:14px 16px;box-shadow:0 4px 14px rgba(22,32,58,.07)}
+#qs .q{padding:14px 16px;box-shadow:0 4px 14px rgba(42,65,112,.07)}
 #qs .qh{gap:10px;margin-bottom:12px}#qs .ptl{margin-inline-start:auto;font-size:1rem}#qs .q .del{margin:0}
 #qs textarea.field{margin-bottom:6px}#qs .opt{margin:8px 0;padding:6px 10px}#qs .opt input[type=radio]{width:20px;height:20px;accent-color:var(--ok)}
 .addq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.addq .btn{border:2px dashed var(--ac);border-radius:var(--r-md);padding:14px;font-weight:700}
@@ -105,19 +105,19 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 #ptd:hover{transform:translateY(-2px)}
 #qs .qn{font-size:1.1rem;padding:5px 18px;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 80%,#fff),var(--qc) 55%);box-shadow:0 4px 12px color-mix(in srgb,var(--qc) 45%,transparent)}
 #qs .qt{font-size:1rem!important;padding:5px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 26%,var(--card)),color-mix(in srgb,var(--qc) 8%,var(--card)));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-#qs .opt{position:relative;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 12%,var(--card)),var(--card) 60%);box-shadow:0 3px 10px rgba(22,32,58,.1),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .2s,border-color .2s}
+#qs .opt{position:relative;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 12%,var(--card)),var(--card) 60%);box-shadow:0 3px 10px rgba(42,65,112,.1),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .2s,border-color .2s}
 #qs .opt::after{opacity:.35;animation-duration:6s}
 #qs .opt:hover{transform:translateY(-2px);border-color:var(--qc)}
 #qs .opt:has(input[type=radio]:checked){background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 24%,var(--card)),color-mix(in srgb,var(--ok) 8%,var(--card)));border:2px solid var(--ok)}
 #qs .q .del{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:7px 18px;color:#fff;background:linear-gradient(180deg,#e5574a,#b3261e);font:700 1.05rem "El Messiri",var(--font);box-shadow:0 4px 12px rgba(179,38,30,.35),inset 0 1px 0 rgba(255,255,255,.35)}
-.del .dot{width:9px;height:9px;border-radius:50%;background:#ffd23f;animation:blink 1.4s ease-in-out infinite}
-@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(255,210,63,.45),0 0 10px #ffd23f}50%{opacity:.2;box-shadow:none}}
+.del .dot{width:9px;height:9px;border-radius:50%;background:#f6b897;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(255,210,63,.45),0 0 10px #f6b897}50%{opacity:.2;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){#ptd::after,#qs .qn::after,#qs .qt::after,#qs .opt::after{display:none}.del .dot{animation:none}}
 /* الترحيب وأوراقي */
 .ok-mark{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font-weight:800;box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
 #auth .row .btn{border-radius:999px;border-width:2px;font-weight:700}
 #list:has(.wsi){flex-basis:100%}
-.wsi{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px;padding:12px 16px;border-radius:16px;border:1px solid var(--bd);border-inline-start:6px solid var(--ac);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,var(--card)),var(--card));box-shadow:0 4px 14px rgba(22,32,58,.1)}
+.wsi{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px;padding:12px 16px;border-radius:16px;border:1px solid var(--bd);border-inline-start:6px solid var(--ac);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,var(--card)),var(--card));box-shadow:0 4px 14px rgba(42,65,112,.1)}
 .wsi-t{flex:1;min-width:200px}.wsi-t b{display:block;font:700 1.15rem/1.6 "El Messiri",var(--font);color:var(--tx)}.wsi-t span{display:block}
 .wsi .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:9px 20px;font:700 1.05rem "El Messiri",var(--font);color:#fff}
 .wsi .res-b{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on-ac);box-shadow:0 5px 14px color-mix(in srgb,var(--ac) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
@@ -147,20 +147,20 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 .brand li span{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 13%,var(--card))}
 .doors{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .types{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-.door,.type{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;font-family:"El Messiri",var(--font);font-weight:700;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:22px;cursor:pointer;box-shadow:0 8px 22px rgba(22,32,58,.1);transition:transform .2s,border-color .2s,box-shadow .2s}
+.door,.type{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;font-family:"El Messiri",var(--font);font-weight:700;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:22px;cursor:pointer;box-shadow:0 8px 22px rgba(42,65,112,.1);transition:transform .2s,border-color .2s,box-shadow .2s}
 .door{padding:22px 16px;font-size:1.45rem;border-top:6px solid var(--dc)}
 .door small{font:700 1.05rem/1.6 var(--font);color:var(--mut)}
 .type{padding:18px 8px;font-size:1.25rem}
 .door i,.type i{font-style:normal;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;font-size:2rem;background:color-mix(in srgb,var(--dc) 15%,var(--card))}
-.door:hover,.door:focus-visible,.type:hover,.type:focus-visible{transform:translateY(-4px);border-color:var(--dc);box-shadow:0 14px 28px rgba(22,32,58,.18)}
+.door:hover,.door:focus-visible,.type:hover,.type:focus-visible{transform:translateY(-4px);border-color:var(--dc);box-shadow:0 14px 28px rgba(42,65,112,.18)}
 .type.on{border-color:var(--dc);background:color-mix(in srgb,var(--dc) 12%,var(--card));box-shadow:0 0 0 2px var(--dc) inset}
 .vt{margin:0 0 14px;text-align:center;font:700 1.8rem/1.4 "El Messiri",var(--font)}
 @media (max-width:700px){.types{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.addq{grid-template-columns:1fr}.doors{grid-template-columns:1fr}.brand .bn{font-size:2.2rem}.brand h1{font-size:1.6rem}.brand ul{font-size:1.05rem}}
 @media (prefers-reduced-motion:reduce){.door,.type{transition:none}}
 /* الوضع الداكن: الخانات والأزرار فاتحة، عكس الخلفية */
-:root[data-theme="dark"] .homeback.bkx,:root[data-theme="dark"] .hello .me,:root[data-theme="dark"] .sign,:root[data-theme="dark"] .door,:root[data-theme="dark"] .type,:root[data-theme="dark"] #awc .chip-b,:root[data-theme="dark"] #clp .chip-b,:root[data-theme="dark"] #pubc .chip-b,:root[data-theme="dark"] #rcb .chip-b,:root[data-theme="dark"] #pWork>.help{--card:#fdf6ec;--bg:#f3e9da;--tx:#16203a;--mut:#4a5578;--bd:#e2d3bc;--bd2:#bda884;--ac:#b85a34;--ac2:#c96f47;--on-ac:#fff;--c-blue:#2f4b7c;--c-green:#3f6b58;--c-purple:#7a4b63;color:var(--tx)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .homeback.bkx,:root:not([data-theme="light"]) .hello .me,:root:not([data-theme="light"]) .sign,:root:not([data-theme="light"]) .door,:root:not([data-theme="light"]) .type,:root:not([data-theme="light"]) #awc .chip-b,:root:not([data-theme="light"]) #clp .chip-b,:root:not([data-theme="light"]) #pubc .chip-b,:root:not([data-theme="light"]) #rcb .chip-b,:root:not([data-theme="light"]) #pWork>.help{--card:#fdf6ec;--bg:#f3e9da;--tx:#16203a;--mut:#4a5578;--bd:#e2d3bc;--bd2:#bda884;--ac:#b85a34;--ac2:#c96f47;--on-ac:#fff;--c-blue:#2f4b7c;--c-green:#3f6b58;--c-purple:#7a4b63;color:var(--tx)}}
+:root[data-theme="dark"] .homeback.bkx,:root[data-theme="dark"] .hello .me,:root[data-theme="dark"] .sign,:root[data-theme="dark"] .door,:root[data-theme="dark"] .type,:root[data-theme="dark"] #awc .chip-b,:root[data-theme="dark"] #clp .chip-b,:root[data-theme="dark"] #pubc .chip-b,:root[data-theme="dark"] #rcb .chip-b,:root[data-theme="dark"] #pWork>.help{--card:#fdf6ec;--bg:#f3e9da;--tx:#2a4170;--mut:#4a5578;--bd:#e2d3bc;--bd2:#bda884;--ac:#b85a34;--ac2:#c96f47;--on-ac:#fff;--c-blue:#2a4170;--c-green:#35508a;--c-purple:#35508a;color:var(--tx)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .homeback.bkx,:root:not([data-theme="light"]) .hello .me,:root:not([data-theme="light"]) .sign,:root:not([data-theme="light"]) .door,:root:not([data-theme="light"]) .type,:root:not([data-theme="light"]) #awc .chip-b,:root:not([data-theme="light"]) #clp .chip-b,:root:not([data-theme="light"]) #pubc .chip-b,:root:not([data-theme="light"]) #rcb .chip-b,:root:not([data-theme="light"]) #pWork>.help{--card:#fdf6ec;--bg:#f3e9da;--tx:#2a4170;--mut:#4a5578;--bd:#e2d3bc;--bd2:#bda884;--ac:#b85a34;--ac2:#c96f47;--on-ac:#fff;--c-blue:#2a4170;--c-green:#35508a;--c-purple:#35508a;color:var(--tx)}}
 :root[data-theme="dark"] .brand img{border-radius:50%;box-shadow:0 0 0 5px #fdf6ec}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand img{border-radius:50%;box-shadow:0 0 0 5px #fdf6ec}}
 /* الأسطر الثلاثة تتوالى في مكان واحد لتقصر الشاشة */
