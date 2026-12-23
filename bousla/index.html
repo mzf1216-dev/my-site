@@ -249,7 +249,10 @@ setTimeout(function(){setInterval(step,3200)},n*1000)})})();
 <script>
 /* خمس صفحات داخل الواجهة: اختيار الفترة، ثم المرحلة (#stages)، ثم الصف (#middle)، ثم المادة (#g3)، ثم أدواتها (#p1) */
 (function(){var q=function(x){return document.getElementById(x)};
-function view(){var h=location.hash;document.body.classList.toggle("inner",["#stages","#middle","#g3","#cls","#p1","#elem","#g4","#cls4","#p2"].indexOf(h)>-1);var t=h=="#p1",m=h=="#stages",g=h=="#middle",j=h=="#g3",c=h=="#cls"||h=="#cls4",e=h=="#elem",k=h=="#g4",u=h=="#p2",f=!t&&!m&&!g&&!j&&!c&&!e&&!k&&!u;q("elem").style.display=e?"":"none";q("g4").style.display=k?"":"none";q("p2").style.display=u?"":"none";if(u)mine4();resume(f);remember(h);q("clsp").style.display=c?"":"none";if(c){setup(h=="#cls4");load()}if(t)mine();q("g3").style.display=j?"":"none";q("mid").style.display=g?"":"none";q("home").style.display=f?"":"none";q("tp").style.display=f?"":"none";q("stg").style.display=m?"":"none";q("p1").style.display=t?"":"none";window.scrollTo(0,0)}
+function view(){var h=location.hash;
+/* الروابط المباشرة و«أين توقفت» لا تتجاوز خانة اسم المدرسة */
+if(["#elem","#middle","#g3","#g4","#cls","#cls4","#p1","#p2"].indexOf(h)>-1){var nm="";try{["bousla_school","bousla_school_ar4"].forEach(function(k){nm=nm||String((JSON.parse(localStorage.getItem(k)||"{}")||{}).n||"").trim()})}catch(e){nm="?"}if(!nm){location.replace("#stages");return}}
+document.body.classList.toggle("inner",["#stages","#middle","#g3","#cls","#p1","#elem","#g4","#cls4","#p2"].indexOf(h)>-1);var t=h=="#p1",m=h=="#stages",g=h=="#middle",j=h=="#g3",c=h=="#cls"||h=="#cls4",e=h=="#elem",k=h=="#g4",u=h=="#p2",f=!t&&!m&&!g&&!j&&!c&&!e&&!k&&!u;q("elem").style.display=e?"":"none";q("g4").style.display=k?"":"none";q("p2").style.display=u?"":"none";if(u)mine4();resume(f);remember(h);q("clsp").style.display=c?"":"none";if(c){setup(h=="#cls4");load()}if(t)mine();q("g3").style.display=j?"":"none";q("mid").style.display=g?"":"none";q("home").style.display=f?"":"none";q("tp").style.display=f?"":"none";q("stg").style.display=m?"":"none";q("p1").style.display=t?"":"none";window.scrollTo(0,0)}
 var CK="bousla_my_cls",G="ثالث",NEXT="#p1";
 function saved(k){try{var a=JSON.parse(localStorage.getItem(k||"bousla_my_cls"));return a&&a.length?a:null}catch(e){return null}}
 /* صفحة الفصول واحدة للمادتين: تتبدل أسماؤها ومفتاح حفظها */
