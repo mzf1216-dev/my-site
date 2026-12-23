@@ -694,7 +694,7 @@ nav#nav .btn.wlit{transform:translateY(-5px);box-shadow:0 0 0 3px color-mix(in s
 <div id="md" class="hide"><section><h2>مكتبة الوسائط</h2><p class="sub" style="text-align:right">بنك واحد لعروض الباوربوينت ومقاطع الفيديو لكل الدروس. نحفظ الرابط فقط (Google Drive أو Slides أو يوتيوب) فلا يثقل الموقع، ويدخل في النسخ الاحتياطي.</p>
 <div class="mdT"><button class="btn on" data-mk="p">العروض (باوربوينت)</button><button class="btn" data-mk="v">مقاطع الفيديو</button><button class="btn" data-mk="t">ربط الروابط بالدروس (جدول)</button></div>
 <div class="mdF"><label class="mdW">الدرس<select class="field" id="mdS" hidden></select><details id="mdD" class="mdD"><summary id="mdSm">— اختر الدرس —</summary><div id="mdP"></div></details><input class="field" id="mdL" type="text" placeholder="اكتب اسم الدرس" autocomplete="off" hidden></label><label>العنوان<input class="field" id="mdT" type="text" placeholder="مثال: عرض درس الذكاة"></label><label>الرابط<input class="field" id="mdU" type="url" dir="ltr" placeholder="https://..."></label><label>ملاحظة (اختياري)<input class="field" id="mdN" type="text"></label><button class="btn btn-primary" id="mdAdd">إضافة</button></div><div id="mdM" class="sub" role="status"></div>
-<div class="mdS"><input class="field" id="mdQ" type="search" placeholder="بحث بالعنوان أو الدرس"><button class="btn" id="mdCp">نسخ المكتبة إلى الشعب الأخرى</button></div>
+<div class="mdS"><input class="field" id="mdQ" type="search" placeholder="بحث بالعنوان أو الدرس"><button class="btn" id="mdCp">نسخ المكتبة إلى الشعب الأخرى</button><button class="btn" id="mdEx">تصدير الروابط</button><button class="btn" id="mdIm">استيراد الروابط</button><input type="file" id="mdFile" accept=".json,application/json" hidden></div><details class="mdS"><summary>ⓘ كيف أنقل الروابط إلى جهاز آخر؟</summary><p style="text-align:right;line-height:1.9">في الجهاز الذي فيه الروابط اضغط «تصدير الروابط»، وأرسل الملف لنفسك. في الجهاز الآخر اضغط «استيراد الروابط» واختر الملف. تُضاف الروابط فقط، ولا تتغير الدرجات ولا الغياب.</p></details>
 <div id="mdB" hidden></div><div id="mdV"></div></section></div>
 <div id="ls" class="hide">
 <section><div class="lsh"><div><h2>المنهج والدروس</h2><p>فروع المادة بجانب بعضها. اضغط على الفرع لتفتح توزيع دروسه، ثم اضغط على الدرس واختر القسم الذي تريده: الأهداف، أو الاستراتيجيات، أو الفهم القرائي، أو الخريطة الذهنية.</p></div><div class="cfg"><label>المادة<select id="subj"><option>الدراسات الإسلامية – الثالث المتوسط</option></select></label></div></div><div class="kpis" id="lsk"></div><div class="row"><button class="btn btn-primary" id="dsBtn">فتح توزيع المنهج</button><button class="btn btn-primary" id="addls">إضافة درس</button></div></section>
@@ -1118,6 +1118,21 @@ el.innerHTML=h}
 document.addEventListener("change",function(e){if(e.target.id=="stSel")renderStR()});
 document.addEventListener("click",function(e){if(e.target.id=="atPrint"){document.body.classList.add("pat");window.print();setTimeout(function(){document.body.classList.remove("pat")},500)}if(e.target.id=="stPrint"){if(!document.getElementById("stSel").value){var vv=document.getElementById("stV");vv.innerHTML='<div class="empty">اختر الطالب أولًا ثم اضغط طباعة.</div>';return}document.body.classList.add("pst");var pg=document.createElement("style");pg.textContent="@page{size:A4 landscape;margin:10mm}";document.head.appendChild(pg);window.print();setTimeout(function(){document.body.classList.remove("pst");pg.remove()},500)}});
 
+/* نقل روابط مكتبة الوسائط بين الأجهزة: يضيف الروابط فقط ولا يلمس غيرها */
+function mdRead(c){if(c[1]===KEY&&!ALLM)return S;try{return JSON.parse(localStorage.getItem(c[1])||"null")}catch(e){return null}}
+function mdExport(){var c={},n=0;CKEYS.forEach(function(k){var o=mdRead(k);if(o&&o.md&&o.md.length){c[k[0]]=o.md;n+=o.md.length}});return{n:n,text:JSON.stringify({app:"bousla-links",v:1,at:new Date().toISOString(),classes:c})}}
+function mdImport(txt){var f;try{f=JSON.parse(txt)}catch(e){}if(!f||f.app!=="bousla-links"||!f.classes)return null;var add=0,old=0,bad=0;
+CKEYS.forEach(function(k){var list=f.classes[k[0]];if(!Array.isArray(list))return;var o=mdRead(k),n=0;if(!o){if(localStorage.getItem(k[1])){bad++;return}o=def()}o.md=o.md||[];var ls=o.ls||[];
+list.forEach(function(x){if(!x||!/^https:\/\//i.test(x.u)||(x.k!=="p"&&x.k!=="v"))return;var y={id:+x.id||Date.now(),k:x.k,t:String(x.t||""),u:String(x.u),ln:String(x.ln||""),n:String(x.n||"")};
+var l=ls.filter(function(z){return z.t===y.ln&&z.id==x.lid})[0]||ls.filter(function(z){return y.ln&&z.t===y.ln})[0];if(l&&x.lid)y.lid=l.id;
+if(o.md.some(function(z){return z.k===y.k&&z.u===y.u&&(z.ln||"")===y.ln})){old++;return}
+while(o.md.some(function(z){return z.id==y.id}))y.id++;o.md.push(y);n++});
+if(!n)return;try{localStorage.setItem(k[1],JSON.stringify(o));add+=n}catch(e){bad++}});
+return{add:add,old:old,bad:bad}}
+document.addEventListener("click",function(e){var t=e.target,m=document.getElementById("mdM");
+if(t.id=="mdEx"){var x=mdExport();if(!x.n){m.textContent="لا توجد روابط للتصدير.";return}m.textContent=dl(bkName("json").replace("sijil-","bousla-links-"),x.text,"application/json")?"تم تنزيل ملف الروابط ✓ فيه "+x.n+" رابطًا.":"تعذّر التنزيل في هذا المتصفح."}
+if(t.id=="mdIm")document.getElementById("mdFile").click()});
+document.addEventListener("change",function(e){if(e.target.id!=="mdFile")return;var inp=e.target,f=inp.files&&inp.files[0],m=document.getElementById("mdM");if(!f||ALLM)return;var rd=new FileReader();rd.onload=function(){inp.value="";var r=mdImport(rd.result);if(!r){m.textContent="هذا ليس ملف روابط. اختر الملف الناتج من «تصدير الروابط».";return}renderMd();m.textContent=(r.add?"تمت إضافة "+r.add+" رابطًا ✓":r.old?"كل الروابط موجودة من قبل.":"لا توجد روابط في الملف.")+(r.bad?" وتعذّر الحفظ لبعض الشعب.":"")};rd.readAsText(f)});
 var CKEYS=[["ثالث 1","is_g9_tracker_v1"],["ثالث 2","is_g9_tracker_v1_c2"],["ثالث 3","is_g9_tracker_v1_c3"],["ثالث 4","is_g9_tracker_v1_c4"]];
 function myKeys(){return CKEYS.filter(function(c){return MYC.indexOf(c[0])>-1})}
 function allData(){return myKeys().map(function(c){var d=null;try{d=JSON.parse(localStorage.getItem(c[1])||"null")}catch(e){}
