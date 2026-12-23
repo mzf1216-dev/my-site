@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="../components.css">
 <script src="../theme.js"></script>
+<script src="../sijil/ar4.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 var(--font)}
@@ -199,14 +200,14 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 function view(){var h=location.hash,v=h==="#rasd"?"rasd":h==="#sheets"?"pWork":"home";["home","pWork","rasd"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});$("auth").classList.toggle("hide",v==="rasd");hb.setAttribute("href",v==="home"?root:"#");$("hbt").textContent=v==="home"?"عودة للملف الرئيسي":"عودة";scrollTo(0,0)}
 addEventListener("hashchange",view);
 if(/[?&]c=/.test(location.search))location.hash="rasd";
-if(/[?&]s=ar4(&|$)/.test(location.search)){root="../#p2";hb.setAttribute("href",root);document.querySelector('.door[href="#rasd"]').style.display="none";document.querySelector("#home .brand li:last-child").style.display="none";document.querySelector('#termsw [data-term="1"]').style.display="none";if(location.hash==="#rasd")location.hash=""}
+if(/[?&]s=ar4(&|$)/.test(location.search)){root="../#p2";hb.setAttribute("href",root);document.querySelector('#termsw [data-term="1"]').style.display="none";}
 view()})();
 </script>
 <script>
 setTimeout(function(){var a=document.getElementById("auth");if(a&&!a.innerHTML.trim())a.innerHTML='<div class="msg msg-err"><b>تعذّر تحميل خدمة Firebase.</b><br>غالبًا الشبكة الحالية (مثل شبكة المدرسة) تحجب موقع www.gstatic.com أو googleapis.com. جرّب شبكة بيانات الجوال (هوت سبوت) ثم حدّث الصفحة.</div>'},5000);
 </script>
 <script src="../plan.js"></script>
-<script type="module">if (!/[?&]s=ar4(&|$)/.test(location.search)) import("./rasd.js");</script>
+<script type="module" src="rasd.js"></script>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -550,7 +551,7 @@ async function results(w) {
   const draw = snap => {
     last = snap;
     const all = snap.docs.map(d => d.data()).sort((a,b) => a.name.localeCompare(b.name,"ar"));
-    $("toR").classList.toggle("hide", AR4 || !all.length);
+    $("toR").classList.toggle("hide", !all.length);
     classes = [...new Set(all.map(s => s.cls).filter(c => c && !off(c)))].sort(); pickCls();
     if (!all.length) { $("sb").textContent = "لم يصل شيء بعد."; $("obp").innerHTML = ""; return; }
     const cl = classes;

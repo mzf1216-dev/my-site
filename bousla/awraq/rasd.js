@@ -6,12 +6,12 @@ import { collection, doc, getDoc, getDocs, query, where } from "https://www.gsta
 import { attachFind } from "../sijil/find-student.js";
 
 const $ = id => document.getElementById(id);
-const A5 = ["ثالث 1","ثالث 2","ثالث 3","ثالث 4","ثالث 5"], ALL = "الكل";
+const A5 = [G+" 1",G+" 2",G+" 3",G+" 4",G+" 5"], ALL = "الكل";
 /* فصول المعلم التي اختارها من مادته: غيرها مظلل، و«الكل» لها فقط */
 const CLS = (() => { try { const m = JSON.parse(localStorage.getItem("bousla_my_cls")), r = A5.filter(c => m.includes(c)); if (r.length) return r; } catch (_) {} return A5; })();
 const okCls = c => c === ALL || CLS.includes(c);
 const clsName = c => c === ALL ? c : "الفصل " + "١٢٣٤٥"[c.slice(-1) - 1];
-const KEY = { "ثالث 1": "is_g9_tracker_v1", "ثالث 2": "is_g9_tracker_v1_c2", "ثالث 3": "is_g9_tracker_v1_c3", "ثالث 4": "is_g9_tracker_v1_c4", "ثالث 5": "is_g9_tracker_v1_c5" };
+const KEY = { [G+" 1"]: "is_g9_tracker_v1", [G+" 2"]: "is_g9_tracker_v1_c2", [G+" 3"]: "is_g9_tracker_v1_c3", [G+" 4"]: "is_g9_tracker_v1_c4", [G+" 5"]: "is_g9_tracker_v1_c5" };
 const FIELDS = [["t1", "تقويم تحريري 1", "t"], ["t2", "تقويم تحريري 2", "t"], ["t3", "تقويم شفهي", "t"], ["hw", "مهام أدائية وواجبات", "p"], ["beh", "مشاركة وتفاعل", "p"], ["rep", "تقارير ومشروعات", "p"]];
 const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
 const DEFMAX = { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
@@ -24,7 +24,7 @@ let cls = localStorage.getItem("bousla_cls");
 if (!okCls(cls)) { try { cls = JSON.parse(sessionStorage.getItem("bousla_gate") || "null")?.c; } catch (_) {} }
 if (!okCls(cls)) cls = localStorage.getItem("bousla_rasd_c");
 if (!okCls(cls)) cls = CLS[0];
-let per = localStorage.getItem("bousla_rasd_p") || "1";
+let per = localStorage.getItem("bousla_rasd_p") || (window.AR4 ? "2" : "1");
 const q = new URLSearchParams(location.search);
 if (okCls(q.get("c"))) cls = q.get("c");
 if (q.get("p") === "1" || q.get("p") === "2") per = q.get("p");
@@ -218,7 +218,7 @@ function init() {
     let v = {}; try { v = JSON.parse(localStorage.getItem("bousla_gate_last") || "null") || {}; } catch (_) {}
     v = { s: (S && S.sem) || v.s || "", e: v.e || "c", c: cls, p: per };
     try { sessionStorage.setItem("bousla_gate", JSON.stringify({ t: "log", v })); localStorage.setItem("bousla_cls", cls); } catch (_) {}
-    location.href = "../sijil/";
+    location.href = "../sijil/" + (window.AR4 ? "?s=ar4" : "");
   };
   $("rc").onchange = () => pick($("rc").value);
   $("rp").onchange = () => { per = $("rp").value; localStorage.setItem("bousla_rasd_p", per); backTxt(); drawGrid(); resetImp(); };

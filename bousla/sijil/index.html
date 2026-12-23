@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../components.css">
 <script src="../theme.js"></script>
+<script src="ar4.js"></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -698,12 +699,13 @@ body.home .ban{opacity:1;filter:none}
 </main>
 <aside id="dr" class="dr hide" aria-label="توزيع المنهج"><div class="drh"><b>توزيع المنهج: الدراسات الإسلامية، الثالث المتوسط، الفصل الأول 1448/1449</b><button class="btn" id="drx">إغلاق</button></div><div id="drb" class="drg"></div></aside>
 
+<script>if(window.AR4)ar4Text()</script>
 <script>
 (function(){
-var MYC=(function(){var A=["ثالث 1","ثالث 2","ثالث 3","ثالث 4","ثالث 5"];try{var m=JSON.parse(localStorage.getItem("bousla_my_cls")),r=A.filter(function(c){return m.indexOf(c)>-1});if(r.length)return r}catch(e){}return A})();
+var MYC=(function(){var A=[G+" 1",G+" 2",G+" 3",G+" 4",G+" 5"];try{var m=JSON.parse(localStorage.getItem("bousla_my_cls")),r=A.filter(function(c){return m.indexOf(c)>-1});if(r.length)return r}catch(e){}return A})();
 var CLS=localStorage.getItem("bousla_cls")||MYC[0];if(CLS=="الكل"?MYC.length<2:MYC.indexOf(CLS)<0){CLS=MYC[0];localStorage.setItem("bousla_cls",CLS)}
 document.getElementById("cls").innerHTML=(MYC.length>1?["الكل"]:[]).concat(MYC).map(function(c){return"<option>"+c+"</option>"}).join("");
-var ALLM=CLS=="الكل",KEY="is_g9_tracker_v1"+(CLS=="ثالث 2"?"_c2":CLS=="ثالث 3"?"_c3":CLS=="ثالث 4"?"_c4":CLS=="ثالث 5"?"_c5":"");
+var ALLM=CLS=="الكل",KEY="is_g9_tracker_v1"+(CLS==G+" 2"?"_c2":CLS==G+" 3"?"_c3":CLS==G+" 4"?"_c4":CLS==G+" 5"?"_c5":"");
 function hdr(n,m){var w=n.split(' '),b=0,bd=1e9,i,l,d;for(i=1;i<w.length;i++){l=w.slice(0,i).join(' ').length;d=Math.abs(l-(n.length-l));if(d<bd){bd=d;b=i}}var a=w.slice(0,b).join(' '),c=w.slice(b).join(' ')+' ('+m+')';return '<span class="hl">'+esc(a)+'</span><span class="hl">'+esc(c).replace(/(قصير\s*\d)/,'<span class="hs">$1</span>')+'</span>'}
 var FIELDS=[["t1","تقويم تحريري 1","t"],["t2","تقويم تحريري 2","t"],["t3","تقويم شفهي","t"],["hw","مهام أدائية وواجبات","p"],["beh","مشاركة وتفاعل","p"],["rep","تقارير ومشروعات","p"]];
 var OFF=[{min:90,name:"ممتاز (أ)"},{min:80,name:"جيد جدًا (ب)"},{min:70,name:"جيد (ج)"},{min:50,name:"مقبول (د)"},{min:0,name:"راسب (ر)"}];
@@ -721,7 +723,7 @@ function def(){return{max:{t1:22.5,t2:22.5,t3:15,hw:15,beh:10,rep:15},st:[
 {id:3,ex:1,name:"طالب (مثال 3)",s:{t1:9,t2:11,t3:8,hw:6,beh:5,rep:7}}],sel:1}}
 var PER={"1":"الفترة الأولى","2":"الفترة الثانية"},AB={"غ":"غ","ع":"ع"};
 function bind(){S.st.forEach(function(st){st.ps=st.ps||{};if(!st.ps["1"])st.ps["1"]=st.s||{};if(!st.ps["2"])st.ps["2"]={};st.s=st.ps[S.cp]})}
-function norm(){S.max=migMax(S.max||{});(S.ls||[]).forEach(function(l){if(l&&l.type=="فقه وعبادات")l.type="فقه"});S.lv=S.lv||JSON.parse(JSON.stringify(OFF));S.sem=S.sem||"";S.arch=S.arch||{};S.cp=S.cp=="2"||(!S.cp&&/ثاني/.test(S.per||""))?"2":"1";S.per=PER[S.cp];S.st=S.st||[];bind();S.ls=S.ls||[];S.ls.forEach(function(l){if(l.type=="عقيدة")l.type="توحيد";if(/^الفقه [45]: .*الزكاة/.test(l.t||""))l.t=l.t.replace("الزكاة","الذكاة")});S.cs=S.cs||[];S.att=S.att||[];S.rpl=S.rpl||[];S.md=S.md||[];S.atc=S.atc||{on:false,d:0.5};S.wkd=S.wkd||{};syncLV()}
+function norm(){if(window.AR4&&!S.cp&&!S.per){S.cp="2";S.sem=S.sem||"الثاني"}S.max=migMax(S.max||{});(S.ls||[]).forEach(function(l){if(l&&l.type=="فقه وعبادات")l.type="فقه"});S.lv=S.lv||JSON.parse(JSON.stringify(OFF));S.sem=S.sem||"";S.arch=S.arch||{};S.cp=S.cp=="2"||(!S.cp&&/ثاني/.test(S.per||""))?"2":"1";S.per=PER[S.cp];S.st=S.st||[];bind();S.ls=S.ls||[];S.ls.forEach(function(l){if(l.type=="عقيدة")l.type="توحيد";if(/^الفقه [45]: .*الزكاة/.test(l.t||""))l.t=l.t.replace("الزكاة","الذكاة")});S.cs=S.cs||[];S.att=S.att||[];S.rpl=S.rpl||[];S.md=S.md||[];S.atc=S.atc||{on:false,d:0.5};S.wkd=S.wkd||{};syncLV()}
 function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}S=S||def();norm()}
 function save(){if(ALLM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function nd(s){return String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[٫،]/g,".")}
@@ -783,7 +785,7 @@ if(m)m.innerHTML='<div class="box">⬇ '+(fmt=="pdf"?"جاهز للطباعة: �
 function drGet(){try{var d=JSON.parse(localStorage.getItem("bousla_draft_"+KEY)||"null")||{};return d[S.cp]||{}}catch(e){return{}}}
 function drDiff(f){var d=drGet(),out=[];S.st.forEach(function(st){var r=d[st.id];if(!r)return;FIELDS.forEach(function(fl){var k=fl[0];if(f&&f!=k)return;var v=r[k];if(v===""||v==null)return;if(v!="غ"&&v!="ع"&&isNaN(v))return;var o=st.s[k];if(o===v||(o!==""&&o!=null&&!isNaN(o)&&!isNaN(v)&&+o===+v))return;out.push({st:st,k:k,v:v,o:o==null?"":o})})});return out}
 function drPanel(){var b=document.getElementById("fch");if(!b)return;var keep=document.getElementById("drF")?document.getElementById("drF").value:"";
-b.innerHTML='<div class="row" style="align-items:center;gap:10px;flex-wrap:wrap"><button class="btn" id="drGo" title="استيراد درجات المسودة إلى هذا السجل" style="border-radius:999px;padding:4px 12px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;background:transparent;border:1px solid var(--bd2,currentColor);color:var(--mut);opacity:.85"><span>المسودة</span><svg width="16" height="10" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 6H2M7 1L2 6l5 5"/></svg><span>السجل</span></button><span id="drN" class="sub" style="margin:0"></span><a class="sub" id="goRasd" href="../awraq/?c='+encodeURIComponent(CLS)+"&p="+S.cp+'#rasd" style="margin-inline-start:auto;text-decoration:underline">فتح المسودة</a><span class="row" style="gap:6px;align-items:center;flex-wrap:nowrap"><button class="btn" id="exX" title="تصدير درجات هذه الفترة كملف Excel" style="border-radius:999px;padding:4px 14px;font-size:12.5px;background:#1e8e3e;border-color:#1e8e3e;color:#fff;font-weight:700">⬇ Excel</button><button class="btn" id="exP" title="تصدير درجات هذه الفترة بصيغة PDF" style="border-radius:999px;padding:4px 14px;font-size:12.5px;background:#d93025;border-color:#d93025;color:#fff;font-weight:700">⬇ PDF</button></span></div><div id="drM"></div>';
+b.innerHTML='<div class="row" style="align-items:center;gap:10px;flex-wrap:wrap"><button class="btn" id="drGo" title="استيراد درجات المسودة إلى هذا السجل" style="border-radius:999px;padding:4px 12px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;background:transparent;border:1px solid var(--bd2,currentColor);color:var(--mut);opacity:.85"><span>المسودة</span><svg width="16" height="10" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 6H2M7 1L2 6l5 5"/></svg><span>السجل</span></button><span id="drN" class="sub" style="margin:0"></span><a class="sub" id="goRasd" href="../awraq/?'+(window.AR4?"s=ar4&":"")+'c='+encodeURIComponent(CLS)+"&p="+S.cp+'#rasd" style="margin-inline-start:auto;text-decoration:underline">فتح المسودة</a><span class="row" style="gap:6px;align-items:center;flex-wrap:nowrap"><button class="btn" id="exX" title="تصدير درجات هذه الفترة كملف Excel" style="border-radius:999px;padding:4px 14px;font-size:12.5px;background:#1e8e3e;border-color:#1e8e3e;color:#fff;font-weight:700">⬇ Excel</button><button class="btn" id="exP" title="تصدير درجات هذه الفترة بصيغة PDF" style="border-radius:999px;padding:4px 14px;font-size:12.5px;background:#d93025;border-color:#d93025;color:#fff;font-weight:700">⬇ PDF</button></span></div><div id="drM"></div>';
 var f={value:""};
 function cnt(){var n=drDiff(f.value).length;document.getElementById("drN").innerHTML=n?"في المسودة <b>"+n+"</b> درجة جديدة أو مختلفة بانتظار الاستيراد إلى «"+(S.cp=="2"?"الفترة الثانية":"الفترة الأولى")+"».":"لا جديد في المسودة لهذه الفترة."}
 cnt();
@@ -978,9 +980,9 @@ function rpDraw(k){var d=RP[k],src=rpSrc(k),el=document.getElementById("rpv");if
   else{var a=calcM(x.ps["1"],src.max),b=calcM(x.ps["2"],src.max),ps=[a,b].filter(function(z){return z.pct!=null});r={n:x.name,a:a,b:b,pct:ps.length?ps.reduce(function(m,z){return m+z.pct},0)/ps.length:null,part:ps.length<2&&ps.length>0}}
   rows.push(r)});
  var have=rows.filter(function(r){return r.pct!=null}),n=have.length,cell=function(c){return c.pct==null?"-":c.e+" / "+c.p};
- var title="تقرير "+d[0]+(isP?" — "+SEMN[d[3]]:"")+" — الصف الثالث المتوسط — "+esc(CLS),
+ var title="تقرير "+d[0]+(isP?" — "+SEMN[d[3]]:"")+" — الصف "+GN+" — "+esc(CLS),
  note=!src.live&&src.at?'<p class="sub" style="text-align:right">من نسخة محفوظة بتاريخ '+new Date(src.at).toLocaleDateString("ar-SA")+'.</p>':"";
- var h='<div class="rph"><div><h2>'+title+'</h2><p class="sub">مادة الدراسات الإسلامية · '+st.length+' طالبًا</p></div><button class="btn btn-primary" id="rpPrint">طباعة / حفظ PDF</button></div>'+note;
+ var h='<div class="rph"><div><h2>'+title+'</h2><p class="sub">مادة '+SN+' · '+st.length+' طالبًا</p></div><button class="btn btn-primary" id="rpPrint">طباعة / حفظ PDF</button></div>'+note;
  if(!n){el.innerHTML=h+'<div class="empty">أدخل درجات الطلاب في السجل لتظهر النتائج.</div>';return}
  /* العمود الأيمن: الدرجات */
  var tbl='<h3>الدرجات</h3><div class="scroll"><table class="rpt"><tr><th>الطالب</th>';
@@ -1048,7 +1050,7 @@ var chip=function(a){return'<span class="at-'+a.k+'" style="white-space:nowrap">
 ids.forEach(function(id){var mine=L.filter(function(a){return a.sid==id}).sort(function(x,y){return x.p-y.p});
 h+="<tr><td class=\"n\">"+esc(nm[id]||"(محذوف)")+"</td>"+DAYS.map(function(n,i){return"<td>"+mine.filter(function(a){return a.d==i}).map(chip).join("<br>")+"</td>"}).join("")+(nod?"<td>"+mine.filter(function(a){return a.d==null}).map(chip).join("<br>")+"</td>":"")+'<td class="at-e">'+mine.filter(function(a){return a.k=="e"}).length+'</td><td class="at-u">'+mine.filter(function(a){return a.k=="u"}).length+'</td><td class="at-l">'+mine.filter(function(a){return a.k=="l"}).length+"</td></tr>"});
 if(!ids.length)h+='<tr><td colspan="'+(nod?10:9)+'" class="empty">لا يوجد غياب أو تأخر مسجّل في هذا الأسبوع.</td></tr>';
-document.getElementById("atL").innerHTML=h;document.getElementById("atRt").textContent="الصف الثالث المتوسط — "+CLS+" — "+(S.cp=="2"?"الفترة الثانية":"الفترة الأولى")+" — "+wkLbl(wkN)+" · الغائبون: "+ids.filter(function(id){return L.some(function(a){return a.sid==id&&a.k!="l"})}).length+"، المتأخرون: "+ids.filter(function(id){return L.some(function(a){return a.sid==id&&a.k=="l"})}).length;
+document.getElementById("atL").innerHTML=h;document.getElementById("atRt").textContent="الصف "+GN+" — "+CLS+" — "+(S.cp=="2"?"الفترة الثانية":"الفترة الأولى")+" — "+wkLbl(wkN)+" · الغائبون: "+ids.filter(function(id){return L.some(function(a){return a.sid==id&&a.k!="l"})}).length+"، المتأخرون: "+ids.filter(function(id){return L.some(function(a){return a.sid==id&&a.k=="l"})}).length;
 }
 document.getElementById("arW").addEventListener("change",renderAtWeek);
 ["sem","per"].forEach(function(i){var e=document.getElementById(i);if(e)["input","change"].forEach(function(v){e.addEventListener(v,function(){setTimeout(function(){renderAtWeek();if(!document.getElementById("rp").classList.contains("hide")){if(i=="per"&&(rpSel=="p1"||rpSel=="p2"))rpSel=S.cp=="2"?"p2":"p1";rpShow()}},0)})})});
@@ -1126,7 +1128,7 @@ document.addEventListener("click",function(e){var t=e.target,m=document.getEleme
 if(t.id=="mdEx"){var x=mdExport();if(!x.n){m.textContent="لا توجد روابط للتصدير.";return}m.textContent=dl(bkName("json").replace("sijil-","bousla-links-"),x.text,"application/json")?"تم تنزيل ملف الروابط ✓ فيه "+x.n+" رابطًا.":"تعذّر التنزيل في هذا المتصفح."}
 if(t.id=="mdIm")document.getElementById("mdFile").click()});
 document.addEventListener("change",function(e){if(e.target.id!=="mdFile")return;var inp=e.target,f=inp.files&&inp.files[0],m=document.getElementById("mdM");if(!f||ALLM)return;var rd=new FileReader();rd.onload=function(){inp.value="";var r=mdImport(rd.result);if(!r){m.textContent="هذا ليس ملف روابط. اختر الملف الناتج من «تصدير الروابط».";return}renderMd();m.textContent=(r.add?"تمت إضافة "+r.add+" رابطًا ✓":r.old?"كل الروابط موجودة من قبل.":"لا توجد روابط في الملف.")+(r.bad?" وتعذّر الحفظ لبعض الشعب.":"")};rd.readAsText(f)});
-var CKEYS=[["ثالث 1","is_g9_tracker_v1"],["ثالث 2","is_g9_tracker_v1_c2"],["ثالث 3","is_g9_tracker_v1_c3"],["ثالث 4","is_g9_tracker_v1_c4"],["ثالث 5","is_g9_tracker_v1_c5"]];
+var CKEYS=[[G+" 1","is_g9_tracker_v1"],[G+" 2","is_g9_tracker_v1_c2"],[G+" 3","is_g9_tracker_v1_c3"],[G+" 4","is_g9_tracker_v1_c4"],[G+" 5","is_g9_tracker_v1_c5"]];
 function myKeys(){return CKEYS.filter(function(c){return MYC.indexOf(c[0])>-1})}
 function allData(){return myKeys().map(function(c){var d=null;try{d=JSON.parse(localStorage.getItem(c[1])||"null")}catch(e){}
 var o={n:c[0],cnt:0,p:{"1":[],"2":[]},av:[],e:0,u:0,dist:LV.map(function(){return 0})};if(!d||!d.st)return o;
@@ -1161,7 +1163,7 @@ R.forEach(function(o){o.st.forEach(function(st){var e=0,u=0,l=0;o.att.forEach(fu
 return h+(n?"":'<tr><td class="empty" colspan="6">لا يوجد طلاب محفوظون.</td></tr>')+"</table></div></section>"}
 document.addEventListener("click",function(e){if(!ALLM||!e.target.closest)return;var b=e.target.closest("[data-av],[data-avp]");if(!b)return;if(b.hasAttribute("data-av"))AV_TAB=b.getAttribute("data-av");else AV_P=b.getAttribute("data-avp");renderAll()});
 if(ALLM){document.body.classList.add("allmode");document.addEventListener("DOMContentLoaded",function(){})}
-function renderGrInfo(){var e=document.getElementById("grInfo");if(!e)return;var M=S.max,w=(+M.t1)+(+M.t2),o=+M.t3,k=(+M.hw)+(+M.beh)+(+M.rep);e.innerHTML='<details class="mdBulk"><summary>ⓘ توضيح توزيع الدرجات</summary><div class="mdBr" style="text-align:right;line-height:1.9"><div><b>التقويمان التحريريان ( '+M.t1+" + "+M.t2+" = "+w+" درجة):</b> للفروع الأربعة: التوحيد، والفقه، والحديث، والتفسير.</div><div><b>التقويم الشفهي ("+o+" درجة):</b> للقرآن الكريم.</div><div><b>المهام الأدائية والمشاركة والتقارير ("+k+" درجة):</b> واجبات "+M.hw+"، ومشاركة وتفاعل "+M.beh+"، وتقارير ومشروعات "+M.rep+".</div><div><b>المجموع:</b> "+(w+o)+" للتقويمات + "+k+" = "+(w+o+k)+" درجة.</div></div></details>"}
+function renderGrInfo(){var e=document.getElementById("grInfo");if(!e)return;var M=S.max,w=(+M.t1)+(+M.t2),o=+M.t3,k=(+M.hw)+(+M.beh)+(+M.rep);e.innerHTML='<details class="mdBulk"><summary>ⓘ توضيح توزيع الدرجات</summary><div class="mdBr" style="text-align:right;line-height:1.9"><div><b>التقويمان التحريريان ( '+M.t1+" + "+M.t2+" = "+w+" درجة):</b> "+(window.AR4?"في مهارات المادة.":"للفروع الأربعة: التوحيد، والفقه، والحديث، والتفسير.")+"</div><div><b>التقويم الشفهي ("+o+" درجة):</b> "+(window.AR4?"للقراءة والتحدث.":"للقرآن الكريم.")+"</div><div><b>المهام الأدائية والمشاركة والتقارير ("+k+" درجة):</b> واجبات "+M.hw+"، ومشاركة وتفاعل "+M.beh+"، وتقارير ومشروعات "+M.rep+".</div><div><b>المجموع:</b> "+(w+o)+" للتقويمات + "+k+" = "+(w+o+k)+" درجة.</div></div></details>"}
 function all(){if(ALLM){renderAll();document.getElementById("al").classList.remove("hide");return}renderGrInfo();perTitle();renderTable();renderSem();renderAn();renderPlan();renderLs();renderLp();renderCs();renderAt()}
 
 /* ===== الشاشة الافتتاحية ===== */
@@ -1186,12 +1188,12 @@ function wClose(){document.body.classList.remove("gating","blm");document.getEle
 /* ===== بوابة الاختيار ===== */
 /* إعداد المادة: الدراسات الإسلامية = تقويم مستمر فقط (لا اختبار نهائي).
    المواد التي يُفتح لها «رصد درجات نهاية الفصل» مباشرة عند بناء نسختها: */
-var SUBJ=window.SUBJ={name:"الدراسات الإسلامية",final:false},FINAL_SUBJECTS=["رياضيات","العلوم","اللغة الإنجليزية","اللغة العربية"];
+var SUBJ=window.SUBJ={name:SN,final:false},FINAL_SUBJECTS=["رياضيات","العلوم","اللغة الإنجليزية","اللغة العربية"];
 var GT=null;
 function gOpts(id,ph,list){var e=document.getElementById(id);e.innerHTML='<option value="" selected disabled>'+ph+'</option>'+list.map(function(o){return'<option value="'+o[0]+'"'+(o[2]?" disabled":"")+">"+o[1]+"</option>"}).join("");e.className=""}
 function gChips(){var g=document.querySelector("#gate .gg"),N={gC:"الشعبة",gS:"الفترة الدراسية",gP:"الفترة",gE:"تقويم الطالب"};[].forEach.call(g.querySelectorAll(".gq"),function(x){x.remove()});["gC","gS","gP","gE"].forEach(function(id){var sel=document.getElementById(id),q=document.createElement("div");q.className="gq";q.setAttribute("role","group");q.setAttribute("aria-label",N[id]);var b=document.createElement("b");b.textContent=N[id];var box=document.createElement("div");[].forEach.call(sel.options,function(o){if(!o.value)return;var c=document.createElement("button");c.type="button";c.textContent=o.value=="f"?"نهاية الفصل":o.textContent;if(o.value=="f")c.title=o.textContent;c.disabled=o.disabled;c.setAttribute("aria-pressed",sel.value==o.value);c.onclick=function(){sel.value=o.value;[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x===c)});gCheck()};box.appendChild(c)});q.appendChild(b);q.appendChild(box);g.appendChild(q)})}
 /* تعبئة مسبقة من آخر اختيار حتى يكفي ضغط «ابدأ» */
-function gFill(){var g={};try{g=JSON.parse(localStorage.getItem("bousla_gate_last")||"{}")||{}}catch(x){}var set=function(id,v){var e=document.getElementById(id);[].forEach.call(e.options,function(o){if(o.value===v&&!o.disabled)e.value=v})};set("gC",CLS);set("gS",g.s||"الأول");set("gP",g.p||"1");set("gE",g.e||"c")}
+function gFill(){var g={};try{g=JSON.parse(localStorage.getItem("bousla_gate_last")||"{}")||{}}catch(x){}var set=function(id,v){var e=document.getElementById(id);[].forEach.call(e.options,function(o){if(o.value===v&&!o.disabled)e.value=v})};set("gC",CLS);set("gS",g.s||(window.AR4?"الثاني":"الأول"));set("gP",g.p||(window.AR4?"2":"1"));set("gE",g.e||"c")}
 function gCheck(){var c=document.getElementById("gC"),ok=!!c.value&&(c.value=="الكل"||(document.getElementById("gS").value&&document.getElementById("gP").value&&document.getElementById("gE").value));["gC","gS","gP","gE"].forEach(function(i){var e=document.getElementById(i);e.classList.toggle("ok",!!e.value)});document.getElementById("gOk").disabled=!ok}
 /* زر «تابع» يمرّ على الأيقونات ويضيء الأيقونة نفسها أعلاه */
 var wGoT=null,wGoK="at",wGoHold=false;
@@ -1323,6 +1325,7 @@ var SL=[
 ];
 
 var SPG={};
+if(window.AR4)ar4Guide(BLOOM,SL);
 function sxDom(l){var o=l.obj||"",dm={};BL.forEach(function(g){g[1].split(",").forEach(function(v){if(o.indexOf(v)>-1)dm[g[0].split(" – ")[0]]=1})});return dm}
 function sxPick(l){var dm=sxDom(l),tt=l.type=="تفسير"?["تفسير","قرآن وتجويد","حديث"]:[l.type];
 var r=SL.map(function(x,i){var sc=0;if(l.type&&tt.some(function(y){return x.t.indexOf(y)>-1}))sc+=3;var hit=x.m.filter(function(m){return dm[m]});sc+=hit.length*2;if(x.k=="حديثة")sc+=.5;
@@ -1337,7 +1340,7 @@ var sel=(l.str||"").split("\n").map(function(z){return z.replace(/^-\s*/,"").tri
 chips=sel.length?'<div class="sxsel"><b>المختارة ('+sel.length+'):</b> '+sel.map(function(z){var nn=z.split(" — ")[0];return'<span class="sxch">'+esc(nn)+'<button data-sr="'+esc(nn)+'" title="إزالة" aria-label="إزالة">✕</button></span>'}).join("")+"</div>":'<div class="sxsel emp">لم تُضف استراتيجية بعد. اختر من الاقتراحات أدناه.</div>';
 return why+chips+'<div class="sxg">'+cards+'</div><div class="row"><button class="btn" data-sn="'+l.id+'">↻ اقتراحات أخرى ('+(pk.pg+1)+"/"+pk.n+')</button><button class="btn" data-sg="'+l.id+'">تحديث حسب الأهداف</button></div>'}
 function lsExtra(l){
-var T=["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
+var T=window.AR4?AR4DATA.order:["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
 var ty='<label class="ta">نوع الدرس<select class="field" data-f="type"><option value="">اختر</option>'+T.map(function(x){return'<option'+(l.type==x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></label>';
 var vs=BL.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].split(",").map(function(v){return"<option>"+v+"</option>"}).join("")+"</optgroup>"}).join("");
 var ob='<div class="box"><b>الأهداف</b><div class="row"><b>مولّد الأهداف:</b><label><input type="checkbox" data-gd="c" checked> معرفي</label><label><input type="checkbox" data-gd="a" checked> وجداني</label><label><input type="checkbox" data-gd="p" checked> نفس حركي</label><button class="btn btn-primary" data-og="'+l.id+'">توليد الأهداف السلوكية</button></div><div class="csg"><label>الفعل السلوكي (تصنيف بلوم)<select class="field" data-ob="v">'+vs+'</select></label><label>المحتوى (مع حرف الجر إن لزم)<input class="field" type="text" data-ob="c" placeholder="مثال: أركان الإسلام الخمسة" autocomplete="off"></label></div><div class="row"><button class="btn" data-oa="'+l.id+'">إضافة هدف سلوكي</button></div><label class="ta">أهداف الدرس (عامة وسلوكية)<textarea class="field" data-f="obj" rows="4">'+esc(l.obj||"")+'</textarea></label></div>';
@@ -1360,10 +1363,12 @@ var CUR=[["التوحيد","توحيد",["الإيمان بالقدر","الحذ
 ["التفسير","تفسير",["تفسير الآيات (1–5) من سورة الحجرات","تفسير الآيات (6–10) من سورة الحجرات","تفسير الآيات (11–14) من سورة الحجرات","تفسير الآيات (1–8) من سورة الكهف","تفسير الآيات (9–16) من سورة الكهف","تفسير الآيات (17–20) من سورة الكهف","تفسير الآيات (21–26) من سورة الكهف","تفسير الآيات (27–29) من سورة الكهف","تفسير الآيات (32–44) من سورة الكهف","تفسير الآيات (60–64) من سورة الكهف","تفسير الآيات (65–73) من سورة الكهف","تفسير الآيات (74–82) من سورة الكهف","تفسير الآيات (99–106) من سورة الكهف","تفسير الآيات (107–110) من سورة الكهف"]],
 ["الحديث","حديث",["إخلاص العمل لله","التفكر في خلق الله","استغلال أوقات الفراغ","طريق الرضا","حقوق الراعي والرعية","حفظ اللسان","اليسر والسماحة","الصدقة","التكافل الاجتماعي","التواضع","الاستقامة","العفة","الدلالة على الخير","الإصلاح بين الناس"]],
 ["الفقه","فقه",["أحكام الأطعمة والأشربة","أنواع الأطعمة وأحكامها (1)","أنواع الأطعمة وأحكامها (2)","الذكاة","شروط الذكاة وسننها ومكروهاتها","الصيد","التعامل مع الحيوان","الضيافة","آداب الطعام والشراب","أحكام المضطر وحكم التداوي","الأيمان","الحنث في اليمين"]]];
+if(window.AR4)CUR=AR4DATA.order.map(function(u){return[u,u,AR4DATA.lessons[u].map(function(x){return x[0]})]});
 var lbp=document.getElementById("addls").parentNode,lb=document.createElement("button"),lm=document.createElement("span");lb.className="btn";
-lb.textContent="تحميل منهج الثالث المتوسط (الجزء الأول، 1448)";lm.className="okm";lbp.appendChild(lb);lbp.appendChild(lm);
+lb.textContent="تحميل منهج الثالث المتوسط (الجزء الأول، 1448)";lm.className="okm";lbp.appendChild(lb);lbp.appendChild(lm);if(window.AR4)lb.textContent="تحميل منهج الرابع الابتدائي (الفترة الدراسية الثانية)";
 var WK={"التوحيد":[1,3,4,6,7,9,10,11,12,0,13,15,16],"التفسير":[2,3,4,5,6,7,8,10,11,12,13,14,15,16],"الحديث":[1,2,3,5,6,7,8,9,10,11,12,13,14,15],"الفقه":[1,2,4,5,8,9,10,11,12,13,14,16]};
-lb.onclick=function(){var n=0,wn=0,id=Date.now();CUR.forEach(function(b){b[2].forEach(function(x,i){var t=b[0]+" "+(i+1)+": "+x,w=(WK[b[0]]||[])[i]||0,ex=S.ls.filter(function(l){return l.t==t})[0];if(ex){if(!ex.w&&w){ex.w=String(w);wn++}return}S.ls.push({id:id+n,t:t,w:w?String(w):"",type:b[1],sum:"",q:"",rem:"",obj:"",str:""});n++})});save();renderLs();renderCs();lm.textContent=(n?"أُضيف "+n+" درسًا":"الدروس مضافة مسبقًا")+(wn?"، وحُدّدت أسابيع "+wn+" درسًا":"")};
+if(window.AR4){WK={};AR4DATA.order.forEach(function(u){WK[u]=AR4DATA.lessons[u].map(function(x){return x[1]})})}
+lb.onclick=function(){var n=0,wn=0,id=Date.now();CUR.forEach(function(b){b[2].forEach(function(x,i){var t=b[0]+" "+(i+1)+": "+x,w=(WK[b[0]]||[])[i]||0,ex=S.ls.filter(function(l){return l.t==t})[0];if(ex){if(!ex.w&&w){ex.w=String(w);wn++}return}S.ls.push({id:id+n,t:t,w:w?String(w):"",type:b[1],sum:"",q:"",rem:"",obj:window.AR4?AR4DATA.lessons[b[0]][i][2]:"",str:""});n++})});save();renderLs();renderCs();lm.textContent=(n?"أُضيف "+n+" درسًا":"الدروس مضافة مسبقًا")+(wn?"، وحُدّدت أسابيع "+wn+" درسًا":"")};
 document.getElementById("csT").onchange=function(){var w=document.getElementById("csOw");w.classList.toggle("hide",this.value!="أخرى");if(this.value=="أخرى")document.getElementById("csO").focus()};
 document.getElementById("csA").onclick=function(){var sid=document.getElementById("csS").value,ln=document.getElementById("csL").value.trim(),m=document.getElementById("csM");
 if(!sid||!ln){m.textContent="اختر الطالب واكتب اسم الدرس أولًا.";return}
@@ -1377,12 +1382,13 @@ save();renderCs()});
 var WD={1:["3/10","3/14"],2:["3/17","3/21"],3:["3/24","3/28"],4:["4/2","4/6"],5:["4/9","4/13"],6:["4/16","4/20"],7:["4/23","4/27"],8:["4/30","5/4"],9:["5/7","5/11"],10:["5/14","5/18"],11:["5/21","5/25"],12:["5/28","6/2"],13:["6/5","6/9"],14:["6/19","6/23"],15:["6/26","7/1"],16:["7/4","7/8"],17:["7/11","7/15"],18:["7/18","7/22"],19:["7/25","7/29"]};
 var WR={1:["تلاوة سورة الكهف من آية (1) إلى (15)"],2:["تلاوة سورة الكهف من آية (16) إلى (20)"],3:["تلاوة سورة الكهف من آية (21) إلى (28)","حفظ سورة الحشر"],4:["تلاوة سورة الكهف من آية (29) إلى (41)"],5:["إجازة اليوم الوطني (23 سبتمبر)","تلاوة سورة الكهف من آية (42) إلى (50)"],6:["تلاوة سورة الكهف من آية (51) إلى (61)"],7:["تلاوة سورة الكهف من آية (62) إلى (78)","حفظ سورة الحشر"],8:["تلاوة سورة الكهف من آية (79) إلى (93)"],9:["تلاوة سورة الكهف من آية (94) إلى (110)"],10:["تلاوة سورة مريم من آية (1) إلى (21)"],11:["تلاوة سورة مريم من آية (22) إلى (38)","حفظ سورة الحشر"],12:["تلاوة سورة مريم من آية (39) إلى (57)"],13:["تلاوة سورة مريم من آية (58) إلى (74)"],14:["تلاوة سورة مريم من آية (75) إلى (98)"],15:[],16:["مراجعة سور القرآن الكريم"],17:["مراجعة عامة"],18:["اختبارات شفهية وعملية"],19:["اختبارات نهائية"]};
 var BRANK={"الفقه":0,"الحديث":2,"التفسير":3,"التوحيد":4};
+if(window.AR4){WD=AR4DATA.wd;WR=AR4DATA.wr;BRANK={};AR4DATA.order.forEach(function(u,i){BRANK[u]=i+1})}
 function lsParts(l){var t=l.t||"درس بلا عنوان",k=t.indexOf(":");return k>-1?[t.slice(0,k).replace(/\s*\d+\s*$/,"").trim(),t.slice(k+1).trim()]:["",t]}
 function renderDr(){
 var b=document.getElementById("drb"),h="";
-if(!S.ls.length){b.innerHTML='<div class="empty">لم تُضف دروس بعد. اضغط «تحميل منهج الثالث المتوسط» في أسفل هذه الصفحة أولًا.</div>';return}
+if(!S.ls.length){b.innerHTML='<div class="empty">لم تُضف دروس بعد. اضغط «تحميل منهج '+(window.AR4?"الرابع":"الثالث المتوسط")+'» في أسفل هذه الصفحة أولًا.</div>';return}
 for(var w=1;w<=19;w++){
-if(w==14)h+='<div class="wc hol"><h4>إجازة الخريف</h4><small>من 6/10 إلى 6/18 هـ</small></div>';
+if(w==14&&!window.AR4)h+='<div class="wc hol"><h4>إجازة الخريف</h4><small>من 6/10 إلى 6/18 هـ</small></div>';
 var ls=S.ls.filter(function(l){return +l.w==w}).sort(function(a,c){return(BRANK[lsParts(a)[0]]||9)-(BRANK[lsParts(c)[0]]||9)});
 var fq=ls.filter(function(l){return lsParts(l)[0]=="الفقه"}),rest=ls.filter(function(l){return lsParts(l)[0]!="الفقه"});
 function btn(l){var p=lsParts(l);return'<button class="it" data-go="'+l.id+'"><small>'+esc(p[0])+'</small>'+esc(p[1])+'</button>'}
@@ -1426,6 +1432,7 @@ if(!out.length)return;
 l.obj=out.join("\n\n");d.querySelector('[data-f="obj"]').value=l.obj;e.target.textContent="توليد الأهداف";e.target.removeAttribute("data-sure");save()});
 var LBR=[["قرآن وتجويد","القرآن الكريم","var(--c-cyan)",1],["توحيد","التوحيد","var(--c-navy)",1],["تفسير","التفسير","var(--c-teal)",1],["حديث","الحديث","var(--c-orange)",1],["فقه","الفقه","var(--c-purple)",1],["سيرة","السيرة","var(--c-gold)"],["أخلاق وآداب","الأخلاق والآداب","var(--c-rose)"],["","دروس أخرى","var(--mut)"]];
 var LPN=[["obj","الأهداف","var(--c-blue)"],["str","الاستراتيجيات","var(--c-purple)"],["rc","الفهم القرائي","var(--c-teal)"],["mm","الخريطة الذهنية","var(--c-cyan)"]];
+if(window.AR4)LBR=AR4DATA.order.map(function(u,i){return[u,u,["var(--c-blue)","var(--c-teal)","var(--c-orange)","var(--c-purple)","var(--c-cyan)","var(--c-gold)","var(--c-rose)","var(--c-navy)","var(--c-green)"][i],1]}).concat([["","دروس أخرى","var(--mut)"]]);
 function brOf(l){return LBR.filter(function(b){return b[0]&&b[0]==l.type})[0]||LBR[LBR.length-1]}
 function lnum(l){var m=(l.t||"").split(":")[0].match(/(\d+)\s*$/);return(l.t||"").indexOf(":")>-1&&m?m[1]:""}
 function cnt(n){return n==1?"درس واحد":n==2?"درسان":n<=10?n+" دروس":n+" درسًا"}
@@ -1444,11 +1451,11 @@ var vs=BL.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].split(",").ma
 var ob='<div class="ogr"><span>ولّد أهداف الدرس من بلوم:</span><label class="ck"><input type="checkbox" data-gd="c" checked> معرفي (3)</label><label class="ck"><input type="checkbox" data-gd="a" checked> وجداني (1)</label><label class="ck"><input type="checkbox" data-gd="p" checked> نفس حركي (1)</label><button class="btn btn-primary" data-og="'+l.id+'">توليد الأهداف</button></div><div class="ov">'+objView(l.obj)+'</div><details class="oed"><summary>تعديل الأهداف أو إضافة هدف بنفسك</summary><div class="csg"><label>الفعل السلوكي (تصنيف بلوم)<select class="field" data-ob="v">'+vs+'</select></label><label>المحتوى (مع حرف الجر إن لزم)<input class="field" type="text" data-ob="c" placeholder="مثال: أركان الإسلام الخمسة" autocomplete="off"></label></div><div class="row"><button class="btn" data-oa="'+l.id+'">إضافة الهدف</button></div><label class="ta">نص الأهداف<textarea class="field" data-f="obj" rows="7">'+esc(l.obj||"")+'</textarea></label></details>';
 var sg='<div class="stm">'+stmHtml(l)+'</div><details class="sxed"><summary>تعديل نص الاستراتيجيات المختارة يدويًا</summary><label class="ta">الاستراتيجيات المختارة<textarea class="field" data-f="str" rows="3">'+esc(l.str||"")+'</textarea></label></details>';
 var ta=function(k,ph,r,cap){return'<label class="ta">'+(cap||"")+'<textarea class="field" data-f="'+k+'" rows="'+r+'" placeholder="'+ph+'">'+esc(l[k]||"")+'</textarea></label>'};
-var T=["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
+var T=window.AR4?AR4DATA.order:["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
 var ed='<details class="led"><summary>بيانات الدرس وحذفه</summary><div class="cfg"><label>اسم الدرس<input type="text" style="width:260px" data-f="nm" value="'+esc(lsParts(l)[1]||"")+'"></label><label>الأسبوع<input type="text" inputmode="numeric" data-f="w" value="'+esc(l.w||"")+'"></label><label>الفرع<select class="field" data-f="type"><option value="">اختر</option>'+T.map(function(x){return'<option'+(l.type==x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></label></div><div class="row"><button class="btn" data-dl="'+l.id+'">حذف الدرس</button></div></details>';
 return'<details class="lc" data-lid="'+l.id+'"><summary>'+lcHead(l)+'</summary><div class="lcb">'+pnl(LPN[0],ob)+pnl(LPN[1],sg)+pnl(LPN[2],rcHtml(l,ta("sum","اكتب ملخص الدرس هنا",5,"ملخص الدرس")+ta("q","سؤال في كل سطر",4,"أسئلة الفهم القرائي (سؤال في كل سطر)")))+pnl(LPN[3],'<div class="mmv">'+mmHtml(l)+'</div>')+ed+'</div></details>'}
 function renderLsTop(){var k=document.getElementById("lsk");if(!k)return;var n=S.ls.length,f=function(x){return S.ls.filter(function(l){return filled(l,x)}).length},nw=S.ls.filter(function(l){return!l.w}).length,c=function(v,l,s,col){return'<div class="kp" style="border-top-color:'+col+'"><span>'+l+'</span><b>'+v+'</b><small>'+s+'</small></div>'};
-k.innerHTML=n?c(n,"دروس الفصل",LBR.filter(function(b){return S.ls.some(function(l){return brOf(l)==b})}).length+" فروع","var(--c-purple)")+c(f("obj"),"دروس لها أهداف","من "+n,"var(--c-blue)")+c(f("rc"),"دروس لها فهم قرائي","من "+n,"var(--c-teal)")+c(nw,"دروس بلا أسبوع",nw?"حدّد أسابيعها":"كلها محددة","var(--c-orange)"):'<div class="empty">لا توجد دروس بعد. اضغط «تحميل منهج الثالث المتوسط» أو «إضافة درس».</div>'}
+k.innerHTML=n?c(n,"دروس الفصل",LBR.filter(function(b){return S.ls.some(function(l){return brOf(l)==b})}).length+" فروع","var(--c-purple)")+c(f("obj"),"دروس لها أهداف","من "+n,"var(--c-blue)")+c(f("rc"),"دروس لها فهم قرائي","من "+n,"var(--c-teal)")+c(nw,"دروس بلا أسبوع",nw?"حدّد أسابيعها":"كلها محددة","var(--c-orange)"):'<div class="empty">لا توجد دروس بعد. اضغط «تحميل منهج '+(window.AR4?"الرابع":"الثالث المتوسط")+'» أو «إضافة درس».</div>'}
 var BR="";
 var MM={"توحيد|الإيمان بالقدر":{src:"كتاب الطالب، الدراسات الإسلامية، الثالث المتوسط، الفصل الأول 1448، ص 14 إلى 16",b:[
 {t:"تعريف القدر",n:[{x:"علم الله تعالى بالأشياء قبل حدوثها، وكتابته لذلك في اللوح المحفوظ، ومشيئته وخلقه لها."}]},
@@ -2623,6 +2630,8 @@ var br=function(b,i){var k=C[i%C.length];return'<details class="mxb" open style=
 var R=[],L=[];m.b.forEach(function(b,i){(i%2?L:R).push(br(b,i))});
 return'<div class="mx"><div class="mxc"><div class="mxo"><i>خريطة ذهنية</i><b>'+esc(m.c||lsParts(l)[1])+'</b><small>'+m.b.length+' محاور · '+pts+' نقطة</small></div></div><div class="mxr">'+R.join("")+'</div><div class="mxl">'+L.join("")+'</div><div class="mxs">المصدر: '+esc(m.src||"")+'</div></div>'}
 function isQ(b){return b[0]=="قرآن وتجويد"}
+/* لغتي: المنهج ظاهر من أول فتح دون ضغط */
+if(window.AR4)setTimeout(function(){if(!ALLM&&!(S.ls||[]).length)lb.onclick()},0);
 function lsOf(b){return S.ls.map(function(l,i){return{l:l,i:i}}).filter(function(o){return brOf(o.l)==b}).sort(function(x,y){var a=+lnum(x.l)||999,c=+lnum(y.l)||999;return a-c||x.i-y.i}).map(function(o){return o.l})}
 function brList(){return LBR.filter(function(b){return b[3]||S.ls.some(function(l){return brOf(l)==b})})}
 function brSub(b,a){return a.length?cnt(a.length)+"، أهداف مكتوبة: "+a.filter(function(x){return filled(x,"obj")}).length+" من "+a.length:isQ(b)?"التلاوة والحفظ حسب توزيع المنهج":"لا توجد دروس بعد"}
@@ -2685,7 +2694,7 @@ window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[]
 <script>
 (function(){var CONT=!SUBJ.final,e=document.getElementById("exm");if(e&&CONT){e.value="";Array.prototype.forEach.call(e.options,function(o){if(o.value){o.disabled=true;o.textContent+=" (غير متاح لهذه المادة)"}})}var _x=e,n=document.getElementById("exmN"),log=document.getElementById("log");if(!e)return;
 e.addEventListener("change",function(){var v=e.value;if(!v){n.style.display="none";return}
-n.style.display="block";n.textContent=CONT?"مادة الدراسات الإسلامية تُقوَّم بالتقويم المستمر، ولا يوجد لها اختبار نهاية "+(v=="1"?"الفترة الدراسية الأولى":"الفترة الدراسية الثانية")+". درجاتها تُرصد في سجل الدرجات (تقويم مستمر).":"اختبار نهاية الفترة"});
+n.style.display="block";n.textContent=CONT?"مادة "+SN+" تُقوَّم بالتقويم المستمر، ولا يوجد لها اختبار نهاية "+(v=="1"?"الفترة الدراسية الأولى":"الفترة الدراسية الثانية")+". درجاتها تُرصد في سجل الدرجات (تقويم مستمر).":"اختبار نهاية الفترة"});
 })();
 </script>
 </body>
