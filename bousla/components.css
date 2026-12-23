@@ -95,3 +95,4 @@ html body:has(#rasd:not(.hide) .bkbar) main{padding-bottom:180px}
 html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{background:linear-gradient(135deg,#a84e2b,#c96a40)!important;color:#fff!important;border:3px solid #fff!important;font-family:"El Messiri",var(--font);font-weight:700;white-space:nowrap;box-shadow:0 0 0 2px #b85a34,0 10px 26px rgba(0,0,0,.3)!important}
 html body .bkx .bkc{background:#fff!important;color:#a84e2b!important;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
 }
+html body .theme-toggle{background:var(--tx);color:var(--bg);border:2px solid var(--ac)}

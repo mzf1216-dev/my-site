@@ -140,6 +140,10 @@ body:not(.inner) .tips{margin-bottom:24px}
 .hd .go2 .in{position:relative;display:grid;place-content:center;width:108px;height:108px;border-radius:50%;background:linear-gradient(135deg,#a84e2b,#c96a40);box-shadow:0 0 0 3px #fff,0 8px 22px rgba(0,0,0,.3);line-height:1.5;animation:beat 1.8s ease-in-out infinite}
 .hd .go2 b{font:800 17px/1.5 var(--disp);color:#fff}.hd .go2 .in span{font-weight:700;font-size:14px}.hd .go2 small{display:none}
 .hd .go2:hover,.hd .go2:focus-visible{transform:scale(1.08)}.hd .go2:hover svg{animation-duration:1.2s}
+/* لون معاكس للخلفية: خانة الترحيب */
+body .hd button.hi{background:var(--tx);color:var(--bg);border:2px solid var(--ac);font-size:18px;font-weight:800;padding:6px 20px}
+body .hd button.hi .pen{color:inherit;opacity:.8}
+@media (max-width:700px){body .hd button.hi{font-size:15px;padding:5px 12px}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes beat{50%{transform:scale(1.06)}}
 @media (max-width:700px){body:not(.inner) main{padding-top:14px}body:not(.inner) .hd h1{font-size:38px}body:not(.inner) .orb{width:150px;height:150px}
