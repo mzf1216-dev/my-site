@@ -116,3 +116,9 @@ html body .mxn::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .help>summary{color:inherit}
 html body .chip-b.on{background:#a84e2b!important;border-color:#a84e2b!important;color:#fff!important}
 html body main .warn{color:color-mix(in srgb,var(--bad) 40%,var(--tx))}
+
+/* الحاسب: «عودة» في هامش خاص بها يمين الشاشة، فلا تدخل على الجداول أبدًا */
+@media screen and (min-width:900px){
+html body:has(.bkx){padding-inline:112px}
+html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{flex-direction:column;justify-content:center;align-items:center;gap:4px;width:92px;right:10px;padding:8px 6px!important;border-radius:26px;font-size:15px!important;line-height:1.35;white-space:normal;text-align:center}
+}
