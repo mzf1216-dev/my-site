@@ -3,6 +3,16 @@
    تعمل مرة واحدة لكل فصل. رابع ابتدائي لا يُلمس. */
 (function () {
   if (/[?&]s=ar4(&|$)/.test(location.search)) return;
+  /* «المنهج والدروس»: دروس الفترة الأولى تُحفظ جانبًا (arch.ls1) لتحل محلها دروس الثانية */
+  ["", "_c2", "_c3", "_c4", "_c5"].forEach(function (x) {
+    var key = "is_g9_tracker_v1" + x, mark = "bousla_t2ls_" + key;
+    try {
+      if (localStorage.getItem(mark)) return;
+      var r = JSON.parse(localStorage.getItem(key) || "null");
+      if (r && r.ls && r.ls.length) { r.arch = r.arch || {}; r.arch.ls1 = r.ls; r.ls = []; delete r.lsT; localStorage.setItem(key, JSON.stringify(r)); }
+      localStorage.setItem(mark, "1");
+    } catch (_) {}
+  });
   /* الفترة الدراسية الأولى مقفلة: شاشة «اختر بياناتك» تبدأ على الثانية، الفترة الأولى منها */
   try {
     var g = JSON.parse(localStorage.getItem("bousla_gate_last") || "{}") || {};
