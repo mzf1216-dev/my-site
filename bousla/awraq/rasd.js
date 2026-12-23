@@ -13,12 +13,14 @@ const okCls = c => c === ALL || CLS.includes(c);
 const clsName = c => c === ALL ? c : "الفصل " + "١٢٣٤٥"[c.slice(-1) - 1];
 const KEY = { [G+" 1"]: "is_g9_tracker_v1", [G+" 2"]: "is_g9_tracker_v1_c2", [G+" 3"]: "is_g9_tracker_v1_c3", [G+" 4"]: "is_g9_tracker_v1_c4", [G+" 5"]: "is_g9_tracker_v1_c5" };
 const FIELDS = [["t1", "تقويم تحريري 1", "t"], ["t2", "تقويم تحريري 2", "t"], ["t3", "تقويم شفهي", "t"], ["hw", "مهام أدائية وواجبات", "p"], ["beh", "مشاركة وتفاعل", "p"], ["rep", "تقارير ومشروعات", "p"]];
-if (window.AR4) FIELDS.splice(3, 0, ["fin", "اختبار نهاية الفترة", "t"]);
+/* اختبار نهاية الفصل (لغتي) يُكتب في سجل المتابعة مباشرة، فلا خانة له في المسودة */
 const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", fin: "نهائي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
 const DEFMAX = window.AR4 ? { t1: 7, t2: 7, t3: 6, fin: 40, hw: 20, beh: 10, rep: 10 } : { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
 const AB = { "غ": "غ", "ع": "ع" };
 /* المعلم يسمي الخانات ويوزع درجاتها؛ الاختبارات 60 والمهام الأدائية 40 */
 const NAME0 = Object.fromEntries(FIELDS.map(f => [f[0], f[1]])), SHORT0 = { ...SHORT }, TARGET = { t: 60, p: 40 };
+const finMax = () => window.AR4 ? +(window.ar4Cols().max || {}).fin || DEFMAX.fin : 0;
+const T_NAME = window.AR4 ? "التقويمات" : "الاختبارات";
 const PRESETS = !window.AR4 ? { t: ["تقويم تحريري 1", "تقويم تحريري 2", "تقويم شفهي", "تلاوة", "حفظ", "تجويد", "اختبار قصير"], p: ["مهام أدائية وواجبات", "واجبات", "مشاركة وتفاعل", "تقارير ومشروعات", "ملف الإنجاز", "أنشطة صفية", "مشروع"] } : { t: ["تقويم تحريري 1", "تقويم تحريري 2", "تقويم شفهي", "القراءة", "الإملاء", "الخط", "التعبير", "الفهم القرائي", "اختبار قصير", "اختبار نهاية الفترة"], p: ["مهام أدائية وواجبات", "واجبات", "مشاركة وتفاعل", "تقارير ومشروعات", "ملف الإنجاز", "أنشطة صفية", "مشروع"] };
 function applyCols() {
   const c = window.ar4Cols();
@@ -97,13 +99,14 @@ function topScore(k) {
 }
 function openCols(focus) {
   const box = $("colp"), c = applyCols(), mx = c.max || (load(), S.max);
+  TARGET.t = 60 - finMax();
   const row = f => { const k = f[0], n = c.nm[k] || NAME0[k], list = PRESETS[f[2]];
     return '<div class="colr" data-k="' + k + '" data-g="' + f[2] + '"><select class="field colsel" aria-label="اختر مسمى"><option value="">اختر مسمى جاهزًا…</option>' + list.map(x => '<option>' + esc(x) + '</option>').join("") + '</select>'
       + '<div class="colr2"><input type="text" class="field colnm" maxlength="25" value="' + esc(n) + '" aria-label="اسم الخانة"><input type="text" inputmode="decimal" class="field colmx" value="' + esc(mx[k]) + '" aria-label="درجة الخانة"></div></div>'; };
   const grp = (g, title) => '<h4>' + title + ' <span class="colsum" data-g="' + g + '"></span></h4>' + FIELDS.filter(f => f[2] === g).map(row).join("");
   box.innerHTML = '<style>.colh{background:none;border:1px solid currentColor;border-radius:10px;color:inherit;font:inherit;padding:2px 8px;max-width:110px;white-space:normal;cursor:pointer}#colp{margin-top:8px}.colr{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:12px}.colr select{width:100%}.colr2{display:flex;gap:6px;margin-top:6px}.colr2 .colnm{flex:1;min-width:0}.colr2 .colmx{width:72px;text-align:center}.colsum.bad{background:#c5221f;color:#fff;border-radius:8px;padding:0 8px}</style>'
-    + '<div class="mut">اختر مسمى من القائمة أو اكتب ما تريد، ووزّع الدرجات كما تريد بشرط: الاختبارات ٦٠ والمهام الأدائية ٤٠. يُطبَّق على كل فصولك وينعكس في سجل المتابعة.</div>'
-    + grp("t", "الاختبارات") + grp("p", "المهام الأدائية")
+    + '<div class="mut">اختر مسمى من القائمة أو اكتب ما تريد، ووزّع الدرجات كما تريد بشرط: ' + T_NAME + ' ' + ar(TARGET.t) + ' والمهام الأدائية ٤٠. يُطبَّق على كل فصولك وينعكس في سجل المتابعة.' + (window.AR4 ? ' أما اختبار نهاية الفصل (' + ar(finMax()) + ') فيُكتب في سجل المتابعة.' : '') + '</div>'
+    + grp("t", T_NAME) + grp("p", "المهام الأدائية")
     + '<div id="colm"></div><div class="row"><button type="button" class="btn btn-primary" id="cols">حفظ</button><button type="button" class="btn" id="cold">استرجاع الأصل</button><button type="button" class="btn" id="colx">إغلاق</button></div>';
   box.hidden = false;
   const rows = [...box.querySelectorAll(".colr")];
@@ -120,6 +123,7 @@ function openCols(focus) {
     const v = read(), over = v.filter(x => topScore(x.k) > x.m);
     if (over.length) { $("colm").innerHTML = msg("توجد درجات مرصودة أعلى من الحد الجديد في: " + over.map(x => (x.n || NAME0[x.k]) + " (أعلى درجة " + topScore(x.k) + ")").join("، ") + ". عدّل الدرجات أولًا أو ارفع الحد."); return; }
     const data = { nm: Object.fromEntries(v.filter(x => x.n && x.n !== NAME0[x.k]).map(x => [x.k, x.n])), max: Object.fromEntries(v.map(x => [x.k, x.m])) };
+    if (window.AR4) data.max.fin = finMax();
     try {
       localStorage.setItem(window.AR4_COLS, JSON.stringify(data));
       CLS.forEach(cl => { const r = recOf(KEY[cl]); if (r) { r.max = data.max; localStorage.setItem(KEY[cl], JSON.stringify(r)); } });
@@ -138,7 +142,7 @@ function drawOne(box, own) {
   }
   const tm = grpMax("t"), pm = grpMax("p");
   let h = '<div class="scroll"><table class="rg"><tr><th>الطالب</th>' + FIELDS.map(f => '<th title="' + esc(f[1]) + '">' + '<button type="button" class="colh" data-col="' + f[0] + '">' + esc(SHORT[f[0]]) + ' ▾</button>' + '<br><span class="mut">(' + ar(capOf(f[0])) + ')</span></th>').join("")
-    + '<th class="gt">الاختبارات<br><span class="mut">(' + ar(tm) + ')</span></th><th class="gp">المهام الأدائية<br><span class="mut">(' + ar(pm) + ')</span></th></tr>';
+    + '<th class="gt">' + T_NAME + '<br><span class="mut">(' + ar(tm) + ')</span></th><th class="gp">المهام الأدائية<br><span class="mut">(' + ar(pm) + ')</span></th></tr>';
   R.forEach(st => {
     h += '<tr data-id="' + esc(st.id) + '"><td>' + esc(st.name) + '</td>' + FIELDS.map(f => { const v = val(st, f[0]); return '<td><input type="text" inputmode="decimal" data-k="' + f[0] + '" value="' + (v == null ? "" : esc(v)) + '"' + (AB[v] ? ' class="ab"' : '') + ' aria-label="' + esc(f[1] + " - " + st.name) + '"></td>'; }).join("")
       + '<td class="gt">' + tot(st, "t") + '</td><td class="gp">' + tot(st, "p") + '</td></tr>';
