@@ -13,8 +13,9 @@ const okCls = c => c === ALL || CLS.includes(c);
 const clsName = c => c === ALL ? c : "الفصل " + "١٢٣٤٥"[c.slice(-1) - 1];
 const KEY = { [G+" 1"]: "is_g9_tracker_v1", [G+" 2"]: "is_g9_tracker_v1_c2", [G+" 3"]: "is_g9_tracker_v1_c3", [G+" 4"]: "is_g9_tracker_v1_c4", [G+" 5"]: "is_g9_tracker_v1_c5" };
 const FIELDS = [["t1", "تقويم تحريري 1", "t"], ["t2", "تقويم تحريري 2", "t"], ["t3", "تقويم شفهي", "t"], ["hw", "مهام أدائية وواجبات", "p"], ["beh", "مشاركة وتفاعل", "p"], ["rep", "تقارير ومشروعات", "p"]];
-const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
-const DEFMAX = { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
+if (window.AR4) FIELDS.splice(3, 0, ["fin", "اختبار نهاية الفترة", "t"]);
+const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", fin: "نهائي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
+const DEFMAX = window.AR4 ? { t1: 7, t2: 7, t3: 6, fin: 40, hw: 20, beh: 10, rep: 10 } : { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
 const AB = { "غ": "غ", "ع": "ع" };
 const nd = v => String(v).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫،]/g, ".");
 const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
@@ -35,6 +36,7 @@ const DK = c => "bousla_draft_" + KEY[c];
 function load() {
   try { S = JSON.parse(localStorage.getItem(KEY[cls]) || "null"); } catch (_) { S = null; }
   if (!S || !Array.isArray(S.st)) S = { st: [], max: { ...DEFMAX } };
+  if (window.AR4 && S.max && S.max.fin == null) S.max = null;
   S.max = { ...DEFMAX, ...(S.max || {}) };
   try { D = JSON.parse(localStorage.getItem(DK(cls)) || "null") || {}; } catch (_) { D = {}; }
   if (!D["1"]) D["1"] = {}; if (!D["2"]) D["2"] = {};

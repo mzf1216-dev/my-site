@@ -39,7 +39,7 @@ if (window.AR4) (function () {
       ["في الدراسات الإسلامية يظهر في حفظ النصوص", "في لغتي الجميلة يظهر في حفظ النصوص"], ["مثال: أركان الإسلام الخمسة", "مثال: أنواع الجموع"], ["مثال: عرض درس الذكاة", "مثال: عرض درس أنواع الجموع"],
       ["الدراسات الإسلامية", "لغتي الجميلة"], ["الصف الثالث المتوسط", "الصف الرابع الابتدائي"]];
     var box = [].filter.call(document.querySelectorAll(".box"), function (b) { return b.textContent.indexOf("مرجع: لائحة تقويم الطالب") > -1; })[0];
-    if (box) box.innerHTML = "<b>توزيع الدرجات</b><p>راجع توزيع درجات «لغتي» للرابع في لائحة تقويم الطالب، وعدّله من الخانات أعلاه.</p>";
+    if (box) box.innerHTML = "<b>توزيع الدرجات</b><p>المهام الأدائية والمشاركة والتفاعل ٤٠، والتقويمات الشفهية والتحريرية ٢٠، واختبار نهاية الفترة ٤٠ (المجموع ١٠٠).</p><p>المرجع: دليل توزيع درجات المواد الدراسية (اللغة العربية للمرحلة الابتدائية). التقسيم داخل كل قسم اقتراح يعدّله المعلم من الخانات أعلاه.</p>";
     var w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT), n;
     function swap(s) { R.forEach(function (r) { s = s.split(r[0]).join(r[1]); }); return s; }
     while ((n = w.nextNode())) if (!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) { var t = swap(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }
