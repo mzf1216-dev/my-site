@@ -6,7 +6,9 @@ import { collection, doc, getDoc, getDocs, query, where } from "https://www.gsta
 import { attachFind } from "../sijil/find-student.js";
 
 const $ = id => document.getElementById(id);
-const CLS = ["ثالث 1","ثالث 2","ثالث 3","ثالث 4","ثالث 5"], ALL = "الكل";
+const A5 = ["ثالث 1","ثالث 2","ثالث 3","ثالث 4","ثالث 5"], ALL = "الكل";
+/* فصول المعلم التي اختارها من مادته: غيرها مظلل، و«الكل» لها فقط */
+const CLS = (() => { try { const m = JSON.parse(localStorage.getItem("bousla_my_cls")), r = A5.filter(c => m.includes(c)); if (r.length) return r; } catch (_) {} return A5; })();
 const okCls = c => c === ALL || CLS.includes(c);
 const clsName = c => c === ALL ? c : "الفصل " + "١٢٣٤٥"[c.slice(-1) - 1];
 const KEY = { "ثالث 1": "is_g9_tracker_v1", "ثالث 2": "is_g9_tracker_v1_c2", "ثالث 3": "is_g9_tracker_v1_c3", "ثالث 4": "is_g9_tracker_v1_c4", "ثالث 5": "is_g9_tracker_v1_c5" };
@@ -206,7 +208,7 @@ function init() {
     + '<div id="rg"></div></div>'
     + '<div class="card" id="imp"><h2 style="margin:0 0 4px">📥 استيراد درجات من ورقة عمل أو اختبار أسبوعي أو فتري إلى المسودة</h2><div id="ib"></div></div>';
   $("rc").value = cls; $("rp").value = per;
-  const paintC = () => { $("rcb").innerHTML = CLS.concat(ALL).map(c => '<button type="button" class="chip-b' + (c === cls ? " on" : "") + '" data-c="' + c + '" aria-pressed="' + (c === cls) + '">' + clsName(c) + '</button>').join(""); };
+  const paintC = () => { $("rcb").innerHTML = A5.concat(ALL).map(c => '<button type="button" class="chip-b' + (c === cls ? " on" : "") + '" data-c="' + c + '" aria-pressed="' + (c === cls) + '"' + (okCls(c) ? "" : ' disabled title="ليس من فصولك"') + '>' + clsName(c) + '</button>').join(""); };
   const pick = c => { cls = c; $("rc").value = c; localStorage.setItem("bousla_rasd_c", c); paintC(); backTxt(); drawGrid(); resetImp(); };
   $("rcb").onclick = e => { const b = e.target.closest("button"); if (b) pick(b.dataset.c); };
   window.addEventListener("bousla-cls", e => pick(e.detail));

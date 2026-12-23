@@ -132,7 +132,7 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 /* الرئيسية: بوصلة في الوسط، ثم خانتان. وما عداهما لا يظهر إلا بعد الاختيار */
 .hello{display:flex;justify-content:center;margin:0 0 6px}
 .hello.hide,#mine.hide,#toR.hide{display:none}
-#pubc .chip-b,#awc .chip-b{font-size:1.1rem;font-weight:700;padding:8px 18px}.clsbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0 0 16px}.clsbar b,#edit .pbx>b{font:700 1.2rem "El Messiri",var(--font)}.clsbar b{margin-inline-end:6px}#pubc{margin-top:8px}
+#pubc .chip-b,#awc .chip-b{font-size:1.1rem;font-weight:700;padding:8px 18px}.clsbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0 0 16px}.clsbar b,#edit .pbx>b{font:700 1.2rem "El Messiri",var(--font)}.clsbar b{margin-inline-end:6px}#pubc{margin-top:8px}#awc .chip-b:disabled,#clp .chip-b:disabled,#pubc .chip-b:disabled,#rcb .chip-b:disabled{opacity:.32;border-style:dashed;cursor:not-allowed}.clsbar a{font-weight:700;color:var(--ac);margin-inline-start:8px}
 #clp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}#clp b{font:700 1.2rem "El Messiri",var(--font);margin-inline-end:6px}#clp .chip-b{font-size:1.1rem;font-weight:700;padding:8px 20px}
 #toR{display:block;width:100%;margin:12px 0;padding:14px;border-radius:16px;font:700 1.25rem "El Messiri",var(--font)}
 .sign{text-align:center;padding:4px 18px 14px;background:var(--card);border:1px solid var(--bd);border-radius:18px}
@@ -158,6 +158,16 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 @media (max-width:700px){.types{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.addq{grid-template-columns:1fr}.doors{grid-template-columns:1fr}.brand .bn{font-size:2.2rem}.brand h1{font-size:1.6rem}.brand ul{font-size:1.05rem}}
 @media (prefers-reduced-motion:reduce){.door,.type{transition:none}}
+/* الوضع الداكن: الخانات والأزرار فاتحة، عكس الخلفية */
+:root[data-theme="dark"] .homeback.bkx,:root[data-theme="dark"] .hello .me,:root[data-theme="dark"] .sign,:root[data-theme="dark"] .door,:root[data-theme="dark"] .type,:root[data-theme="dark"] #awc .chip-b,:root[data-theme="dark"] #clp .chip-b,:root[data-theme="dark"] #pubc .chip-b,:root[data-theme="dark"] #rcb .chip-b,:root[data-theme="dark"] #pWork>.help{--card:#fdf6ec;--bg:#f3e9da;--tx:#16203a;--mut:#4a5578;--bd:#e2d3bc;--bd2:#bda884;--ac:#b85a34;--ac2:#c96f47;--on-ac:#fff;--c-blue:#2f4b7c;--c-green:#3f6b58;--c-purple:#7a4b63;color:var(--tx)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .homeback.bkx,:root:not([data-theme="light"]) .hello .me,:root:not([data-theme="light"]) .sign,:root:not([data-theme="light"]) .door,:root:not([data-theme="light"]) .type,:root:not([data-theme="light"]) #awc .chip-b,:root:not([data-theme="light"]) #clp .chip-b,:root:not([data-theme="light"]) #pubc .chip-b,:root:not([data-theme="light"]) #rcb .chip-b,:root:not([data-theme="light"]) #pWork>.help{--card:#fdf6ec;--bg:#f3e9da;--tx:#16203a;--mut:#4a5578;--bd:#e2d3bc;--bd2:#bda884;--ac:#b85a34;--ac2:#c96f47;--on-ac:#fff;--c-blue:#2f4b7c;--c-green:#3f6b58;--c-purple:#7a4b63;color:var(--tx)}}
+:root[data-theme="dark"] .brand img{border-radius:50%;box-shadow:0 0 0 5px #fdf6ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand img{border-radius:50%;box-shadow:0 0 0 5px #fdf6ec}}
+/* الأسطر الثلاثة تتوالى في مكان واحد لتقصر الشاشة */
+.brand ul{display:grid;justify-content:center;margin-top:10px}
+.brand li{grid-area:1/1;justify-content:center;opacity:0;animation:say 9s ease-in-out infinite}
+.brand li:nth-child(2){animation-delay:3s}.brand li:nth-child(3){animation-delay:6s}
+@keyframes say{0%{opacity:0}5%,30%{opacity:1}34%,100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -214,11 +224,14 @@ function firstName(u) { const w = String(u.displayName||u.email).trim().split(/[
 /* الفصول من ١ إلى ٥ والكل. اختيار الرئيسية («» = الكل) يسري على النشر والنتائج والمسودة */
 const ALL5 = [1,2,3,4,5].map(n => "ثالث "+n);
 const clsName = c => c.replace(/^ثالث (\d)$/, (m,n) => "الفصل "+"١٢٣٤٥"[n-1]);
-const chips = (list, on) => list.map(([v,t]) => '<button type="button" class="chip-b'+(on(v)?" on":"")+'" data-c="'+esc(v)+'" aria-pressed="'+on(v)+'">'+esc(t)+'</button>').join("");
+/* قاعدة ثابتة: فصول المعلم التي اختارها من مادته هي المعتمدة. غيرها مظلل ومعطل، و«الكل» لفصوله فقط */
+const MY = (() => { try { const m = JSON.parse(localStorage.getItem("bousla_my_cls")), r = ALL5.filter(c => m.includes(c)); if (r.length) return r; } catch {} return ALL5; })();
+const off = v => ALL5.includes(v) && !MY.includes(v);
+const chips = (list, on) => list.map(([v,t]) => '<button type="button" class="chip-b'+(on(v)?" on":"")+'" data-c="'+esc(v)+'" aria-pressed="'+on(v)+'"'+(off(v)?' disabled title="ليس من فصولك"':"")+'>'+esc(t)+'</button>').join("");
 let awc = ""; try { awc = localStorage.getItem("bousla_aw_cls") || ""; } catch {}
-if (!ALL5.includes(awc)) awc = "";
+if (!MY.includes(awc)) awc = "";
 let pubSel = new Set();
-function paintAwc() { $("awc").innerHTML = '<b>الفصل</b>' + chips(ALL5.map(c => [c, clsName(c)]).concat([["","الكل"]]), v => v === awc); }
+function paintAwc() { $("awc").innerHTML = '<b>الفصل</b>' + chips(ALL5.map(c => [c, clsName(c)]).concat([["","الكل"]]), v => v === awc) + '<a href="../#cls">تعديل فصولي</a>'; }
 $("awc").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   awc = b.dataset.c; try { localStorage.setItem("bousla_aw_cls", awc); } catch {}
@@ -227,7 +240,7 @@ $("awc").onclick = e => {
 };
 paintAwc();
 function paintPub() {
-  $("pubc").innerHTML = chips(ALL5.map(c => [c, clsName(c)]), v => pubSel.has(v)) + chips([["*","الكل"]], () => pubSel.size === ALL5.length);
+  $("pubc").innerHTML = chips(ALL5.map(c => [c, clsName(c)]), v => pubSel.has(v)) + chips([["*","الكل"]], () => pubSel.size === MY.length);
 }
 function link(id) { return new URL("../waraqa/?w="+id, location.href).href; }
 
@@ -315,7 +328,7 @@ function newSheet(m) {
   $("pub").onclick = publish; drawQs();
   pubSel = new Set(awc ? [awc] : []); paintPub();
   $("pubc").onclick = e => { const b = e.target.closest("button"); if (!b) return; const c = b.dataset.c;
-    if (c === "*") pubSel = new Set(pubSel.size === ALL5.length ? [] : ALL5); else if (!pubSel.delete(c)) pubSel.add(c);
+    if (c === "*") pubSel = new Set(pubSel.size === MY.length ? [] : MY); else if (!pubSel.delete(c)) pubSel.add(c);
     paintPub(); $("em").innerHTML = ""; };
   const mnc = $("mnc"), sync_ = () => mnc.querySelectorAll(".chip-b").forEach(b => b.classList.toggle("on", String(b.dataset.v) === String($("mn").value)));
   mnc.onclick = ev => { const b = ev.target.closest(".chip-b"); if (!b) return; $("mn").value = b.dataset.v; sync_(); };
@@ -517,13 +530,13 @@ async function results(w) {
     last = snap;
     const all = snap.docs.map(d => d.data()).sort((a,b) => a.name.localeCompare(b.name,"ar"));
     $("toR").classList.toggle("hide", !all.length);
-    classes = [...new Set(all.map(s => s.cls).filter(Boolean))].sort(); pickCls();
+    classes = [...new Set(all.map(s => s.cls).filter(c => c && !off(c)))].sort(); pickCls();
     if (!all.length) { $("sb").textContent = "لم يصل شيء بعد."; $("obp").innerHTML = ""; return; }
     const cl = classes;
-    const rows = fc ? all.filter(s => s.cls === fc) : all;
+    const rows = all.filter(s => fc ? s.cls === fc : !off(s.cls)), other = all.filter(s => off(s.cls)).length;
     objPanel(w, key, rows.filter(s => s.status === "done"));
     $("sb").className = "scroll";
-    $("sb").innerHTML = (rows.length ? "" : '<div class="msg">لم يصل أحد من هذا الفصل بعد.</div>') + '<table><tr><th>الطالب</th>'+(cl.length?"<th>الفصل</th>":"")+'<th>الحالة</th><th>الاختيارات'+(nM?" (من "+nM+")":"")+'</th><th>الإجابات المقالية</th></tr>'
+    $("sb").innerHTML = (other ? '<div class="msg">وصلت '+other+' إجابة من فصول ليست ضمن فصولك، فلا تظهر هنا.</div>' : "") + (rows.length ? "" : '<div class="msg">لم يصل أحد من '+(fc ? "هذا الفصل" : "فصولك")+' بعد.</div>') + '<table><tr><th>الطالب</th>'+(cl.length?"<th>الفصل</th>":"")+'<th>الحالة</th><th>الاختيارات'+(nM?" (من "+nM+")":"")+'</th><th>الإجابات المقالية</th></tr>'
       + rows.map(s => {
         const sc = Math.round(w.questions.reduce((a, q, i) => a + (q.t==="mcq" && key["q"+i]!==undefined && s.answers && s.answers["q"+i] === key["q"+i] ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
         const tx = w.questions.map((q,i) => q.t==="text" && s.answers?.["q"+i] ? '<div><b>'+(i+1)+'.</b> '+esc(s.answers["q"+i])+'</div>' : "").join("");
