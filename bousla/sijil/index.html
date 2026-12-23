@@ -434,12 +434,8 @@ body.allmode #wel{display:none!important}
 @media print{#wel{display:none!important}}
 </style>
 <style>
-/* شاشة الغياب: هادئة ومرتبة (تتبع وضع الصفحة، لا اللوحات المعاكسة) */
-@media screen{
-:root:root:root main #gate,:root:root:root main #at section,:root:root:root main #atR,:root:root:root main section,:root:root:root main .card,:root:root:root main details.help{--bad:#b3382c;--bad-soft:#fbe9e6;--ok:#1f7a4d;--l1:#b3382c;--l2:#c4622d;--card:#ffffff;--tx:#2a4170;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--field:#fff;--th-bg:#f6eee3;--c-green:#35508a;--c-red:#b3382c;--c-amber:#a84e2b;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(42,65,112,.07)}
-:root:root:root[data-theme="dark"] main #gate,:root:root:root[data-theme="dark"] main #at section,:root:root:root[data-theme="dark"] main #atR,:root:root:root[data-theme="dark"] main section,:root:root:root[data-theme="dark"] main .card,:root:root:root[data-theme="dark"] main details.help{--bad:#ef8b72;--bad-soft:#3a2a2e;--ok:#4cc08a;--card:#33497c;--tx:#f8eee0;--mut:#dde2f0;--bd:#566ea4;--bd2:#8797c2;--ac:#f6b897;--soft:#3f5890;--ac-ink:#2a4170;--field:#344d80;--th-bg:#3f5890;--c-green:#a9bdee;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}
-}
-@media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #gate,:root:root:root:not([data-theme="light"]) main #at section,:root:root:root:not([data-theme="light"]) main #atR,:root:root:root:not([data-theme="light"]) main section,:root:root:root:not([data-theme="light"]) main .card,:root:root:root:not([data-theme="light"]) main details.help{--bad:#ef8b72;--bad-soft:#3a2a2e;--ok:#4cc08a;--card:#33497c;--tx:#f8eee0;--mut:#dde2f0;--bd:#566ea4;--bd2:#8797c2;--ac:#f6b897;--soft:#3f5890;--ac-ink:#2a4170;--field:#344d80;--th-bg:#3f5890;--c-green:#a9bdee;--c-red:#ef8b72;--c-amber:#efb36a;color-scheme:dark}}
+/* شاشة الغياب */
+@media screen{main details.help{background:var(--card);color:var(--tx)}}
 #at h2{font-size:21px;margin:0 0 10px;text-align:right}
 #at .ar{gap:10px}#at .ar label{font-size:15px;font-weight:700;color:var(--mut)}
 #at #atLink input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);margin-inline-end:8px}
@@ -501,16 +497,10 @@ body:not(.home) nav#nav .btn::before{width:26px;height:26px}
 @media (max-width:600px){nav#nav .btn::before{width:30px;height:30px}}
 @media (prefers-reduced-motion:reduce){nav#nav .btn::before{transition:none}}
 </style>
-<style>
-/* شاشة الترحيب في الوضع الفاتح: لوحة فاتحة حتى يظهر الزران السفليان */
-@media screen{:root[data-theme="light"] main #wel{--card:#ffffff;--tx:#2a4170;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--bg:#fbf5ec;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:0 4px 16px rgba(42,65,112,.07)}:root[data-theme="light"] main #wel .wgo{background:var(--soft);color:var(--ac);border:1.5px solid var(--ac);font-size:1rem}:root[data-theme="light"] main #wel .wfb>summary{color:var(--tx);background:var(--soft);border:1px solid var(--bd);border-radius:999px;padding:5px 16px;width:max-content;max-width:100%;margin:0 auto;font-size:1rem}}
-@media screen and (not (prefers-color-scheme:dark)){:root:not([data-theme]) main #wel{--card:#ffffff;--tx:#2a4170;--mut:#5d6579;--bd:#e8dccb;--bd2:#c9b79e;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;--bg:#fbf5ec;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:0 4px 16px rgba(42,65,112,.07)}:root:not([data-theme]) main #wel .wgo{background:var(--soft);color:var(--ac);border:1.5px solid var(--ac);font-size:1rem}:root:not([data-theme]) main #wel .wfb>summary{color:var(--tx);background:var(--soft);border:1px solid var(--bd);border-radius:999px;padding:5px 16px;width:max-content;max-width:100%;margin:0 auto;font-size:1rem}}
-</style>
+
 <style>
 /* مقدمة دليل الأهداف */
-@media screen{:root:root:root main #blIntro{--card:#ffffff;--tx:#2a4170;--mut:#5d6579;--bd:#e8dccb;--ac:#b85a34;--soft:#fbf3e8;--ac-ink:#fff;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:20px;text-align:center;padding:16px 14px 20px;box-shadow:0 6px 20px rgba(42,65,112,.08)}
-:root:root:root[data-theme="dark"] main #blIntro{--card:#33497c;--tx:#f8eee0;--mut:#dde2f0;--bd:#566ea4;--ac:#f6b897;--soft:#3f5890;--ac-ink:#2a4170;color-scheme:dark}}
-@media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #blIntro{--card:#33497c;--tx:#f8eee0;--mut:#dde2f0;--bd:#566ea4;--ac:#f6b897;--soft:#3f5890;--ac-ink:#2a4170;color-scheme:dark}}
+@media screen{main #blIntro{text-align:center;border-radius:20px;padding:16px 14px 20px}}
 #bl.intro>*:not(#blIntro),#bl:not(.intro)>#blIntro{display:none}
 body.blm #hdr,body.blm .ban,body.blm main>.sub{display:none!important}
 .bli{display:block;width:60px;height:60px;margin:0 auto 6px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2256%22%20fill%3D%22%232a4170%22%20stroke%3D%22%23f6b897%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M22%2046C22%2086%2098%2086%2098%2046%22%20fill%3D%22none%22%20stroke%3D%22%23f6b897%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2299%22%20r%3D%226.5%22%20fill%3D%22%23f6b897%22/%3E%3Cpath%20d%3D%22M47%2024V68M47%2024H62C77%2024%2077%2045%2062%2045H47M47%2045H65C82%2045%2082%2068%2065%2068H47%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
@@ -526,9 +516,7 @@ body.blm #hdr,body.blm .ban,body.blm main>.sub{display:none!important}
 </style>
 <style>
 /* دليل الأهداف بألوان بوصلة */
-@media screen{:root:root:root main #bl>section:not(#blIntro){--card:#ffffff;--tx:#2a4170;--mut:#5d6579;--bd:#e8dccb;--soft:#fbf3e8;--field:#fff;color-scheme:light;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:20px}
-:root:root:root[data-theme="dark"] main #bl>section:not(#blIntro){--card:#33497c;--tx:#f8eee0;--mut:#dde2f0;--bd:#566ea4;--soft:#3f5890;--field:#344d80;color-scheme:dark}}
-@media screen and (prefers-color-scheme:dark){:root:root:root:not([data-theme="light"]) main #bl>section:not(#blIntro){--card:#33497c;--tx:#f8eee0;--mut:#dde2f0;--bd:#566ea4;--soft:#3f5890;--field:#344d80;color-scheme:dark}}
+@media screen{main #bl>section:not(#blIntro){border-radius:20px}}
 #bl h2{color:var(--tx);text-align:right;font-size:21px}#bl .sub{color:var(--mut)}
 .bhint{margin:4px 0 8px;font-weight:800;text-align:center;color:var(--tx)}
 #bl .bd{border:1.5px solid var(--bd);border-radius:18px;background:var(--card)}
@@ -570,13 +558,7 @@ body:not(.home) #bkRow .bkx>span:not(.bkc){position:absolute;width:1px;height:1p
 <style>
 @media screen{:root:root:root main section th{color:var(--tx)}:root:root:root main section th[style],:root:root:root main section th.ht,:root:root:root main section th.hp{color:#fff}:root:root:root main section .ng{background:var(--soft)}}
 </style>
-<style>
-/* شاشة الترحيب في الوضع الداكن: زر المتابعة ورأي المعلم واضحان */
-@media screen{:root:root[data-theme="dark"] main #wel .wk,:root:root[data-theme="dark"] main #wel .wst b,:root:root[data-theme="dark"] main #wel .wq p::before,:root:root[data-theme="dark"] main #wel .wq p::after{color:#f6b897}}
-@media screen and (prefers-color-scheme:dark){:root:root:not([data-theme="light"]) main #wel .wk,:root:root:not([data-theme="light"]) main #wel .wst b,:root:root:not([data-theme="light"]) main #wel .wq p::before,:root:root:not([data-theme="light"]) main #wel .wq p::after{color:#f6b897}}
-@media screen{:root:root[data-theme="dark"] main #wel .wgo{background:#f6b897;color:#2a4170;border:0;font-size:1rem}:root:root[data-theme="dark"] main #wel .wfb>summary{color:#f8eee0;background:#3f5890;border:1px solid #8797c2;border-radius:999px;padding:5px 16px;width:max-content;max-width:100%;margin-inline:auto}}
-@media screen and (prefers-color-scheme:dark){:root:root:not([data-theme="light"]) main #wel .wgo{background:#f6b897;color:#2a4170;border:0;font-size:1rem}:root:root:not([data-theme="light"]) main #wel .wfb>summary{color:#f8eee0;background:#3f5890;border:1px solid #8797c2;border-radius:999px;padding:5px 16px;width:max-content;max-width:100%;margin-inline:auto}}
-</style>
+
 <style>
 #wel .wgo{min-width:17em;transition:opacity .28s,transform .28s,color .3s,border-color .3s}#wel .wgo.swap{opacity:0;transform:translateY(8px)}
 nav#nav .btn{transition:transform .35s,box-shadow .35s}
@@ -587,6 +569,15 @@ nav#nav .btn.wlit{transform:translateY(-5px);box-shadow:0 0 0 3px color-mix(in s
 html body #wFc#wFc{color:#2a4170!important;background:#fff6e8!important}
 :root[data-theme="dark"] body #wS span{color:#ffc4ba!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body #wS span{color:#ffc4ba!important}}
+</style>
+<style>
+/* تعاكس الألوان: الشعار والألسنة */
+:root[data-theme="light"] nav#nav .btn::before{background-image:url(../logo-inv.svg)}:root[data-theme="light"] #gate h2::before{background-image:url(../logo-inv.svg)}:root[data-theme="light"] .bli{background-image:url(../logo-inv.svg)}@media (prefers-color-scheme:light){:root:not([data-theme]) nav#nav .btn::before{background-image:url(../logo-inv.svg)}:root:not([data-theme]) #gate h2::before{background-image:url(../logo-inv.svg)}:root:not([data-theme]) .bli{background-image:url(../logo-inv.svg)}}:root[data-theme="dark"] nav#nav .btn::before{background-image:url(../logo.svg)}:root[data-theme="dark"] #gate h2::before{background-image:url(../logo.svg)}:root[data-theme="dark"] .bli{background-image:url(../logo.svg)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav#nav .btn::before{background-image:url(../logo.svg)}:root:not([data-theme="light"]) #gate h2::before{background-image:url(../logo.svg)}:root:not([data-theme="light"]) .bli{background-image:url(../logo.svg)}}:root[data-theme="dark"] .ban .lg0{content:url(../logo-inv.svg)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ban .lg0{content:url(../logo-inv.svg)}}:root[data-theme="light"] nav#nav .btn:not(.on){background:#2a4170;color:#f8eee0;border-color:#b85a34}@media (prefers-color-scheme:light){:root:not([data-theme]) nav#nav .btn:not(.on){background:#2a4170;color:#f8eee0;border-color:#b85a34}}:root[data-theme="dark"] nav#nav .btn:not(.on){background:#fbf1e2;color:#2a4170;border-color:#b85a34}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav#nav .btn:not(.on){background:#fbf1e2;color:#2a4170;border-color:#b85a34}}:root[data-theme="dark"] nav#nav .btn.on{background:#b85a34;color:#fff;border-color:#fbf1e2}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav#nav .btn.on{background:#b85a34;color:#fff;border-color:#fbf1e2}}:root[data-theme="light"] nav#nav .btn.on{background:#b85a34;color:#fff;border-color:#2a4170}@media (prefers-color-scheme:light){:root:not([data-theme]) nav#nav .btn.on{background:#b85a34;color:#fff;border-color:#2a4170}}
+</style>
+<style>
+/* تعاكس الألوان */
+body.home .ban{opacity:1;filter:none}
+@media screen{:root:root:root main #wel{--brand:var(--tx);--on-brand:var(--bg)}:root:root:root main #wel .wk{opacity:1}:root:root:root main #wel .wst span{background:transparent;color:var(--tx)!important;border-color:var(--bd2);opacity:1}:root:root:root main #wel .wst span b{color:var(--tx)}:root:root:root:root main #wel .wgo{background:#a84e2b;color:#fff!important;-webkit-text-fill-color:#fff!important;border:0;opacity:1;font-size:1rem}}
 </style>
 </head>
 <body>
