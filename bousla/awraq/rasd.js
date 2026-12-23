@@ -13,7 +13,7 @@ const okCls = c => c === ALL || CLS.includes(c);
 const clsName = c => c === ALL ? c : "الفصل " + "١٢٣٤٥"[c.slice(-1) - 1];
 const KEY = { [G+" 1"]: "is_g9_tracker_v1", [G+" 2"]: "is_g9_tracker_v1_c2", [G+" 3"]: "is_g9_tracker_v1_c3", [G+" 4"]: "is_g9_tracker_v1_c4", [G+" 5"]: "is_g9_tracker_v1_c5" };
 const FIELDS = [["t1", "تقويم تحريري 1", "t"], ["t2", "تقويم تحريري 2", "t"], ["t3", "تقويم شفهي", "t"], ["hw", "مهام أدائية وواجبات", "p"], ["beh", "مشاركة وتفاعل", "p"], ["rep", "تقارير ومشروعات", "p"]];
-/* اختبار نهاية الفصل (لغتي) يُكتب في سجل المتابعة مباشرة، فلا خانة له في المسودة */
+/* اختبار نهاية الفترة (لغتي) يُكتب في سجل المتابعة مباشرة، فلا خانة له في المسودة */
 const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", fin: "نهائي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
 const DEFMAX = window.AR4 ? { t1: 7, t2: 7, t3: 6, fin: 40, hw: 20, beh: 10, rep: 10 } : { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
 const AB = { "غ": "غ", "ع": "ع" };
@@ -105,7 +105,7 @@ function openCols(focus) {
       + '<div class="colr2"><input type="text" class="field colnm" maxlength="25" value="' + esc(n) + '" aria-label="اسم الخانة"><input type="text" inputmode="decimal" class="field colmx" value="' + esc(mx[k]) + '" aria-label="درجة الخانة"></div></div>'; };
   const grp = (g, title) => '<h4>' + title + ' <span class="colsum" data-g="' + g + '"></span></h4>' + FIELDS.filter(f => f[2] === g).map(row).join("");
   box.innerHTML = '<style>.colh{background:none;border:1px solid currentColor;border-radius:10px;color:inherit;font:inherit;padding:2px 8px;max-width:110px;white-space:normal;cursor:pointer}#colp{margin-top:8px}.colr{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:12px}.colr select{width:100%}.colr2{display:flex;gap:6px;margin-top:6px}.colr2 .colnm{flex:1;min-width:0}.colr2 .colmx{width:72px;text-align:center}.colsum.bad{background:#c5221f;color:#fff;border-radius:8px;padding:0 8px}</style>'
-    + '<div class="mut">اختر مسمى من القائمة أو اكتب ما تريد، ووزّع الدرجات كما تريد بشرط: ' + T_NAME + ' ' + ar(TARGET.t) + ' والمهام الأدائية ٤٠. يُطبَّق على كل فصولك وينعكس في سجل المتابعة.' + (window.AR4 ? ' أما اختبار نهاية الفصل (' + ar(finMax()) + ') فيُكتب في سجل المتابعة.' : '') + '</div>'
+    + '<div class="mut">اختر مسمى من القائمة أو اكتب ما تريد، ووزّع الدرجات كما تريد بشرط: ' + T_NAME + ' ' + ar(TARGET.t) + ' والمهام الأدائية ٤٠. يُطبَّق على كل فصولك وينعكس في سجل المتابعة.' + (window.AR4 ? ' أما اختبار نهاية الفترة (' + ar(finMax()) + ') فيُكتب في سجل المتابعة.' : '') + '</div>'
     + grp("t", T_NAME) + grp("p", "المهام الأدائية")
     + '<div id="colm"></div><div class="row"><button type="button" class="btn btn-primary" id="cols">حفظ</button><button type="button" class="btn" id="cold">استرجاع الأصل</button><button type="button" class="btn" id="colx">إغلاق</button></div>';
   box.hidden = false;
