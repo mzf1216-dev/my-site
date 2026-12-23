@@ -187,6 +187,7 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 <h1 class="vt">أوراق العمل والاختبارات</h1>
 <details class="help"><summary>ⓘ محتار؟ كيف أنشئ ورقة أو اختبارًا</summary><ol><li>سجّل الدخول بحساب Google.</li><li>اختر النوع، ثم أضف أسئلتك أو استخدم ورقة من <b>بنك الأسئلة</b>.</li><li>اضغط <b>نشر وإنشاء الرابط</b> وأرسل الرابط لطلابك.</li><li>من <b>النتائج والرابط</b> تتابع الإجابات، ثم ترصدها في المسودة.</li></ol></details>
 <div id="work" class="hide">
+  <div class="termsw" id="termsw" role="group" aria-label="الفترة الدراسية" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px"><button type="button" class="btn" data-term="1">الفترة الدراسية الأولى</button><button type="button" class="btn" data-term="2">الفترة الدراسية الثانية</button></div>
   <div class="types" id="types"></div>
   <div class="card hide" id="mine"><h2>أوراقي</h2><div id="list"></div></div>
   <div class="card hide" id="edit"></div>
@@ -261,6 +262,10 @@ async function loadList() {
 }
 
 let mode = "ws", bank = null;
+// الفصل الدراسي المختار: يحدد مجلدي بنك الدروس والأسابيع
+let TERM = localStorage.getItem("bousla_term") === "2" ? 2 : 1;
+const BK = () => "bank" + (TERM === 2 ? "-f2" : ""), WKD = () => "weekly" + (TERM === 2 ? "-f2" : "");
+function paintTerm() { $("termsw").querySelectorAll("button").forEach(b => { const on = +b.dataset.term === TERM; b.classList.toggle("btn-primary", on); b.setAttribute("aria-pressed", on); }); }
 const UC = {"التوحيد":"var(--c-blue)","التفسير":"var(--c-teal)","الحديث":"var(--c-green)","الفقه":"var(--c-purple)"};
 const ORD = ["التوحيد","التفسير","الحديث","الفقه"];
 const MODES = {ws:["📝","ورقة عمل"], weekly:["📅","اختبار أسبوعي"], exam:["🧪","اختبار فترة"], bank:["🗂️","بنك الأسئلة"]};
@@ -272,6 +277,8 @@ const MC = {ws:"var(--ac)", weekly:"var(--c-blue)", exam:"var(--c-purple)", bank
 let shown = null;
 function markType() { $("types").querySelectorAll(".type").forEach(b => { const on = b.dataset.m === shown; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
 function resetSheets() {
+  paintTerm();
+  $("termsw").onclick = e => { const b = e.target.closest("button"); if (!b || +b.dataset.term === TERM) return; TERM = +b.dataset.term; localStorage.setItem("bousla_term", TERM); resetSheets(); };
   shown = null; $("edit").innerHTML = ""; $("edit").classList.add("hide"); $("res").classList.add("hide");
   $("types").innerHTML = Object.entries(MODES).map(([k,v]) => '<button type="button" class="type" data-m="'+k+'" style="--dc:'+MC[k]+'"><i aria-hidden="true">'+v[0]+'</i>'+v[1]+'</button>').join("");
   markType();
@@ -309,7 +316,7 @@ function newSheet(m) {
   const d = DEF[mode], sid = SEL[mode];
   const pickBox = mode === "ws"
     ? '<b>ابدأ من درس جاهز (اختياري)</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، أو اتركها فارغة واكتب أسئلتك.</div>'+ddHtml(sid, "— اختر الورقة —")
-    : '<b>'+(mode==="weekly"?"اختر الأسبوع":"اختبار الفترة الأولى")+'</b><div class="mut">'+(mode==="weekly"?"8 أسئلة من الأقسام الأربعة: 6 اختيار من متعدد وسؤالان مقاليان.":"30 سؤالًا موزعة على الأقسام الأربعة.")+' راجعها وعدّل ما تشاء قبل النشر.</div>'+ddHtml(sid, "— اختر الاختبار —");
+    : '<b>'+(mode==="weekly"?"اختر الأسبوع":(TERM===2?"اختبار الفترة":"اختبار الفترة الأولى"))+'</b><div class="mut">'+(mode==="weekly"?"8 أسئلة من الأقسام الأربعة: 6 اختيار من متعدد وسؤالان مقاليان.":"30 سؤالًا موزعة على الأقسام الأربعة.")+' راجعها وعدّل ما تشاء قبل النشر.</div>'+ddHtml(sid, "— اختر الاختبار —");
   e.innerHTML = '<div class="pbx">'+pickBox+'<div id="ob"></div></div>'
     +'<label>عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'<input type="text" class="field" id="ti" maxlength="100" placeholder="اكتب عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'"></label>'
     +'<label'+(mode==="ws"?"":' class="hide"')+'>الدرس (اختياري)<input type="text" class="field" id="ls" maxlength="100"></label>'
@@ -337,23 +344,23 @@ function newSheet(m) {
   $("mn").oninput = sync_; sync_(); $("cax").onclick = () => { $("ca").value = ""; };
   (async () => {
     try {
-      if (mode === "ws") bindDD(sid, ["<div class=\"dd-i dd-empty\" data-f=\"\">— ورقة فارغة —</div>"].concat(lessonItems(await getIdx("../manhaj/bank/index.json"))), (f, it) => pickBank(f, "bank", it.dataset.t, sid));
-      else bindDD(sid, weeklyItems((await getIdx("../manhaj/weekly/index.json")).filter(x => x.kind === mode && x.file !== "p2.json")), (f, it) => pickBank(f, "weekly", it.dataset.t, sid));
+      if (mode === "ws") bindDD(sid, ["<div class=\"dd-i dd-empty\" data-f=\"\">— ورقة فارغة —</div>"].concat(lessonItems(await getIdx("../manhaj/"+BK()+"/index.json"))), (f, it) => pickBank(f, BK(), it.dataset.t, sid));
+      else bindDD(sid, weeklyItems((await getIdx("../manhaj/"+WKD()+"/index.json")).filter(x => x.kind === mode && (TERM === 2 || x.file !== "p2.json"))), (f, it) => pickBank(f, WKD(), it.dataset.t, sid));
     } catch { const ob = $("ob"); if (ob) ob.innerHTML = '<div class="mut">تعذّر تحميل البنك.</div>'; }
   })();
 }
 
 async function loadBankBrowser() {
   try {
-    const [L, W] = await Promise.all([getIdx("../manhaj/bank/index.json"), getIdx("../manhaj/weekly/index.json")]);
+    const [L, W] = await Promise.all([getIdx("../manhaj/"+BK()+"/index.json"), getIdx("../manhaj/"+WKD()+"/index.json")]);
     const show = async (f, dir, t) => { const b = await (await fetch("../manhaj/"+dir+"/"+f, {cache:"no-store"})).json(); bankView(b, f, dir, t); };
-    bindDD("bl", lessonItems(L), (f, it) => show(f, "bank", it.dataset.t));
-    bindDD("bw", weeklyItems(W.filter(x => x.kind === "weekly")), (f, it) => show(f, "weekly", it.dataset.t));
-    bindDD("be", weeklyItems(W.filter(x => x.kind === "exam" && x.file !== "p2.json")), (f, it) => show(f, "weekly", it.dataset.t));
+    bindDD("bl", lessonItems(L), (f, it) => show(f, BK(), it.dataset.t));
+    bindDD("bw", weeklyItems(W.filter(x => x.kind === "weekly")), (f, it) => show(f, WKD(), it.dataset.t));
+    bindDD("be", weeklyItems(W.filter(x => x.kind === "exam" && (TERM === 2 || x.file !== "p2.json"))), (f, it) => show(f, WKD(), it.dataset.t));
   } catch { $("bv").innerHTML = '<div class="msg msg-err">تعذّر تحميل البنك.</div>'; }
 }
 function bankView(b, f, dir, t) {
-  const LT = ["أ","ب","ج","د","هـ","و"], kind = dir === "bank" ? "ws" : (b.kind === "exam" ? "exam" : "weekly");
+  const LT = ["أ","ب","ج","د","هـ","و"], kind = dir.startsWith("bank") ? "ws" : (b.kind === "exam" ? "exam" : "weekly");
   const obj = (b.objectives||[]).map((o,i) => '<li>'+(i+1)+'. '+esc(o.text)+' <span class="mut">['+esc(o.unit||o.domain)+' · '+esc(o.level)+']</span></li>').join("");
   $("bv").innerHTML = '<div class="card"><div class="row"><h2 style="margin:0;flex:1">'+esc(b.title)+'</h2><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status||"")+'</span><button class="btn btn-primary" id="use">استخدام كـ'+MODES[kind][1]+'</button></div>'
     +'<h3 style="margin:10px 0 4px">الأهداف</h3><ol style="margin:0;padding-inline-start:20px">'+obj+'</ol></div>'
@@ -369,7 +376,7 @@ function secsOf(b) {
   return [{unit: UC[b.unit] ? b.unit : "الحديث", lessons:[b.title]}];
 }
 async function pickBank(file, dir, label, sid) {
-  dir = dir || "bank";
+  dir = dir || BK();
   if (!file) { bank = null; const t = $(sid+"t"); if (t) t.textContent = "— اختر الورقة —"; $("ob").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
   if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) return;
   const b = await (await fetch("../manhaj/"+dir+"/"+file, {cache:"no-store"})).json(); bank = b;

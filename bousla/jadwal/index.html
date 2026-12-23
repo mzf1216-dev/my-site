@@ -79,6 +79,7 @@ html body main #chk .warn{color:var(--bad)}
 <div class="jc"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1.5 6.8"/><path d="M56 0l6 13H50z" fill="currentColor"/></svg><img src="../logo.svg" alt="بوصلة"></div>
 <h1 style="text-align:center">جدولي — الدراسات الإسلامية، الثالث المتوسط</h1>
 <details class="help"><summary>ⓘ محتار؟ من أين أبدأ في جدولي</summary><ol><li>اضغط على <b>اليوم</b>.</li><li>اختر <b>الحصة</b>، ثم <b>الفصل</b> و<b class="qsm"><span>القسم</span><span>خاص</span><span>الدراسات الإسلامية</span></b>.</li><li>يظهر <b>الدرس</b> حسب الأسبوع، ولك أن تغيّره من القائمة.</li><li>اضغط <b>حفظ</b>، فينتقل اليوم إلى <b>الشامل</b>؛ اضغط بطاقته ليُفتح كبيرًا.</li><li>إذا عدّلت يومًا محفوظًا ظهر فيه <b>العودة للأصل</b>.</li><li>فصولك هي التي اخترتها من البداية، وتغيّرها من <b>تعديل فصولي</b>.</li></ol></details>
+<div class="termsw" id="termsw" role="group" aria-label="الفترة الدراسية" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px"><button type="button" class="btn" data-term="1">الفترة الدراسية الأولى</button><button type="button" class="btn" data-term="2">الفترة الدراسية الثانية</button></div>
 <div class="top">الأسبوع: <select class="field field-auto" id="wk"></select> <a href="../#cls">تعديل فصولي</a></div>
 <div id="need"></div>
 <div class="days" id="days"></div>
@@ -109,6 +110,9 @@ if(Object.keys(st.ov).length){if(!localStorage.getItem(KEY+"_bak"))localStorage.
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function save(){localStorage.setItem(KEY,JSON.stringify(st))}
 var D=null;
+/* الفصل الدراسي: لكل فصل توزيعه وأسبوعه المختار وتغييرات دروسه */
+var TERM=localStorage.getItem("bousla_term")=="2"?2:1,OF=TERM==2?"off2":"off",WK=TERM==2?"wk2":"wk";if(!st[OF])st[OF]={};
+document.querySelectorAll("#termsw button").forEach(function(b){var on=+b.dataset.term==TERM;b.classList.toggle("btn-primary",on);b.setAttribute("aria-pressed",on);b.onclick=function(){if(on)return;localStorage.setItem("bousla_term",b.dataset.term);location.reload()}});
 function el(i){return document.getElementById(i)}
 var ORD=["","الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة"],OPEN=-1,DR={},MSG={},PHR=["🌅 استمتع بأسبوعك","🌱 أبدع في حصصك","🔥 واصل تألقك","✨ اصنع أثرك","🏁 اختم بإبداع"];
 function rowsOf(d){var a=[];for(var p=1;p<=NP;p++){var c=st.cells[d+"-"+p];if(seen(c))a.push({p:p,cls:c.cls||"",sub:c.sub||""})}return a}
@@ -162,7 +166,7 @@ document.addEventListener("click",function(e){var t=e.target.closest("button");
  else if(t.dataset.pick){a=t.dataset.pick.split("|");var r=draft(+a[0])[+a[1]];r.cls=a[2];if(a[2]=="انتظار")r.sub="";delete MSG[a[0]];days()}});
 document.addEventListener("change",function(e){var t=e.target,a;
  if(t.dataset.sub){a=t.dataset.sub.split("|");draft(+a[0])[+a[1]].sub=t.value;delete MSG[a[0]];days()}
- else if(t.dataset.les){a=t.dataset.les.split("|");var r=(DR[a[0]]||rowsOf(+a[0]))[+a[1]];if(!st.off[r.cls])st.off[r.cls]={};st.off[r.cls][r.sub]=+t.value-+t.dataset.now;save();days()}
+ else if(t.dataset.les){a=t.dataset.les.split("|");var r=(DR[a[0]]||rowsOf(+a[0]))[+a[1]];if(!st[OF][r.cls])st[OF][r.cls]={};st[OF][r.cls][r.sub]=+t.value-+t.dataset.now;save();days()}
  else if(t.id=="wk")days()});
 /* إغلاق الشامل: زر «عودة»، أو ضغطة ثانية في أي مكان، أو Esc */
 el("fullD").addEventListener("click",function(){this.close()});
@@ -172,17 +176,19 @@ function check(){
  Object.keys(st.cells).forEach(function(k){var c=st.cells[k];if(c.cls&&m[c.cls]&&c.sub)m[c.cls][c.sub]=(m[c.cls][c.sub]||0)+1});
  el("chk").innerHTML=!CL.length?'':CL.map(function(c){var miss=[],dup=[];SUBS.forEach(function(s){var n=m[c][s]||0;if(!n)miss.push(s);if(n>1)dup.push(s)});
   return miss.length||dup.length?'<div class="warn">'+clsName(c)+': '+(miss.length?'ينقص '+miss.join("، "):'')+(dup.length?' — مكرر '+dup.join("، "):'')+'</div>':'<div class="ok">'+clsName(c)+': مكتمل (5 حصص، لكل مادة حصة) ✓</div>'}).join('')}
-function offOf(c,sb){return (st.off[c]&&st.off[c][sb])||0}
+function offOf(c,sb){return (st[OF][c]&&st[OF][c][sb])||0}
 function lessonFor(c,sb,w){var V=D.weeks.filter(function(x){return x.days&&x.days[SUBS.indexOf(sb)]}).map(function(x){return x.week}),i=0;V.forEach(function(x,n){if(x<=w)i=n});var j=Math.max(0,Math.min(V.length-1,i+offOf(c,sb)));var wk2=D.weeks.filter(function(x){return x.week==V[j]})[0];return{wk:wk2,it:wk2.days[SUBS.indexOf(sb)],d:j-i}}
 function hijri(){try{var f=new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura",{month:"numeric",day:"numeric",year:"numeric"}).formatToParts(new Date()),o={};f.forEach(function(x){o[x.type]=+x.value});return o}catch(e){return null}}
 function init(){
  el("wk").innerHTML=D.weeks.map(function(w){return'<option value="'+w.week+'">أسبوع '+w.week+' ('+w.start+')</option>'}).join('');
  var sun=function(d){var x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-x.getDay());return x},iso=function(x){return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)};
- if(!st.wk)st.wk={w:16,anchor:iso(sun(new Date()))};
- var diff=Math.round((sun(new Date())-sun(st.wk.anchor+"T12:00:00"))/604800000),pick=Math.max(1,Math.min(19,st.wk.w+diff));
- el("wk").onchange=function(){st.wk={w:+el("wk").value,anchor:iso(sun(new Date()))};save();days()};
+ if(!st[WK]&&TERM==1)st[WK]={w:16,anchor:iso(sun(new Date()))};
+ /* الفترة الثانية: قبل أن يختار المعلم يتبع الأسبوع تواريخ التوزيع الهجرية، ولا يُحفظ */
+ var byDate=function(){var h=hijri(),key=function(m,d){return(m<7?m+12:m)*100+d},n=1;if(h)D.weeks.forEach(function(x){var p=x.start.split("/");if(key(+p[0],+p[1])<=key(h.month,h.day))n=x.week});return n};
+ var diff=!st[WK]?0:Math.round((sun(new Date())-sun(st[WK].anchor+"T12:00:00"))/604800000),pick=!st[WK]?byDate():Math.max(1,Math.min(19,st[WK].w+diff));
+ el("wk").onchange=function(){st[WK]={w:+el("wk").value,anchor:iso(sun(new Date()))};save();days()};
  el("wk").value=pick;days()}
 grid();check();
-fetch("../manhaj/tawzee-f1-1448.json").then(function(r){return r.json()}).then(function(j){D=j;init()}).catch(function(){el("need").innerHTML='<div class="help" style="text-align:center">تعذر تحميل توزيع المنهج.</div>'});
+fetch("../manhaj/tawzee-f"+TERM+"-1448.json").then(function(r){return r.json()}).then(function(j){D=j;init()}).catch(function(){el("need").innerHTML='<div class="help" style="text-align:center">تعذر تحميل توزيع المنهج.</div>'});
 })();
 </script></body></html>
