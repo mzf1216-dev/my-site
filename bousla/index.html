@@ -269,4 +269,5 @@ var s3=q("s3");s3.addEventListener("click",function(){s3.classList.remove("shake
 var S=["معلّم واثق، وطالب يحب الحصة","كل مرحلة لها بوصلتها","خطوة واضحة اليوم، وأثر باقٍ غدًا"],k=0,say=q("say");
 if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))setInterval(function(){if(document.hidden)return;say.classList.add("out");setTimeout(function(){say.textContent=S[++k%S.length];say.classList.remove("out")},500)},4500)})();
 </script>
+<script src="contrast.js"></script>
 </body></html>
