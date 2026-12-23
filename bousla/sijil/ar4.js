@@ -50,7 +50,7 @@ if (window.AR4) (function () {
 })();
 
 /* مسميات خانات الدرجات وتوزيعها كما يختارها المعلم: إعداد واحد لكل فصوله */
-window.AR4_COLS = "bousla_cols_ar4";
+window.AR4_COLS = window.AR4 ? "bousla_cols_ar4" : "bousla_cols_isl";
 window.ar4Cols = function () {
   var c = null; try { c = JSON.parse(localStorage.getItem(window.AR4_COLS) || "null"); } catch (_) {}
   var out = { nm: {}, max: null };
