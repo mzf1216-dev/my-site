@@ -126,8 +126,8 @@ document.addEventListener("click",function(e){var id=e.target.id;if(id!="planSav
  if(id=="planSave")document.querySelectorAll("[data-plan]").forEach(function(s){if(s.value!=s.dataset.def)p[s.dataset.plan]=+s.value});
  PLAN.set(CFG,p);D=PLAN.apply(ORIG,CFG);st[OF]={};save();days();planUI(id=="planSave"?"حُفظ التوزيع ✓":"رجع التوزيع الأصلي ✓")});
 /* الفصل الدراسي: لكل فصل توزيعه وأسبوعه المختار وتغييرات دروسه */
-/* الفترة الثانية للإسلامية مقفلة؛ تُفتح بجعل TERM2_OPEN=true هنا وفي awraq */
-var TERM2_OPEN=false,TERM=AR4||(TERM2_OPEN&&localStorage.getItem("bousla_term")=="2")?2:1,OF=TERM==2?"off2":"off",WK=TERM==2?"wk2":"wk";if(!st[OF])st[OF]={};
+/* لإقفال الفترة الثانية: TERM2_OPEN=false هنا وفي awraq */
+var TERM2_OPEN=true,TERM=AR4||(TERM2_OPEN&&localStorage.getItem("bousla_term")=="2")?2:1,OF=TERM==2?"off2":"off",WK=TERM==2?"wk2":"wk";if(!st[OF])st[OF]={};
 var CFG=AR4?"ar4":"f"+TERM;
 document.querySelectorAll("#termsw button").forEach(function(b){var on=+b.dataset.term==TERM;b.classList.toggle("btn-primary",on);b.setAttribute("aria-pressed",on);if(b.dataset.term=="2"&&!TERM2_OPEN){b.disabled=true;b.textContent="🔒 الفترة الدراسية الثانية (مغلقة)";b.style.opacity=".55";b.style.cursor="not-allowed"}b.onclick=function(){if(on)return;localStorage.setItem("bousla_term",b.dataset.term);location.reload()}});
 function el(i){return document.getElementById(i)}
@@ -209,7 +209,7 @@ function init(){
  var diff=!st[WK]?0:Math.round((sun(new Date())-sun(st[WK].anchor+"T12:00:00"))/604800000),pick=!st[WK]?byDate():Math.max(1,Math.min(19,st[WK].w+diff));
  el("wk").onchange=function(){st[WK]={w:+el("wk").value,anchor:iso(sun(new Date()))};save();days()};
  el("wk").value=pick;days()}
-if(AR4){document.querySelector("h1").textContent="جدولي — لغتي الجميلة، الرابع الابتدائي";el("termsw").style.display="none";document.querySelector('.top a[href="../#cls"]').setAttribute("href","../#cls4");document.querySelector("a.homeback").setAttribute("href","../#p2");
+if(AR4){document.querySelector("h1").textContent="جدولي — لغتي الجميلة، الرابع الابتدائي";document.querySelector('#termsw [data-term="1"]').style.display="none";document.querySelector('.top a[href="../#cls"]').setAttribute("href","../#cls4");document.querySelector("a.homeback").setAttribute("href","../#p2");
  var hp=document.querySelector("details.help ol");if(hp)hp.children[1].innerHTML="اختر <b>الحصة</b> ثم <b>الفصل</b>."}
 grid();check();
 fetch(AR4?"../manhaj/tawzee-ar4-f2.json":"../manhaj/tawzee-f"+TERM+"-1448.json").then(function(r){return r.json()}).then(function(j){ORIG=j;D=PLAN.apply(j,CFG);init();planUI()}).catch(function(){el("need").innerHTML='<div class="help" style="text-align:center">تعذر تحميل توزيع المنهج.</div>'});

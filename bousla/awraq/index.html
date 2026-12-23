@@ -199,7 +199,7 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 function view(){var h=location.hash,v=h==="#rasd"?"rasd":h==="#sheets"?"pWork":"home";["home","pWork","rasd"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});$("auth").classList.toggle("hide",v==="rasd");hb.setAttribute("href",v==="home"?root:"#");$("hbt").textContent=v==="home"?"عودة للملف الرئيسي":"عودة";scrollTo(0,0)}
 addEventListener("hashchange",view);
 if(/[?&]c=/.test(location.search))location.hash="rasd";
-if(/[?&]s=ar4(&|$)/.test(location.search)){root="../#p2";hb.setAttribute("href",root);document.querySelector('.door[href="#rasd"]').style.display="none";document.querySelector("#home .brand li:last-child").style.display="none";$("termsw").style.display="none";if(location.hash==="#rasd")location.hash=""}
+if(/[?&]s=ar4(&|$)/.test(location.search)){root="../#p2";hb.setAttribute("href",root);document.querySelector('.door[href="#rasd"]').style.display="none";document.querySelector("#home .brand li:last-child").style.display="none";document.querySelector('#termsw [data-term="1"]').style.display="none";if(location.hash==="#rasd")location.hash=""}
 view()})();
 </script>
 <script>
@@ -269,7 +269,7 @@ async function loadList() {
 
 let mode = "ws", bank = null;
 // الفصل الدراسي المختار: يحدد مجلدي بنك الدروس والأسابيع
-const TERM2_OPEN = false; // الفترة الثانية للإسلامية مقفلة (ومثلها في jadwal)
+const TERM2_OPEN = true; // لإقفال الفترة الثانية: false هنا وفي jadwal
 let TERM = AR4 || (TERM2_OPEN && localStorage.getItem("bousla_term") === "2") ? 2 : 1;
 const BK = () => AR4 ? "bank-ar4-f2" : "bank" + (TERM === 2 ? "-f2" : ""), WKD = () => AR4 ? "weekly-ar4-f2" : "weekly" + (TERM === 2 ? "-f2" : "");
 function paintTerm() { $("termsw").querySelectorAll("button").forEach(b => { const on = +b.dataset.term === TERM; b.classList.toggle("btn-primary", on); b.setAttribute("aria-pressed", on); if (b.dataset.term === "2" && !TERM2_OPEN) { b.disabled = true; b.textContent = "🔒 الفترة الدراسية الثانية (مغلقة)"; b.style.opacity = ".55"; b.style.cursor = "not-allowed"; } }); }
