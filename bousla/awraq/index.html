@@ -158,6 +158,11 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 @media (max-width:700px){.types{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.addq{grid-template-columns:1fr}.doors{grid-template-columns:1fr}.brand .bn{font-size:2.2rem}.brand h1{font-size:1.6rem}.brand ul{font-size:1.05rem}}
 @media (prefers-reduced-motion:reduce){.door,.type{transition:none}}
+/* الوضع الداكن: الخانات والأزرار فاتحة، عكس الخلفية */
+:root[data-theme="dark"] .homeback.bkx,:root[data-theme="dark"] .hello .me,:root[data-theme="dark"] .sign,:root[data-theme="dark"] .door,:root[data-theme="dark"] .type,:root[data-theme="dark"] #awc .chip-b,:root[data-theme="dark"] #clp .chip-b,:root[data-theme="dark"] #pubc .chip-b,:root[data-theme="dark"] #rcb .chip-b,:root[data-theme="dark"] #pWork>.help{--card:#fdf6ec;--bg:#f3e9da;--tx:#16203a;--mut:#4a5578;--bd:#e2d3bc;--bd2:#bda884;--ac:#b85a34;--ac2:#c96f47;--on-ac:#fff;--c-blue:#2f4b7c;--c-green:#3f6b58;--c-purple:#7a4b63;color:var(--tx)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .homeback.bkx,:root:not([data-theme="light"]) .hello .me,:root:not([data-theme="light"]) .sign,:root:not([data-theme="light"]) .door,:root:not([data-theme="light"]) .type,:root:not([data-theme="light"]) #awc .chip-b,:root:not([data-theme="light"]) #clp .chip-b,:root:not([data-theme="light"]) #pubc .chip-b,:root:not([data-theme="light"]) #rcb .chip-b,:root:not([data-theme="light"]) #pWork>.help{--card:#fdf6ec;--bg:#f3e9da;--tx:#16203a;--mut:#4a5578;--bd:#e2d3bc;--bd2:#bda884;--ac:#b85a34;--ac2:#c96f47;--on-ac:#fff;--c-blue:#2f4b7c;--c-green:#3f6b58;--c-purple:#7a4b63;color:var(--tx)}}
+:root[data-theme="dark"] .brand img{border-radius:50%;box-shadow:0 0 0 5px #fdf6ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand img{border-radius:50%;box-shadow:0 0 0 5px #fdf6ec}}
 </style>
 </head>
 <body>
