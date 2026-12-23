@@ -17,11 +17,10 @@ if (window.AR4) FIELDS.splice(3, 0, ["fin", "اختبار نهاية الفتر�
 const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", fin: "نهائي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
 const DEFMAX = window.AR4 ? { t1: 7, t2: 7, t3: 6, fin: 40, hw: 20, beh: 10, rep: 10 } : { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
 const AB = { "غ": "غ", "ع": "ع" };
-/* لغتي: المعلم يسمي الخانات ويوزع درجاتها؛ الاختبارات 60 والمهام الأدائية 40 */
+/* المعلم يسمي الخانات ويوزع درجاتها؛ الاختبارات 60 والمهام الأدائية 40 */
 const NAME0 = Object.fromEntries(FIELDS.map(f => [f[0], f[1]])), SHORT0 = { ...SHORT }, TARGET = { t: 60, p: 40 };
-const PRESETS = { t: ["تقويم تحريري 1", "تقويم تحريري 2", "تقويم شفهي", "القراءة", "الإملاء", "الخط", "التعبير", "الفهم القرائي", "اختبار قصير", "اختبار نهاية الفترة"], p: ["مهام أدائية وواجبات", "واجبات", "مشاركة وتفاعل", "تقارير ومشروعات", "ملف الإنجاز", "أنشطة صفية", "مشروع"] };
+const PRESETS = !window.AR4 ? { t: ["تقويم تحريري 1", "تقويم تحريري 2", "تقويم شفهي", "تلاوة", "حفظ", "تجويد", "اختبار قصير"], p: ["مهام أدائية وواجبات", "واجبات", "مشاركة وتفاعل", "تقارير ومشروعات", "ملف الإنجاز", "أنشطة صفية", "مشروع"] } : { t: ["تقويم تحريري 1", "تقويم تحريري 2", "تقويم شفهي", "القراءة", "الإملاء", "الخط", "التعبير", "الفهم القرائي", "اختبار قصير", "اختبار نهاية الفترة"], p: ["مهام أدائية وواجبات", "واجبات", "مشاركة وتفاعل", "تقارير ومشروعات", "ملف الإنجاز", "أنشطة صفية", "مشروع"] };
 function applyCols() {
-  if (!window.AR4) return null;
   const c = window.ar4Cols();
   FIELDS.forEach(f => { const k = f[0]; f[1] = c.nm[k] || NAME0[k]; SHORT[k] = c.nm[k] || SHORT0[k]; });
   return c;
@@ -47,7 +46,7 @@ function load() {
   if (!S || !Array.isArray(S.st)) S = { st: [], max: { ...DEFMAX } };
   if (window.AR4 && S.max && S.max.fin == null) S.max = null;
   S.max = { ...DEFMAX, ...(S.max || {}) };
-  const c = applyCols(); if (c && c.max) S.max = { ...c.max };
+  const c = applyCols(); if (c.max) S.max = { ...c.max };
   try { D = JSON.parse(localStorage.getItem(DK(cls)) || "null") || {}; } catch (_) { D = {}; }
   if (!D["1"]) D["1"] = {}; if (!D["2"]) D["2"] = {};
 }
@@ -80,7 +79,7 @@ function drawGrid() {
 }
 /* لوحة «مسميات الخانات وتوزيع الدرجات» */
 function colsUI(box) {
-  if (!window.AR4 || $("colb")) return;
+  if ($("colb")) return;
   box.insertAdjacentHTML("beforebegin", '<button type="button" class="btn btn-primary" id="colb" style="margin-top:10px;width:100%">✏️ مسميات الخانات وتوزيع الدرجات</button><div id="colp" hidden></div>');
   $("colb").onclick = () => $("colp").hidden ? openCols() : ($("colp").hidden = true);
   box.addEventListener("click", e => { const b = e.target.closest(".colh"); if (b) openCols(b.dataset.col); });
@@ -138,7 +137,7 @@ function drawOne(box, own) {
     return;
   }
   const tm = grpMax("t"), pm = grpMax("p");
-  let h = '<div class="scroll"><table class="rg"><tr><th>الطالب</th>' + FIELDS.map(f => '<th title="' + esc(f[1]) + '">' + (window.AR4 ? '<button type="button" class="colh" data-col="' + f[0] + '">' + esc(SHORT[f[0]]) + ' ▾</button>' : SHORT[f[0]]) + '<br><span class="mut">(' + ar(capOf(f[0])) + ')</span></th>').join("")
+  let h = '<div class="scroll"><table class="rg"><tr><th>الطالب</th>' + FIELDS.map(f => '<th title="' + esc(f[1]) + '">' + '<button type="button" class="colh" data-col="' + f[0] + '">' + esc(SHORT[f[0]]) + ' ▾</button>' + '<br><span class="mut">(' + ar(capOf(f[0])) + ')</span></th>').join("")
     + '<th class="gt">الاختبارات<br><span class="mut">(' + ar(tm) + ')</span></th><th class="gp">المهام الأدائية<br><span class="mut">(' + ar(pm) + ')</span></th></tr>';
   R.forEach(st => {
     h += '<tr data-id="' + esc(st.id) + '"><td>' + esc(st.name) + '</td>' + FIELDS.map(f => { const v = val(st, f[0]); return '<td><input type="text" inputmode="decimal" data-k="' + f[0] + '" value="' + (v == null ? "" : esc(v)) + '"' + (AB[v] ? ' class="ab"' : '') + ' aria-label="' + esc(f[1] + " - " + st.name) + '"></td>'; }).join("")
@@ -267,7 +266,7 @@ function preview(out) {
 
 function init() {
   const root = $("rasd"); if (!root) return;
-  root.innerHTML = '<div class="card"><button type="button" class="bkbar" id="rBack"><i><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5"/></svg></i><span><b id="rBackT"></b><small id="rBackS"></small></span></button><h2 style="margin:0 0 4px">🧮 رصد الدرجات (المسودة)</h2>'
+  root.innerHTML = '<div class="card"><h2 style="margin:0 0 4px">🧮 رصد الدرجات (المسودة)</h2>'
     + '<details class="help"><summary>ⓘ محتار؟ كيف أرصد الدرجات</summary><ol><li>اختر <b>الفصل</b> و<b>الفترة</b>.</li><li>اكتب الدرجات في الجدول (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير)، وتُحفظ فور كتابتها.</li><li>اكتب <b>غ</b> للغائب بدون عذر، و<b>ع</b> للغائب بعذر.</li><li>المسودة <b>لا تنعكس مباشرة</b> على سجل المتابعة: افتح السجل واضغط <b>المسودة ← السجل</b>، فيظهر المجموع في خانتين: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</li></ol></details>'
     + '<div class="row" style="margin-top:8px"><div id="rcb" class="chp" role="group" aria-label="الفصل"></div><select id="rc" class="hide">' + CLS.concat(ALL).map(c => '<option>' + c + '</option>').join("") + '</select>'
     + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></div>'
@@ -275,19 +274,11 @@ function init() {
     + '<div class="card" id="imp"><h2 style="margin:0 0 4px">📥 استيراد درجات من ورقة عمل أو اختبار أسبوعي أو فتري إلى المسودة</h2><div id="ib"></div></div>';
   $("rc").value = cls; $("rp").value = per;
   const paintC = () => { $("rcb").innerHTML = A5.concat(ALL).map(c => '<button type="button" class="chip-b' + (c === cls ? " on" : "") + '" data-c="' + c + '" aria-pressed="' + (c === cls) + '"' + (okCls(c) ? "" : ' disabled title="ليس من فصولك"') + '>' + clsName(c) + '</button>').join(""); };
-  const pick = c => { cls = c; $("rc").value = c; localStorage.setItem("bousla_rasd_c", c); paintC(); backTxt(); drawGrid(); resetImp(); };
+  const pick = c => { cls = c; $("rc").value = c; localStorage.setItem("bousla_rasd_c", c); paintC(); drawGrid(); resetImp(); };
   $("rcb").onclick = e => { const b = e.target.closest("button"); if (b) pick(b.dataset.c); };
   window.addEventListener("bousla-cls", e => pick(e.detail));
-  const backTxt = () => { $("rBackT").textContent = "عودة إلى درجات " + (per === "2" ? "الفترة الثانية" : "الفترة الأولى"); $("rBackS").textContent = cls + " · سجل المتابعة"; };
-  backTxt();
-  $("rBack").onclick = () => {
-    let v = {}; try { v = JSON.parse(localStorage.getItem("bousla_gate_last") || "null") || {}; } catch (_) {}
-    v = { s: (S && S.sem) || v.s || "", e: v.e || "c", c: cls, p: per };
-    try { sessionStorage.setItem("bousla_gate", JSON.stringify({ t: "log", v })); localStorage.setItem("bousla_cls", cls); } catch (_) {}
-    location.href = "../sijil/" + (window.AR4 ? "?s=ar4" : "");
-  };
   $("rc").onchange = () => pick($("rc").value);
-  $("rp").onchange = () => { per = $("rp").value; localStorage.setItem("bousla_rasd_p", per); backTxt(); drawGrid(); resetImp(); };
+  $("rp").onchange = () => { per = $("rp").value; localStorage.setItem("bousla_rasd_p", per); drawGrid(); resetImp(); };
   window.addEventListener("storage", e => { if (cls === ALL || e.key === KEY[cls] || e.key === DK(cls)) drawGrid(); });
   paintC(); drawGrid(); resetImp();
 }
