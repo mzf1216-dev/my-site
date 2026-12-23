@@ -93,7 +93,7 @@ function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function save(){localStorage.setItem(KEY,JSON.stringify(st))}
 var D=null;
 function el(i){return document.getElementById(i)}
-var ORD=["","الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة"],OPEN=-1,DR={},MSG={},PHR=["🌅 أسبوع جديد، وهمّة جديدة","🌱 ازرع اليوم أثرًا يبقى","🔥 في قلب الأسبوع، واصل العطاء","✨ درسك اليوم يصنع فرقًا","🏁 ختامٌ يليق بأسبوعك"];
+var ORD=["","الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة"],OPEN=-1,DR={},MSG={},PHR=["🌅 استمتع بأسبوعك","🌱 أبدع في حصصك","🔥 واصل تألقك","✨ اصنع أثرك","🏁 اختم بإبداع"];
 function rowsOf(d){var a=[];for(var p=1;p<=NP;p++){var c=st.cells[d+"-"+p];if(seen(c))a.push({p:p,cls:c.cls||"",sub:c.sub||""})}return a}
 function lessonText(r){if(!D||!r.cls||!r.sub||r.cls=="انتظار")return"";var w=+el("wk").value,wk=D.weeks.filter(function(x){return x.week==w})[0];if(!wk||!wk.days)return wk&&wk.title||"";var L=lessonFor(r.cls,r.sub,w),it=L.it;if(!it)return"";var pg=it.book&&it.book.start?" — ص "+it.book.start+(it.book.end?"–"+it.book.end:""):"";return it.title+pg}
 function steps(r){if(!D||!r.cls||!r.sub||r.cls=="انتظار")return"";var w=+el("wk").value,wk=D.weeks.filter(function(x){return x.week==w})[0];if(!wk||!wk.days)return"";var L=lessonFor(r.cls,r.sub,w),key=esc(r.cls)+"|"+r.sub;
