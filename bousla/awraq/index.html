@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../components.css">
 <script src="../theme.js"></script>
 <script src="../sijil/ar4.js"></script>
+<script src="../school.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 var(--font)}
@@ -331,6 +332,7 @@ function newSheet(m) {
     ? '<b>ابدأ من درس جاهز (اختياري)</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، أو اتركها فارغة واكتب أسئلتك.</div>'+ddHtml(sid, "— اختر الورقة —")
     : '<b>'+(mode==="weekly"?"اختر الأسبوع":(TERM===2?"اختبار الفترة":"اختبار الفترة الأولى"))+'</b><div class="mut">'+(mode==="weekly"?(AR4?"أسئلة من دروس الأسبوع حسب توزيعك.":"8 أسئلة من الأقسام الأربعة: 6 اختيار من متعدد وسؤالان مقاليان."):(AR4?"أسئلة من دروس الأسابيع حسب توزيعك.":"30 سؤالًا موزعة على الأقسام الأربعة."))+' راجعها وعدّل ما تشاء قبل النشر.</div>'+ddHtml(sid, "— اختر الاختبار —");
   e.innerHTML = '<div class="pbx">'+pickBox+'<div id="ob"></div></div>'
+    +'<div class="schbox"></div>'
     +'<label>عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'<input type="text" class="field" id="ti" maxlength="100" placeholder="اكتب عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'"></label>'
     +'<label'+(mode==="ws"?"":' class="hide"')+'>الدرس (اختياري)<input type="text" class="field" id="ls" maxlength="100"></label>'
     +'<section class="stg"><div class="stg-h"><span class="stg-i">'+IC.gear+'</span><div><b>إعدادات الحل</b><small>زمن الحل والإغلاق وحماية الاختبار</small></div></div><div class="stg-g">'
@@ -466,7 +468,7 @@ async function publish() {
   try {
     const mins = parseInt($("mn").value, 10) || 0, caV = $("ca").value, closeAt = caV ? new Date(caV).getTime() : 0;
     const settings = {kind:mode, mins, secure:$("sc").checked, uniq:$("uq").checked, ...(closeAt ? {closeAt} : {}), ...(secsOf(bank) ? {secs:secsOf(bank)} : {})};
-    const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), classes:[...pubSel].sort(), ...settings, ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain}))} : {})});
+    const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), classes:[...pubSel].sort(), ...(window.SCHOOL && SCHOOL.full() ? {school:SCHOOL.full()} : {}), ...settings, ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain}))} : {})});
     await setDoc(doc(db, "worksheets", ref.id, "keys", "answer"), {key});
     const objs = bank ? bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain})) : [], lsn = $("ls").value.trim();
     await loadList(); newSheet();

@@ -89,8 +89,8 @@ function clsBox(ws, cur) {
 }
 const clsVal = () => document.getElementById("cl")?.value || "";
 function hero(ws, nq) {
-  return '<div class="hero"><small>'+esc(KIND[ws.kind]||KIND.ws)+'</small><h1>'+esc(ws.title)+'</h1>'+secsHtml(ws)
-    +'<div class="chips"><span>'+nq+' أسئلة</span>'+(+ws.mins>0?'<span>⏱ '+(+ws.mins)+' دقيقة</span>':"")+'<span>الدراسات الإسلامية</span></div></div>';
+  return '<div class="hero">'+(ws.school?'<div><b>'+esc(ws.school)+'</b></div>':"")+'<small>'+esc(KIND[ws.kind]||KIND.ws)+'</small><h1>'+esc(ws.title)+'</h1>'+secsHtml(ws)
+    +'<div class="chips"><span>'+nq+' أسئلة</span>'+(+ws.mins>0?'<span>⏱ '+(+ws.mins)+' دقيقة</span>':"")+'<span>'+((ws.classes||[]).some(c=>String(c).startsWith("رابع"))?"لغتي الجميلة":"الدراسات الإسلامية")+'</span></div></div>';
 }
 
 async function start() {
