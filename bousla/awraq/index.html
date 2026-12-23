@@ -20,8 +20,7 @@ label{display:block;margin-top:8px;font-weight:700}
 .qn{background:var(--qc);color:var(--on-ac);font-weight:700;border-radius:var(--r-pill);padding:2px 14px}
 .qt{border:1px solid var(--qc);color:var(--qc);background:color-mix(in srgb,var(--qc) 10%,var(--card));border-radius:var(--r-pill);padding:2px 12px;font-size:.85rem;font-weight:700}
 .qo{background:color-mix(in srgb,var(--c-purple) 12%,var(--card));color:var(--c-purple);border:1px solid var(--c-purple);border-radius:var(--r-pill);padding:2px 12px;font-size:.85rem;font-weight:700}
-.ptl{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 0;font-weight:700;font-size:.85rem;color:var(--mut)}.ptl .field{width:64px;padding:3px 8px;text-align:center}.hero{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r-lg);background:linear-gradient(135deg,var(--brand) 0%,#3a2f45 55%,var(--ac2) 130%);color:#fff;box-shadow:0 8px 22px rgba(22,32,58,.22)}
-.hero img{flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}.hero h1{margin:0;font:700 1.9rem/1.2 "El Messiri",var(--font);color:#fff;letter-spacing:.3px}.hero .hs{margin-top:4px;font-size:.92rem;line-height:1.7;color:rgba(255,255,255,.86)}
+.ptl{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 0;font-weight:700;font-size:.85rem;color:var(--mut)}.ptl .field{width:64px;padding:3px 8px;text-align:center}
 .pbx{margin:12px 0;padding:12px 14px;border:1px solid var(--bd);border-inline-start:4px solid var(--ac);border-radius:var(--r-md);background:var(--card)}
 .stg{margin:14px 0;border:1px solid var(--bd);border-radius:var(--r-lg);overflow:hidden;background:var(--card);box-shadow:0 4px 14px rgba(22,32,58,.07)}
 .stg-h{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,var(--brand),var(--ac2) 160%);color:#fff}.stg-h b{display:block;font:700 1.15rem/1.3 "El Messiri",var(--font)}.stg-h small{display:block;color:rgba(255,255,255,.8);font-size:.82rem}
@@ -36,7 +35,7 @@ label{display:block;margin-top:8px;font-weight:700}
 .sw{position:relative;flex:none;width:48px;height:28px}.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}.sw i{position:absolute;inset:0;border-radius:99px;background:var(--bd2);transition:background .2s}
 .sw i:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:inset-inline-start .2s}
 .sw input:checked+i{background:var(--ac)}.sw input:checked+i:after{inset-inline-start:23px}.sw input:focus-visible+i{outline:2px solid var(--ac);outline-offset:2px}
-@media (max-width:700px){.stg-g{grid-template-columns:1fr}.hero h1{font-size:1.5rem}}
+@media (max-width:700px){.stg-g{grid-template-columns:1fr}}
 .q .del{margin-inline-start:auto;padding:3px 10px;font-size:.82rem}
 .opt{display:flex;gap:8px;align-items:center;margin:5px 0;padding:4px 8px;border:1px solid var(--bd);border-radius:var(--r-pill);background:var(--bg)}
 .opt:has(input[type=radio]:checked){background:var(--soft);border-color:var(--ok)}
@@ -78,19 +77,15 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 .obd{flex:none;font-size:.78rem;font-weight:700;color:var(--dc);background:color-mix(in srgb,var(--dc) 12%,var(--card));border:1px solid var(--dc);border-radius:var(--r-pill);padding:0 9px}
 .obt{flex:1;min-width:200px}
 .obf{padding:6px 12px 10px}
-/* ترتيب أعلى الصفحة: التبويبان، وشريط الحساب، وأوراقي، وأنواع الورقة، والدرس الجاهز */
-#top,#edit>.tabs{display:grid;gap:4px;padding:5px;background:var(--card);border:1px solid var(--bd);border-radius:16px}
-#top{grid-template-columns:repeat(2,1fr)}#edit>.tabs{grid-template-columns:repeat(4,1fr);margin-bottom:14px;background:var(--bg)}
-#top .tab,#edit>.tabs .tab{border:0;border-radius:12px;background:transparent;padding:10px 6px;font-weight:700;line-height:1.5}
-#top .tab.on,#edit>.tabs .tab.on{background:var(--ac);color:var(--on-ac);box-shadow:0 3px 10px color-mix(in srgb,var(--ac) 35%,transparent)}
-#pWork>.help{margin:0 0 10px}
-#auth,#work>.card:first-child{padding:10px 16px;margin-bottom:10px}
+/* ترتيب أعلى الصفحة: الترحيب، وأنواع الورقة، وأوراقي، والدرس الجاهز */
+#pWork>.help{margin:0 0 14px;background:var(--card);color:var(--tx);border-width:1px;border-color:var(--bd);box-shadow:none}
+#auth,#mine{padding:10px 16px;margin-bottom:10px}
 #auth .row{display:flex;align-items:center;gap:8px;margin:0}#auth .row .btn{margin-inline-start:auto;padding:4px 14px;font-size:.88rem}
-#work>.card:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}#work>.card:first-child h2{margin:0}#list{flex:1;min-width:180px}
+#mine{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}#mine h2{margin:0}#list{flex:1;min-width:180px}
 #edit>.pbx{margin-top:0;border:1px solid var(--bd);background:var(--bg);padding:14px 16px}
 #edit>.pbx>b{display:block;font-size:1.05rem}#edit>.pbx>.mut{margin:2px 0 10px;font-size:.9rem}#edit>.pbx .dd{max-width:none}
-#top .tab,#edit>.tabs .tab,#pWork>.help>summary,#work>.card:first-child h2,#edit>.pbx>b,#auth b,label{font-family:"El Messiri",var(--font)}
-#top .tab,#edit>.tabs .tab{font-size:1.08rem}#work>.card:first-child h2,#edit>.pbx>b{font-size:1.2rem}label{font-size:1.05rem}
+#pWork>.help>summary,#mine h2,#edit>.pbx>b,#auth b,label{font-family:"El Messiri",var(--font)}
+#mine h2,#edit>.pbx>b{font-size:1.2rem}label{font-size:1.05rem}
 /* توزيع الدرجات وبطاقة السؤال */
 .stg .help{margin:0 14px 14px}
 #ptsb{border:1px solid var(--bd);padding:14px 16px}#ptsb .help{margin:12px 0 0}
@@ -118,10 +113,6 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 .del .dot{width:9px;height:9px;border-radius:50%;background:#ffd23f;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(255,210,63,.45),0 0 10px #ffd23f}50%{opacity:.2;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){#ptd::after,#qs .qn::after,#qs .qt::after,#qs .opt::after{display:none}.del .dot{animation:none}}
-/* لون معاكس للخلفية: شريط التبويبين */
-#top{background:var(--tx);border:2px solid var(--ac);padding:6px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
-#top .tab{color:var(--bg)}#top .tab:not(.on):hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
-#top .tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on-ac)}
 /* الترحيب وأوراقي */
 .ok-mark{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font-weight:800;box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
 #auth .row .btn{border-radius:999px;border-width:2px;font-weight:700}
@@ -138,28 +129,59 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 .ost.off{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
 .redo{display:block;margin-top:6px;padding:5px 14px;border-radius:999px;border-width:2px;font-weight:700;white-space:nowrap}
 #tg{border-width:2px;border-radius:999px;font-weight:700}
-@media (max-width:560px){.addq{grid-template-columns:1fr}#edit>.tabs{grid-template-columns:repeat(2,1fr)}#top .tab{font-size:.95rem}}
+/* الرئيسية: بوصلة في الوسط، ثم خانتان. وما عداهما لا يظهر إلا بعد الاختيار */
+.hello{display:flex;justify-content:center;margin:0 0 6px}
+.hello.hide,#mine.hide{display:none}
+.sign{text-align:center;padding:4px 18px 14px;background:var(--card);border:1px solid var(--bd);border-radius:18px}
+.hello .me{display:inline-flex;align-items:center;gap:10px;padding:5px 8px 5px 18px;background:var(--card);border:1px solid var(--bd);border-radius:999px;font-size:1.1rem;font-weight:700}
+.hello .btn{padding:2px 14px;font-size:.9rem;border-radius:999px}
+.brand{text-align:center;margin:0 0 20px}
+.brand img{display:block;margin:0 auto;width:96px;height:96px}
+.brand .bn{font:700 2.7rem/1.3 "El Messiri",var(--font);color:var(--tx)}
+.brand h1{margin:0;font:700 2rem/1.3 "El Messiri",var(--font);color:var(--ac)}
+.brand ul{list-style:none;margin:14px auto 0;padding:0;display:inline-grid;gap:8px;text-align:right;font-size:1.25rem;font-weight:700;line-height:1.6}
+.brand li{display:flex;align-items:center;gap:10px}
+.brand li span{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 13%,var(--card))}
+.doors{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.door,.type{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;font-family:"El Messiri",var(--font);font-weight:700;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:22px;cursor:pointer;box-shadow:0 8px 22px rgba(22,32,58,.1);transition:transform .2s,border-color .2s,box-shadow .2s}
+.door{padding:22px 16px;font-size:1.45rem;border-top:6px solid var(--dc)}
+.door small{font:700 1.05rem/1.6 var(--font);color:var(--mut)}
+.type{padding:18px 8px;font-size:1.25rem}
+.door i,.type i{font-style:normal;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;font-size:2rem;background:color-mix(in srgb,var(--dc) 15%,var(--card))}
+.door:hover,.door:focus-visible,.type:hover,.type:focus-visible{transform:translateY(-4px);border-color:var(--dc);box-shadow:0 14px 28px rgba(22,32,58,.18)}
+.type.on{border-color:var(--dc);background:color-mix(in srgb,var(--dc) 12%,var(--card));box-shadow:0 0 0 2px var(--dc) inset}
+.vt{margin:0 0 14px;text-align:center;font:700 1.8rem/1.4 "El Messiri",var(--font)}
+@media (max-width:700px){.types{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.addq{grid-template-columns:1fr}.doors{grid-template-columns:1fr}.brand .bn{font-size:2.2rem}.brand h1{font-size:1.6rem}.brand ul{font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){.door,.type{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
-<header class="hero"><img src="../logo.svg" alt="بوصلة" width="54" height="54"><div><h1>التقويم التفاعلي</h1><div class="hs">أوراق عمل واختبارات أسبوعية واختبارات فترة، تنشرها برابط للطلاب، ثم ترصد درجاتها في مسودة منضبطة تنتقل إلى سجل المتابعة.</div></div></header>
-<div class="tabs" id="top" role="tablist" style="margin:10px 0"><button type="button" class="tab on" data-p="pWork">📝 أوراق العمل والاختبارات</button><button type="button" class="tab" data-p="rasd">🧮 رصد الدرجات (المسودة)</button></div>
+<a class="homeback bkx" id="hb" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span id="hbt">عودة للملف الرئيسي</span></a>
+<div id="auth" class="hello"></div>
+<div id="home">
+<header class="brand"><img src="../logo.svg" alt="" width="96" height="96"><div class="bn">بوصلة</div><h1>التقويم التفاعلي</h1>
+<ul><li><span aria-hidden="true">📝</span>أوراق عمل واختبارات أسبوعية وفترية</li><li><span aria-hidden="true">🔗</span>تنشرها للطلاب برابط</li><li><span aria-hidden="true">📥</span>ترصد درجاتها في المسودة، ثم تستوردها إلى السجل</li></ul></header>
+<nav class="doors"><a class="door" href="#sheets" style="--dc:var(--ac)"><i aria-hidden="true">📝</i>أوراق العمل والاختبارات<small>أنشئ وانشر وتابع النتائج</small></a><a class="door" href="#rasd" style="--dc:var(--c-green)"><i aria-hidden="true">🧮</i>رصد الدرجات (المسودة)<small>رصد الفصول ودرجات الأوراق</small></a></nav>
+</div>
 <div id="rasd" class="hide"></div>
-<div id="pWork">
+<div id="pWork" class="hide">
+<h1 class="vt">أوراق العمل والاختبارات</h1>
 <details class="help"><summary>ⓘ محتار؟ كيف أنشئ ورقة أو اختبارًا</summary><ol><li>سجّل الدخول بحساب Google.</li><li>اختر النوع، ثم أضف أسئلتك أو استخدم ورقة من <b>بنك الأسئلة</b>.</li><li>اضغط <b>نشر وإنشاء الرابط</b> وأرسل الرابط لطلابك.</li><li>من <b>النتائج والرابط</b> تتابع الإجابات، ثم ترصدها في المسودة.</li></ol></details>
-<div id="auth" class="card"></div>
 <div id="work" class="hide">
-  <div class="card"><h2>ورقتي</h2><div id="list" class="mut">…</div></div>
-  <div class="card" id="edit"></div>
+  <div class="types" id="types"></div>
+  <div class="card hide" id="mine"><h2>أوراقي</h2><div id="list"></div></div>
+  <div class="card hide" id="edit"></div>
   <div class="card hide" id="res"></div>
 </div>
 </div>
 <script>
-(function(){var t=document.getElementById("top");function go(p){["pWork","rasd"].forEach(function(x){document.getElementById(x).classList.toggle("hide",x!==p)});Array.prototype.forEach.call(t.children,function(b){b.classList.toggle("on",b.getAttribute("data-p")===p)});try{history.replaceState(null,"",p==="rasd"?"#rasd":location.pathname+location.search.replace(/[?&](c|p)=[^&]*/g,""))}catch(e){}}
-t.addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(b.getAttribute("data-p"))});
-if(location.hash==="#rasd"||/[?&]c=/.test(location.search))go("rasd")})();
+(function(){var $=function(x){return document.getElementById(x)},hb=$("hb"),root=hb.getAttribute("href");
+function view(){var h=location.hash,v=h==="#rasd"?"rasd":h==="#sheets"?"pWork":"home";["home","pWork","rasd"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});$("auth").classList.toggle("hide",v==="rasd");hb.setAttribute("href",v==="home"?root:"#");$("hbt").textContent=v==="home"?"عودة للملف الرئيسي":"عودة";scrollTo(0,0)}
+addEventListener("hashchange",view);
+if(/[?&]c=/.test(location.search))location.hash="rasd";view()})();
 </script>
 <script>
 setTimeout(function(){var a=document.getElementById("auth");if(a&&!a.innerHTML.trim())a.innerHTML='<div class="msg msg-err"><b>تعذّر تحميل خدمة Firebase.</b><br>غالبًا الشبكة الحالية (مثل شبكة المدرسة) تحجب موقع www.gstatic.com أو googleapis.com. جرّب شبكة بيانات الجوال (هوت سبوت) ثم حدّث الصفحة.</div>'},5000);
@@ -178,12 +200,13 @@ onAuthStateChanged(auth, u => {
   uid = teacher ? u.uid : null;
   $("work").classList.toggle("hide", !teacher);
   $("auth").innerHTML = teacher
-    ? '<div class="row"><span class="ok-mark" aria-hidden="true">✓</span><span>مرحبًا <b>'+esc(u.displayName||u.email)+'</b></span><button class="btn" id="out"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H10"/></svg>خروج</button></div>'
-    : '<p>سجّل الدخول بحساب Google لإنشاء أوراق العمل ومتابعة النتائج.</p><button class="btn btn-primary" id="in">دخول بحساب Google</button><div id="ae"></div>';
-  if (teacher) { $("out").onclick = () => signOut(auth); newSheet("ws"); loadList(); }
+    ? '<div class="me"><span>👋 مرحبًا '+esc(firstName(u))+'</span><button class="btn" id="out"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H10"/></svg>خروج</button></div>'
+    : '<div class="sign"><p>سجّل الدخول بحساب Google لإنشاء أوراق العمل ومتابعة النتائج.</p><button class="btn btn-primary" id="in">دخول بحساب Google</button><div id="ae"></div></div>';
+  if (teacher) { $("out").onclick = () => signOut(auth); resetSheets(); loadList(); }
   else { $("in").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => $("ae").innerHTML = '<div class="msg msg-err">تعذّر الدخول ('+esc(e.code)+')</div>'); }
 });
 
+function firstName(u) { const w = String(u.displayName||u.email).trim().split(/[\s@]+/); return /^(عبد|أبو|ابو)$/.test(w[0]) && w[1] ? w[0]+" "+w[1] : w[0]; }
 function link(id) { return new URL("../waraqa/?w="+id, location.href).href; }
 
 async function loadList() {
@@ -191,7 +214,8 @@ async function loadList() {
   const a = s.docs.map(d => ({id:d.id, ...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
   $("list").innerHTML = a.length ? a.map(w =>
     '<div class="wsi"><div class="wsi-t"><b>'+esc(w.title)+'</b><span class="mut">'+esc(w.lesson||"")+'</span></div>'
-    +'<button class="btn res-b" data-r="'+w.id+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>النتائج والرابط</button><button class="btn del" data-d="'+w.id+'"><i class="dot" aria-hidden="true"></i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>').join("") : "لا توجد أوراق بعد.";
+    +'<button class="btn res-b" data-r="'+w.id+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>النتائج والرابط</button><button class="btn del" data-d="'+w.id+'"><i class="dot" aria-hidden="true"></i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>').join("") : "";
+  $("mine").classList.toggle("hide", !a.length);
   $("list").querySelectorAll("[data-r]").forEach(b => b.onclick = () => results(a.find(w => w.id === b.dataset.r)));
   $("list").querySelectorAll("[data-d]").forEach(b => b.onclick = async () => {
     if (!confirm("حذف الورقة؟ ستبقى إجابات الطلاب محفوظة في قاعدة البيانات دون ظهور.")) return;
@@ -207,7 +231,15 @@ const DEF = {ws:{mn:"", sc:false}, weekly:{mn:15, sc:true}, exam:{mn:45, sc:true
 const SEL = {ws:"bk", weekly:"wk", exam:"ex"};
 const REASON = {leave:"غادر الصفحة", time:"انتهى الوقت", reopen:"أعاد فتح الرابط", key:"محاولة تصوير/طباعة"};
 
-function tabsHtml() { return '<div class="tabs">'+Object.entries(MODES).map(([k,v]) => '<button type="button" class="tab'+(k===mode?" on":"")+'" data-m="'+k+'">'+v[0]+' '+v[1]+'</button>').join("")+'</div>'; }
+const MC = {ws:"var(--ac)", weekly:"var(--c-blue)", exam:"var(--c-purple)", bank:"var(--c-green)"};
+let shown = null;
+function markType() { $("types").querySelectorAll(".type").forEach(b => { const on = b.dataset.m === shown; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
+function resetSheets() {
+  shown = null; $("edit").innerHTML = ""; $("edit").classList.add("hide"); $("res").classList.add("hide");
+  $("types").innerHTML = Object.entries(MODES).map(([k,v]) => '<button type="button" class="type" data-m="'+k+'" style="--dc:'+MC[k]+'"><i aria-hidden="true">'+v[0]+'</i>'+v[1]+'</button>').join("");
+  markType();
+  $("types").onclick = e => { const b = e.target.closest(".type"); if (b && b.dataset.m !== shown) newSheet(b.dataset.m); };
+}
 function ddHtml(id, ph) { return '<div class="dd"><button type="button" class="field dd-b" id="'+id+'b"><span id="'+id+'t">'+ph+'</span><span class="dd-ar">▾</span></button><div class="dd-p hide" id="'+id+'p"></div></div>'; }
 function bindDD(id, items, onPick) {
   const pn = $(id+"p"), bt = $(id+"b"); if (!pn) return;
@@ -231,18 +263,17 @@ function newSheet(m) {
   if (m) mode = m;
   qs = [{t:"mcq", q:"", opts:["",""], a:0}]; bank = null;
   const e = $("edit");
-  const bindTabs = () => e.querySelectorAll(".tab").forEach(b => b.onclick = () => newSheet(b.dataset.m));
+  shown = mode; e.classList.remove("hide"); markType();
   if (mode === "bank") {
-    e.innerHTML = tabsHtml()+'<div class="card" style="background:var(--soft)"><b>بنك الأسئلة</b><div class="mut">تصفّح الأسئلة وإجاباتها الصحيحة (لك وحدك). ولإنشاء ورقة أو اختبار منها اختر «استخدام».</div>'
+    e.innerHTML = '<div class="card" style="background:var(--soft)"><b>بنك الأسئلة</b><div class="mut">تصفّح الأسئلة وإجاباتها الصحيحة (لك وحدك). ولإنشاء ورقة أو اختبار منها اختر «استخدام».</div>'
       +'<label>دروس</label>'+ddHtml("bl","— اختر الأسئلة —")+'<label>أسئلة الأسابيع</label>'+ddHtml("bw","— اختر الأسئلة —")+'<label>اختبارات الفترة</label>'+ddHtml("be","— اختر الأسئلة —")+'</div><div id="bv"></div>';
-    bindTabs(); loadBankBrowser(); return;
+    loadBankBrowser(); return;
   }
   const d = DEF[mode], sid = SEL[mode];
   const pickBox = mode === "ws"
     ? '<b>ابدأ من درس جاهز (اختياري)</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، أو اتركها فارغة واكتب أسئلتك.</div>'+ddHtml(sid, "— اختر الورقة —")
     : '<b>'+(mode==="weekly"?"اختر الأسبوع":"اختبار الفترة الأولى")+'</b><div class="mut">'+(mode==="weekly"?"8 أسئلة من الأقسام الأربعة: 6 اختيار من متعدد وسؤالان مقاليان.":"30 سؤالًا موزعة على الأقسام الأربعة.")+' راجعها وعدّل ما تشاء قبل النشر.</div>'+ddHtml(sid, "— اختر الاختبار —");
-  e.innerHTML = tabsHtml()
-    +'<div class="pbx">'+pickBox+'<div id="ob"></div></div>'
+  e.innerHTML = '<div class="pbx">'+pickBox+'<div id="ob"></div></div>'
     +'<label>عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'<input type="text" class="field" id="ti" maxlength="100" placeholder="اكتب عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'"></label>'
     +'<label'+(mode==="ws"?"":' class="hide"')+'>الدرس (اختياري)<input type="text" class="field" id="ls" maxlength="100"></label>'
     +'<section class="stg"><div class="stg-h"><span class="stg-i">'+IC.gear+'</span><div><b>إعدادات الحل</b><small>زمن الحل والإغلاق وحماية الاختبار</small></div></div><div class="stg-g">'
@@ -258,7 +289,7 @@ function newSheet(m) {
     +'<div class="pubw"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
   $("aq1").onclick = () => { sync(); qs.push({t:"mcq", q:"", opts:["",""], a:0}); drawQs(); };
   $("aq2").onclick = () => { sync(); qs.push({t:"text", q:""}); drawQs(); };
-  $("pub").onclick = publish; bindTabs(); drawQs();
+  $("pub").onclick = publish; drawQs();
   const mnc = $("mnc"), sync_ = () => mnc.querySelectorAll(".chip-b").forEach(b => b.classList.toggle("on", String(b.dataset.v) === String($("mn").value)));
   mnc.onclick = ev => { const b = ev.target.closest(".chip-b"); if (!b) return; $("mn").value = b.dataset.v; sync_(); };
   $("mn").oninput = sync_; sync_(); $("cax").onclick = () => { $("ca").value = ""; };
