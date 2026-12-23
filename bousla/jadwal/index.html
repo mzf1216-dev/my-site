@@ -29,6 +29,9 @@ td .field{width:100%;margin:1px 0;font-size:12px;padding:5px;border-radius:var(-
 .full table{width:100%}.mk{position:absolute;top:8px;right:14px;width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #b85a34}@media (max-width:700px){.mk{width:34px;height:34px;right:10px}}.full[open] td{height:clamp(38px,6.5vh,56px)}
 .full #chk{margin-top:6px}.full #chk .warn,.full #chk .ok{color:var(--bg)!important}
 .shutb{display:block;margin:10px auto 0 0;margin-right:0;margin-left:auto;font:800 20px "El Messiri",var(--font);padding:8px 40px;border-radius:99px;border:3px solid #fff;background:#a84e2b;color:#fff;cursor:pointer}
+.foldb{display:block;width:100%;margin-top:18px;font:800 21px "El Messiri",var(--font);padding:12px;border-radius:16px;border:3px solid #b85a34;background:var(--tx);color:var(--bg);cursor:pointer}
+.tdd[open]{position:fixed;inset:0;margin:auto;width:min(640px,94vw);max-height:94vh;box-sizing:border-box;overflow:auto;border:3px solid #b85a34;border-radius:22px;padding:0 14px 12px;text-align:center}.tdd::backdrop{background:rgba(10,16,32,.75)}
+main .tdd.card{background:var(--card);color:var(--tx)}
 .day.today{box-shadow:0 0 0 6px rgba(184,90,52,.35),0 10px 24px rgba(0,0,0,.2)}
 .tag{display:inline-block;margin:-2px 0 6px;padding:3px 34px;border-radius:0 0 18px 18px;background:#b85a34;color:#fff;font:700 24px/1.5 "El Messiri",var(--font)}
 .open-b{display:block;width:100%;border:0;background:none;color:inherit;font:800 18px/1.6 var(--font);cursor:pointer;padding:6px}
@@ -56,17 +59,18 @@ html body main #chk .warn{color:var(--bad)}
 @media (max-width:700px){.full th{font-size:11px!important;white-space:nowrap;overflow:visible}.full th:first-child{width:36px;font-size:0!important}.full th:first-child .bnum{font-size:14px}}
 </style></head><body><main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
 <h1 style="text-align:center">جدولي — الدراسات الإسلامية، الثالث المتوسط</h1>
-<details class="help"><summary>ⓘ محتار؟ من أين أبدأ في جدولي</summary><ol><li>اضغط على <b>اليوم</b>.</li><li>اختر <b>الحصة</b>، ثم <b>الفصل</b> و<b>القسم</b>.</li><li>اضغط <b>حفظ</b>، فينتقل اليوم إلى <b>الشامل</b>؛ اضغط بطاقته ليُفتح كبيرًا.</li><li>فصولك هي التي اخترتها من البداية، وتغيّرها من <b>تعديل فصولي</b>.</li></ol></details>
+<details class="help"><summary>ⓘ محتار؟ من أين أبدأ في جدولي</summary><ol><li>اضغط على <b>اليوم</b>.</li><li>اختر <b>الحصة</b>، ثم <b>الفصل</b> و<b>القسم</b>.</li><li>اضغط <b>حفظ</b>، فينتقل اليوم إلى <b>الشامل</b>؛ اضغط بطاقته ليُفتح كبيرًا.</li><li><b>حصصي هذا اليوم</b> تعرض دروس اليوم، وتغلقها بـ«عودة».</li><li>فصولك هي التي اخترتها من البداية، وتغيّرها من <b>تعديل فصولي</b>.</li></ol></details>
 <div class="top">الأسبوع: <select class="field field-auto" id="wk"></select> <a href="../#cls">تعديل فصولي</a></div>
 <div id="need"></div>
 <div class="days" id="days"></div>
 <dialog class="full" id="fullD" aria-label="الجدول الشامل"><img class="mk" src="../logo.svg" alt="بوصلة"><span class="tag">الشامل</span><div id="grid2" style="overflow-x:auto"></div><div id="chk"></div><button type="button" class="shutb" id="shut">عودة</button></dialog>
-<details class="card fold"><summary>ما عندي اليوم</summary>
+<button type="button" class="foldb" id="tdB">📖 حصصي هذا اليوم</button>
+<dialog class="card tdd" id="tdD" aria-label="حصصي هذا اليوم"><span class="tag">حصصي هذا اليوم</span>
 <div>اليوم: <select class="field field-auto" id="dy"></select></div>
 <div id="today"></div>
 <details class="ovd" id="ovd"><summary>تعديل مؤقت لهذا اليوم (لهذا الأسبوع فقط)</summary>
 <p class="muted">غيّر الفصل أو المادة لحصة معينة في هذا الأسبوع فقط، دون المساس بجدولك الدائم. اختر «— لا شيء —» لإلغاء حصة هذا الأسبوع.</p>
-<div id="ov"></div><p><button class="btn" id="ovr">إرجاع هذا اليوم للجدول الأصلي</button></p></details></details>
+<div id="ov"></div><p><button class="btn" id="ovr">إلغاء التعديل المؤقت لهذا اليوم</button> <span id="ovMsg" class="muted" role="status"></span></p></details><button type="button" class="shutb" id="tdShut">عودة</button></dialog>
 <details class="card fold"><summary>نقل حصة وأدوات</summary><p class="muted">انقل حصة من يوم لآخر. إن كانت الخانة الجديدة مشغولة تتبدّل الحصتان. هذا تعديل دائم في الجدول.</p>
 <div class="row"><b>من:</b> <select class="field field-auto" id="mvfd"></select><select class="field field-auto" id="mvfp"></select>
 <b>إلى:</b> <select class="field field-auto" id="mvtd"></select><select class="field field-auto" id="mvtp"></select>
@@ -150,11 +154,11 @@ function today(){
  if(!D)return;var w=+el("wk").value,d=+el("dy").value,wk=D.weeks.filter(function(x){return x.week==w})[0],h="";
  if(!wk||!wk.days){h='<div class="p">'+(wk&&wk.title||"لا دروس في هذا الأسبوع")+'</div>'}
  else{var any=false;
-  for(var p=1;p<=NP;p++){var c=eff(w,d,p),tm=st.ov[w+"-"+d+"-"+p]?' <span class="chip">مؤقت</span>':'';if(c&&c.cls=="انتظار"){any=true;h+='<div class="p muted">الحصة '+p+' · انتظار'+tm+'</div>';continue}if(!c||!c.cls||!c.sub)continue;any=true;
+  for(var p=1;p<=NP;p++){var c=eff(w,d,p),tm=st.ov[w+"-"+d+"-"+p]?' <span class="chip">مؤقت</span>':'';if(c&&c.cls=="انتظار"){any=true;h+='<div class="p muted">الحصة '+AR(p)+' · انتظار'+tm+'</div>';continue}if(!c||!c.cls||!c.sub)continue;any=true;
    var L=lessonFor(c.cls,c.sub,w),it=L.it,pg=it.book&&it.book.start?" — ص "+it.book.start+(it.book.end?"–"+it.book.end:""):"",key=esc(c.cls)+"|"+c.sub,
    off=L.d?' <span class="chip">'+(L.d<0?'متأخرة '+(-L.d):'متقدمة '+L.d)+' درس · أسبوع '+L.wk.week+'</span>':'';
-   h+='<div class="p">الحصة '+p+' · <b>'+esc(clsName(c.cls))+'</b> · '+c.sub+tm+off+'<br>'+it.title+pg+'<div class="sh"><button type="button" class="btn" data-sh="'+key+'|-1" title="لم تكتمل الشعبة هذا الدرس: ارجع به">↩ لم يكتمل</button><button type="button" class="btn" data-sh="'+key+'|1" title="تقدّم الشعبة للدرس التالي">⏭ الدرس التالي</button>'+(L.d?'<button type="button" class="btn" data-sh="'+key+'|0" title="مزامنة مع التوزيع">مع التوزيع</button>':'')+'</div></div>'}
-  if(!any)h='<div class="p muted">لم تحدد حصص هذا اليوم في الجدول بالأسفل.</div>'}
+   h+='<div class="p">الحصة '+AR(p)+' · <b>'+esc(clsName(c.cls))+'</b> · '+c.sub+tm+off+'<br>'+it.title+pg+'<div class="sh"><button type="button" class="btn" data-sh="'+key+'|-1" title="لم تكتمل الشعبة هذا الدرس: ارجع به">↩ لم يكتمل</button><button type="button" class="btn" data-sh="'+key+'|1" title="تقدّم الشعبة للدرس التالي">⏭ الدرس التالي</button>'+(L.d?'<button type="button" class="btn" data-sh="'+key+'|0" title="مزامنة مع التوزيع">مع التوزيع</button>':'')+'</div></div>'}
+  if(!any)h='<div class="p muted">لا حصص في هذا اليوم. أضفها من بطاقة اليوم.</div>'}
  el("today").innerHTML=h;ovDraw()}
 function ovDraw(){var w=+el("wk").value||0,d=+el("dy").value||0,h="";
  for(var p=1;p<=NP;p++){var k=w+"-"+d+"-"+p,c=eff(w,d,p);
@@ -177,7 +181,10 @@ document.addEventListener("change",function(e){var t=e.target;
   if(t.id=="wk"||t.id=="dy")today()});
 document.addEventListener("click",function(e){var t=e.target;
  if(t.dataset&&t.dataset.sh){var a=t.dataset.sh.split("|"),cl=a[0],sb=a[1],dl=+a[2];if(!st.off[cl])st.off[cl]={};st.off[cl][sb]=dl?(st.off[cl][sb]||0)+dl:0;save();today();return}});
-el("ovr").onclick=function(){var w=+el("wk").value,d=+el("dy").value;for(var p=1;p<=NP;p++)delete st.ov[w+"-"+d+"-"+p];save();today()};
+el("ovr").onclick=function(){var w=+el("wk").value,d=+el("dy").value,n=0;for(var p=1;p<=NP;p++){var k=w+"-"+d+"-"+p;if(st.ov[k]){delete st.ov[k];n++}}save();today();el("ovMsg").textContent=n?"أُلغي التعديل، وعاد اليوم إلى جدولك.":"لا يوجد تعديل مؤقت في هذا اليوم."};
+el("tdB").onclick=function(){el("ovMsg").textContent="";el("ovd").open=false;var g=new Date().getDay();el("dy").value=g<5?g:0;today();el("tdD").showModal();el("tdD").scrollTop=0};
+el("tdShut").onclick=function(){el("tdD").close()};
+el("tdD").addEventListener("click",function(e){if(e.target===this)this.close()});
 el("mv").onclick=function(){var a=el("mvfd").value+"-"+el("mvfp").value,b=el("mvtd").value+"-"+el("mvtp").value,m=el("mvMsg");if(a==b){m.textContent="اختر خانتين مختلفتين.";return}
  var ca=st.cells[a]||{},cb=st.cells[b]||{};if(!ca.cls&&!ca.sub){m.textContent="خانة المصدر فارغة.";return}
  var occ=!!(cb.cls||cb.sub);st.cells[b]=JSON.parse(JSON.stringify(ca));st.cells[a]=JSON.parse(JSON.stringify(cb));save();grid();check();today();
