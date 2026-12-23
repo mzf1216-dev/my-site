@@ -88,7 +88,7 @@ html body main #plan select{color:#2a4170!important;background-color:#fff8ef!imp
 <dialog class="full" id="fullD" aria-label="الجدول الشامل"><img class="mk" src="../logo.svg" alt="بوصلة"><span class="tag">الشامل</span><div id="grid2" style="overflow-x:auto"></div><div id="chk"></div><button type="button" class="shutb" id="shut">عودة</button></dialog>
 <a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
 </main>
-<script src="../plan-ar4.js"></script>
+<script src="../plan.js"></script>
 <script>
 (function(){
 var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"],SUBS=["القرآن","التوحيد","التفسير","الحديث","الفقه"],NP=7,KEY="bousla_jadwal_v1";
@@ -116,22 +116,25 @@ if(Object.keys(st.ov).length){if(!localStorage.getItem(KEY+"_bak"))localStorage.
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function save(){localStorage.setItem(KEY,JSON.stringify(st))}
 var D=null,ORIG=null;
-/* توزيع لغتي: أسبوع لكل درس؛ الحفظ يعيد بناء الجدول، وتتبعه اختبارات أوراق العمل */
-function planUI(msg){var p=ARPLAN.get()||{};el("plan").style.display="";
- el("planb").innerHTML='<p style="font-size:1.05rem">اختر أسبوع كل درس ثم اضغط «حفظ التوزيع». يتغير الجدول والاختبارات الأسبوعية واختبارا الفترتين.</p>'+ARPLAN.all(ORIG).map(function(x){var w=p[x.l.file]||x.w,o="";for(var i=1;i<=ARPLAN.LAST;i++)o+='<option value="'+i+'"'+(i==w?" selected":"")+">أسبوع "+i+"</option>";return'<label style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0;font-size:1.05rem"><span>'+esc(x.l.title)+'</span><select class="field field-auto" data-plan="'+esc(x.l.file)+'" data-def="'+x.w+'">'+o+"</select></label>"}).join("")+
+/* توزيع المعلم: أسبوع لكل درس، لكل مادة وفترة؛ الحفظ يعيد بناء الجدول وتتبعه الاختبارات */
+function planUI(msg){var p=PLAN.get(CFG)||{},G={},order=[],last=PLAN.last(CFG);el("plan").style.display="";
+ PLAN.rows(ORIG,CFG).forEach(function(x){if(!G[x.group]){G[x.group]="";order.push(x.group)}var w=p[x.key]||x.week,o="";for(var i=1;i<=last;i++)o+='<option value="'+i+'"'+(i==w?" selected":"")+">أسبوع "+i+"</option>";
+  G[x.group]+='<label style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0;font-size:1.05rem"><span>'+esc(x.label)+'</span><select class="field field-auto" data-plan="'+esc(x.key)+'" data-def="'+x.week+'">'+o+"</select></label>"});
+ el("planb").innerHTML='<p style="font-size:1.05rem">اختر أسبوع كل درس ثم اضغط «حفظ التوزيع». يتغير الجدول والاختبارات الأسبوعية واختبارا الفترتين.</p>'+order.map(function(g){return'<details style="margin:8px 0"><summary style="font-size:1.15rem">'+esc(g)+"</summary>"+G[g]+"</details>"}).join("")+
  '<div class="acts"><button type="button" class="btn btn-primary" id="planSave">حفظ التوزيع</button><button type="button" class="btn" id="planReset">العودة للتوزيع الأصلي</button></div><div role="status" style="font-weight:700">'+(msg||"")+"</div>"}
 document.addEventListener("click",function(e){var id=e.target.id;if(id!="planSave"&&id!="planReset")return;var p={};
  if(id=="planSave")document.querySelectorAll("[data-plan]").forEach(function(s){if(s.value!=s.dataset.def)p[s.dataset.plan]=+s.value});
- ARPLAN.set(p);D=ARPLAN.apply(ORIG,ARPLAN.get());st[OF]={};save();days();planUI(id=="planSave"?"حُفظ التوزيع ✓":"رجع التوزيع الأصلي ✓")});
+ PLAN.set(CFG,p);D=PLAN.apply(ORIG,CFG);st[OF]={};save();days();planUI(id=="planSave"?"حُفظ التوزيع ✓":"رجع التوزيع الأصلي ✓")});
 /* الفصل الدراسي: لكل فصل توزيعه وأسبوعه المختار وتغييرات دروسه */
 var TERM=AR4||localStorage.getItem("bousla_term")=="2"?2:1,OF=TERM==2?"off2":"off",WK=TERM==2?"wk2":"wk";if(!st[OF])st[OF]={};
+var CFG=AR4?"ar4":"f"+TERM;
 document.querySelectorAll("#termsw button").forEach(function(b){var on=+b.dataset.term==TERM;b.classList.toggle("btn-primary",on);b.setAttribute("aria-pressed",on);b.onclick=function(){if(on)return;localStorage.setItem("bousla_term",b.dataset.term);location.reload()}});
 function el(i){return document.getElementById(i)}
 var ORD=["","الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة"],OPEN=-1,DR={},MSG={},PHR=["🌅 استمتع بأسبوعك","🌱 أبدع في حصصك","🔥 واصل تألقك","✨ اصنع أثرك","🏁 اختم بإبداع"];
 function rowsOf(d){var a=[];for(var p=1;p<=NP;p++){var c=st.cells[d+"-"+p];if(seen(c))a.push({p:p,cls:c.cls||"",sub:c.sub||""})}return a}
 /* قائمة دروس القسم المختار وحده؛ يظهر درس الأسبوع جاهزًا، وما يختاره المعلم يكمل منه هذا الفصل */
 /* دروس القسم مرتبة مع أسبوع كل منها؛ «لغتي» قد يكون لها أكثر من درس في الأسبوع */
-function VL(n){var a=[];D.weeks.forEach(function(x){if(AR4)(x.lessons||[]).forEach(function(l){a.push({week:x.week,it:{title:l.title,book:{start:l.page}}})});else if(x.days&&x.days[n])a.push({week:x.week,it:x.days[n]})});return a}
+function VL(n){var a=[];D.weeks.forEach(function(x){if(AR4)(x.lessons||[]).forEach(function(l){a.push({week:x.week,it:{title:l.title,book:{start:l.page}}})});else if(x.days&&x.days[n])(x.all?x.all[n]:[x.days[n]]).forEach(function(it){a.push({week:x.week,it:it})})});return a}
 function lessonPick(r,key){if(!D||!r.cls||!r.sub||r.cls=="انتظار")return"";var w=+el("wk").value,wk=D.weeks.filter(function(x){return x.week==w})[0],n=SUBS.indexOf(r.sub);
  if(!wk||!(AR4?wk.lessons.length:wk.days))return'<div class="les">📖 '+esc(wk&&wk.title||"لا دروس في هذا الأسبوع")+'</div>';
  var V=VL(n),now=0,best=0,sk=offKey(r,key.split("|")[0]);V.forEach(function(x,k){if(x.week<=w&&x.week!=best){best=x.week;now=k}});var cur=Math.max(0,Math.min(V.length-1,now+offOf(r.cls,sk))),prev="";
@@ -208,6 +211,6 @@ function init(){
 if(AR4){document.querySelector("h1").textContent="جدولي — لغتي الجميلة، الرابع الابتدائي";el("termsw").style.display="none";document.querySelector('.top a[href="../#cls"]').setAttribute("href","../#cls4");document.querySelector("a.homeback").setAttribute("href","../#p2");
  var hp=document.querySelector("details.help ol");if(hp)hp.children[1].innerHTML="اختر <b>الحصة</b> ثم <b>الفصل</b>."}
 grid();check();
-fetch(AR4?"../manhaj/tawzee-ar4-f2.json":"../manhaj/tawzee-f"+TERM+"-1448.json").then(function(r){return r.json()}).then(function(j){ORIG=j;D=AR4?ARPLAN.apply(j,ARPLAN.get()):j;init();if(AR4)planUI()}).catch(function(){el("need").innerHTML='<div class="help" style="text-align:center">تعذر تحميل توزيع المنهج.</div>'});
+fetch(AR4?"../manhaj/tawzee-ar4-f2.json":"../manhaj/tawzee-f"+TERM+"-1448.json").then(function(r){return r.json()}).then(function(j){ORIG=j;D=PLAN.apply(j,CFG);init();planUI()}).catch(function(){el("need").innerHTML='<div class="help" style="text-align:center">تعذر تحميل توزيع المنهج.</div>'});
 })();
 </script></body></html>
