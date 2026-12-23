@@ -198,12 +198,14 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 (function(){var $=function(x){return document.getElementById(x)},hb=$("hb"),root=hb.getAttribute("href");
 function view(){var h=location.hash,v=h==="#rasd"?"rasd":h==="#sheets"?"pWork":"home";["home","pWork","rasd"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});$("auth").classList.toggle("hide",v==="rasd");hb.setAttribute("href",v==="home"?root:"#");$("hbt").textContent=v==="home"?"عودة للملف الرئيسي":"عودة";scrollTo(0,0)}
 addEventListener("hashchange",view);
-if(/[?&]c=/.test(location.search))location.hash="rasd";view()})();
+if(/[?&]c=/.test(location.search))location.hash="rasd";
+if(/[?&]s=ar4(&|$)/.test(location.search)){root="../#p2";hb.setAttribute("href",root);document.querySelector('.door[href="#rasd"]').style.display="none";document.querySelector("#home .brand li:last-child").style.display="none";$("termsw").style.display="none";if(location.hash==="#rasd")location.hash=""}
+view()})();
 </script>
 <script>
 setTimeout(function(){var a=document.getElementById("auth");if(a&&!a.innerHTML.trim())a.innerHTML='<div class="msg msg-err"><b>تعذّر تحميل خدمة Firebase.</b><br>غالبًا الشبكة الحالية (مثل شبكة المدرسة) تحجب موقع www.gstatic.com أو googleapis.com. جرّب شبكة بيانات الجوال (هوت سبوت) ثم حدّث الصفحة.</div>'},5000);
 </script>
-<script type="module" src="rasd.js"></script>
+<script type="module">if (!/[?&]s=ar4(&|$)/.test(location.search)) import("./rasd.js");</script>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -225,19 +227,22 @@ onAuthStateChanged(auth, u => {
 
 function firstName(u) { const w = String(u.displayName||u.email).trim().split(/[\s@]+/); return /^(عبد|أبو|ابو)$/.test(w[0]) && w[1] ? w[0]+" "+w[1] : w[0]; }
 /* الفصول من ١ إلى ٥ والكل. اختيار الرئيسية («» = الكل) يسري على النشر والنتائج والمسودة */
-const ALL5 = [1,2,3,4,5].map(n => "ثالث "+n);
-const clsName = c => c.replace(/^ثالث (\d)$/, (m,n) => "الفصل "+"١٢٣٤٥"[n-1]);
+// مادة ثانية بالرابط ?s=ar4: لغتي للرابع (بلا رصد في المسودة حتى الآن)
+const AR4 = /[?&]s=ar4(&|$)/.test(location.search), G = AR4 ? "رابع" : "ثالث";
+const ALL5 = [1,2,3,4,5].map(n => G+" "+n);
+const clsName = c => c.replace(/^(?:ثالث|رابع) (\d)$/, (m,n) => "الفصل "+"١٢٣٤٥"[n-1]);
 /* قاعدة ثابتة: فصول المعلم التي اختارها من مادته هي المعتمدة. غيرها مظلل ومعطل، و«الكل» لفصوله فقط */
-const MY = (() => { try { const m = JSON.parse(localStorage.getItem("bousla_my_cls")), r = ALL5.filter(c => m.includes(c)); if (r.length) return r; } catch {} return ALL5; })();
+const MY = (() => { try { const m = JSON.parse(localStorage.getItem(AR4 ? "bousla_my_cls_ar4" : "bousla_my_cls")), r = ALL5.filter(c => m.includes(c)); if (r.length) return r; } catch {} return ALL5; })();
 const off = v => ALL5.includes(v) && !MY.includes(v);
 const chips = (list, on) => list.map(([v,t]) => '<button type="button" class="chip-b'+(on(v)?" on":"")+'" data-c="'+esc(v)+'" aria-pressed="'+on(v)+'"'+(off(v)?' disabled title="ليس من فصولك"':"")+'>'+esc(t)+'</button>').join("");
-let awc = ""; try { awc = localStorage.getItem("bousla_aw_cls") || ""; } catch {}
+const AWK = AR4 ? "bousla_aw_cls_ar4" : "bousla_aw_cls";
+let awc = ""; try { awc = localStorage.getItem(AWK) || ""; } catch {}
 if (!MY.includes(awc)) awc = "";
 let pubSel = new Set();
-function paintAwc() { $("awc").innerHTML = '<b>الفصل</b>' + chips(ALL5.map(c => [c, clsName(c)]).concat([["","الكل"]]), v => v === awc) + '<a href="../#cls">تعديل فصولي</a>'; }
+function paintAwc() { $("awc").innerHTML = '<b>الفصل</b>' + chips(ALL5.map(c => [c, clsName(c)]).concat([["","الكل"]]), v => v === awc) + '<a href="../#cls'+(AR4?"4":"")+'">تعديل فصولي</a>'; }
 $("awc").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
-  awc = b.dataset.c; try { localStorage.setItem("bousla_aw_cls", awc); } catch {}
+  awc = b.dataset.c; try { localStorage.setItem(AWK, awc); } catch {}
   paintAwc(); if ($("pubc")) { pubSel = new Set(awc ? [awc] : []); paintPub(); }
   window.dispatchEvent(new CustomEvent("bousla-cls", { detail: awc || "الكل" }));
 };
@@ -263,11 +268,12 @@ async function loadList() {
 
 let mode = "ws", bank = null;
 // الفصل الدراسي المختار: يحدد مجلدي بنك الدروس والأسابيع
-let TERM = localStorage.getItem("bousla_term") === "2" ? 2 : 1;
-const BK = () => "bank" + (TERM === 2 ? "-f2" : ""), WKD = () => "weekly" + (TERM === 2 ? "-f2" : "");
+let TERM = AR4 || localStorage.getItem("bousla_term") === "2" ? 2 : 1;
+const BK = () => AR4 ? "bank-ar4-f2" : "bank" + (TERM === 2 ? "-f2" : ""), WKD = () => AR4 ? "weekly-ar4-f2" : "weekly" + (TERM === 2 ? "-f2" : "");
 function paintTerm() { $("termsw").querySelectorAll("button").forEach(b => { const on = +b.dataset.term === TERM; b.classList.toggle("btn-primary", on); b.setAttribute("aria-pressed", on); }); }
 const UC = {"التوحيد":"var(--c-blue)","التفسير":"var(--c-teal)","الحديث":"var(--c-green)","الفقه":"var(--c-purple)"};
-const ORD = ["التوحيد","التفسير","الحديث","الفقه"];
+const ORD = AR4 ? ["التهيئة","الاستماع","الفهم القرائي","الإملاء","النحو","الرسم الكتابي","النص الشعري","التواصل الشفهي","التواصل الكتابي"] : ["التوحيد","التفسير","الحديث","الفقه"];
+if (AR4) ORD.forEach((u, i) => UC[u] = ["var(--c-blue)","var(--c-teal)","var(--c-green)","var(--c-purple)"][i % 4]);
 const MODES = {ws:["📝","ورقة عمل"], weekly:["📅","اختبار أسبوعي"], exam:["🧪","اختبار فترة"], bank:["🗂️","بنك الأسئلة"]};
 const DEF = {ws:{mn:"", sc:false}, weekly:{mn:15, sc:true}, exam:{mn:45, sc:true, uq:true}};
 const SEL = {ws:"bk", weekly:"wk", exam:"ex"};
@@ -316,7 +322,7 @@ function newSheet(m) {
   const d = DEF[mode], sid = SEL[mode];
   const pickBox = mode === "ws"
     ? '<b>ابدأ من درس جاهز (اختياري)</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، أو اتركها فارغة واكتب أسئلتك.</div>'+ddHtml(sid, "— اختر الورقة —")
-    : '<b>'+(mode==="weekly"?"اختر الأسبوع":(TERM===2?"اختبار الفترة":"اختبار الفترة الأولى"))+'</b><div class="mut">'+(mode==="weekly"?"8 أسئلة من الأقسام الأربعة: 6 اختيار من متعدد وسؤالان مقاليان.":"30 سؤالًا موزعة على الأقسام الأربعة.")+' راجعها وعدّل ما تشاء قبل النشر.</div>'+ddHtml(sid, "— اختر الاختبار —");
+    : '<b>'+(mode==="weekly"?"اختر الأسبوع":(TERM===2?"اختبار الفترة":"اختبار الفترة الأولى"))+'</b><div class="mut">'+(mode==="weekly"?"8 أسئلة من "+(AR4?"دروس الأسبوع":"الأقسام الأربعة")+": 6 اختيار من متعدد وسؤالان مقاليان.":"30 سؤالًا "+(AR4?"من دروس الأسابيع.":"موزعة على الأقسام الأربعة."))+' راجعها وعدّل ما تشاء قبل النشر.</div>'+ddHtml(sid, "— اختر الاختبار —");
   e.innerHTML = '<div class="pbx">'+pickBox+'<div id="ob"></div></div>'
     +'<label>عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'<input type="text" class="field" id="ti" maxlength="100" placeholder="اكتب عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'"></label>'
     +'<label'+(mode==="ws"?"":' class="hide"')+'>الدرس (اختياري)<input type="text" class="field" id="ls" maxlength="100"></label>'
@@ -381,7 +387,7 @@ async function pickBank(file, dir, label, sid) {
   if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) return;
   const b = await (await fetch("../manhaj/"+dir+"/"+file, {cache:"no-store"})).json(); bank = b;
   const t = $(sid+"t"); if (t) t.textContent = label || b.title;
-  if (b.kind) { $("ti").value = b.kind === "exam" ? b.title : "اختبار "+b.title; $("ls").value = b.kind === "exam" ? "30 سؤالًا من الأقسام الأربعة" : (secsOf(b)||[]).map(s => s.unit+": "+s.lessons.join("، ")).join(" - ").slice(0,100); }
+  if (b.kind) { $("ti").value = b.kind === "exam" ? b.title : "اختبار "+b.title; $("ls").value = b.kind === "exam" ? "30 سؤالًا من "+(AR4?"دروس المادة":"الأقسام الأربعة") : (secsOf(b)||[]).map(s => s.unit+": "+s.lessons.join("، ")).join(" - ").slice(0,100); }
   else { $("ti").value = b.title+": تقويم الدرس"; $("ls").value = b.title+" (ص "+b.book.pages[0]+")"; }
   qs = b.questions.map(q => {
     if (q.t === "mcq") { const idx = shuffle(q.opts.map((_,i)=>i)); return {t:"mcq", q:q.q, opts:idx.map(i=>q.opts[i]), a:idx.indexOf(q.a), obj:q.obj, bloom:q.bloom, sec:q.unit}; }
@@ -538,7 +544,7 @@ async function results(w) {
   const draw = snap => {
     last = snap;
     const all = snap.docs.map(d => d.data()).sort((a,b) => a.name.localeCompare(b.name,"ar"));
-    $("toR").classList.toggle("hide", !all.length);
+    $("toR").classList.toggle("hide", AR4 || !all.length);
     classes = [...new Set(all.map(s => s.cls).filter(c => c && !off(c)))].sort(); pickCls();
     if (!all.length) { $("sb").textContent = "لم يصل شيء بعد."; $("obp").innerHTML = ""; return; }
     const cl = classes;
