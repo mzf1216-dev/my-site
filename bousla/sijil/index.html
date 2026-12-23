@@ -471,6 +471,12 @@ body.allmode #wel{display:none!important}
 .rpc:hover{border-color:var(--ac)}.rpc[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
 select.rpc option{background:var(--card);color:var(--tx)}
 #at .at-e{color:var(--c-green)}#at .at-u{color:var(--c-red)}#at .at-l{color:var(--c-amber)}#at .abc{color:var(--mut)}
+
+@media screen{html body #need .ng[data-flip="navy"]>b{color:#ffc4ba!important}
+html body #need .ng[data-flip="cream"]>b{color:#a8231b!important}
+html body #lsl .btl[data-flip="navy"]:not(.on) b{color:color-mix(in srgb,var(--bc) 25%,#fff)}
+html body #bkAge{color:color-mix(in srgb,var(--bad) 40%,var(--tx))!important}
+html body [data-flip] .tag{color:#fff!important}}
 </style>
 <style>
 /* شاشة «قبل أن تبدأ» */
@@ -562,8 +568,8 @@ body:not(.home) #bkRow .bkx>span:not(.bkc){position:absolute;width:1px;height:1p
 </style>
 <style>
 /* وضوح الألوان: عناوين الجداول والعناوين الملونة في الوضعين */
-@media screen{#at #atT th:nth-child(2){color:#9fe0b5}#at #atT th:nth-child(3){color:#ffb4a8}#at #atT th:nth-child(5){color:#ffd08a}#need .ng>b,#bkAge{color:#ffc4ba!important}:root[data-theme="dark"] main section th{--th-bg:#efdfc8}:root[data-theme="dark"] #tbl th .hs{color:#a8461f}:root[data-theme="dark"] #lsl .btl:not(.on) b{color:color-mix(in srgb,var(--bc) 25%,#fff)}:root[data-theme="dark"] #at #atT th:nth-child(2){color:#17663a}:root[data-theme="dark"] #at #atT th:nth-child(3){color:#a8231b}:root[data-theme="dark"] #at #atT th:nth-child(5){color:#8a5300}:root[data-theme="dark"] #need .ng>b{color:#a8231b!important}:root[data-theme="dark"] #bkAge{color:#a8231b!important}}
-@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) main section th{--th-bg:#efdfc8}:root:not([data-theme="light"]) #tbl th .hs{color:#a8461f}:root:not([data-theme="light"]) #lsl .btl:not(.on) b{color:color-mix(in srgb,var(--bc) 25%,#fff)}:root:not([data-theme="light"]) #at #atT th:nth-child(2){color:#17663a}:root:not([data-theme="light"]) #at #atT th:nth-child(3){color:#a8231b}:root:not([data-theme="light"]) #at #atT th:nth-child(5){color:#8a5300}:root:not([data-theme="light"]) #need .ng>b{color:#a8231b!important}:root:not([data-theme="light"]) #bkAge{color:#a8231b!important}}
+@media screen{#at #atT th:nth-child(2){color:#9fe0b5}#at #atT th:nth-child(3){color:#ffb4a8}#at #atT th:nth-child(5){color:#ffd08a}:root[data-theme="dark"] main section th{--th-bg:#efdfc8}:root[data-theme="dark"] #tbl th .hs{color:#a8461f}:root[data-theme="dark"] #at #atT th:nth-child(2){color:#17663a}:root[data-theme="dark"] #at #atT th:nth-child(3){color:#a8231b}:root[data-theme="dark"] #at #atT th:nth-child(5){color:#8a5300}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) main section th{--th-bg:#efdfc8}:root:not([data-theme="light"]) #tbl th .hs{color:#a8461f}:root:not([data-theme="light"]) #at #atT th:nth-child(2){color:#17663a}:root:not([data-theme="light"]) #at #atT th:nth-child(3){color:#a8231b}:root:not([data-theme="light"]) #at #atT th:nth-child(5){color:#8a5300}}
 </style>
 
 <style>
@@ -2719,6 +2725,7 @@ e.addEventListener("change",function(){var v=e.value;if(!v){n.style.display="non
 n.style.display="block";n.textContent=CONT?"مادة "+SN+" تُقوَّم بالتقويم المستمر، ولا يوجد لها اختبار نهاية "+(v=="1"?"الفترة الدراسية الأولى":"الفترة الدراسية الثانية")+". درجاتها تُرصد في سجل الدرجات (تقويم مستمر).":"اختبار نهاية الفترة"});
 })();
 </script>
+<script src="../contrast.js"></script>
 </body>
 </html>
 

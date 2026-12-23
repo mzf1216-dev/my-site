@@ -215,4 +215,5 @@ if(AR4){document.querySelector("h1").textContent="جدولي — لغتي الج
 grid();check();
 fetch(AR4?"../manhaj/tawzee-ar4-f2.json":"../manhaj/tawzee-f"+TERM+"-1448.json").then(function(r){return r.json()}).then(function(j){ORIG=j;D=PLAN.apply(j,CFG);init();planUI()}).catch(function(){el("need").innerHTML='<div class="help" style="text-align:center">تعذر تحميل توزيع المنهج.</div>'});
 })();
-</script></body></html>
+</script><script src="../contrast.js"></script>
+</body></html>
