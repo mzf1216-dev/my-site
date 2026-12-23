@@ -32,7 +32,7 @@ td .field{width:100%;margin:1px 0;font-size:12px;padding:5px;border-radius:var(-
 .full table{width:100%}.mk{position:absolute;top:8px;right:14px;width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #b85a34}@media (max-width:700px){.mk{width:34px;height:34px;right:10px}}.full[open] td{height:clamp(38px,6.5vh,56px)}
 .full #chk{margin-top:6px}.full #chk .warn,.full #chk .ok{color:var(--bg)!important}
 .shutb{display:block;margin:10px auto 0 0;margin-right:0;margin-left:auto;font:800 20px "El Messiri",var(--font);padding:8px 40px;border-radius:99px;border:3px solid #fff;background:#a84e2b;color:#fff;cursor:pointer}
-.sh button{font:800 14px var(--font);padding:3px 12px;border-radius:99px;border:2px solid var(--ac);background:none;color:var(--tx);cursor:pointer}.late{font-weight:800;color:var(--ac);align-self:center}
+.ln .les em{font-style:normal;color:var(--ac)}.ln label.les{display:flex;align-items:center;gap:8px}.ln label.les>span{white-space:nowrap}.ln label.les select{flex:1;min-width:0;font:800 16px var(--font);padding:8px;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--tx);cursor:pointer}
 .back-o{display:block;width:100%;margin-top:8px;font:800 18px var(--font);padding:10px;border-radius:14px;border:3px solid #b85a34;background:var(--bg);color:var(--tx);cursor:pointer}
 .keep{border:0;background:none;color:inherit;font:700 14px var(--font);text-decoration:underline;margin-top:6px;cursor:pointer}
 .day.today{box-shadow:0 0 0 6px rgba(184,90,52,.35),0 10px 24px rgba(0,0,0,.2)}
@@ -60,13 +60,24 @@ td .field{width:100%;margin:1px 0;font-size:12px;padding:5px;border-radius:var(-
 @media (max-width:700px){.full{padding:0 4px 8px}.full table{border-spacing:2px;table-layout:fixed}.full th,.full td,.full td b{font-size:12px;padding:2px 0;overflow-wrap:anywhere}.day{width:100%}.ln{grid-template-columns:auto 1fr auto}.ln .pick{grid-column:2}.ln>select{grid-column:2}.ln .del{grid-column:3;grid-row:1}.ln .les{grid-column:1/-1}}
 html body main #chk .warn{color:var(--bad)}
 @media (max-width:700px){.full th{font-size:11px!important;white-space:nowrap;overflow:visible}.full th:first-child{width:36px;font-size:0!important}.full th:first-child .bnum{font-size:14px}}
-</style></head><body><main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
+/* الشعار فوق العنوان، وبطاقات أصغر: ثلاث في الصف، واليوم المفتوح يأخذ الصف كله */
+.jc{position:relative;width:96px;height:96px;margin:0 auto}.jc svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ac);animation:jspin 9s linear infinite}.jc img{position:absolute;inset:13px;width:70px;height:70px;border-radius:50%;box-shadow:0 0 0 3px var(--tx)}
+@keyframes jspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.jc svg{animation:none}}
+.days{gap:12px}.day{width:calc(33.333% - 8px);padding:0 8px 8px;border-radius:18px}.day.wide{width:100%;max-width:640px}
+.day>.tag{font-size:19px;padding:1px 22px;margin-bottom:2px}.day .open-b{min-height:88px;gap:2px;padding:2px}.day .ph1{font-size:18px}.day .sum{font-size:14px}.day .now{font-size:13px}
+@media (max-width:700px){.day{width:calc(50% - 6px)}.day.wide{width:100%}.day .ph1{font-size:16px}}
+.day .now,.day .open-b .bnum,.day .add,.day .msg{--ob:color-mix(in srgb,var(--bg) 55%,#b85a34)}.day .now{color:var(--ob)}.day .open-b .bnum{--bnum:var(--ob);color:var(--bg)}
+/* الجوال: «عودة» في آخر الصفحة لا تطفو فوق البطاقات */
+@media screen and (max-width:899px){html body main a.homeback.bkx.bkx{position:static!important;width:max-content;max-width:100%;margin:20px auto 0}html body:has(.bkx) main{padding-bottom:80px}}
+</style></head><body><main>
+<div class="jc"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1.5 6.8"/><path d="M56 0l6 13H50z" fill="currentColor"/></svg><img src="../logo.svg" alt="بوصلة"></div>
 <h1 style="text-align:center">جدولي — الدراسات الإسلامية، الثالث المتوسط</h1>
-<details class="help"><summary>ⓘ محتار؟ من أين أبدأ في جدولي</summary><ol><li>اضغط على <b>اليوم</b>.</li><li>اختر <b>الحصة</b>، ثم <b>الفصل</b> و<b>القسم</b>.</li><li>اضغط <b>حفظ</b>، فينتقل اليوم إلى <b>الشامل</b>؛ اضغط بطاقته ليُفتح كبيرًا.</li><li>إذا عدّلت يومًا محفوظًا ظهر فيه <b>العودة للأصل</b>.</li><li>فصولك هي التي اخترتها من البداية، وتغيّرها من <b>تعديل فصولي</b>.</li></ol></details>
+<details class="help"><summary>ⓘ محتار؟ من أين أبدأ في جدولي</summary><ol><li>اضغط على <b>اليوم</b>.</li><li>اختر <b>الحصة</b>، ثم <b>الفصل</b> و<b>القسم</b>.</li><li>يظهر <b>الدرس</b> حسب الأسبوع، ولك أن تغيّره من القائمة.</li><li>اضغط <b>حفظ</b>، فينتقل اليوم إلى <b>الشامل</b>؛ اضغط بطاقته ليُفتح كبيرًا.</li><li>إذا عدّلت يومًا محفوظًا ظهر فيه <b>العودة للأصل</b>.</li><li>فصولك هي التي اخترتها من البداية، وتغيّرها من <b>تعديل فصولي</b>.</li></ol></details>
 <div class="top">الأسبوع: <select class="field field-auto" id="wk"></select> <a href="../#cls">تعديل فصولي</a></div>
 <div id="need"></div>
 <div class="days" id="days"></div>
 <dialog class="full" id="fullD" aria-label="الجدول الشامل"><img class="mk" src="../logo.svg" alt="بوصلة"><span class="tag">الشامل</span><div id="grid2" style="overflow-x:auto"></div><div id="chk"></div><button type="button" class="shutb" id="shut">عودة</button></dialog>
+<a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
 </main>
 <script>
 (function(){
@@ -95,26 +106,29 @@ var D=null;
 function el(i){return document.getElementById(i)}
 var ORD=["","الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة"],OPEN=-1,DR={},MSG={},PHR=["🌅 استمتع بأسبوعك","🌱 أبدع في حصصك","🔥 واصل تألقك","✨ اصنع أثرك","🏁 اختم بإبداع"];
 function rowsOf(d){var a=[];for(var p=1;p<=NP;p++){var c=st.cells[d+"-"+p];if(seen(c))a.push({p:p,cls:c.cls||"",sub:c.sub||""})}return a}
-function lessonText(r){if(!D||!r.cls||!r.sub||r.cls=="انتظار")return"";var w=+el("wk").value,wk=D.weeks.filter(function(x){return x.week==w})[0];if(!wk||!wk.days)return wk&&wk.title||"";var L=lessonFor(r.cls,r.sub,w),it=L.it;if(!it)return"";var pg=it.book&&it.book.start?" — ص "+it.book.start+(it.book.end?"–"+it.book.end:""):"";return it.title+pg}
-function steps(r){if(!D||!r.cls||!r.sub||r.cls=="انتظار")return"";var w=+el("wk").value,wk=D.weeks.filter(function(x){return x.week==w})[0];if(!wk||!wk.days)return"";var L=lessonFor(r.cls,r.sub,w),key=esc(r.cls)+"|"+r.sub;
- return'<div class="sh">'+(L.d?'<span class="late">'+(L.d<0?"متأخرة "+AR(-L.d):"متقدمة "+AR(L.d))+' درس</span>':"")+'<button type="button" data-sh="'+key+'|-1">لم يكتمل</button><button type="button" data-sh="'+key+'|1">الدرس التالي</button>'+(L.d?'<button type="button" data-sh="'+key+'|0">مع التوزيع</button>':"")+'</div>'}
+/* قائمة دروس القسم المختار وحده؛ يظهر درس الأسبوع جاهزًا، وما يختاره المعلم يكمل منه هذا الفصل */
+function lessonPick(r,key){if(!D||!r.cls||!r.sub||r.cls=="انتظار")return"";var w=+el("wk").value,wk=D.weeks.filter(function(x){return x.week==w})[0],n=SUBS.indexOf(r.sub);
+ if(!wk||!wk.days)return'<div class="les">📖 '+esc(wk&&wk.title||"لا دروس في هذا الأسبوع")+'</div>';
+ var V=D.weeks.filter(function(x){return x.days&&x.days[n]}),now=0;V.forEach(function(x,k){if(x.week<=w)now=k});var cur=Math.max(0,Math.min(V.length-1,now+offOf(r.cls,r.sub))),prev="";
+ return'<label class="les"><span>الدرس'+(cur!=now?' <em>(غيّرته)</em>':"")+'</span><select data-les="'+key+'" data-now="'+now+'">'+V.map(function(x,k){var it=x.days[n],t=it.title,pg=it.book&&it.book.start?" — ص "+it.book.start:"",again=t==prev;prev=t;
+  return'<option value="'+k+'"'+(k==cur?" selected":"")+'>'+(k==now?"⭐ ":"")+esc(t)+(again?" (تابع)":pg)+'</option>'}).join("")+'</select></label>'}
 function sig(a){return JSON.stringify(a.map(function(r){return[r.p,r.cls,r.cls=="انتظار"?"":r.sub]}))}
 function origOf(d){return(st.orig[d]||[]).filter(seen)}
 function writeDay(d,rows){for(var p=1;p<=NP;p++){var k=d+"-"+p;if(seen(st.cells[k]))delete st.cells[k]}rows.forEach(function(r){st.cells[d+"-"+r.p]={cls:r.cls,sub:r.cls=="انتظار"?"":r.sub}})}
 function menu(d,i,r){var h='<details class="pick"><summary>'+(r.cls?esc(clsName(r.cls)).replace(/[١-٥]/,'<span class="bnum">$&</span>'):"اختر الفصل")+'</summary><div class="menu">';
  [1,2,3,4,5].forEach(function(n){var c="ثالث "+n,ok=MINE.indexOf(c)>-1;h+='<button type="button" data-pick="'+d+"|"+i+"|"+c+'"'+(ok?"":' disabled title="ليس من فصولك"')+'><span>الفصل '+B(n)+'</span>'+(ok?"":'<span aria-label="ممنوع">🚫</span>')+'</button>'});
  return h+'<button type="button" data-pick="'+d+"|"+i+'|انتظار"><span>حصة انتظار</span></button></div></details>'}
-function days(){var g=new Date().getDay();el("days").innerHTML=DAYS.map(function(name,d){var saved=rowsOf(d),open=OPEN==d,h='<section class="day'+(g==d?" today":"")+'" data-day="'+d+'"><span class="tag">'+name+'</span>';
+function days(){var g=new Date().getDay();el("days").innerHTML=DAYS.map(function(name,d){var saved=rowsOf(d),open=OPEN==d,h='<div class="day'+(g==d?" today":"")+(open?" wide":"")+'" data-day="'+d+'"><span class="tag">'+name+'</span>';
  if(!open){var subs=saved.map(function(r){return r.cls=="انتظار"?"انتظار":r.sub}).filter(function(x,n,a){return x&&a.indexOf(x)==n});
-  h+='<button type="button" class="open-b" data-open="'+d+'">'+(g==d?'<em class="now">⭐ يومك الآن</em>':"")+'<span class="ph1">'+PHR[d]+'</span>'+(DR[d]?'<span class="sum">✎ تعديلات لم تُحفظ بعد</span>':saved.length?'<span class="sum">'+subs.join(" · ")+'<br>عدد حصصك: '+B(saved.length)+(st.orig[d]?" · معدّل":"")+'</span>':"")+'<small class="tap">اضغط هنا</small></button>';return h+'</section>'}
+  h+='<button type="button" class="open-b" data-open="'+d+'">'+(g==d?'<em class="now">⭐ يومك الآن</em>':"")+'<span class="ph1">'+PHR[d]+'</span>'+(DR[d]?'<span class="sum">✎ تعديلات لم تُحفظ بعد</span>':saved.length?'<span class="sum">'+subs.join(" · ")+'<br>عدد حصصك: '+B(saved.length)+(st.orig[d]?" · معدّل":"")+'</span>':"")+'<small class="tap">اضغط هنا</small></button>';return h+'</div>'}
  var rows=DR[d]||saved;
- rows.forEach(function(r,i){var les=lessonText(r);h+='<div class="ln"><span class="bnum" title="الحصة '+ORD[r.p]+'">'+AR(r.p)+'</span>'+menu(d,i,r)+
+ rows.forEach(function(r,i){h+='<div class="ln"><span class="bnum" title="الحصة '+ORD[r.p]+'">'+AR(r.p)+'</span>'+menu(d,i,r)+
   '<select data-sub="'+d+"|"+i+'" aria-label="القسم"'+(r.cls=="انتظار"?" disabled":"")+'><option value="">اختر القسم</option>'+SUBS.map(function(x){return'<option'+(r.sub==x?" selected":"")+'>'+x+'</option>'}).join("")+'</select>'+
-  '<button type="button" class="del" data-del="'+d+"|"+i+'" aria-label="حذف الحصة '+ORD[r.p]+'">✕</button>'+(les?'<div class="les">📖 '+esc(les)+steps(r)+'</div>':"")+'</div>'});
+  '<button type="button" class="del" data-del="'+d+"|"+i+'" aria-label="حذف الحصة '+ORD[r.p]+'">✕</button>'+lessonPick(r,d+"|"+i)+'</div>'});
  h+='<details class="pick addp"><summary>＋ اختر الحصة</summary><div class="menu grid7">';
  for(var p=1;p<=NP;p++){var used=rows.some(function(r){return r.p==p});h+='<button type="button" data-add="'+d+"|"+p+'"'+(used?' disabled title="مضافة"':"")+'><span>الحصة '+B(p)+'</span>'+(used?"<span>✓</span>":"")+'</button>'}
- return h+'</div></details><div class="acts"><button type="button" data-save="'+d+'">حفظ</button><button type="button" class="x" data-close="'+d+'">إغلاق</button></div>'+(st.orig[d]?'<button type="button" class="back-o" data-back="'+d+'">العودة للأصل</button><button type="button" class="keep" data-keep="'+d+'">اجعل هذا هو الأصل</button>':'')+'<div class="msg" role="status">'+(MSG[d]||"")+'</div></section>'}).join("")+allCard()}
-function allCard(){var n=0;for(var d=0;d<5;d++)n+=rowsOf(d).length;return'<section class="day allc"><span class="tag">الشامل</span><button type="button" class="open-b" data-all="1"><span class="ph1">🗓 أسبوعك كله في لمحة</span>'+(n?'<span class="sum">حصص أسبوعك: '+B(n)+'</span>':"")+'<small class="tap">اضغط هنا</small></button></section>'}
+ return h+'</div></details><div class="acts"><button type="button" data-save="'+d+'">حفظ</button><button type="button" class="x" data-close="'+d+'">إغلاق</button></div>'+(st.orig[d]?'<button type="button" class="back-o" data-back="'+d+'">العودة للأصل</button><button type="button" class="keep" data-keep="'+d+'">اجعل هذا هو الأصل</button>':'')+'<div class="msg" role="status">'+(MSG[d]||"")+'</div></div>'}).join("")+allCard()}
+function allCard(){var n=0;for(var d=0;d<5;d++)n+=rowsOf(d).length;return'<div class="day allc"><span class="tag">الشامل</span><button type="button" class="open-b" data-all="1"><span class="ph1">🗓 أسبوعك كله في لمحة</span>'+(n?'<span class="sum">حصص أسبوعك: '+B(n)+'</span>':"")+'<small class="tap">اضغط هنا</small></button></div>'}
 function draft(d){return DR[d]||(DR[d]=rowsOf(d))}
 function full(){var h='<table><tr><th>الحصة</th>'+DAYS.map(function(d){return'<th>'+d+'</th>'}).join('')+'</tr>';
  for(var p=1;p<=NP;p++){h+='<tr><th>'+B(p)+'</th>';for(var d=0;d<5;d++){var c=st.cells[d+"-"+p];h+=seen(c)?'<td class="on"><b>'+esc(c.cls=="انتظار"?"انتظار":c.sub||"—")+'</b>'+(c.cls&&c.cls!="انتظار"?esc(clsName(c.cls)):"")+'</td>':'<td class="emp">—</td>'}h+='</tr>'}
@@ -136,12 +150,13 @@ document.addEventListener("click",function(e){var t=e.target.closest("button");
  else if(t.dataset.save!==undefined)saveDay(+t.dataset.save);
  else if(t.dataset.back!==undefined)backDay(+t.dataset.back);
  else if(t.dataset.keep!==undefined){delete st.orig[t.dataset.keep];MSG[t.dataset.keep]="صار هذا هو الأصل ✓";save();days()}
- else if(t.dataset.sh){a=t.dataset.sh.split("|");var cl=a[0],sb=a[1],dl=+a[2];if(!st.off[cl])st.off[cl]={};st.off[cl][sb]=dl?(st.off[cl][sb]||0)+dl:0;save();days()}
+
  else if(t.dataset.add){a=t.dataset.add.split("|");var rows=draft(+a[0]);rows.push({p:+a[1],cls:"",sub:""});rows.sort(function(x,y){return x.p-y.p});delete MSG[a[0]];days()}
  else if(t.dataset.del){a=t.dataset.del.split("|");draft(+a[0]).splice(+a[1],1);days()}
  else if(t.dataset.pick){a=t.dataset.pick.split("|");var r=draft(+a[0])[+a[1]];r.cls=a[2];if(a[2]=="انتظار")r.sub="";delete MSG[a[0]];days()}});
 document.addEventListener("change",function(e){var t=e.target,a;
  if(t.dataset.sub){a=t.dataset.sub.split("|");draft(+a[0])[+a[1]].sub=t.value;delete MSG[a[0]];days()}
+ else if(t.dataset.les){a=t.dataset.les.split("|");var r=(DR[a[0]]||rowsOf(+a[0]))[+a[1]];if(!st.off[r.cls])st.off[r.cls]={};st.off[r.cls][r.sub]=+t.value-+t.dataset.now;save();days()}
  else if(t.id=="wk")days()});
 /* إغلاق الشامل: زر «عودة»، أو ضغطة ثانية في أي مكان، أو Esc */
 el("fullD").addEventListener("click",function(){this.close()});
