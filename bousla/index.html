@@ -185,10 +185,11 @@ html body #scg input::placeholder{font:700 18px/1.6 var(--disp);opacity:.8}
 @keyframes shake{25%{transform:translateX(9px)}75%{transform:translateX(-9px)}}
 .grd{display:inline-block;min-width:150px;padding:3px 18px;border-radius:99px;background:linear-gradient(135deg,#a84e2b,#c96a40);color:#fff;font-weight:800;animation:beat 2.8s ease-in-out infinite;transition:opacity .5s}
 .grd.off{opacity:0}
-html body #stg .st .badge{margin-top:16px;display:inline-block;animation:beat 2.8s ease-in-out infinite;transition:opacity .5s}
+html body #stg .st .badge{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;height:34px;box-sizing:border-box;animation:beat 2.8s ease-in-out infinite;transition:opacity .5s}
 html body #stg .st .badge.av{background:#1f7a4d!important;color:#fff!important;border:2px solid #fff!important}
 html body #stg .st .badge.sn{background:#efdfc8!important;color:#2a4170!important;border:2px dashed #cb6e47!important}
 html body #stg .st .badge.off{opacity:0}
+@media (min-width:701px){html body #stg .st{display:flex;flex-direction:column;align-items:center}html body #stg .st .reply:empty{display:none}html body #stg .st .ds{margin-bottom:18px}}
 @keyframes beat{50%{transform:scale(1.08);box-shadow:0 0 0 7px rgba(203,110,71,.22)}}
 @media (prefers-reduced-motion:reduce){.grd,html body #stg .st .badge,#scg.need input{animation:none}}
 </style>
