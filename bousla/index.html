@@ -302,8 +302,12 @@ e.preventDefault();e.stopPropagation();msg.textContent="اكتب اسم مدرس
 var OK={"الصف الرابع":1,"الثالث المتوسط":1},k=0,g=[].slice.call(document.querySelectorAll(".grd")).map(function(x){var l=x.getAttribute("data-g").split("|"),f=0;l.forEach(function(v,i){if(OK[v])f=i});return{el:x,l:l,f:f,b:x.closest(".st").querySelector(".badge")}});
 function show(o){var v=o.l[(o.f+k)%o.l.length],av=!!OK[v];o.el.textContent=v;if(!o.b)return;o.b.textContent=av?"متاحة الآن · ادخل ←":"قريبًا";o.b.classList.toggle("av",av);o.b.classList.toggle("sn",!av)}
 function fade(on){g.forEach(function(o){o.el.classList.toggle("off",on);if(o.b)o.b.classList.toggle("off",on)})}
-g.forEach(show);
-setInterval(function(){if(location.hash!="#stages")return;k++;fade(true);setTimeout(function(){g.forEach(show);fade(false)},500)},3600);
+/* الصف المتوفر يتمهّل: يظهر أولًا، ثم يظهر معه زر الدخول ويبقى مدة أطول؛ وغيره يمرّ أسرع */
+function badges(off,onlyAv){g.forEach(function(o){if(o.b&&(!onlyAv||OK[o.el.textContent]))o.b.classList.toggle("off",off)})}
+function step(){var hasAv=g.some(function(o){return OK[o.el.textContent]});
+if(hasAv){badges(true,true);setTimeout(function(){badges(false)},1200)}
+setTimeout(function(){if(location.hash!="#stages")return step();k++;fade(true);setTimeout(function(){g.forEach(show);fade(false);step()},500)},hasAv?7000:3200)}
+g.forEach(show);step();
 })();
 </script>
 <script src="contrast.js"></script>
