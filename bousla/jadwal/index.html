@@ -124,7 +124,7 @@ function rowsOf(d){var a=[];for(var p=1;p<=NP;p++){var c=st.cells[d+"-"+p];if(se
 function VL(n){var a=[];D.weeks.forEach(function(x){if(AR4)(x.lessons||[]).forEach(function(l){a.push({week:x.week,it:{title:l.title,book:{start:l.page}}})});else if(x.days&&x.days[n])a.push({week:x.week,it:x.days[n]})});return a}
 function lessonPick(r,key){if(!D||!r.cls||!r.sub||r.cls=="انتظار")return"";var w=+el("wk").value,wk=D.weeks.filter(function(x){return x.week==w})[0],n=SUBS.indexOf(r.sub);
  if(!wk||!(AR4?wk.lessons.length:wk.days))return'<div class="les">📖 '+esc(wk&&wk.title||"لا دروس في هذا الأسبوع")+'</div>';
- var V=VL(n),now=0,best=0;V.forEach(function(x,k){if(x.week<=w&&x.week!=best){best=x.week;now=k}});var cur=Math.max(0,Math.min(V.length-1,now+offOf(r.cls,r.sub))),prev="";
+ var V=VL(n),now=0,best=0,sk=offKey(r,key.split("|")[0]);V.forEach(function(x,k){if(x.week<=w&&x.week!=best){best=x.week;now=k}});var cur=Math.max(0,Math.min(V.length-1,now+offOf(r.cls,sk))),prev="";
  return'<label class="les"><span>الدرس'+(cur!=now?' <em>(غيّرته)</em>':"")+'</span><select data-les="'+key+'" data-now="'+now+'">'+V.map(function(x,k){var it=x.it,t=it.title,pg=it.book&&it.book.start?" — ص "+it.book.start:"",again=t==prev;prev=t;
   return'<option value="'+k+'"'+(k==cur?" selected":"")+'>'+(k==now?"⭐ ":"")+esc(t)+(again?" (تابع)":pg)+'</option>'}).join("")+'</select></label>'}
 function sig(a){return JSON.stringify(a.map(function(r){return[r.p,r.cls,r.cls=="انتظار"?"":r.sub]}))}
@@ -171,7 +171,7 @@ document.addEventListener("click",function(e){var t=e.target.closest("button");
  else if(t.dataset.pick){a=t.dataset.pick.split("|");var r=draft(+a[0])[+a[1]];r.cls=a[2];if(a[2]=="انتظار")r.sub="";else if(AR4)r.sub="لغتي";delete MSG[a[0]];days()}});
 document.addEventListener("change",function(e){var t=e.target,a;
  if(t.dataset.sub){a=t.dataset.sub.split("|");draft(+a[0])[+a[1]].sub=t.value;delete MSG[a[0]];days()}
- else if(t.dataset.les){a=t.dataset.les.split("|");var r=(DR[a[0]]||rowsOf(+a[0]))[+a[1]];if(!st[OF][r.cls])st[OF][r.cls]={};st[OF][r.cls][r.sub]=+t.value-+t.dataset.now;save();days()}
+ else if(t.dataset.les){a=t.dataset.les.split("|");var r=(DR[a[0]]||rowsOf(+a[0]))[+a[1]];if(!st[OF][r.cls])st[OF][r.cls]={};st[OF][r.cls][offKey(r,a[0])]=+t.value-+t.dataset.now;save();days()}
  else if(t.id=="wk")days()});
 /* إغلاق الشامل: زر «عودة»، أو ضغطة ثانية في أي مكان، أو Esc */
 el("fullD").addEventListener("click",function(){this.close()});
@@ -180,8 +180,10 @@ function check(){
  var CL=CLS(),m={};CL.forEach(function(c){m[c]={}});
  Object.keys(st.cells).forEach(function(k){var c=st.cells[k];if(c.cls&&m[c.cls]&&c.sub)m[c.cls][c.sub]=(m[c.cls][c.sub]||0)+1});
  el("chk").innerHTML=!CL.length?'':CL.map(function(c){var miss=[],dup=[];SUBS.forEach(function(s){var n=m[c][s]||0;if(!n)miss.push(s);if(n>1)dup.push(s)});
-  if(AR4){var k=m[c]["لغتي"]||0;return k?'<div class="ok">'+clsName(c)+': حصص لغتي في الأسبوع '+k+' ✓</div>':'<div class="warn">'+clsName(c)+': لم تضف حصصه بعد</div>'}
+  if(AR4){var k=m[c]["لغتي"]||0;return k==5?'<div class="ok">'+clsName(c)+': مكتمل (5 حصص) ✓</div>':'<div class="warn">'+clsName(c)+': '+(k<5?'ينقص '+(5-k):'يزيد '+(k-5))+' من 5 حصص لغتي</div>'}
   return miss.length||dup.length?'<div class="warn">'+clsName(c)+': '+(miss.length?'ينقص '+miss.join("، "):'')+(dup.length?' — مكرر '+dup.join("، "):'')+'</div>':'<div class="ok">'+clsName(c)+': مكتمل (5 حصص، لكل مادة حصة) ✓</div>'}).join('')}
+/* لغتي خمس حصص في الأسبوع: لكل حصة درسها المحفوظ؛ والإسلامية حصة لكل قسم */
+function offKey(r,d){return AR4?r.sub+"@"+d+"-"+r.p:r.sub}
 function offOf(c,sb){return (st[OF][c]&&st[OF][c][sb])||0}
 function hijri(){try{var f=new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura",{month:"numeric",day:"numeric",year:"numeric"}).formatToParts(new Date()),o={};f.forEach(function(x){o[x.type]=+x.value});return o}catch(e){return null}}
 function init(){
