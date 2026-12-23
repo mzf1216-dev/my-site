@@ -268,6 +268,7 @@ function init() {
   const root = $("rasd"); if (!root) return;
   root.innerHTML = '<div class="card"><h2 style="margin:0 0 4px">🧮 رصد الدرجات (المسودة)</h2>'
     + '<details class="help"><summary>ⓘ محتار؟ كيف أرصد الدرجات</summary><ol><li>اختر <b>الفصل</b> و<b>الفترة</b>.</li><li>اكتب الدرجات في الجدول (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير)، وتُحفظ فور كتابتها.</li><li>اكتب <b>غ</b> للغائب بدون عذر، و<b>ع</b> للغائب بعذر.</li><li>المسودة <b>لا تنعكس مباشرة</b> على سجل المتابعة: افتح السجل واضغط <b>المسودة ← السجل</b>، فيظهر المجموع في خانتين: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</li></ol></details>'
+    + '<div class="schbox"></div>'
     + '<div class="row" style="margin-top:8px"><div id="rcb" class="chp" role="group" aria-label="الفصل"></div><select id="rc" class="hide">' + CLS.concat(ALL).map(c => '<option>' + c + '</option>').join("") + '</select>'
     + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></div>'
     + '<div id="rg"></div></div>'
