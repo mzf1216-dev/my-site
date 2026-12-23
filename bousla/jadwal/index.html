@@ -127,9 +127,10 @@ document.addEventListener("click",function(e){var id=e.target.id;if(id!="planSav
  PLAN.set(CFG,p);D=PLAN.apply(ORIG,CFG);st[OF]={};save();days();planUI(id=="planSave"?"حُفظ التوزيع ✓":"رجع التوزيع الأصلي ✓")});
 /* الفصل الدراسي: لكل فصل توزيعه وأسبوعه المختار وتغييرات دروسه */
 /* لإقفال الفترة الثانية: TERM2_OPEN=false هنا وفي awraq */
-var TERM2_OPEN=true,TERM=AR4||(TERM2_OPEN&&localStorage.getItem("bousla_term")=="2")?2:1,OF=TERM==2?"off2":"off",WK=TERM==2?"wk2":"wk";if(!st[OF])st[OF]={};
+/* الفترة الأولى تُقفل تلقائيًا بعد انتهاء اختباراتها يوم الخميس 29/7/1448 (7 يناير 2027): أي من 8 يناير */
+var TERM2_OPEN=true,T1_CLOSED=Date.now()>=new Date(2027,0,8).getTime(),TERM=AR4||T1_CLOSED||(TERM2_OPEN&&localStorage.getItem("bousla_term")=="2")?2:1,OF=TERM==2?"off2":"off",WK=TERM==2?"wk2":"wk";if(!st[OF])st[OF]={};
 var CFG=AR4?"ar4":"f"+TERM;
-document.querySelectorAll("#termsw button").forEach(function(b){var on=+b.dataset.term==TERM;b.classList.toggle("btn-primary",on);b.setAttribute("aria-pressed",on);if(b.dataset.term=="2"&&!TERM2_OPEN){b.disabled=true;b.textContent="🔒 الفترة الدراسية الثانية (مغلقة)";b.style.opacity=".55";b.style.cursor="not-allowed"}b.onclick=function(){if(on)return;localStorage.setItem("bousla_term",b.dataset.term);location.reload()}});
+document.querySelectorAll("#termsw button").forEach(function(b){var on=+b.dataset.term==TERM;b.classList.toggle("btn-primary",on);b.setAttribute("aria-pressed",on);if(b.dataset.term=="1"&&T1_CLOSED){b.disabled=true;b.textContent="🔒 الفترة الدراسية الأولى (انتهت)";b.style.opacity=".55";b.style.cursor="not-allowed"}if(b.dataset.term=="2"&&!TERM2_OPEN){b.disabled=true;b.textContent="🔒 الفترة الدراسية الثانية (مغلقة)";b.style.opacity=".55";b.style.cursor="not-allowed"}b.onclick=function(){if(on)return;localStorage.setItem("bousla_term",b.dataset.term);location.reload()}});
 function el(i){return document.getElementById(i)}
 var ORD=["","الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة"],OPEN=-1,DR={},MSG={},PHR=["🌅 استمتع بأسبوعك","🌱 أبدع في حصصك","🔥 واصل تألقك","✨ اصنع أثرك","🏁 اختم بإبداع"];
 function rowsOf(d){var a=[];for(var p=1;p<=NP;p++){var c=st.cells[d+"-"+p];if(seen(c))a.push({p:p,cls:c.cls||"",sub:c.sub||""})}return a}
