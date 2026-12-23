@@ -35,10 +35,12 @@ let cls = localStorage.getItem("bousla_cls");
 if (!okCls(cls)) { try { cls = JSON.parse(sessionStorage.getItem("bousla_gate") || "null")?.c; } catch (_) {} }
 if (!okCls(cls)) cls = localStorage.getItem("bousla_rasd_c");
 if (!okCls(cls)) cls = CLS[0];
+const P2_OPEN = false; // مثل sijil/index.html
 let per = localStorage.getItem("bousla_rasd_p") || (window.AR4 ? "2" : "1");
 const q = new URLSearchParams(location.search);
 if (okCls(q.get("c"))) cls = q.get("c");
 if (q.get("p") === "1" || q.get("p") === "2") per = q.get("p");
+if (!P2_OPEN) per = "1"; /* الفترة الثانية مقفلة حتى يحين وقتها (ومثلها sijil) */
 
 /* S = سجل المتابعة (للقراءة فقط: الأسماء والحدود العليا). D = المسودة (تُحفظ وحدها ولا تمس السجل) */
 let S = null, D = { "1": {}, "2": {} };
@@ -274,7 +276,7 @@ function init() {
     + '<details class="help"><summary>ⓘ محتار؟ كيف أرصد الدرجات</summary><ol><li>اختر <b>الفصل</b> و<b>الفترة</b>.</li><li>اكتب الدرجات في الجدول (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير)، وتُحفظ فور كتابتها.</li><li>اكتب <b>غ</b> للغائب بدون عذر، و<b>ع</b> للغائب بعذر.</li><li>المسودة <b>لا تنعكس مباشرة</b> على سجل المتابعة: افتح السجل واضغط <b>المسودة ← السجل</b>، فيظهر المجموع في خانتين: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</li></ol></details>'
     + '<div class="schbox"></div>'
     + '<div class="row" style="margin-top:8px"><div id="rcb" class="chp" role="group" aria-label="الفصل"></div><select id="rc" class="hide">' + CLS.concat(ALL).map(c => '<option>' + c + '</option>').join("") + '</select>'
-    + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2">الفترة الثانية</option></select></label></div>'
+    + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2"' + (P2_OPEN ? "" : " disabled") + '>' + (P2_OPEN ? "" : "🔒 ") + 'الفترة الثانية</option></select></label></div>'
     + '<div id="rg"></div></div>'
     + '<div class="card" id="imp"><h2 style="margin:0 0 4px">📥 استيراد درجات من ورقة عمل أو اختبار أسبوعي أو فتري إلى المسودة</h2><div id="ib"></div></div>';
   $("rc").value = cls; $("rp").value = per;
