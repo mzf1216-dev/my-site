@@ -26,7 +26,7 @@ td .field{width:100%;margin:1px 0;font-size:12px;padding:5px;border-radius:var(-
 .day .open-b{min-height:96px}
 .full[open]{position:fixed;inset:0;margin:auto;width:min(820px,94vw);max-width:94vw;max-height:94vh;box-sizing:border-box;overflow:auto;cursor:pointer}
 .full::backdrop{background:rgba(10,16,32,.75)}
-.full table{width:100%}.full[open] td{height:clamp(38px,6.5vh,56px)}
+.full table{width:100%}.mk{position:absolute;top:8px;right:14px;width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #b85a34}@media (max-width:700px){.mk{width:34px;height:34px;right:10px}}.full[open] td{height:clamp(38px,6.5vh,56px)}
 .full #chk{margin-top:6px}.full #chk .warn,.full #chk .ok{color:var(--bg)!important}
 .shutb{display:block;margin:10px auto 0 0;margin-right:0;margin-left:auto;font:800 20px "El Messiri",var(--font);padding:8px 40px;border-radius:99px;border:3px solid #fff;background:#a84e2b;color:#fff;cursor:pointer}
 .day.today{box-shadow:0 0 0 6px rgba(184,90,52,.35),0 10px 24px rgba(0,0,0,.2)}
@@ -60,7 +60,7 @@ html body main #chk .warn{color:var(--bad)}
 <div class="top">الأسبوع: <select class="field field-auto" id="wk"></select> <a href="../#cls">تعديل فصولي</a></div>
 <div id="need"></div>
 <div class="days" id="days"></div>
-<dialog class="full" id="fullD" aria-label="الجدول الشامل"><span class="tag">الشامل</span><div id="grid2" style="overflow-x:auto"></div><div id="chk"></div><button type="button" class="shutb" id="shut">عودة</button></dialog>
+<dialog class="full" id="fullD" aria-label="الجدول الشامل"><img class="mk" src="../logo.svg" alt="بوصلة"><span class="tag">الشامل</span><div id="grid2" style="overflow-x:auto"></div><div id="chk"></div><button type="button" class="shutb" id="shut">عودة</button></dialog>
 <details class="card fold"><summary>ما عندي اليوم</summary>
 <div>اليوم: <select class="field field-auto" id="dy"></select></div>
 <div id="today"></div>
