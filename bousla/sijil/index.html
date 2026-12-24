@@ -2829,7 +2829,7 @@ window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[]
     if (!el) { el = document.createElement("div"); el.id = id; var ref = document.getElementById(before); ref.parentNode.insertBefore(el, ref); }
     return el;
   }
-  var HEAD = '<p class="sub" style="text-align:right">يظهر للطالب بعد رصد ' + NW + ' أوراق عمل و' + NT + ' اختبارات على الأقل. مؤشر من المسودة وليس درجة معتمدة.</p>';
+  var HEAD = '<p class="sub" style="text-align:right">يظهر للطالب بعد رصد ٤ أوراق عمل و٣ اختبارات على الأقل. مؤشر من المسودة وليس درجة معتمدة.</p>';
   function waiting(d) {
     return d.wait.length ? '<div class="sub" style="text-align:right">لم يكتمل نصابهم بعد (' + d.wait.length + '): ' + d.wait.map(function (x) { return esc(x.st.name) + " (أوراق " + x.w + "، اختبارات " + x.t + ")"; }).join("، ") + "</div>" : "";
   }
@@ -2850,7 +2850,7 @@ window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[]
     if (ALLM) { var x = document.getElementById("earlyA"); if (x) x.innerHTML = ""; return; }
     var d = data(), h = "<section><h2>مؤشر المسودة المبكر</h2>" + HEAD + '<div class="kpis">';
     BANDS.forEach(function (b) {
-      h += '<div class="kp" style="border-top-color:' + b.c + '"><span>' + b.t + "</span><b>" + d.ready.filter(function (o) { return o.b === b; }).length + "</b><small>طالبًا</small></div>";
+      h += '<div class="kp" style="border-top-color:' + b.c + '"><span>' + b.t + "</span><b>" + String(d.ready.filter(function (o) { return o.b === b; }).length).replace(/\d/g, function (x) { return "٠١٢٣٤٥٦٧٨٩"[x]; }) + "</b><small>طالبًا</small></div>";
     });
     host("earlyA", "kpi").innerHTML = h + "</div>" + waiting(d) + "</section>";
   }
