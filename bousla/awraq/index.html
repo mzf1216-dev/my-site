@@ -210,6 +210,21 @@ html body:has(.dd-p:not(.hide)) :is(.homeback,.theme-toggle){visibility:hidden}
 #rkGo small{display:block;font-size:.9rem}
 @keyframes rkB{50%{box-shadow:0 0 0 2px #b85a34,0 0 20px 4px rgba(255,201,77,.8)}}
 @media(prefers-reduced-motion:reduce){#rkGo{animation:none}}
+/* شاشة «ركّبها صح» */
+#edit.rkmode>:not(#rkw){display:none!important}
+#edit.rkmode{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body #edit.rkwait #rkw .rks.more{display:none!important}
+html body #types.rkoff{display:none!important}
+#rkw{display:flex;flex-direction:column;gap:14px}
+html body #edit #rkw .rks{background:#FFF3E0!important;color:#2a4170!important;border:3px solid #c9891a;border-radius:20px;padding:14px 12px;display:flex;flex-direction:column;gap:10px}
+html body #edit #rkw .rks>b{font-size:1.2rem;font-weight:800;color:#2a4170!important}
+#rkw .rks>b i{display:inline-grid;place-items:center;width:34px;height:34px;margin-inline-end:6px;border-radius:50%;background:#b85a34;color:#fff;font-style:normal}
+#rkw [data-s]{display:flex;flex-direction:column;gap:10px}
+html body #edit #rkw select{width:100%;font-size:1.05rem;font-weight:700;min-height:48px;background:#fff!important;color:#2a4170!important}
+html body #edit #rkw [data-s="3"]>.pbx>b{display:none}
+#rkw .q .qt,#rkw .q .qo,#rkw .q .ptl,#rkw [data-ao],#rkw [data-ao]+.mut{display:none!important}
+#rkw .q{margin:0}
+#rkw textarea{min-height:56px;font-size:1.1rem;font-weight:700}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 </head>
@@ -339,7 +354,7 @@ function resetSheets() {
   markType();
   /* زر ظاهر للتحدي بين أنواع الأوراق */
   if (window.RAKIB && !$("rkGo")) { $("types").insertAdjacentHTML("beforebegin", '<button type="button" id="rkGo">⚡ تحدّي «ركّبها صح»<small>اضغط ثم اختر الدرس</small></button>');
-    $("rkGo").onclick = () => { newSheet("ws"); const box = $("rk").closest(".pbx"); $("edit").prepend(box); box.scrollIntoView({behavior:"smooth", block:"center"}); }; }
+    $("rkGo").onclick = rkScreen; }
   if (GIFT && !GIFT.dataset.w && (GIFT.dataset.w = 1)) GIFT.querySelector(".gb").addEventListener("click", () => { if (GIFT.classList.contains("open")) { $("edit").classList.add("hide"); $("res").classList.add("hide"); markType(); } });
   $("types").onclick = e => { const b = e.target.closest(".type"); if (!b) return;
     const bx = document.querySelector("#shBox.open .gb"); if (bx) bx.click(); /* فتح أيقونة يطوي الصندوق */
@@ -376,6 +391,7 @@ function newSheet(m) {
   if (m) mode = m;
   qs = [{t:"mcq", q:"", opts:["",""], a:0}]; bank = null;
   const e = $("edit");
+  e.classList.remove("rkmode","rkwait"); $("types").classList.remove("rkoff");
   shown = mode; e.classList.remove("hide"); markType();
   if (mode === "bank") {
     e.innerHTML = '<div class="card" style="background:var(--soft)"><b>بنك الأسئلة</b><div class="mut">تصفّح الأسئلة وإجاباتها الصحيحة (لك وحدك). ولإنشاء ورقة أو اختبار منها اختر «استخدام».</div>'
@@ -484,6 +500,24 @@ function rkSave() {
 function rkReset() {
   const n = $("rk").value; if (!n || !confirm("ترجع جمل هذا الدرس إلى أصلها، ويُحذف تعديلك؟")) return;
   const m = rkMine(); delete m[n]; localStorage.setItem(rkKey(), JSON.stringify(m)); qs = [{t:"mcq", q:"", opts:["",""], a:0}]; rkLoad(n); $("rkm").textContent = "رجعت إلى الأصل ✓";
+}
+/* شاشة التحدي المستقلة: ثلاث خطوات لا غير */
+function rkScreen() {
+  newSheet("ws");
+  const e = $("edit"), w = document.createElement("div"), sel = $("rk"), row = $("rkb"), msg = $("rkm"), old = sel.closest(".pbx");
+  w.id = "rkw";
+  w.innerHTML = '<div class="rks"><b><i>١</i> اختر الدرس</b><div data-s="1"></div></div><div class="rks more"><b><i>٢</i> راجع الجمل، وعدّل ما تشاء</b><div data-s="2"></div></div><div class="rks more"><b><i>٣</i> أرسلها للفصل</b><div data-s="3"></div></div><button type="button" class="btn" id="rkx">✕ إغلاق</button>';
+  e.prepend(w);
+  const at = n => w.querySelector('[data-s="'+n+'"]');
+  at(1).append(sel);
+  const add = document.createElement("button"); add.type = "button"; add.className = "btn"; add.textContent = "+ أضف جملة"; add.onclick = () => { sync(); qs.push({t:"order", q:"", fast:true}); drawQs(); };
+  at(2).append($("qs"), add, row, msg);
+  at(3).append($("pubc").closest(".pbx"), $("pub").closest(".pubw"), $("em"));
+  old.remove();
+  e.classList.add("rkmode","rkwait"); $("types").classList.add("rkoff");
+  sel.addEventListener("change", () => e.classList.toggle("rkwait", !sel.value));
+  $("rkx").onclick = () => { e.classList.add("hide"); e.classList.remove("rkmode","rkwait"); $("types").classList.remove("rkoff"); shown = null; markType(); };
+  w.scrollIntoView({behavior:"smooth", block:"start"});
 }
 /* يملأ الورقة بتحدّي الدرس المختار */
 function rkLoad(n) {
