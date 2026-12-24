@@ -17,36 +17,57 @@ button{font:inherit;cursor:pointer}
 textarea{width:100%;font:inherit;border:2px solid #b85a34;border-radius:12px;padding:8px;min-height:64px;background:#fff;color:#2a4170}
 .go{width:100%;margin-top:8px;border:0;border-radius:14px;background:#b85a34;color:#fff;font-weight:800;padding:9px}.msg{text-align:center;color:#1f7a4a}
 @media (prefers-reduced-motion:reduce){.pan{animation:none}}
+.me{background:#2a4170;color:#FFF3E0;border-color:#c9891a;font-size:1.1rem}.me h2{color:#ffd27a}p b{color:#b85a34}a{color:#2a4170;white-space:nowrap}.note{font-size:.85rem;text-align:center;margin-top:8px}
 </style></head><body><main id="m">
 <p class="tag">نموذج للمراجعة — غير منشور، ولا يراه المعلمون</p>
 <h1>رحلة المعلم مع بوصلة</h1>
 </main>
+<p class="note">«ولطلابك» مختصر من «دليل برنامج تنمية الدافعية لرفع المستوى التحصيلي للطلبة» بوزارة التعليم. ورسائل المعلم وخطواته صياغة مقترحة على هديه، وليست من نصه.</p>
 <script>
 var AR="٠١٢٣٤٥", CAT=["🌟 الموهوبون","♿ ذوو الإعاقة","🧩 المتعثرون"];
+var G="https://www.moe.gov.sa/media/uploads/dd/dd3e4abe4ba3942d6c1786e98265e6d88d63833b1b7c457c9f9300bdd9ea0a2a.pdf";
+/* 0 رمز · 1 المحطة · 2 العنوان · 3 لك أولًا · 4 خطوة صغيرة · 5 [الاستراتيجية، نصها من الدليل، الصفحة] · 6 الفئات */
 var S=[
-["🧭","قبل بدء العام","هيّئ أدواتك",["أدخل اسم مدرستك وفصولك","تصفّح توزيع الدروس على الأسابيع","اطّلع على الشرائح وبنك الأسئلة"],
- ["جهّز «ركن التحدي»: مهام مفتوحة لمن ينهي مبكرًا.","اسأل المرشد عن الاحتياجات، وجهّز مقاعد قريبة وخطًا مكبّرًا.","جهّز بطاقات مراجعة للمهارات السابقة."]],
-["🤝","الأسبوع الأول","تعرّف على طلابك",["أضف أسماء الطلاب","نشاط تعارف وورقة تشخيصية قصيرة","اتفاق الفصل وآلية المشاركة"],
- ["لاحظ السابقين في التشخيص وكلّفهم بدور «المساعد».","اشرح التعليمات شفهيًا ومكتوبة معًا، وأعط وقتًا أطول.","حدّد المهارة الناقصة من التشخيص، وابدأ بها."]],
-["📈","خلال العام","درّس وتابع",["سجل المتابعة والحضور","أوراق عمل واختبارات أسبوعية وفترية","الخطط العلاجية والإثرائية وشهادات الشكر"],
- ["مشروع إثرائي كل فترة يعرضه على زملائه.","قسّم المهمة إلى خطوات، ونوّع طريقة الإجابة.","خطة علاجية قصيرة بمهارة واحدة، ثم إعادة قياس."]],
-["🎯","قبل ختام الفصل","راجع واستعد",["حلّل النتائج وحدّد المهارات الأضعف","مراجعة مركّزة","أبلغ أولياء الأمور بعد التأكد من الرقم"],
+["🌱","قبل بدء العام","ابدأ مطمئنًا",
+ "لا يلزمك أن تكون جاهزًا في كل شيء. خبرتك وحرصك هما أول أدواتك، والباقي يأتي خطوة خطوة.",
+ ["اكتب لنفسك: لماذا أحب أن أعلّم؟","اختر أداة واحدة من المنصة تعرّفها، لا كلها"],
+ [["الموائمة بين حاجات المتعلم وأهدافه","مراعاة خصائص النمو، وفهم التفاوت بين حاجات الطلبة، ومراعاة ذوي الاحتياجات الخاصة والتأخر الدراسي.",24]],
+ ["جهّز «ركن التحدي»: مهام مفتوحة لمن ينهي مبكرًا.","اسأل الموجه الطلابي عن الاحتياجات، وجهّز مقاعد قريبة وخطًا مكبّرًا.","جهّز بطاقات مراجعة للمهارات السابقة."]],
+["🤝","الأسبوع الأول","أمانٌ قبل الأسماء",
+ "لست مطالبًا بحفظ كل اسم ولا بإحكام الفصل من أول يوم. ابتسامتك وهدوؤك يكفيان بداية.",
+ ["عرّف طلابك بنفسك، واذكر شيئًا تحبه","دعهم يختارون معك قاعدة أو قاعدتين للفصل"],
+ [["علاقات قائمة على الاحترام بعيدة عن التهديد","مساعدة الطلبة على حل مشكلاتهم وإشعارهم بالأمان، ومراعاة الفروق الفردية، والتوقعات الإيجابية عن أدائهم.",22]],
+ ["لاحظ سبقهم وكلّفهم بدور «المساعد».","اشرح التعليمات شفهيًا ومكتوبة معًا، وأعط وقتًا أطول.","ابدأ بما يتقنه ليشعر أنه قادر."]],
+["📈","خلال العام","انمُ بهدوء",
+ "ليس المطلوب أن تحترق. هدف صغير يتحقق خير من خطة كبيرة ترهقك، وطلب المساعدة قوة لا ضعف.",
+ ["هدف واحد لأسبوعك، تراه قابلًا للتحقق","خذ استراحتك، وشارك زميلًا ما أتعبك"],
+ [["تحديد الأهداف","تدريب الطلبة على تحديد أهداف قصيرة ومتوسطة وبعيدة المدى، ومشاركة قصص النجاح، وتقديم خيارات يحددون منها ما يناسب قدراتهم.",22],["التغذية الراجعة","تزويد الطلبة بمدى صحة استجاباتهم أولًا بأول وتحفيزهم للأفضل.",24]],
+ ["مشروع إثرائي يعرضه على زملائه.","قسّم المهمة إلى خطوات، ونوّع طريقة الإجابة.","خطة علاجية قصيرة بمهارة واحدة، ثم إعادة قياس."]],
+["🎯","قبل ختام الفصل","انظر كم قطعت",
+ "قبل أن تعدّ ما بقي، عدّ ما أنجزت. والدرجة لا تقيس كل أثرك.",
+ ["اذكر طالبًا تغيّر هذا الفصل، ولو قليلًا","راجع هدفًا واحدًا ضعيفًا، لا الكل"],
+ [["التأثيرات الإيجابية على معتقدات الطلبة","التأكيد على مميزاتهم، والإقرار بنجاحهم، وتعزيز روح التفاؤل والنجاح.",23]],
  ["يصمم أسئلة مراجعة لزملائه.","هيّئ مكان الاختبار وطريقته بحسب احتياجه.","مراجعة في مجموعة صغيرة على المهارات الأضعف."]],
-["🏆","الختام","احصد وكرّم",["التقرير الشامل ونتيجة الفصل","شهادات فردية وجماعية","احفظ نسخة احتياطية"],
+["🏆","الختام","أنت تستحق التكريم",
+ "أكملت الرحلة. ما زرعته قد لا تراه اليوم، لكنه باقٍ. اشكر نفسك، ثم استرح.",
+ ["دوّن نجاحًا واحدًا تفخر به","اكتب ما ستحتفظ به للعام القادم، وما ستتركه"],
+ [["التكريم وقصص النجاح","من استراتيجيات الدليل: التكريم، والإقرار بنجاح الطلبة، ومشاركة قصص النجاح والإلهام.",23]],
  ["شهادة تميز في مشروعه.","شهادة تقدير على تقدمه هو، لا مقارنة بغيره.","شهادة «تحسن ملحوظ»."]]];
-var Q=["جودة المنصة ومصادرها","أثرها في تيسير عملك وتطويرك","أثرها في تحصيل طلابك"];
+var Q=["شعرتُ بالأمان والدعم","جودة المنصة ومصادرها","أثرها في تيسير عملك وتطويرك","أثرها في تحصيل طلابك"];
 var m=document.getElementById("m");
 function badge(n){return '<div class="bn"><svg viewBox="0 0 42 42"><path d="M6 14c0 22 30 22 30 0" fill="none" stroke="#ffe6c2" stroke-width="4" stroke-linecap="round"/><circle cx="21" cy="38" r="3" fill="#ffd27a"/></svg><i>'+AR[n]+'</i></div>'}
 S.forEach(function(s,i){
  var b=document.createElement("button");b.type="button";b.className="st";b.setAttribute("aria-expanded","false");b.innerHTML=badge(i+1)+'<span>'+s[1]+'<small>'+s[2]+'</small></span><em>'+s[0]+'</em>';
  var p=document.createElement("section");p.className="pan";
- p.innerHTML='<div class="box"><h2>أدوات المحطة</h2><ul>'+s[3].map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></div>'
+ p.innerHTML='<div class="box me"><h2>لك أنت أولًا 💛</h2><p>'+s[3]+'</p></div>'
+ +'<div class="box"><h2>خطوة صغيرة (اختيارية)</h2><ul>'+s[4].map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></div>'
+ +'<div class="box"><h2>ولطلابك: من دليل الوزارة</h2>'+s[5].map(function(x){return'<p><b>'+x[0]+':</b> '+x[1]+' <a href="'+G+'#page='+x[2]+'" target="_blank" rel="noopener">ص '+String(x[2]).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})+'</a></p>'}).join("")+'</div>'
  +'<div class="box"><h2>المواد الداعمة (اختر الفئة)</h2><div class="cats">'+CAT.map(function(c,k){return'<button type="button" data-k="'+k+'">'+c+'</button>'}).join("")+'</div><div class="sup" hidden></div></div>'
- +'<div class="box"><h2>قيّم المحطة</h2>'+Q.map(function(q){return'<div class="q">'+q+'<div class="stars" data-v="0">'+[1,2,3,4,5].map(function(v){return'<button type="button" data-s="'+v+'" aria-label="'+v+' من 5">★</button>'}).join("")+'</div></div>'}).join("")
+ +'<div class="box"><h2>كيف كنت في هذه المحطة؟ (اختياري)</h2>'+Q.map(function(q){return'<div class="q">'+q+'<div class="stars" data-v="0">'+[1,2,3,4,5].map(function(v){return'<button type="button" data-s="'+v+'" aria-label="'+v+' من 5">★</button>'}).join("")+'</div></div>'}).join("")
  +'<textarea placeholder="ملاحظتك أو تجربة ناجحة تود مشاركتها (بلا أسماء طلاب)"></textarea><button type="button" class="go">نسخ تقييمي لإرساله</button><p class="msg"></p></div>';
  b.onclick=function(){var o=!b.classList.contains("on");b.classList.toggle("on",o);p.classList.toggle("on",o);m.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};
  p.onclick=function(e){var t=e.target.closest("button");if(!t)return;
-  if(t.dataset.k!=null){var d=p.querySelector(".sup"),on=!t.classList.contains("on");[].forEach.call(t.parentNode.children,function(x){x.classList.remove("on")});t.classList.toggle("on",on);d.hidden=!on;d.innerHTML="<b>إرشاد للمعلم</b>"+s[4][t.dataset.k]}
+  if(t.dataset.k!=null){var d=p.querySelector(".sup"),on=!t.classList.contains("on");[].forEach.call(t.parentNode.children,function(x){x.classList.remove("on")});t.classList.toggle("on",on);d.hidden=!on;d.innerHTML="<b>إرشاد (اقتراح للنقاش)</b>"+s[6][t.dataset.k]}
   else if(t.dataset.s){var w=t.parentNode;w.dataset.v=t.dataset.s;[].forEach.call(w.children,function(x){x.classList.toggle("on",+x.dataset.s<=+t.dataset.s)})}
   else{var v=[].map.call(p.querySelectorAll(".stars"),function(x,k){return Q[k]+": "+(x.dataset.v==="0"?"—":x.dataset.v+"/5")}),txt="تقييم محطة «"+s[1]+"»\n"+v.join("\n")+"\n"+p.querySelector("textarea").value,g=p.querySelector(".msg");
    var no=function(){g.textContent="تعذّر النسخ من هذه المعاينة."};navigator.clipboard?navigator.clipboard.writeText(txt).then(function(){g.textContent="نُسخ ✓"},no):no()}};
