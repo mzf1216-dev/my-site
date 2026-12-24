@@ -133,3 +133,14 @@ html body .btn.btn-primary{background:#b85a34!important;border-color:#b85a34!imp
 html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{border-color:#2a4170!important}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body a.homeback.bkx,html:not([data-theme="light"]) body .ph a.back.bkx,html:not([data-theme="light"]) body #bkRow .bkx{border-color:#ffe6c2!important}}
 html[data-theme="dark"] body a.homeback.bkx,html[data-theme="dark"] body .ph a.back.bkx,html[data-theme="dark"] body #bkRow .bkx{border-color:#ffe6c2!important}
+
+/* زر العودة في الجوال: دائرة صغيرة تختفي أثناء السحب ثم تعود بوميض */
+@media (max-width:700px){
+  html body .homeback.bkx:not(.bk-flow),html body .ph a.back.bkx,html body #bkRow .bkx{width:48px!important;height:48px!important;min-height:0;padding:3px!important;gap:0!important;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:50%!important;border-width:2px!important;justify-content:center;transition:opacity .25s,transform .25s}
+  html body .homeback.bkx:not(.bk-flow)>span:not(.bkc),html body .ph a.back.bkx>span:not(.bkc),html body #bkRow .bkx>span:not(.bkc){display:none!important}
+  html body .homeback.bkx:not(.bk-flow) .bkc,html body .ph a.back.bkx .bkc,html body #bkRow .bkx .bkc{width:36px;height:36px}
+  html:not(.bk-scrolling) body .bkx:not(.bk-flow){animation:bkPing 1.3s ease-out 3}
+  html.bk-scrolling body .homeback.bkx:not(.bk-flow),html.bk-scrolling body .ph a.back.bkx,html.bk-scrolling body #bkRow .bkx{opacity:0;pointer-events:none;transform:translateY(16px) scale(.6)}
+}
+@keyframes bkPing{0%{outline:0 solid rgba(255,190,70,.95);outline-offset:0}100%{outline:5px solid rgba(255,190,70,0);outline-offset:13px}}
+@media (prefers-reduced-motion:reduce){html body .bkx{animation:none!important}}
