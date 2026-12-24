@@ -11,6 +11,7 @@
 <script src="../theme.js"></script>
 <script src="ar4.js"></script>
 <script src="../school.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -464,6 +465,52 @@ body:not(.home) #bkRow{display:block}body.home #bkRow{display:none}body.home #bk
 body.allmode #wel{display:none!important}
 @media (prefers-reduced-motion:reduce){#wel .wn,#wel.in{animation:none}#wel .wq p,#wel .wd button,#wel .wgo{transition:none}}
 @media print{#wel{display:none!important}}
+.sxl{max-height:320px;overflow:auto;display:grid;gap:8px;margin-top:6px}.sxo{text-align:right;font:inherit;cursor:pointer;border:2px solid #c9891a;border-radius:12px;background:#ffe6c2;color:#2a4170;padding:8px 10px}.sxo b{display:block}.sxo span{font-size:.9rem}.sxadd{margin-top:10px}
+.mxq summary{cursor:pointer;font-weight:700}.mxed textarea{width:100%}
+/* نبضة الخريطة: العبارة تتقدم ثم تعود، وما تحتها يظهر واحدًا بعد واحد */
+@keyframes mxbeat{0%{transform:scale(.9);opacity:0}55%{transform:scale(1.07);opacity:1}100%{transform:scale(1)}}
+.mxb[open]>summary,.mxq[open]>summary{animation:mxbeat .55s ease both}
+.mxb[open]>ul>li,.mxq[open]>span,.mxq[open]>small{display:block;animation:mxbeat .6s ease both}
+.mxb[open]>ul>li:nth-child(2){animation-delay:.18s}.mxb[open]>ul>li:nth-child(3){animation-delay:.36s}.mxb[open]>ul>li:nth-child(4){animation-delay:.54s}.mxb[open]>ul>li:nth-child(n+5){animation-delay:.72s}
+@media(prefers-reduced-motion:reduce){.mx *{animation:none!important}}
+.m4{display:flex;flex-direction:column;align-items:center;gap:20px;background:#FFF3E0;color:#2a4170;border-radius:22px;padding:24px 12px;font-weight:700}
+.m4 [hidden]{display:none!important}
+.m4 button{font-family:inherit;cursor:pointer}
+.m4o{position:relative;width:230px;height:230px;display:flex;align-items:center;justify-content:center}
+.m4o::before{content:"";position:absolute;inset:0;border:5px dashed #c9891a;border-radius:50%;animation:m4spin 40s linear infinite}
+.m4o>div{width:196px;height:196px;border-radius:50%;background:#2a4170;box-shadow:0 0 0 9px #ffe6c2;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box}
+.m4 h3{margin:0;color:#FFF3E0;font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:2rem;line-height:1.4}
+.m4g{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+#lsl .m4 .m4c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:140px;padding:12px 8px;border-radius:22px;border:4px solid #2a4170;background:#fffaf2;color:#2a4170;box-shadow:none;margin:0;width:100%}
+#lsl .m4 .m4c.alt{border-color:#b85a34;color:#b85a34}
+#lsl .m4 .m4c[aria-pressed=true]{background:#2a4170;color:#fff;animation:mxbeat .55s ease both}
+#lsl .m4 .m4c.alt[aria-pressed=true]{background:#b85a34}
+.m4b{position:relative;display:block;width:62px;height:58px}.m4b svg{position:absolute;inset:0;width:62px;height:58px}.m4b i{position:absolute;top:0;left:0;right:0;font-style:normal;font-size:1.4rem;font-weight:800}
+#lsl .m4 .m4c b{font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:1.6rem;line-height:1.4}#lsl .m4 .m4c b.long{font-family:Cairo,sans-serif;font-weight:800;font-size:1.05rem}
+.m4p{width:100%;max-width:760px;display:flex;flex-direction:column;gap:12px}
+.m4i{background:#fff;border:3px solid #c9891a;border-radius:18px;padding:14px 16px;text-align:center;animation:mxbeat .6s ease both}
+#lsl .m4 .m4i>button{display:block;width:100%;border:0;background:none;color:#2a4170;font-weight:800;font-size:1.25rem;line-height:1.9}
+.m4i p{margin:0;font-size:1.25rem;line-height:1.9}
+.m4i em{display:block;font-style:normal;font-size:.95rem;color:#9c4826}
+.m4a{margin-top:8px;background:#ffe6c2;color:#8a3d1f;border-radius:12px;padding:8px 14px;font-size:1.3rem;line-height:2;animation:mxbeat .6s ease both}
+#lsl .m4 .m4n{align-self:center;min-height:54px;padding:6px 44px;border:0;border-radius:999px;background:#b85a34;color:#fff;font-size:1.3rem;font-weight:800}
+.m4s{margin:0;font-size:.85rem;color:#55658c;text-align:center}
+/* تثبيت ألوان الخريطة أمام قواعد ألوان الموقع العامة */
+#lsl .m4{background:#FFF3E0!important;color:#2a4170!important}
+#lsl .m4 .m4o>div{background:#2a4170!important}
+#lsl .m4 h3{color:#FFF3E0!important}
+#lsl .m4 .m4i{background:#fff!important;color:#2a4170!important}
+#lsl .m4 .m4i p,#lsl .m4 .m4i>button,#lsl .m4 .m4i>button span{color:#2a4170!important}
+#lsl .m4 .m4a{background:#ffe6c2!important;color:#8a3d1f!important}
+#lsl .m4 .m4s{color:#55658c!important}
+#lsl .m4 .m4c{background:#fffaf2!important;color:#2a4170!important;border-color:#2a4170!important}
+#lsl .m4 .m4c.alt{color:#b85a34!important;border-color:#b85a34!important}
+#lsl .m4 .m4c[aria-pressed=true]{background:#2a4170!important;color:#fff!important}
+#lsl .m4 .m4c.alt[aria-pressed=true]{background:#b85a34!important}
+#lsl .m4 .m4c b,#lsl .m4 .m4c i{color:inherit!important}
+#lsl .m4 .m4i{border-color:#c9891a!important}
+@keyframes m4spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.m4 *,.m4 *::before{animation:none!important}}
 </style>
 <style>
 /* شاشة الغياب */
@@ -785,6 +832,7 @@ html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
 </main>
 <aside id="dr" class="dr hide" aria-label="توزيع المنهج"><div class="drh"><b>توزيع المنهج: الدراسات الإسلامية، الثالث المتوسط، الفصل الأول 1448/1449</b><button class="btn" id="drx">إغلاق</button></div><div id="drb" class="drg"></div></aside>
 
+<script src="mm-bank.js"></script>
 <script>if(window.AR4)ar4Text()</script>
 <script>
 (function(){
@@ -1484,18 +1532,28 @@ var SL=[
 var SPG={};
 if(window.AR4)ar4Guide(BLOOM,SL);
 function sxDom(l){var o=l.obj||"",dm={};BL.forEach(function(g){g[1].split(",").forEach(function(v){if(o.indexOf(v)>-1)dm[g[0].split(" – ")[0]]=1})});return dm}
-function sxPick(l){var dm=sxDom(l),tt=l.type=="تفسير"?["تفسير","قرآن وتجويد","حديث"]:[l.type];
+function sxRank(l){var dm=sxDom(l),tt=l.type=="تفسير"?["تفسير","قرآن وتجويد","حديث"]:[l.type];
 var r=SL.map(function(x,i){var sc=0;if(l.type&&tt.some(function(y){return x.t.indexOf(y)>-1}))sc+=3;var hit=x.m.filter(function(m){return dm[m]});sc+=hit.length*2;if(x.k=="حديثة")sc+=.5;
-var h=0,q=String(l.id)+i;for(var j=0;j<q.length;j++)h=(h*31+q.charCodeAt(j))%97;return{x:x,i:i,sc:sc+h/1000,dm:hit}}).sort(function(a,b){return b.sc-a.sc});
-var n=Math.ceil(r.length/4),pg=(SPG[l.id]||0)%n;return{list:r.slice(pg*4,pg*4+4),dm:dm,pg:pg,n:n,tt:tt}}
+var h=0,q=String(l.id)+i;for(var j=0;j<q.length;j++)h=(h*31+q.charCodeAt(j))%97;return{x:x,i:i,sc:sc+h/1000}}).sort(function(a,b){return b.sc-a.sc});
+/* لا يُعرض إلا ما يوافق نوع الدرس ومجال أهدافه، وما يُنفَّذ داخل الحصة */
+var ds=Object.keys(dm),ty=r.filter(function(o){return o.x.g!="المعلم"&&(!l.type||tt.some(function(y){return o.x.t.indexOf(y)>-1}))}),ok=ds.length?ty.filter(function(o){return o.x.m.some(function(m){return dm[m]})}):ty;
+return{list:ok.length?ok:ty,dm:dm}}
+/* أهداف الدرس التي تخدمها الاستراتيجية */
+function sxGoals(l,x){return(l.obj||"").split("\n").filter(function(z){return z.trim()&&Object.keys(sxDom({obj:z})).some(function(m){return x.m.indexOf(m)>-1})}).slice(0,2)}
+/* استراتيجيات الدرس: ما اختاره المعلم، وإلا ثلاث تقترحها المنصة من نفسها */
+function sxLines(l){return(l.str||"").split("\n").map(function(z){return z.trim()}).filter(Boolean)}
+function sxName(z){return z.replace(/^-\s*/,"").trim().split(" — ")[0]}
+function sxLine(x,l){return"- "+x.n+" — "+x.ap.replace("{L}",lsParts(l)[1]||"هذا الدرس")}
+function sxCur(l){var a=sxLines(l);return a.length?a:sxRank(l).list.filter(function(o){return!/قبل|حصص|حصة كاملة/.test(o.x.w)}).slice(0,2).map(function(o){return sxLine(o.x,l)})}
 function sxHas(l,n){return(l.str||"").split("\n").some(function(z){return z.replace(/^-\s*/,"").trim().split(" — ")[0]==n})}
-function stmHtml(l){var pk=sxPick(l),nm=lsParts(l)[1]||"هذا الدرس",DC={"معرفي":"var(--c-navy)","وجداني":"var(--c-rose)","نفس حركي":"var(--c-green)"},ds=Object.keys(pk.dm);
-var why='<div class="sxb"><b>اقتُرحت بناءً على:</b> '+(l.type?'<span class="sxk2">نوع الدرس: '+esc(l.type)+"</span>":'<span class="sxk2 w">اختر نوع الدرس من «بيانات الدرس» لدقة أكبر</span>')+(ds.length?ds.map(function(d){return'<span class="sxk2">هدف '+d+"ي</span>"}).join(""):'<span class="sxk2 w">ولّد أهداف الدرس لتتحسن الاقتراحات</span>')+"</div>";
-var cards=pk.list.map(function(o){var x=o.x,c=DC[x.m[0]]||"var(--c-purple)",on=sxHas(l,x.n);
-return'<div class="sxc" style="--sc:'+c+'"><div class="sxh"><b>'+esc(x.n)+'</b><span class="sxk '+(x.k=="حديثة"?"nw":"")+'">'+x.k+'</span></div><div class="sxm"><i>⏱ '+esc(x.w)+"</i><i>👥 "+esc(x.g)+"</i>"+x.m.map(function(m){return"<i>"+m+"</i>"}).join("")+'</div><p class="sxd">'+esc(x.d)+'</p><div class="sxa"><b>في هذا الدرس:</b> '+esc(x.ap.replace("{L}",nm))+'</div><details class="sxs"><summary>خطوات التنفيذ ('+x.s.length+')</summary><ol>'+x.s.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+'</ol></details><div class="row"><button class="btn '+(on?"":"btn-primary")+'" data-sa="'+o.i+'"'+(on?" disabled":"")+">"+(on?"✓ مضافة للدرس":"+ إضافة للدرس")+"</button></div></div>"}).join("");
-var sel=(l.str||"").split("\n").map(function(z){return z.replace(/^-\s*/,"").trim()}).filter(Boolean),
-chips=sel.length?'<div class="sxsel"><b>المختارة ('+sel.length+'):</b> '+sel.map(function(z){var nn=z.split(" — ")[0];return'<span class="sxch">'+esc(nn)+'<button data-sr="'+esc(nn)+'" title="إزالة" aria-label="إزالة">✕</button></span>'}).join("")+"</div>":'<div class="sxsel emp">لم تُضف استراتيجية بعد. اختر من الاقتراحات أدناه.</div>';
-return why+chips+'<div class="sxg">'+cards+'</div><div class="row"><button class="btn" data-sn="'+l.id+'">↻ اقتراحات أخرى ('+(pk.pg+1)+"/"+pk.n+')</button><button class="btn" data-sg="'+l.id+'">تحديث حسب الأهداف</button></div>'}
+function stmHtml(l){var rk=sxRank(l),nm=lsParts(l)[1]||"هذا الدرس",own=!sxLines(l).length,cur=sxCur(l),names=cur.map(sxName),DC={"معرفي":"var(--c-navy)","وجداني":"var(--c-rose)","نفس حركي":"var(--c-green)"},ds=Object.keys(rk.dm);
+var others=rk.list.filter(function(o){return names.indexOf(o.x.n)<0});
+function pick(attr){return'<div class="sxl">'+others.map(function(o){return'<button type="button" class="sxo" '+attr+' data-to="'+o.i+'"><b>'+esc(o.x.n)+'</b><span>مثاله: '+esc(o.x.ap.replace("{L}",nm))+'</span></button>'}).join("")+'</div>'}
+var why='<div class="sxb"><b>'+(own?"جاهزة لدرسك":"استراتيجيات درسك")+'</b>'+(l.type?'<span class="sxk2">'+esc(l.type)+"</span>":"")+ds.map(function(d){return'<span class="sxk2">هدف '+d+"ي</span>"}).join("")+"</div>";
+var cards=cur.map(function(z,n){var name=sxName(z),x=SL.filter(function(y){return y.n==name})[0],c=x&&DC[x.m[0]]||"var(--c-purple)";
+var g=x?sxGoals(l,x):[];var body=x?(g.length?'<p class="sxd"><b>تخدم هدفك:</b> '+g.map(function(t){return esc(t.replace(/^-\s*/,""))}).join("<br>")+'</p>':"")+'<div class="sxm"><i>⏱ '+esc(x.w)+"</i><i>👥 "+esc(x.g)+'</i></div><div class="sxa"><b>طبّقها هكذا:</b> '+esc(x.ap.replace("{L}",nm))+'</div><details class="sxs"><summary>خطوات التنفيذ</summary><ol>'+x.s.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+"</ol></details>":'<p class="sxd">'+esc(z.replace(/^-\s*/,""))+"</p>";
+return'<div class="sxc" style="--sc:'+c+'"><div class="sxh"><b>'+esc(x?name:"من إضافتك")+'</b></div>'+body+'<details class="sxs"><summary>⇄ بدّلها بغيرها</summary>'+pick('data-sw="'+n+'"')+'</details><button type="button" class="btn" data-sr="'+n+'">احذفها</button></div>'}).join("");
+return why+'<div class="sxg">'+cards+'</div>'+(cur.length<2?'<details class="sxs sxadd"><summary>＋ أضف استراتيجية ثانية</summary>'+pick('data-sa="1"')+'</details>':'<p class="sub">استراتيجيتان تكفيان للحصة. لتغيير إحداهما اضغط «بدّلها».</p>')+(own?"":'<div class="row"><button type="button" class="btn" data-sz="1">العودة إلى ما تقترحه المنصة</button></div>')}
 function lsExtra(l){
 var T=window.AR4?AR4DATA.order:["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
 var ty='<label class="ta">نوع الدرس<select class="field" data-f="type"><option value="">اختر</option>'+T.map(function(x){return'<option'+(l.type==x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></label>';
@@ -1510,9 +1568,13 @@ d.querySelector(".sgb").innerHTML=(!l.type&&!o?'<p class="sub">اختر نوع �
 document.getElementById("lsl").addEventListener("click",function(e){var t=e.target,d=t.closest("[data-lid]");if(!d)return;var l=lsById(d.getAttribute("data-lid")),oa=t.getAttribute("data-oa"),sg=t.getAttribute("data-sg"),sa=t.getAttribute("data-sa");
 if(oa){var v=d.querySelector('[data-ob="v"]').value,c=d.querySelector('[data-ob="c"]');if(!c.value.trim())return;l.obj=(l.obj?l.obj+"\n":"")+"أن "+v+" الطالب "+c.value.trim()+".";c.value="";d.querySelector('[data-f="obj"]').value=l.obj;save()}
 else if(sg){suggest(d,l)}
-else if(t.hasAttribute("data-sn")){SPG[l.id]=(SPG[l.id]||0)+1;suggest(d,l)}
-else if(t.hasAttribute("data-sr")){var rn=t.getAttribute("data-sr");l.str=(l.str||"").split("\n").filter(function(z){return z.replace(/^-\s*/,"").trim().split(" — ")[0]!=rn}).join("\n");d.querySelector('[data-f="str"]').value=l.str;save();suggest(d,l)}
-else if(sa!=null){var s=SL[+sa];if(!sxHas(l,s.n)){var nm2=lsParts(l)[1]||"";l.str=(l.str?l.str+"\n":"")+"- "+s.n+" — "+s.ap.replace("{L}",nm2);d.querySelector('[data-f="str"]').value=l.str;save()}suggest(d,l)}});
+else{var bt=t.closest("[data-sw],[data-sr],[data-sa],[data-sz]");if(!bt)return;var cur=sxCur(l),to=bt.getAttribute("data-to");
+if(bt.hasAttribute("data-sw"))cur[+bt.getAttribute("data-sw")]=sxLine(SL[+to],l);
+else if(bt.hasAttribute("data-sr"))cur.splice(+bt.getAttribute("data-sr"),1);
+else if(bt.hasAttribute("data-sz"))cur=[];
+else if(to!=null){if(cur.length<2)cur.push(sxLine(SL[+to],l))}
+else{var x=SL[+bt.getAttribute("data-sa")];if(!sxHas(l,x.n)&&cur.length<2)cur.push(sxLine(x,l))}
+l.str=cur.join("\n");d.querySelector('[data-f="str"]').value=l.str;save();suggest(d,l)}});
 document.getElementById("wk").addEventListener("click",function(e){var id=e.target.getAttribute("data-go");if(!id)return;var d=openLc(id);if(!d)return;d.scrollIntoView({behavior:"smooth",block:"start"});d.classList.add("fl");setTimeout(function(){d.classList.remove("fl")},1800)});
 ["log","an","plan","ls"].forEach(function(id){var c=document.getElementById(id),r=document.createElement("div");r.className="row";r.innerHTML='<button class="btn btn-primary" data-save>حفظ</button><span class="okm" role="status"></span>';c.appendChild(r)});
 document.addEventListener("click",function(e){if(!e.target.hasAttribute||!e.target.hasAttribute("data-save"))return;var m=e.target.nextElementSibling,ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){ok=false}m.textContent=ok?"تم الحفظ على هذا الجهاز ✓":"تعذّر الحفظ: المتصفح يمنع التخزين.";m.style.color=ok?"var(--l5)":"var(--l1)";setTimeout(function(){m.textContent=""},3000)});
@@ -1656,6 +1718,7 @@ RC["توحيد|الحذر من الضلال في القدر"]={src:S1+"ص 17 و1
 {lv:"تقويمي",k:"صحّح العبارة",t:"قال طالب مقصّر في صلاته: «هذا مكتوب عليّ، فلا لوم عليّ». صحّح قوله من الدرس.",a:"قوله غير صحيح، فلا يصح الاحتجاج بالقدر في ترك ما أمر الله به، لأن الله بيّن له طريق الخير وأقدره عليه ووعده الجزاء الحسن (ص 18)."},
 {lv:"تقويمي",k:"موقف",t:"رأيت زملاءك يتجادلون في مسائل القدر ويختلفون فيها. بماذا تنصحهم من الدرس؟",a:"إجابة مقترحة: أنصحهم بترك الجدال في القدر، لأن النبي ﷺ نهى عنه وغضب منه، ولأن السلامة في التسليم لله وبقضائه وحكمته وعدله، والعقول قد يقصر فهمها عن بعض الأمور الخفية فتكون فتنة (ص 17)."}]};
 
+MM["توحيد|تعظيم الله تعالى"]={"src": "مسودة مبنية على أهداف الدرس وبنك أسئلته (كتاب الطالب ص 14 إلى 17)، وتنتظر مراجعة المعلم", "b": [{"t": "معناه وحكمه", "n": [{"h": "هدف هذا المحور", "d": "أن يبيّن الطالب المراد بتعظيم الله تعالى وحكمه. (تذكر)"}, {"x": "تعظيم الله: إجلاله بالقلب واللسان والأعمال، فعلًا وتركًا."}, {"x": "حكمه: واجب."}, {"q": "بمَ يكون إجلال الله تعالى؟", "a": "بالقلب واللسان والأعمال، فعلًا وتركًا."}]}, {"t": "بماذا يكون التعظيم", "n": [{"h": "هدف هذا المحور", "d": "أن يمثّل الطالب لتعظيم الله بالقلب واللسان والأعمال. (فهم)"}, {"h": "بالقلب", "x": "وهو أصل التعظيم."}, {"h": "باللسان", "x": "المحافظة على ذكر الله وتلاوة القرآن."}, {"h": "بالأعمال", "x": "أداء ما أمر، وترك ما نهى."}, {"q": "مثّل لتعظيم الله بالأعمال فعلًا وتركًا.", "a": "فعلًا: أداء الصلاة وطاعة أوامره. تركًا: اجتناب المحرمات."}]}, {"t": "تعظيم الشعائر دليل التقوى", "n": [{"h": "هدف هذا المحور", "d": "أن يستدل الطالب على أن تعظيم شعائر الله دليل التقوى. (تحليل)"}, {"h": "الدليل", "d": "﴿ذَلِكَ وَمَنْ يُعَظِّمْ شَعَائِرَ اللَّهِ فَإِنَّهَا مِنْ تَقْوَى الْقُلُوبِ﴾ (الحج: ٣٢)"}, {"q": "على ماذا يدل تعظيم المسلم لشعائر الله؟", "a": "على تقوى قلبه."}]}, {"t": "تعظيم حرمات الله", "n": [{"h": "هدف هذا المحور", "d": "أن يعظّم الطالب حرمات الله ويستشعر خطر الذنب. (وجداني)"}, {"x": "حرمات الله حماه، وتعظيمها باجتنابها."}, {"x": "قال ابن مسعود رضي الله عنه: المؤمن يرى ذنوبه كأنه قاعد تحت جبل يخاف أن يقع عليه."}, {"q": "لماذا يجب على المسلم تعظيم حرمات الله؟", "a": "لأنها حمى الله، وتعظيمها باجتنابها دليل على تقوى القلب وتعظيم الرب."}]}, {"t": "أعبّر بقولي وفعلي", "n": [{"h": "هدف هذا المحور", "d": "أن يعبّر الطالب عن تعظيم الله بقوله وفعله. (مهاري)"}, {"x": "أذكر الله وأتلو القرآن."}, {"x": "أحافظ على صلاتي."}, {"x": "أترك ما نهى الله عنه."}, {"q": "ما العمل الذي ستعظّم به ربك اليوم؟", "a": "يجيب كل طالب بعمله، ويلاحظه المعلم."}]}]};
 MM["توحيد|الصبر"]={src:S1+"ص 19 إلى 22",b:[
 {t:"تعريف الصبر",n:[{x:"حبس النفس عن محارم الله، وحبسها على فرائضه، وحبسها عن التسخط والشكاية لأقداره."}]},
 {t:"أنواع الصبر",n:[{h:"1. على طاعة الله",x:"مثل: الصيام، والحج."},{h:"2. عن المعصية",x:"الصبر عن كل معصية تشتهيها النفس."},{h:"3. على أقدار الله",x:"حبس النفس عن الجزع، واللسان عن التسخط والتشكي، والجوارح عن كل فعل يظهر التسخط، مثل لطم الخدود وشق الجيوب."}]},
@@ -2780,12 +2843,44 @@ L.forEach(function(v){var a=r.q.filter(function(x){return x.lv==v[0]});if(!a.len
 return h+'<div class="row rcw">'+waA(rcAll(l,r,0),"إرسال الملخص والأسئلة لقروب واتساب")+waA(rcAll(l,r,1),"إرسال الإجابات بعد الحل")+'</div><p class="sub" style="text-align:right;margin:4px 0">يفتح واتساب، فتختار قروب الفصل وترسل. الإجابات لا تُرسل إلا بالزر الثاني.</p><div class="mms">المصدر: '+esc(r.src)+'</div><details class="oed"><summary>إضافة ملخص أو أسئلة بنفسك</summary>'+own+'</details>'}
 lsl.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("summary");if(s&&s.parentNode.classList.contains("lpn")){e.preventDefault();var d=s.parentNode,o=!d.open;Array.prototype.forEach.call(d.parentNode.children,function(x){if(x.classList.contains("lpn"))x.open=false});d.open=o;return}
 var p=e.target.closest&&e.target.closest("[data-pn]");if(!p)return;var c=p.closest("details.lc");if(!c)return;e.preventDefault();c.open=true;Array.prototype.forEach.call(c.querySelectorAll("details.lpn"),function(x){x.open=x.getAttribute("data-pk")==p.getAttribute("data-pn")})},true);
-function mmOf(l){return l.mm||MM[(l.type||"")+"|"+lsParts(l)[1]]||null}
-function mmHtml(l){var m=mmOf(l);if(!m)return'<div class="ove">ستُبنى الخريطة الذهنية لهذا الدرس من كتاب الطالب قريبًا.</div>';var C=["var(--c-navy)","var(--c-teal)","var(--c-orange)","var(--c-purple)","var(--c-rose)","var(--c-cyan)"],pts=0;
+function mmOf(l){var n=lsParts(l)[1],B=window.MMB&&MMB[window.AR4?"ar4":"g9"];return l.mm||MM[(l.type||"")+"|"+n]||(B&&B[n])||null}
+function mmHtml(l){var m=mmOf(l);if(!m)return'<div class="ove">لا خريطة لهذا الدرس بعد. ابنِ خريطتك بأفكارك وأسئلتك.</div><div class="row"><button type="button" class="btn btn-primary" data-me="new">＋ أنشئ خريطتك</button></div>';var C=["var(--c-navy)","var(--c-teal)","var(--c-orange)","var(--c-purple)","var(--c-rose)","var(--c-cyan)"],pts=0;
+if(window.AR4)return mm4Html(l,m);
 m.b.forEach(function(b){pts+=b.n.length});
-var br=function(b,i){var k=C[i%C.length];return'<details class="mxb" open style="--k:'+k+';order:'+(i+1)+'"><summary><span class="mxn">'+(i+1)+'</span><b>'+esc(b.t)+'</b><em>'+b.n.length+'</em></summary><ul>'+b.n.map(function(n){return'<li>'+(n.h?'<b>'+esc(n.h)+'</b>':'')+(n.x?'<span>'+esc(n.x)+'</span>':'')+(n.d?'<small>'+esc(n.d)+'</small>':'')+'</li>'}).join("")+'</ul></details>'};
+var br=function(b,i){var k=C[i%C.length];return'<details class="mxb" style="--k:'+k+';order:'+(i+1)+'"><summary><span class="mxn">'+(i+1)+'</span><b>'+esc(b.t)+'</b><em>'+b.n.length+'</em></summary><ul>'+b.n.map(function(n){if(n.q)return'<li><details class="mxq"><summary>❓ '+esc(n.q)+'</summary><span>'+esc(n.a||"")+'</span></details></li>';if(n.h&&n.d)return'<li><details class="mxq"><summary>'+esc(n.h)+'</summary>'+(n.x?'<span>'+esc(n.x)+'</span>':'')+'<small>'+esc(n.d)+'</small></details></li>';return'<li>'+(n.h?'<b>'+esc(n.h)+'</b>':'')+(n.x?'<span>'+esc(n.x)+'</span>':'')+(n.d?'<small>'+esc(n.d)+'</small>':'')+'</li>'}).join("")+'</ul></details>'};
 var R=[],L=[];m.b.forEach(function(b,i){(i%2?L:R).push(br(b,i))});
-return'<div class="mx"><div class="mxc"><div class="mxo"><i>خريطة ذهنية</i><b>'+esc(m.c||lsParts(l)[1])+'</b><small>'+m.b.length+' محاور · '+pts+' نقطة</small></div></div><div class="mxr">'+R.join("")+'</div><div class="mxl">'+L.join("")+'</div><div class="mxs">المصدر: '+esc(m.src||"")+'</div></div>'}
+return'<div class="mx"><div class="mxc"><div class="mxo"><i>خريطة ذهنية</i><b>'+esc(m.c||lsParts(l)[1])+'</b><small>'+m.b.length+' محاور · '+pts+' نقطة</small></div></div><div class="mxr">'+R.join("")+'</div><div class="mxl">'+L.join("")+'</div><div class="mxs">'+(l.mm?"خريطة عدّلتها بيدك":"المصدر: "+esc(m.src||""))+'</div></div><div class="row"><button type="button" class="btn" data-me="edit">✎ عدّل الخريطة أو أضف</button></div>'}
+/* خريطة الرابع: فكرة تنبض، ثم عناصرها واحدًا واحدًا، ثم الجواب بالضغط */
+function mm4Html(l,m){var hd=function(n){return String(n).replace(/[0-9]/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})};
+var cards=m.b.map(function(b,i){return'<button type="button" class="m4c'+(i%2?" alt":"")+'" data-m4="'+i+'" aria-pressed="false"><span class="m4b"><svg aria-hidden="true" viewBox="0 0 62 58"><path d="M7 22 C5 46 57 46 55 22" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="31" cy="52" r="5" fill="currentColor"/></svg><i>'+hd(i+1)+'</i></span><b'+(b.t.length>24?' class="long"':"")+'>'+esc(b.t)+'</b></button>'}).join("");
+var panels=m.b.map(function(b,i){var items=b.n.map(function(n,k){var top=n.q||n.h||n.x||"",hide=n.q?(n.a||""):[n.h?n.x:"",n.d].filter(Boolean).join(" ");
+return'<div class="m4i"'+(k?" hidden":"")+'>'+(hide?'<button type="button" data-m4a aria-expanded="false"><span>'+esc(top)+'</span><em>اضغط ليظهر الجواب</em></button><div class="m4a" hidden>'+esc(hide)+'</div>':'<p>'+esc(top)+'</p>')+'</div>'}).join("");
+return'<div class="m4p" data-p="'+i+'" hidden>'+items+(b.n.length>1?'<button type="button" class="m4n" data-m4n>التالي</button>':"")+'</div>'}).join("");
+return'<div class="m4"><div class="m4o"><div><h3>'+esc(m.c||lsParts(l)[1])+'</h3></div></div><div class="m4g">'+cards+'</div>'+panels+'<p class="m4s">'+(l.mm?"خريطة عدّلتها بيدك":esc(m.src||""))+'</p></div><div class="row"><button type="button" class="btn" data-me="edit">✎ عدّل الخريطة أو أضف</button></div>'}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-m4],[data-m4a],[data-m4n]");if(!t)return;var box=t.closest(".m4");
+if(t.hasAttribute("data-m4a")){var a=t.nextElementSibling;a.hidden=!a.hidden;t.setAttribute("aria-expanded",!a.hidden);t.querySelector("em").hidden=!a.hidden;return}
+if(t.hasAttribute("data-m4n")){var nx=t.parentNode.querySelector(".m4i[hidden]");if(nx)nx.hidden=false;if(!t.parentNode.querySelector(".m4i[hidden]"))t.hidden=true;return}
+var on=t.getAttribute("aria-pressed")!="true",i=t.getAttribute("data-m4");[].forEach.call(box.querySelectorAll("[data-m4]"),function(c){c.setAttribute("aria-pressed",c==t&&on)});
+[].forEach.call(box.querySelectorAll(".m4p"),function(p){p.hidden=!(on&&p.getAttribute("data-p")==i);[].forEach.call(p.querySelectorAll(".m4i"),function(x,k){x.hidden=k>0});[].forEach.call(p.querySelectorAll(".m4a"),function(x){x.hidden=true});[].forEach.call(p.querySelectorAll("em"),function(x){x.hidden=false});var n=p.querySelector(".m4n");if(n)n.hidden=false})});
+
+/* محرر الخريطة: سطر لكل فكرة، وسطر لكل سؤال وجوابه؛ ما لم يُغيَّر يبقى كما في الأصل */
+function mmLine(n){return n.q?"":[n.h,n.x,n.d].filter(Boolean).join(" — ")}
+function mmQ(n){return n.q?n.q+" = "+(n.a||""):""}
+function mmBranch(b,i){return'<div class="box mxed" data-i="'+i+'"><label class="ta">الفكرة الرئيسية<textarea class="field" rows="1" data-k="t">'+esc(b.t||"")+'</textarea></label><label class="ta">الأفكار الفرعية (فكرة في كل سطر)<textarea class="field" rows="4" data-k="n">'+esc(b.n.map(mmLine).filter(Boolean).join("\n"))+'</textarea></label><label class="ta">أسئلة وأجوبتها (في كل سطر: السؤال = الجواب)<textarea class="field" rows="2" data-k="q">'+esc(b.n.map(mmQ).filter(Boolean).join("\n"))+'</textarea></label><button type="button" class="btn" data-me="del">احذف هذا المحور</button></div>'}
+function mmForm(l){var m=mmOf(l)||{c:lsParts(l)[1],b:[{t:"",n:[]}]};return'<label class="ta">عنوان الخريطة<textarea class="field" rows="1" data-k="c">'+esc(m.c||lsParts(l)[1]||"")+'</textarea></label><div class="mxeds">'+m.b.map(mmBranch).join("")+'</div><div class="row"><button type="button" class="btn" data-me="add">＋ محور جديد</button><button type="button" class="btn btn-primary" data-me="save">حفظ الخريطة</button><button type="button" class="btn" data-me="cancel">إلغاء</button>'+(l.mm?'<button type="button" class="btn" data-me="reset">العودة للأصلية</button>':"")+'</div><p class="sub" role="status"></p>'}
+function mmRead(l,box){var old=mmOf(l),lines=function(e,k){return e.querySelector('[data-k="'+k+'"]').value.split("\n").map(function(z){return z.trim()}).filter(Boolean)};
+var b=Array.prototype.map.call(box.querySelectorAll(".mxed"),function(e){var i=+e.getAttribute("data-i"),o=old&&old.b[i]?old.b[i].n:[];
+var n=lines(e,"n").map(function(z){return o.filter(function(y){return mmLine(y)==z})[0]||{x:z}});
+lines(e,"q").forEach(function(z){var k=z.indexOf("=");n.push(k<0?{q:z,a:""}:{q:z.slice(0,k).trim(),a:z.slice(k+1).trim()})});
+return{t:e.querySelector('[data-k="t"]').value.trim(),n:n}}).filter(function(x){return x.t||x.n.length});
+return b.length?{c:box.querySelector('[data-k="c"]').value.trim(),src:old&&old.src||"",b:b}:null}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-me]");if(!t)return;var d=t.closest("[data-lid]");if(!d)return;var l=lsById(d.getAttribute("data-lid")),box=d.querySelector(".mmv"),a=t.getAttribute("data-me");
+if(a=="new"||a=="edit")box.innerHTML=mmForm(l);
+else if(a=="add"){var w=box.querySelector(".mxeds");w.insertAdjacentHTML("beforeend",mmBranch({t:"",n:[]},999))}
+else if(a=="del"){if(confirm("حذف هذا المحور؟"))t.closest(".mxed").remove()}
+else if(a=="save"){var m=mmRead(l,box);if(!m){box.querySelector("[role=status]").textContent="اكتب فكرة واحدة على الأقل.";return}l.mm=m;save();box.innerHTML=mmHtml(l)}
+else if(a=="cancel")box.innerHTML=mmHtml(l);
+else if(a=="reset"&&confirm("العودة للخريطة الأصلية وحذف تعديلك؟")){delete l.mm;save();box.innerHTML=mmHtml(l)}});
 function isQ(b){return b[0]=="قرآن وتجويد"}
 /* لغتي: المنهج ظاهر من أول فتح دون ضغط */
 if(window.AR4)setTimeout(function(){if(!ALLM&&!(S.ls||[]).length)lb.onclick()},0);
