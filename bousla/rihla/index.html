@@ -28,8 +28,10 @@ details summary{cursor:pointer;color:#b85a34}.msg{text-align:center;color:#1f7a4
 <a class="back" id="home" href="../#p1">→ عودة</a>
 <h1>رحلتي</h1><p class="sub">لك أنت أولًا، ثم لطلابك</p>
 <button type="button" data-tamin></button>
-<div id="top">
-<button type="button" class="door" data-p="day" aria-expanded="false"><em>☀️</em><span>يومي<small>كيف أقضي يومي: قبل الحصة وفيها وبعدها</small></span></button>
+<section id="now"><div class="box" id="today"><h2>يومك</h2><p>أجهّز لك دروس اليوم…</p></div><div class="box" id="mood"></div></section>
+<button type="button" class="btn alt" id="more" aria-expanded="false" style="width:100%;margin-bottom:15px">المزيد متى أردت</button>
+<div id="top" hidden>
+<button type="button" class="door" data-p="day" aria-expanded="false"><em>☀️</em><span>نصائح للحصة<small>لمن أرادها، وليست قائمة أعمال</small></span></button>
 <section class="pan" id="day"></section>
 <button type="button" class="door o" data-p="trip" aria-expanded="false"><em>🧭</em><span>رحلتي مع العام<small>خمس محطات، في كل محطة ما يطمئنك ثم ما ينفع طلابك</small></span></button>
 <section class="pan" id="trip"></section>
@@ -71,7 +73,6 @@ var S=[
  ["دوّن نجاحًا واحدًا تفخر به","اكتب ما ستحتفظ به للعام القادم، وما ستتركه"],
  [["التكريم وقصص النجاح","من استراتيجيات الدليل: التكريم، والإقرار بنجاح الطلبة، ومشاركة قصص النجاح والإلهام.",23]],
  ["شهادة تميز في مشروعه.","شهادة تقدير على تقدمه هو، لا مقارنة بغيره.","شهادة «تحسن ملحوظ»."]]];
-var Q=["شعرتُ بالأمان والدعم","جودة المنصة ومصادرها","أثرها في تيسير عملك وتطويرك","أثرها في تحصيل طلابك"];
 var G2=AR4?["دليل معلم صعوبات التعلم في المرحلة الابتدائية","94/94e3eedb7f6d45323ebe0b0eecc08d0a34284e6bb5de57e9f8e4e12c82b96fca"]:["دليل معلم صعوبات التعلم للمرحلة المتوسطة والثانوية","2c/2c54ba8ebc30f4a056cd7b515c6cf35fc6df4f05363e82fec4a806ed4eb098a4"];
 var REF=[["دليل فصول الموهوبين","10/1086cfffc9ec9f3fa0db4e6797879e8a7ee7a459e4f956fc08399c81d9d3f8e2"],["دليل المعلم الشامل لبرامج التوحد","e0/e0deaf6bdb9e6275aeae0e50d35dd9166a0b956454bebaeec3740edc12c1ccef"],G2];
 /* أدوات بوصلة المناسبة لكل محطة */
@@ -106,27 +107,24 @@ DAY.forEach(function(s,i){
 var rf=document.createElement("details");rf.className="box";rf.innerHTML='<summary>📚 مراجعنا</summary><ul>'+[["دليل برنامج تنمية الدافعية لرفع المستوى التحصيلي — وزارة التعليم",G],["قواعد السلوك والمواظبة ١٤٤٧ — صفحة الأنظمة بوزارة التعليم",QW],["مبادئ التدريس، باراك روزنشاين (٢٠١٢) — بالإنجليزية",RS],["تدخلات القراءة للصفوف ٤–٩ — معهد علوم التربية الأمريكي، بالإنجليزية",IES],["التصرف المهم في أوقات التوتر — منظمة الصحة العالمية",WHO]].map(function(r){return'<li><a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+'</a></li>'}).join("")+'</ul><p>الخطوات مختصرة بصياغتنا، فارجع إلى الأصل للتفصيل.</p>';$("day").appendChild(rf);
 
 /* ===== رحلتي مع العام ===== */
-var TK="bousla_rihla_v1";
 S.forEach(function(s,i){
  var T=$("trip"),b=document.createElement("button");b.type="button";b.className="st"+(i%2?" o":"");b.setAttribute("aria-expanded","false");b.innerHTML=badge(i+1)+'<span>'+s[1]+'<small>'+s[2]+'</small></span><em>'+s[0]+'</em>';
- var p=document.createElement("section");p.className="pan";var saved=get(TK,{})[i]||{v:[],t:""};
+ var p=document.createElement("section");p.className="pan";
  p.innerHTML='<div class="box me"><h2>لك أنت أولًا 💛</h2><p>'+s[3]+'</p></div>'
  +'<div class="box"><h2>خطوة صغيرة (اختيارية)</h2><ul>'+s[4].map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><div class="row">'+TOOLS[i].map(function(t){return'<a class="btn alt" href="'+url(t[1])+'">'+t[0]+'</a>'}).join("")+'</div></div>'
  +'<div class="box"><h2>ولطلابك: من دليل الوزارة</h2>'+s[5].map(function(x){return'<p><b>'+x[0]+':</b> '+x[1]+' <a href="'+G+'#page='+x[2]+'" target="_blank" rel="noopener">ص '+nd(x[2])+'</a></p>'}).join("")+'</div>'
- +'<div class="box"><h2>المواد الداعمة (اختر الفئة)</h2><div class="row">'+CAT.map(function(c,k){return'<button type="button" class="chip" data-k="'+k+'">'+c+'</button>'}).join("")+'</div><div class="sup" hidden></div></div>'
- +'<div class="box"><h2>كيف كنت في هذه المحطة؟ (اختياري)</h2>'+Q.map(function(q,n){var v=saved.v[n]||0;return'<div>'+q+'<div class="stars" data-v="'+v+'">'+[1,2,3,4,5].map(function(x){return'<button type="button" data-s="'+x+'"'+(x<=v?' class="on"':'')+' aria-label="'+x+' من 5">★</button>'}).join("")+'</div></div>'}).join("")
- +'<textarea placeholder="ملاحظتك أو تجربة ناجحة (بلا أسماء طلاب)">'+esc(saved.t)+'</textarea><button type="button" class="btn" data-copy style="width:100%;margin-top:8px">نسخ تقييمي لمشاركته إن شئت</button><p class="msg"></p></div>';
- function keep(){var a=get(TK,{});a[i]={v:[].map.call(p.querySelectorAll(".stars"),function(x){return+x.dataset.v}),t:p.querySelector("textarea").value};put(TK,a);return a[i]}
+ +'<div class="box"><h2>المواد الداعمة (اختر الفئة)</h2><div class="row">'+CAT.map(function(c,k){return'<button type="button" class="chip" data-k="'+k+'">'+c+'</button>'}).join("")+'</div><div class="sup" hidden></div></div>';
  b.onclick=function(){toggle(b,p,T)};
- p.oninput=keep;
- p.onclick=function(e){var t=e.target.closest("button");if(!t)return;
-  if(t.dataset.k!=null){var d=p.querySelector(".sup"),on=!t.classList.contains("on"),k=+t.dataset.k;[].forEach.call(t.parentNode.children,function(x){x.classList.remove("on")});t.classList.toggle("on",on);d.hidden=!on;
-   d.innerHTML="<b>إرشاد (اقتراح)</b>"+s[6][k]+'<br><a href="https://www.moe.gov.sa/media/uploads/'+REF[k][1]+'.pdf" target="_blank" rel="noopener">للاستزادة: '+REF[k][0]+'</a>'}
-  else if(t.dataset.s){var w=t.parentNode;w.dataset.v=w.dataset.v===t.dataset.s?0:t.dataset.s;[].forEach.call(w.children,function(x){x.classList.toggle("on",+x.dataset.s<=+w.dataset.v)});keep()}
-  else{var r=keep(),g=p.querySelector(".msg"),txt="محطة «"+s[1]+"»\n"+Q.map(function(q,n){return q+": "+(r.v[n]?r.v[n]+"/5":"—")}).join("\n")+"\n"+r.t;
-   var no=function(){g.textContent="تعذّر النسخ من هذا المتصفح."};navigator.clipboard?navigator.clipboard.writeText(txt).then(function(){g.textContent="نُسخ ✓"},no):no()}};
+ p.onclick=function(e){var t=e.target.closest("button");if(!t||t.dataset.k==null)return;
+  var d=p.querySelector(".sup"),on=!t.classList.contains("on"),k=+t.dataset.k;[].forEach.call(t.parentNode.children,function(x){x.classList.remove("on")});t.classList.toggle("on",on);d.hidden=!on;
+  d.innerHTML="<b>إرشاد (اقتراح)</b>"+s[6][k]+'<br><a href="https://www.moe.gov.sa/media/uploads/'+REF[k][1]+'.pdf" target="_blank" rel="noopener">للاستزادة: '+REF[k][0]+'</a>'};
  T.appendChild(b);T.appendChild(p)});
 var fn=document.createElement("p");fn.className="note";fn.textContent="«ولطلابك» مختصر من «دليل برنامج تنمية الدافعية لرفع المستوى التحصيلي للطلبة» بوزارة التعليم. ورسائل المعلم وخطواته وإرشادات الفئات صياغة مقترحة وليست من نصه.";$("trip").appendChild(fn);
+
+/* سؤال واحد في الفترة: ما الذي نرفعه عنك؟ */
+var lf=document.createElement("div");lf.className="box";lf.innerHTML='<h2>ما الذي أتعبك فنرفعه عنك؟</h2><textarea id="load1" placeholder="اكتب إن شئت، مرة في الفترة تكفي"></textarea><button type="button" class="btn" id="load2" style="width:100%;margin-top:8px">انسخه لترسله إلى من يدير المنصة</button><p class="msg" id="load3"></p>';$("trip").appendChild(lf);
+$("load1").value=get("bousla_load_v1","");$("load1").oninput=function(){put("bousla_load_v1",this.value)};
+$("load2").onclick=function(){var g=$("load3"),v=$("load1").value.trim(),no=function(){g.textContent="تعذّر النسخ من هذا المتصفح."};if(!v){g.textContent="لم تكتب شيئًا بعد.";return}navigator.clipboard?navigator.clipboard.writeText(v).then(function(){g.textContent="نُسخ ✓"},no):no()};
 
 /* ===== طوِّر نفسك ===== */
 var K="bousla_tawwer_v1";
@@ -174,7 +172,7 @@ var openD={};
 function grow(){
  var d=load(),day=today(),e=d.days[day]||{r:{},hard:false},prev=last(d,day),P=prev&&d.days[prev],h="";
  if(P&&P.f&&!P.did){var x=P.tip;if(x)h+='<div class="box"><h2>نويت في المرة السابقة</h2><p>'+esc(x)+'</p><div class="row"><button type="button" class="chip" data-did="y">جرّبتها</button><button type="button" class="chip" data-did="l">ليس بعد</button><button type="button" class="chip" data-did="n">لم تناسبني</button></div></div>'}
- h+='<div class="box"><h2>كيف كان يومك؟</h2><p>اختر ما يهمك فقط، واضغط الوجه مرة أخرى لإلغائه.</p><button type="button" class="chip" data-hard>'+(e.hard?"✓ ":"")+'كان يومًا صعبًا</button>';
+ h+='<div class="box"><h2>تفصيل يومك (لمن أراد)</h2><p>اختر ما يهمك فقط، واضغط الوجه مرة أخرى لإلغائه.</p><button type="button" class="chip" data-hard>'+(e.hard?"✓ ":"")+'كان يومًا صعبًا</button>';
  h+=ids(d).map(function(i){return'<div class="ind">'+esc(name(d,i))+'<div class="faces">'+FACE.map(function(f,v){return'<button type="button" data-i="'+i+'" data-v="'+v+'"'+(e.r[i]===v?' class="on"':'')+'><i>'+f[0]+'</i>'+f[1]+'</button>'}).join("")+'</div></div>'}).join("")+'</div>';
  h+=d.days[day]?card(d,day):"";
  var all=Object.keys(IND).map(function(i){return[i,IND[i][0]]}).concat(d.own.map(function(o){return[o.id,o.t]}));
@@ -188,7 +186,7 @@ function grow(){
 $("grow").onclick=function(ev){
  var t=ev.target.closest("button");if(!t)return;var d=load(),day=today(),q=t.dataset;
  function entry(){return d.days[day]=d.days[day]||{r:{},hard:false}}
- function finish(){var e=d.days[day];if(e){var x=analyse(d,day);if(x){e.f=x.low;e.tip=x.tip}else{delete e.f;delete e.tip;if(!e.hard)delete d.days[day]}}if(!put(K,d))alert("تعذّر الحفظ في هذا المتصفح.");grow()}
+ function finish(){var e=d.days[day];if(e){var x=analyse(d,day);if(x){e.f=x.low;e.tip=x.tip}else{delete e.f;delete e.tip;if(!e.hard&&e.r.day==null)delete d.days[day]}}if(!put(K,d))alert("تعذّر الحفظ في هذا المتصفح.");grow()}
  if(q.v!=null){var e=entry();if(e.r[q.i]===+q.v)delete e.r[q.i];else e.r[q.i]=+q.v;finish()}
  else if("hard"in q){var f=entry();f.hard=!f.hard;finish()}
  else if(q.did){var p=last(d,day);if(p){d.days[p].did=q.did;put(K,d);grow()}}
@@ -196,4 +194,33 @@ $("grow").onclick=function(ev){
  else if("add"in q){var v=$("own").value.trim();if(v){d.own.push({id:"u"+Date.now(),t:v});put(K,d);grow()}}
  else if("save"in q){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));a.download="طور-نفسك.json";a.click();$("gm").textContent="حُفظ الملف في التنزيلات."}
  else if("wipe"in q){if(confirm("سيُمسح كل ما سجلته في «طوِّر نفسك» من هذا الجهاز. متابعة؟")){try{localStorage.removeItem(K)}catch(x){}grow()}}};
+
+/* ===== يومك: المنصة تجهّز ===== */
+function later(){$("today").innerHTML='<h2>يومك</h2><p>ضع جدولك مرة واحدة، ثم أجهّز لك درس كل يوم.</p><div class="row"><a class="btn" href="'+url("jadwal/")+'">جدولي</a></div>'}
+function show(list,bank){
+ var h='<h2>يومك</h2>';
+ list.forEach(function(x){var b=bank.filter(function(z){return z.title===x.t})[0];
+  h+='<div class="ind"><b>'+esc(x.t)+'</b><br>'+esc(nd(x.c.join("، ")))+(b?'<p data-obj="'+b.file+'"></p><a class="btn" style="display:block" href="../awraq/?'+(AR4?"s=ar4&":"")+'ls='+encodeURIComponent(b.file)+'#sheets">ورقة الدرس جاهزة</a>':"")+'</div>'});
+ $("today").innerHTML=h;
+ [].forEach.call($("today").querySelectorAll("[data-obj]"),function(el){fetch("../manhaj/"+(AR4?"bank-ar4-f2/":"bank-f2/")+el.dataset.obj).then(function(r){return r.json()}).then(function(j){var o=j.objectives&&j.objectives[0];if(o)el.textContent="هدفه: أن "+o.text.replace(/^أن\s+/,"")}).catch(function(){})})}
+(function(){
+ var g=new Date().getDay();if(g>4){$("today").innerHTML="<h2>يومك</h2><p>إجازة طيبة. لا شيء مطلوب منك اليوم.</p>";return}
+ var f=document.createElement("iframe");f.hidden=true;f.title="جدولي";f.src=url("jadwal/");var n=0,done=false;
+ function stop(){done=true;f.remove()}
+ f.onload=function(){(function wait(){if(done)return;var w=f.contentWindow;
+  try{var rows=w.todayLessons();
+   if(!rows){if(n++<30)return setTimeout(wait,200);stop();return later()}
+   if(!rows.length){stop();return later()}
+   var m={},list=[];rows.forEach(function(r){var t=r.title;if(!t)return;var c=r.cls+(AR4?"":" · "+r.sub);if(!m[t]){m[t]={t:t,c:[]};list.push(m[t])}m[t].c.push(c)});
+   stop();if(!list.length){$("today").innerHTML="<h2>يومك</h2><p>لا درس جديدًا في جدولك اليوم.</p>";return}
+   fetch("../manhaj/"+(AR4?"bank-ar4-f2/":"bank-f2/")+"index.json").then(function(r){return r.json()}).then(function(b){show(list,b)}).catch(function(){show(list,[])})
+  }catch(e){if(n++<30)setTimeout(wait,200);else{stop();later()}}})()};
+ document.body.appendChild(f)})();
+var SAY=["يوم ثقيل، ووقوفك فيه وحده كثير. استرح الليلة بلا لوم.","ليس كل يوم سواء. غدًا فرصة جديدة.","يوم طيب. خذ منه ما أعجبك.","ما أجمله من يوم! احتفظ بهذا الشعور."];
+function mood(){var d=load(),e=d.days[today()],v=e&&e.r.day;
+ $("mood").innerHTML='<h2>كيف كان يومك؟</h2><div class="faces">'+[["😔","ثقيل"],["😐","عادي"],["🙂","طيب"],["😊","جميل"]].map(function(f,i){return'<button type="button" data-m="'+i+'"'+(v===i?' class="on"':'')+'><i>'+f[0]+'</i>'+f[1]+'</button>'}).join("")+'</div>'+(v!=null?'<p style="text-align:center;margin-top:8px">'+SAY[v]+'</p>':"")}
+$("mood").onclick=function(ev){var t=ev.target.closest("button");if(!t)return;var d=load(),k=today(),e=d.days[k]=d.days[k]||{r:{},hard:false},v=+t.dataset.m;
+ if(e.r.day===v)delete e.r.day;else e.r.day=v;e.hard=e.r.day===0;if(!e.hard&&e.r.day==null&&!Object.keys(e.r).length)delete d.days[k];if(!put(K,d))alert("تعذّر الحفظ في هذا المتصفح.");mood();if($("grow").classList.contains("on"))grow()};
+mood();
+$("more").onclick=function(){var o=$("top").hidden;$("top").hidden=!o;this.setAttribute("aria-expanded",o);this.textContent=o?"✕ أخفِ المزيد":"المزيد متى أردت"};
 </script></body></html>

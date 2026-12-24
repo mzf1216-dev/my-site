@@ -644,6 +644,14 @@ async function results(w) {
   };
   unsub = onSnapshot(collection(db,"worksheets",w.id,"subs"), draw, e => $("sb").textContent = "تعذّر قراءة النتائج ("+e.code+")");
 }
+/* فتح ورقة درس اليوم مباشرة من «رحلتي»: ?ls=ملف الدرس. تنتظر دخول المعلم ثم تعبّئ ورقة العمل. */
+(function () {
+  const f = new URLSearchParams(location.search).get("ls"); if (!f || !/^[\w-]+\.json$/.test(f)) return;
+  let n = 0; const t = setInterval(async () => {
+    const b = document.querySelector('[data-m="ws"]'); if (++n > 600) clearInterval(t); if (!b || !uid) return;
+    clearInterval(t); b.click(); try { await pickBank(f, BK(), "", "bk"); } catch {}
+  }, 200);
+})();
 </script>
 <div id="shBox"></div>
 <script src="../shahada/gift.js?v=6"></script>

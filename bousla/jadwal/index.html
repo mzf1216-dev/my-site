@@ -111,6 +111,10 @@ var clsName=function(c){return CLSRE.test(c)?"الفصل "+AR(c.slice(-1)):c};
 /* حصص الفصول غير المختارة تبقى محفوظة ولا تُعرض */
 function seen(c){return!!c&&!!(c.cls||c.sub)&&!(CLSRE.test(c.cls)&&MINE.indexOf(c.cls)<0)}
 function CLS(){return MINE}
+/* قراءة فقط لصفحة «رحلتي»: دروس اليوم كما يعرضها الجدول. null ما دام التوزيع لم يصل */
+window.todayLessons=function(){var g=new Date().getDay(),rows=g<5?rowsOf(g):[];if(rows.length&&!D)return null;
+ return rows.map(function(r,i){var x=document.createElement("div");x.innerHTML=lessonPick(r,g+"|"+i);var s=x.querySelector("select");
+  return{cls:r.cls,sub:r.sub,title:s?s.options[s.selectedIndex].text.replace(/^⭐ /,"").replace(/ — ص .*$/,"").replace(/ \(تابع\)$/,""):""}})};
 /* التعديل صار في بطاقة اليوم نفسها؛ «الأصل» هو ما كان قبل أول تعديل */
 if(!st.orig)st.orig={};
 if(Object.keys(st.ov).length){if(!localStorage.getItem(KEY+"_bak"))localStorage.setItem(KEY+"_bak",JSON.stringify(st));st.ov={};localStorage.setItem(KEY,JSON.stringify(st))}
