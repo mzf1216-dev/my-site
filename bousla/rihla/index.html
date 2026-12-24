@@ -183,7 +183,7 @@ function grow(){
   +'<details class="box" data-d="s"><summary>🔒 خصوصيتي ونسختي</summary><p>ما تكتبه هنا يُحفظ في <b>هذا المتصفح فقط</b>، ولا يُرسل لأحد. ومن يستعمل جهازك قد يراه. احفظ نسخة حتى لا يضيع.</p><div class="row"><button type="button" class="btn" data-save>احفظ نسختي</button><label class="btn alt">استرجاع<input type="file" id="imp" accept=".json" hidden></label><button type="button" class="btn alt" data-wipe>امسح الكل</button></div><p class="msg" id="gm"></p></details>';
  var G3=$("grow");G3.innerHTML=h;
  [].forEach.call(G3.querySelectorAll("details"),function(x){x.open=!!openD[x.dataset.d];x.ontoggle=function(){openD[x.dataset.d]=x.open}});
- $("imp").onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){try{var o=JSON.parse(t);if(!o||typeof o.days!=="object")throw 0;var c=load();Object.keys(o.days).forEach(function(k){var v=o.days[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v.r==="object")c.days[k]=v});(o.own||[]).forEach(function(w){if(w&&/^u\d+$/.test(w.id)&&typeof w.t==="string"&&!c.own.some(function(z){return z.id===w.id}))c.own.push({id:w.id,t:w.t})});put(K,c);grow();$("gm").textContent="استُرجعت ✓"}catch(x){$("gm").textContent="الملف ليس نسخة صالحة."}})}}
+ $("imp").onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){try{var o=JSON.parse(t);if(!o||typeof o.days!=="object")throw 0;var c=load();Object.keys(o.days).forEach(function(k){var v=o.days[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v.r==="object")c.days[k]=v});(o.own||[]).forEach(function(w){if(w&&/^u\d+$/.test(w.id)&&typeof w.t==="string"&&!c.own.some(function(z){return z.id===w.id}))c.own.push({id:w.id,t:w.t})});put(K,c);var nn=get("bousla_daftar_v1",[]);(Array.isArray(o.notes)?o.notes:[]).forEach(function(m){if(m&&typeof m.id==="number"&&typeof m.t==="string"&&!nn.some(function(z){return z.id===m.id}))nn.push({id:m.id,t:m.t})});put("bousla_daftar_v1",nn);document.dispatchEvent(new Event("daftar"));grow();$("gm").textContent="استُرجعت ✓"}catch(x){$("gm").textContent="الملف ليس نسخة صالحة."}})}}
 $("grow").onclick=function(ev){
  var t=ev.target.closest("button");if(!t)return;var d=load(),day=today(),q=t.dataset;
  function entry(){return d.days[day]=d.days[day]||{r:{},hard:false}}
@@ -193,8 +193,8 @@ $("grow").onclick=function(ev){
  else if(q.did){var p=last(d,day);if(p){d.days[p].did=q.did;put(K,d);grow()}}
  else if(q.t){var n=d.off.indexOf(q.t);n<0?d.off.push(q.t):d.off.splice(n,1);put(K,d);grow()}
  else if("add"in q){var v=$("own").value.trim();if(v){d.own.push({id:"u"+Date.now(),t:v});put(K,d);grow()}}
- else if("save"in q){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));a.download="طور-نفسك.json";a.click();$("gm").textContent="حُفظ الملف في التنزيلات."}
- else if("wipe"in q){if(confirm("سيُمسح كل ما سجلته في «طوِّر نفسك» من هذا الجهاز. متابعة؟")){try{localStorage.removeItem(K)}catch(x){}grow()}}};
+ else if("save"in q){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},d,{notes:get("bousla_daftar_v1",[])}))],{type:"application/json"}));a.download="طور-نفسك.json";a.click();$("gm").textContent="حُفظ الملف في التنزيلات."}
+ else if("wipe"in q){if(confirm("سيُمسح كل ما سجلته في «طوِّر نفسك» من هذا الجهاز، ويبقى دفترك. متابعة؟")){try{localStorage.removeItem(K)}catch(x){}grow()}}};
 
 /* ===== يومك: المنصة تجهّز ===== */
 function later(){$("today").innerHTML='<h2>يومك</h2><p>ضع جدولك مرة واحدة، ثم أجهّز لك درس كل يوم.</p><div class="row"><a class="btn" href="'+url("jadwal/")+'">جدولي</a></div>'}
