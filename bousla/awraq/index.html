@@ -231,6 +231,9 @@ html body #edit #rkw [data-s="3"]>.pbx>b{display:none}
 #rkw .q{margin:0}
 #rkw textarea{min-height:56px;font-size:1.1rem;font-weight:700}
 .mze{display:flex;flex-direction:column;gap:8px}.mzr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mzr>b{flex:none;width:30px;text-align:center;font-size:1.2rem}.mzr .field{flex:1;min-width:120px;margin:0}
+html body summary.stg-h{background:#2a4170!important}html body summary.stg-h b,html body summary.stg-h small,html body summary.stg-h::after{color:#FFF3E0!important}
+summary.stg-h{cursor:pointer;list-style:none}summary.stg-h::-webkit-details-marker{display:none}
+summary.stg-h::after{content:"▾";margin-inline-start:auto;font-size:1.4rem}.stg[open]>summary.stg-h::after{content:"▴"}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 </head>
@@ -416,7 +419,7 @@ function newSheet(m) {
     +'<div class="schbox"></div>'
     +'<label>عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'<input type="text" class="field" id="ti" maxlength="100" placeholder="اكتب عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'"></label>'
     +'<label'+(mode==="ws"?"":' class="hide"')+'>الدرس (اختياري)<input type="text" class="field" id="ls" maxlength="100"></label>'
-    +'<section class="stg"><div class="stg-h"><span class="stg-i">'+IC.gear+'</span><div><b>إعدادات الحل</b><small>زمن الحل والإغلاق وحماية الاختبار</small></div></div><div class="stg-g">'
+    +'<details class="stg"><summary class="stg-h"><span class="stg-i">'+IC.gear+'</span><div><b>إعدادات الحل</b><small>اضغط لتفتحها أو تقفلها</small></div></summary><div class="stg-g">'
     +'<div class="stg-c"><div class="stg-t"><span class="ci">'+IC.clock+'</span><div><b>مدة الحل</b><small>بالدقائق، أو بلا حد</small></div></div>'
     +'<div class="chp" id="mnc">'+[["بلا حد",""],["10",10],["15",15],["30",30],["45",45],["60",60]].map(c => '<button type="button" class="chip-b" data-v="'+c[1]+'">'+c[0]+'</button>').join("")+'</div>'
     +'<input type="number" class="field" id="mn" min="1" max="240" value="'+d.mn+'" placeholder="أو اكتب المدة" aria-label="مدة الحل بالدقائق"></div>'
@@ -424,7 +427,7 @@ function newSheet(m) {
     +'<input type="datetime-local" class="field" id="ca" aria-label="موعد الإغلاق التلقائي"><button type="button" class="btn" id="cax" style="align-self:flex-start">مسح الموعد</button></div>'
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.shield+'</span><div><b>وضع الاختبار الآمن</b><small>يُقفل الرابط إذا غادر الطالب الصفحة</small></div></div><span class="sw"><input type="checkbox" id="sc"'+(d.sc?" checked":"")+'><i></i></span></label>'
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.user+'</span><div><b>منع الدخول بنفس الاسم</b><small>من جهاز آخر</small></div></div><span class="sw"><input type="checkbox" id="uq"'+(d.uq?" checked":"")+'><i></i></span></label>'
-    +'</div><details class="help"><summary>ⓘ ما معنى وضع الاختبار الآمن ومنع الاسم؟</summary><ol><li><b>الاختبار الآمن:</b> إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا، وتُرسل إجاباته، ولا يُفتح مرة أخرى.</li><li><b>منع الاسم المكرر:</b> يمنع الدخول بالاسم نفسه من جهاز آخر، ويتطلب تحديث قواعد Firebase أولًا.</li></ol></details></section>'
+    +'</div><details class="help"><summary>ⓘ ما معنى وضع الاختبار الآمن ومنع الاسم؟</summary><ol><li><b>الاختبار الآمن:</b> إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا، وتُرسل إجاباته، ولا يُفتح مرة أخرى.</li><li><b>منع الاسم المكرر:</b> يمنع الدخول بالاسم نفسه من جهاز آخر، ويتطلب تحديث قواعد Firebase أولًا.</li></ol></details></details>'
     +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aqm" type="button">+ مزاوجة (من أسئلتي)</button><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button><button class="btn" id="aq3">+ تركيب جملة</button></div>'+(window.RAKIB?'<div class="pbx"><b>⚡ تحدّي «ركّبها صح» الجاهز</b><select class="field" id="rk" aria-label="درس التحدي"><option value="">— اختر الدرس —</option>'+(AR4&&window.IMLA?'<optgroup label="الإملاء: نموذج لكل أسبوع">'+Object.keys(IMLA).map(n=>'<option>'+n+'</option>').join("")+'</optgroup><optgroup label="تركيب الجمل حسب الدرس">':"")+Object.keys(AR4?RAKIB:RAKIB9).map(function(k){return"<option>"+esc(k)+"</option>"}).join("")+(AR4&&window.IMLA?'</optgroup>':"")+'</select><div class="row" id="rkb" hidden><button type="button" class="btn btn-primary" id="rks">💾 احفظ تعديلي</button><button type="button" class="btn" id="rkr">العودة للأصل</button></div><small class="mut" id="rkm" role="status"></small><small class="mut">عدّل أي جملة أو كلمة أدناه ثم احفظ، فتجدها في المرة القادمة. ثلاث جمل تُركَّب وحتى خمسة أسئلة اختيار، ويرى الطالب الصواب فورًا.</small></div>':"")+''
     +'<div class="pbx"><b>أرسلها إلى أي فصل؟</b><div class="chp" id="pubc"></div></div>'
     +'<div class="pubw"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
@@ -630,7 +633,9 @@ async function publish() {
     const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), classes:[...pubSel].sort(), ...(window.SCHOOL && SCHOOL.full() ? {school:SCHOOL.full()} : {}), ...settings, ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain, level:o.level||""}))} : {})});
     await setDoc(doc(db, "worksheets", ref.id, "keys", "answer"), {key});
     const bk = bank ? bank.id : "", objs = bank ? bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain, level:o.level||""})) : [], lsn = $("ls").value.trim();
-    await loadList(); newSheet();
+    await loadList();
+    /* تُطوى الورقة بعد النشر، فتظهر النتائج والرابط أمام المعلم مباشرة */
+    $("edit").classList.add("hide"); $("edit").classList.remove("rkmode","rkwait"); $("types").classList.remove("rkoff"); shown = null; markType();
     results({id:ref.id, title, lesson:lsn, questions, open:true, objs, ...(bk ? {bank:bk} : {}), ...settings});
   } catch (e) { bad("تعذّر النشر ("+(e.code||e.message)+")"); }
 }
@@ -688,6 +693,7 @@ async function redo(w, s) {
 }
 
 async function results(w) {
+  setTimeout(() => $("res").scrollIntoView({behavior:"smooth", block:"start"}), 150);
   cur = w; if (unsub) unsub();
   const r = $("res"); r.classList.remove("hide");
   const url = link(w.id);
