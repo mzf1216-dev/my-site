@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شهادات الشكر</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=Lalezar&family=Amiri:wght@400;700&family=Cairo:wght@600;800&display=swap">
+<link rel="stylesheet" href="../components.css">
+<script src="../theme.js"></script>
+<script src="../sijil/ar4.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.8 var(--font)}
+main{max-width:900px;margin:0 auto;padding:14px 12px 90px}
+h1{text-align:center;margin:8px 0 12px;font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:2rem}
+.pn{background:#FFF3E0;color:#2a4170;border:2px solid #2a4170;border-radius:18px;padding:12px;margin-bottom:12px}
+.pn label{display:block;font-weight:800;margin:6px 0}
+.pn select,.pn input,.pn textarea{width:100%;background:#fff;color:#2a4170;border:2px solid #b85a34;border-radius:12px;padding:8px;font:inherit;font-weight:700}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 12px}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bt button{border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;background:#2a4170;color:#fff}
+.bt .main{background:#b85a34;flex:1}
+/* الشهادة: A4 بالعرض، وكل المقاسات نسبة من عرضها */
+.cert{container-type:inline-size;width:100%;aspect-ratio:297/210;position:relative;background:#FFF9EF;color:#2a4170;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cert .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7cqw 9cqw;line-height:1.6}
+.cert .sc{font:800 1.9cqw Cairo,sans-serif}
+.cert .ti{font-family:var(--cf);font-weight:700;font-size:6.6cqw;color:#b85a34;line-height:1.4;margin:.6cqw 0}
+.cert .pre{font:800 2.2cqw Cairo,sans-serif}
+.cert .nm{font-family:var(--cf);font-weight:700;font-size:5.2cqw;line-height:1.5;border-bottom:.35cqw solid #c9891a;padding:0 4cqw;margin:.6cqw 0 1.6cqw}
+.cert .bd{font-family:Cairo,sans-serif;font-weight:800;font-size:2.4cqw;white-space:pre-line;max-width:74cqw}
+.cert .sg{display:flex;justify-content:space-between;width:100%;margin-top:3cqw;font:800 1.9cqw Cairo,sans-serif}
+.cert .fr{position:absolute;pointer-events:none}
+.d1 .fr.a{inset:2cqw;border:.9cqw solid #2a4170}.d1 .fr.b{inset:3.6cqw;border:.3cqw solid #b85a34}
+.d1 .co{position:absolute;width:6cqw;height:6cqw;background:#b85a34;transform:rotate(45deg)}
+.d2 .fr.a{inset:2cqw;border:1.3cqw double #b85a34;border-radius:4cqw}.d2 .fr.b{inset:4cqw;border:.25cqw dashed #c9891a;border-radius:3cqw}
+.d2 .co{position:absolute;width:9cqw;height:9cqw;border:.6cqw solid #2a4170;transform:rotate(45deg);background:#ffe6c2}
+.d3 .fr.a{inset:2cqw;border:1cqw solid #c9891a;border-radius:5cqw}
+.d3 .co{position:absolute;font-size:7cqw;line-height:1;color:#c9891a}.d3 .co::before{content:"★"}
+.co.c1{top:-1cqw;right:-1cqw}.co.c2{top:-1cqw;left:-1cqw}.co.c3{bottom:-1cqw;right:-1cqw}.co.c4{bottom:-1cqw;left:-1cqw}
+.d3 .co.c1{top:3cqw;right:4cqw}.d3 .co.c2{top:3cqw;left:4cqw;color:#b85a34}.d3 .co.c3{bottom:3cqw;right:4cqw;color:#2a4170}.d3 .co.c4{bottom:3cqw;left:4cqw;color:#1f7a4a}
+#pr{display:none}
+@media print{@page{size:A4 landscape;margin:0}
+ html,body{background:#fff!important;margin:0;padding:0}
+ body>*:not(#pr){display:none!important}
+ #pr{display:block}#pr .cert{width:297mm;height:209mm;page-break-after:always;break-after:page}#pr .cert:last-child{page-break-after:auto;break-after:auto}}
+</style>
+</head>
+<body>
+<main>
+<h1>🏅 شهادات الشكر</h1>
+<div class="pn">
+<div class="g2">
+<label>القالب<select id="tp"></select></label>
+<label>الشكل<select id="ds"><option value="d1">ملكي</option><option value="d2">زخرفي</option><option value="d3">نجوم</option></select></label>
+<label>الخط<select id="fn"><option value="'Aref Ruqaa'">رقعة أنيقة</option><option value="'Reem Kufi'">كوفي</option><option value="Amiri">نسخ (أميري)</option><option value="Lalezar">عريض بارز</option></select></label>
+<label>الفصل<select id="cl"></select></label>
+<label>الطالب<select id="st"></select></label>
+<label id="nmL">أو اكتب الاسم<input id="nm" maxlength="60"></label>
+</div>
+<label>عنوان الشهادة<input id="ti" maxlength="40"></label>
+<label>نص الشهادة (عدّله وأضف ما تريد)<textarea id="bd" rows="3" maxlength="260"></textarea></label>
+<div class="g2">
+<label>اسم المعلم<input id="tn" maxlength="40"></label>
+<label>مدير المدرسة<input id="mg" maxlength="40"></label>
+<label>المدرسة<input id="sc" maxlength="60"></label>
+</div>
+<div class="bt"><button type="button" class="main" id="go">🖨️ طباعة / حفظ PDF</button><button type="button" id="sv">＋ حفظ كقالب جديد</button><button type="button" id="rm" hidden>حذف القالب</button></div>
+<div id="msg" role="status"></div>
+</div>
+<div id="pv"></div>
+</main>
+<div id="pr"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},AR4=!!window.AR4,SUBJ=window.SN||"الدراسات الإسلامية";
+var BASE=[
+ ["شهادة تفوق","شهادة شكر وتقدير","لتفوقه وتميزه في مادة "+SUBJ+"،\nسائلين الله له دوام التوفيق والنجاح."],
+ ["تحسن ملحوظ","شهادة تقدّم","لما أظهره من تحسن ملحوظ واجتهاد في مادة "+SUBJ+"،\nواصل فأنت قادر على الأفضل."],
+ ["أخلاق وانضباط","شهادة الطالب المثالي","لحسن خلقه وانضباطه واحترامه معلميه وزملاءه،\nبارك الله فيه ونفع به."],
+ ["مشاركة وتفاعل","نجم المشاركة","لمشاركته الفاعلة وحماسه داخل الفصل في مادة "+SUBJ+"."],
+ ["واجبات وأوراق عمل","شهادة المثابرة","لحرصه على إنجاز واجباته وأوراق عمله في وقتها بإتقان."]];
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var mine=get("bousla_shahada_tpl",[]),META=get("bousla_shahada_meta",{});
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var G=window.G||"ثالث",A5=[1,2,3,4,5].map(function(n){return G+" "+n}),my=get("bousla_my_cls",[]),CL=A5.filter(function(c){return my.indexOf(c)>=0});if(!CL.length)CL=A5;
+function roster(){var i=A5.indexOf($("cl").value),r=get("is_g9_tracker_v1"+(i>0?"_c"+(i+1):""),{});return(r.st||[]).filter(function(s){return!s.ex&&s.name})}
+function tpls(){return BASE.concat(mine)}
+function fillT(sel){$("tp").innerHTML=tpls().map(function(t,i){return'<option value="'+i+'">'+esc(t[0])+(i>=BASE.length?" (قالبي)":"")+"</option>"}).join("");$("tp").value=sel||0;pick()}
+function pick(){var t=tpls()[+$("tp").value];$("ti").value=t[1];$("bd").value=t[2];$("rm").hidden=+$("tp").value<BASE.length;draw()}
+function fillS(){var R=roster();$("st").innerHTML='<option value="">— اكتب الاسم —</option>'+(R.length?'<option value="*">كل طلاب الفصل ('+R.length+")</option>":"")+R.map(function(s){return"<option>"+esc(s.name)+"</option>"}).join("");draw()}
+function hijri(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){return""}}
+function cert(name){return'<div class="cert '+$("ds").value+'" style="--cf:'+$("fn").value.replace(/"/g,"")+',serif"><i class="fr a"></i><i class="fr b"></i><i class="co c1"></i><i class="co c2"></i><i class="co c3"></i><i class="co c4"></i><div class="in"><div class="sc">'+esc($("sc").value)+'</div><div class="ti">'+esc($("ti").value)+'</div><div class="pre">تُمنح للطالب</div><div class="nm">'+esc(name||"اسم الطالب")+'</div><div class="bd">'+esc($("bd").value)+'</div><div class="sg"><span>معلم المادة<br>'+esc($("tn").value||"………………")+'</span><span><br>'+hijri()+'</span><span>مدير المدرسة<br>'+esc($("mg").value||"………………")+"</span></div></div></div>"}
+function names(){var v=$("st").value;return v==="*"?roster().map(function(s){return s.name}):[v||$("nm").value.trim()]}
+function draw(){$("nmL").style.display=$("st").value?"none":"";$("pv").innerHTML=cert(names()[0])}
+var sch=get(AR4?"bousla_school_ar4":"bousla_school",{});
+$("sc").value=META.sc||(sch.n?(/مدرسة|ابتدائية|متوسطة/.test(sch.n)?sch.n:(AR4?"ابتدائية ":"متوسطة ")+sch.n):"");
+$("tn").value=META.tn||localStorage.getItem("bousla_tname")||"";$("mg").value=META.mg||"";
+$("ds").value=META.ds||(AR4?"d3":"d1");$("fn").value=META.fn||"'Aref Ruqaa'";
+$("cl").innerHTML=CL.map(function(c){return"<option>"+c+"</option>"}).join("");
+["ti","bd","nm"].forEach(function(i){$(i).oninput=draw});
+["tn","mg","sc","ds","fn"].forEach(function(i){$(i).addEventListener("input",function(){META[i]=$(i).value;set("bousla_shahada_meta",META);draw()})});
+$("tp").onchange=pick;$("cl").onchange=fillS;$("st").onchange=draw;
+$("sv").onclick=function(){var t=$("ti").value.trim(),b=$("bd").value.trim();if(!t||!b){$("msg").textContent="اكتب العنوان والنص أولًا.";return}mine.push([t,t,b]);set("bousla_shahada_tpl",mine);fillT(tpls().length-1);$("msg").textContent="حُفظ في قوالبك ✓"};
+$("rm").onclick=function(){mine.splice(+$("tp").value-BASE.length,1);set("bousla_shahada_tpl",mine);fillT(0);$("msg").textContent="حُذف القالب."};
+function build(){$("pr").innerHTML=names().map(cert).join("")}
+$("go").onclick=function(){if(!names()[0]){$("msg").textContent="اختر الطالب أو اكتب اسمه.";return}build();(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){window.print()})};
+window.addEventListener("beforeprint",build);
+fillS();fillT(0);
+})();
+</script>
+</body>
+</html>
