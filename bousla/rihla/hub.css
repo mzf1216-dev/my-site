@@ -1,0 +1,28 @@
+#mood{padding:8px 10px}#mood h2{font-size:1rem;text-align:center;margin-bottom:2px}#mood.off{display:none}
+#mood .faces button{font-size:.92rem;padding:2px}#mood .faces button i{font-size:1.35rem}
+#zad .zad{padding:10px 14px;margin-bottom:12px}#zad .zad .zt{font-size:1.12rem;line-height:1.8}#zad .row>*{font-size:.95rem;padding:6px}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;scroll-margin-top:8px}
+.tl{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid #e8d3ad;border-radius:20px;background:#fff;padding:10px 4px;color:#2a4170;font-weight:800;box-shadow:0 4px 0 #e8d3ad;transition:transform .15s}
+.tl:active{transform:scale(.94)}.tl b{font-size:.98rem;line-height:1.4}.tl em{display:none;font-style:normal}
+.ti{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#2a4170}.c1 .ti{background:#b85a34}.c2 .ti{background:#c9891a}
+.ti svg{width:30px;height:30px;fill:none;stroke:#fff3e0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#tiles.one{display:block}.tl.on{flex-direction:row;gap:12px;width:100%;padding:8px 14px;background:#2a4170;color:#fff;border-color:#c9891a;box-shadow:none;margin-bottom:10px}
+.tl.on .ti{width:44px;height:44px;background:#b85a34}.tl.on b{font-size:1.3rem;flex:1;text-align:right}.tl.on em{display:block;font-size:1.2rem;color:#ffd98a}
+.tl[hidden]{display:none}
+#stage>.hp,#stage .rd{animation:pop .35s ease-out}#stage .rd{margin:0}#stage .rh{display:none}#stage .rp{margin-top:0}
+#stage summary{display:none}#today{margin:0}
+/* القوائم داخل الأقسام: أيقونات لا مستطيلات */
+#day.pan.on,#trip.pan.on{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#day.open,#trip.open{display:block!important}
+#day>.st,#trip>.st{flex-direction:column;gap:2px;text-align:center;padding:8px 4px;margin:0;border-radius:18px}
+#day>.st span,#trip>.st span{font-size:.95rem;line-height:1.5}#day>.st small,#trip>.st small,#day>.st .bn,#trip>.st .bn{display:none}
+#day>.st em,#trip>.st em{font-size:1.7rem}#day.open>.st,#trip.open>.st{flex-direction:row;width:100%;margin-bottom:10px}
+#day.open>.st small,#trip.open>.st small{display:block}#day>.box,#day>details,#trip>.box,#trip>.note{grid-column:1/-1}
+#day.open>.box,#day.open>details,#trip.open>.box,#trip.open>.note{display:none}
+#rpf{display:grid;grid-template-columns:1fr 1fr;gap:8px}#rpf[hidden]{display:none}#rpf>.needle,#rpf>.rc{grid-column:1/-1;justify-self:center}
+#rpf .needle{width:64px;height:64px}.rg{margin:0;flex-direction:column;gap:2px;text-align:center;font-size:.9rem;line-height:1.5;padding:6px}
+#rpe .gem:not(.pop){display:none}#rpe .gem{flex-direction:column;text-align:center;border:0}
+#tree svg{max-width:230px;margin:auto}#tw{min-height:52px}
+#rpd .chips{flex-wrap:nowrap;gap:5px}#rpd .chips button{padding:4px 8px;font-size:.92rem;white-space:nowrap}#rpd .card textarea{min-height:130px;font-size:1.08rem}
+#outs{margin-top:8px}@media (prefers-reduced-motion:reduce){#stage *{animation:none!important}}
+h1{font-size:2rem;line-height:1.5}.sub{margin:-8px 0 8px}#mood{margin-bottom:10px}#zad{margin-top:14px}
+#grow .faces button i{display:none}#grow .faces button{padding:4px 2px}#grow .box{padding:8px 10px}#grow .ind{padding:5px 0}
