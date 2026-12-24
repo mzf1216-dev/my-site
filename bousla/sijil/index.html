@@ -234,6 +234,21 @@ button.kp:hover,.lg button:hover{outline:2px solid var(--ac)}
 .oed>summary,.led>summary{cursor:pointer;color:var(--mut);font-size:.9rem}
 .led{border-top:1px dashed var(--bd);padding-top:8px}
 .wkd>summary{cursor:pointer;font-weight:700;font-size:1.1rem}
+/* الدرس المختار وحده */
+.brv:has(details.lc[data-lid][open]) details.lc[data-lid]:not([open]),.brv:has(details.lc[data-lid][open]) .bvs:has(>.dtb){display:none}
+.brv details.lc[data-lid][open]::before{content:"↩ للرجوع إلى كل الدروس اضغط على عنوان الدرس";display:block;text-align:center;font-weight:800;font-size:.85rem;padding:6px;color:#2a4170;background:#ffe6c2}
+/* الأسابيع: بطاقات متقابلة نابضة */
+#wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:12px}
+#wk>.empty{grid-column:1/-1}
+html body #wk>.box{margin:0;padding:0;overflow:hidden;background:#fff3e0;color:#2a4170;border:2px solid #2a4170;border-radius:18px;animation:wkp 2.4s ease-in-out infinite}
+html body #wk>.box:nth-child(even){border-color:#b85a34;animation-delay:1.2s}
+#wk>.box>b{display:block;text-align:center;font-size:1.1rem;font-weight:800;padding:9px 6px;background:#2a4170;color:#fff}
+#wk>.box:nth-child(even)>b{background:#b85a34}
+#wk ul{list-style:none;margin:0;padding:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#wk li{margin:0;padding:0;min-width:0}
+html body #wk button.lk{box-sizing:border-box;width:100%;margin:0;text-align:center;font-weight:800;text-decoration:none;color:#2a4170;background:#fff;border:1px solid #ffe6c2;border-radius:12px;padding:8px 6px;cursor:pointer}
+@keyframes wkp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(184,90,52,0)}50%{transform:scale(1.025);box-shadow:0 6px 18px 2px rgba(184,90,52,.35)}}
+@media (max-width:360px){#wk{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html body #wk>.box{animation:none}}
 .btg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
 .btl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:right;border:2px solid var(--bc);border-radius:var(--r-md);padding:14px;background:color-mix(in srgb,var(--bc) 8%,var(--card));color:var(--tx);min-height:118px;transition:transform .15s,box-shadow .15s}
 .btl b{font-size:1.25rem;color:var(--bc)}
@@ -2731,7 +2746,7 @@ function qRows(){var h="";for(var w=1;w<=19;w++){if(!(WR[w]||[]).length)continue
 function qUpd(c){var w=c.getAttribute("data-qw");c.querySelector("summary").innerHTML=qHead(w);var v=c.querySelector(".ov");if(v)v.innerHTML=qObj(qwOf(w).obj)}
 function qIn(e){var t=e.target,c=t.closest&&t.closest("details.qwc");if(!c)return;var w=c.getAttribute("data-qw"),f=t.getAttribute("data-qf"),sid=t.getAttribute("data-qm");if(!f&&!sid)return;var q=qwSet(w);if(f)q[f]=t.value;else{q.m=q.m||{};var r=q.m[sid]=q.m[sid]||{};r[t.getAttribute("data-qk")]=t.value;t.className="qv"+t.value}save();qUpd(c)}
 lsl.addEventListener("input",qIn);lsl.addEventListener("change",qIn);
-lsl.addEventListener("toggle",function(e){var d=e.target;if(!d.classList||!d.classList.contains("qwc")||!d.open)return;Array.prototype.forEach.call(lsl.querySelectorAll("details.qwc[open]"),function(x){if(x!=d)x.open=false})},true);
+lsl.addEventListener("toggle",function(e){var d=e.target;if(d.matches&&d.matches("details.lc[data-lid]")){if(d.open){Array.prototype.forEach.call(lsl.querySelectorAll("details.lc[data-lid][open]"),function(x){if(x!=d)x.open=false});d.scrollIntoView({behavior:"smooth",block:"start"})}return}if(!d.classList||!d.classList.contains("qwc")||!d.open)return;Array.prototype.forEach.call(lsl.querySelectorAll("details.qwc[open]"),function(x){if(x!=d)x.open=false})},true);
 function bvHtml(b){var a=lsOf(b),h='<section class="brv" style="--bc:'+b[2]+'"><div class="bvh"><span>'+esc(b[1])+'</span><small>'+brSub(b,a)+'</small><button class="btn" data-brx>إغلاق</button></div>';
 if(isQ(b))h+='<div class="bvs"><h3>توزيع مقرر القرآن الكريم على الأسابيع</h3><p class="sub" style="text-align:right;margin:0 0 6px">اضغط على أي أسبوع لتفتح مقرره وأقسامه: الأهداف، والاستراتيجيات، ومتابعة التلاوة والحفظ لكل طالب.</p><div>'+qRows()+'</div></div>';
 if(a.length)h+='<div class="bvs"><h3>توزيع دروس '+esc(b[1])+'</h3><p class="sub" style="text-align:right;margin:0 0 6px">اضغط على أي درس لتنتقل إلى بطاقته. النقاط الملونة: الأهداف، الاستراتيجيات، الخريطة الذهنية، الفهم القرائي.</p><div class="dtb">'+a.map(rowHtml).join("")+'</div></div><div class="bvs"><h3>الدروس وأقسامها</h3>'+a.map(lcHtml).join("")+'</div>';
@@ -2741,7 +2756,7 @@ function renderLs(){var el=document.getElementById("lsl"),bs=brList();if(BR&&!bs
 var b=bs.filter(function(x){return x[1]==BR})[0];
 el.innerHTML='<div class="btg">'+bs.map(tileHtml).join("")+'</div>'+(b?bvHtml(b):'<div class="bhint">اضغط على أي فرع لتفتح توزيع دروسه وأقسام كل درس.</div>');renderLsTop();renderWk()}
 function refreshLc(d){var l=lsById(d.getAttribute("data-lid"));if(!l)return;d.querySelector("summary").innerHTML=lcHead(l);var v=d.querySelector(".ov");if(v)v.innerHTML=objView(l.obj);var r=document.querySelector('#lsl [data-row="'+l.id+'"]');if(r)r.outerHTML=rowHtml(l);var b=brOf(l),t=document.querySelector('#lsl .btl[data-br="'+b[1]+'"]');if(t)t.outerHTML=tileHtml(b);var s=document.querySelector("#lsl .bvh small");if(s&&BR==b[1])s.textContent=brSub(b,lsOf(b));renderLsTop()}
-function openLc(id,edit){var l=lsById(id);if(!l)return null;var b=brOf(l);if(BR!=b[1]||!document.querySelector('#lsl details.lc[data-lid="'+id+'"]')){BR=b[1];renderLs()}var n=document.querySelector('#lsl details.lc[data-lid="'+id+'"]');if(!n)return null;n.open=true;if(edit){var x=n.querySelector(".led");if(x)x.open=true}return n}
+function openLc(id,edit){var l=lsById(id);if(!l)return null;var b=brOf(l);if(BR!=b[1]||!document.querySelector('#lsl details.lc[data-lid="'+id+'"]')){BR=b[1];renderLs()}var n=document.querySelector('#lsl details.lc[data-lid="'+id+'"]');if(!n)return null;Array.prototype.forEach.call(lsl.querySelectorAll("details.lc[data-lid][open]"),function(x){if(x!=n)x.open=false});n.open=true;if(edit){var x=n.querySelector(".led");if(x)x.open=true}return n}
 lsl.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-br],[data-row],[data-brx]");if(!t||!lsl.contains(t))return;
 if(t.hasAttribute("data-brx")){BR="";renderLs();lsl.scrollIntoView({behavior:"smooth",block:"start"});return}
 if(t.hasAttribute("data-row")){var d=openLc(t.getAttribute("data-row"));if(d){d.scrollIntoView({behavior:"smooth",block:"start"});d.classList.add("fl");setTimeout(function(){d.classList.remove("fl")},1800)}return}
