@@ -54,7 +54,7 @@ td .field{width:100%;margin:1px 0;font-size:12px;padding:5px;border-radius:var(-
 .acts{display:flex;gap:8px;margin-top:10px}.acts button{flex:1;font:800 18px var(--font);padding:10px;border-radius:14px;border:2px solid #fff;background:#a84e2b;color:#fff;cursor:pointer}.acts button.x{flex:0 0 auto;background:none;color:inherit;border-color:currentColor;padding-inline:18px}
 .msg{font-weight:800;margin-top:8px}.msg:empty{display:none}
 .full{padding:0 12px 12px;text-align:center}.full table{border-collapse:separate;border-spacing:4px}
-.full th{background:none;border:0;color:inherit;font-size:16px}.full th .bnum{color:var(--bg);--bnum:#b85a34}
+.full th{background:none;border:0;color:inherit;font-size:16px}.full th .bnum{color:var(--bg);--bnum:#b85a34}html:not(.ar4) .full th .bnum{color:#b85a34}
 .full td{border:0;border-radius:10px;height:46px;font-size:14px;font-weight:700}.full td.on{background:var(--bg);color:var(--tx)}.full td.emp{background:color-mix(in srgb,var(--bg) 14%,transparent)}.full td b{display:block;font-size:15px}
 .fold{margin-top:16px}.fold>summary{cursor:pointer;font:800 19px "El Messiri",var(--font)}
 @media (max-width:700px){.full{padding:0 4px 8px}.full table{border-spacing:2px;table-layout:fixed}.full th,.full td,.full td b{font-size:12px;padding:2px 0;overflow-wrap:anywhere}.day{width:100%}.ln{grid-template-columns:auto 1fr auto}.ln .pick{grid-column:2}.ln>select{grid-column:2}.ln .del{grid-column:3;grid-row:1}.ln .les{grid-column:1/-1}}
@@ -94,6 +94,7 @@ html body main #plan select{color:#2a4170!important;background-color:#fff8ef!imp
 var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"],SUBS=["القرآن","التوحيد","التفسير","الحديث","الفقه"],NP=7,KEY="bousla_jadwal_v1";
 /* مادة ثانية بالرابط ?s=ar4: لغتي للرابع، بلا أقسام، وبحفظ مستقل */
 var AR4=/[?&]s=ar4(&|$)/.test(location.search),G=AR4?"رابع":"ثالث",CLSRE=new RegExp("^"+G+" [1-5]$");
+document.documentElement.classList.toggle("ar4",AR4);
 if(AR4){SUBS=["لغتي"];KEY="bousla_jadwal_ar4"}
 var st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!st)st={cells:{}};if(!st.cells)st.cells={};
