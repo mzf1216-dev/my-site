@@ -1406,7 +1406,7 @@ var WK={"التوحيد":[1,2,4,5,7,8,10,11,13,14,16],"التفسير":[1,2,3,4,
 if(window.AR4){WK={};AR4DATA.order.forEach(function(u){WK[u]=AR4DATA.lessons[u].map(function(x){return x[1]})})}
 lb.onclick=function(){var n=0,wn=0,id=Date.now();CUR.forEach(function(b){b[2].forEach(function(x,i){var t=b[0]+" "+(i+1)+": "+x,w=(WK[b[0]]||[])[i]||0,ex=S.ls.filter(function(l){return l.t==t})[0];if(ex){if(!ex.w&&w){ex.w=String(w);wn++}return}S.ls.push({id:id+n,t:t,w:w?String(w):"",type:b[1],sum:"",q:"",rem:"",obj:window.AR4?AR4DATA.lessons[b[0]][i][2]:"",str:""});n++})});save();renderLs();renderCs();lm.textContent=(n?"أُضيف "+n+" درسًا":"الدروس مضافة مسبقًا")+(wn?"، وحُدّدت أسابيع "+wn+" درسًا":"")};
 /* دروس الفترة الدراسية الثانية تُضاف وحدها مرة واحدة لكل شعبة */
-var lsSeed=function(){if(!window.AR4&&!ALLM&&!S.lsT){S.lsT=2;if(!(S.ls||[]).length){lb.onclick();lm.textContent=""}else save()}};
+var lsSeed=function(){if(!window.AR4&&!ALLM&&!S.lsT){S.lsT=2;if(!(S.ls||[]).length||S.reseed){delete S.reseed;lb.onclick();lm.textContent=""}else save()}};
 document.getElementById("csT").onchange=function(){var w=document.getElementById("csOw");w.classList.toggle("hide",this.value!="أخرى");if(this.value=="أخرى")document.getElementById("csO").focus()};
 document.getElementById("csA").onclick=function(){var sid=document.getElementById("csS").value,ln=document.getElementById("csL").value.trim(),m=document.getElementById("csM");
 if(!sid||!ln){m.textContent="اختر الطالب واكتب اسم الدرس أولًا.";return}
