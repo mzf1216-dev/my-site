@@ -32,10 +32,13 @@ details summary{cursor:pointer;font-weight:800;margin:6px 0}
  html,body{background:#fff!important;margin:0;padding:0}
  body>*:not(#pr){display:none!important}
  #pr{display:block}#pr img{display:block;width:297mm;height:209mm;page-break-after:always;break-after:page}#pr img:last-child{page-break-after:auto;break-after:auto}}
+.rj{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:8px 0}.rj a{flex:1;max-width:220px;text-align:center;padding:10px 6px;border-radius:14px;background:#b85a34;color:#fff!important;font-weight:800;text-decoration:none;border:2px solid #fff}
+@media print{.rj{display:none}}
 </style>
 </head>
 <body>
 <main>
+<nav class="rj"><a href="../awraq/" data-to="awraq">→ أوراق العمل</a><a href="../sijil/" data-to="sijil">→ سجل المتابعة</a><a href="../" data-to="">🏠 الرئيسية</a></nav>
 <h1>🏅 شهادات الشكر</h1>
 <div class="pn">
 <div class="g2">
@@ -176,5 +179,7 @@ window.addEventListener("beforeprint",function(){if(!$("pr").firstChild)build()}
 var Q=new URLSearchParams(location.search);if(Q.get("m")==="g")$("md").value="g";fillS();var qt=Q.get("t");fillT(qt==="new"?base().length-1:Math.min(Math.max(parseInt(qt,10)||0,0),tpls().length-1));
 })();
 </script>
+<script>/* أزرار الرجوع تحفظ المادة */
+[].forEach.call(document.querySelectorAll(".rj a"),function(a){var t=a.getAttribute("data-to");a.href=t?"../"+t+"/"+(window.AR4?"?s=ar4":"")+(t==="awraq"?"#sheets":""):(window.AR4?"../#p2":"../#p1")});</script>
 </body>
 </html>
