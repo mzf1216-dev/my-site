@@ -136,6 +136,42 @@ function openCols(focus) {
   const target = focus && box.querySelector('.colr[data-k="' + focus + '"]');
   (target || box).scrollIntoView({ behavior: "smooth", block: "center" });
 }
+/* سجل كل ورقة أو اختبار لكل طالب: منه يُبنى المؤشر المبكر في سجل المتابعة (إعادة رصد الورقة نفسها لا تُعدّ مرتين) */
+function logMark(sid, id, kind, pct) {
+  D.log = D.log || {}; const p = D.log[per] = D.log[per] || {};
+  (p[sid] = p[sid] || {})[id] = { k: kind, p: Math.round(pct * 10) / 10 };
+}
+/* رصد ورقة أو اختبار ورقي (بلا رابط إلكتروني) */
+function paper() {
+  const out = $("pb"); if (!out) return;
+  if (cls === ALL) { out.innerHTML = '<div class="mut">اختر فصلًا محددًا من الأعلى.</div>'; return; }
+  load();
+  const R = roster();
+  if (!R.length) { out.innerHTML = '<div class="mut">أضف أسماء الطلاب من سجل المتابعة أولًا.</div>'; return; }
+  out.innerHTML = '<label>عنوان الورقة أو الاختبار<input type="text" id="pt" class="field" maxlength="60" placeholder="مثال: ورقة عمل 1"></label>'
+    + '<label>النوع<select id="pk" class="field"><option value="ws">ورقة عمل</option><option value="test">اختبار</option></select></label>'
+    + '<label>الخانة التي تُرصد فيها الدرجة<select id="pc" class="field">' + FIELDS.filter(f => f[0] !== "fin").map(f => '<option value="' + f[0] + '">' + esc(f[1]) + ' (من ' + ar(capOf(f[0])) + ')</option>').join("") + '</select></label>'
+    + '<label>الدرجة العظمى للورقة<input type="text" inputmode="decimal" id="pm" class="field" value="10"></label>'
+    + '<div class="scroll"><table>' + R.map(s => '<tr><td>' + esc(s.name) + '</td><td><input type="text" inputmode="decimal" class="field pv" data-id="' + esc(s.id) + '" style="width:80px" aria-label="درجة ' + esc(s.name) + '"></td></tr>').join("") + '</table></div>'
+    + '<div class="row"><button type="button" class="btn btn-primary" id="ps">رصد الدرجات</button></div><div id="pmsg"></div>';
+  $("pc").value = "hw";
+  $("ps").onclick = () => {
+    const title = $("pt").value.trim(), kind = $("pk").value, col = $("pc").value, full = parseFloat(nd($("pm").value));
+    if (!title || !(full > 0)) { $("pmsg").innerHTML = msg("اكتب العنوان والدرجة العظمى."); return; }
+    load();
+    const rows = [...out.querySelectorAll(".pv")].filter(i => i.value.trim() !== "");
+    const bad = rows.filter(i => { const v = parseFloat(nd(i.value)); return isNaN(v) || v < 0 || v > full; });
+    if (!rows.length || bad.length) { $("pmsg").innerHTML = msg(rows.length ? "توجد درجة غير صحيحة أو أعلى من العظمى." : "لم تُكتب أي درجة."); return; }
+    rows.forEach(i => {
+      const st = roster().find(x => String(x.id) === i.dataset.id); if (!st) return;
+      const pct = parseFloat(nd(i.value)) / full * 100;
+      put(st, col, Math.round(pct * capOf(col) / 10) / 10);
+      logMark(st.id, "p:" + kind + ":" + title, kind, pct);
+    });
+    save(); drawGrid();
+    $("pmsg").innerHTML = msg("تم رصد «" + title + "» لـ " + ar(rows.length) + " طالب.", true);
+  };
+}
 function drawOne(box, own) {
   const R = roster();
   if (!R.length) {
@@ -177,7 +213,7 @@ function match(name, studs) {
   m = studs.filter(s => nm(s.name).startsWith(w)); if (m.length === 1) return m[0].id;
   return "";
 }
-function resetImp() { const b = $("ib"); if (!b) return; cur = null; drawImp(); }
+function resetImp() { paper(); const b = $("ib"); if (!b) return; cur = null; drawImp(); }
 onAuthStateChanged(auth, u => { user = u && !u.isAnonymous ? u : null; drawImp(); });
 
 function drawImp() {
@@ -262,6 +298,7 @@ function preview(out) {
       seen[sid] = 1;
       const st = studs2.find(x => String(x.id) === sid); if (!st) return;
       put(st, col, calc(tr));
+      logMark(st.id, w.id, w.kind === "weekly" || w.kind === "exam" ? "test" : "ws", calc(tr) / capOf(col) * 100);
       done.push(st.name);
     });
     if (!done.length) { $("wsmsg").innerHTML = msg("لم يُحدَّد أي طالب للاعتماد." + (skip.length ? " " + skip.join("، ") : "")); return; }
@@ -278,6 +315,7 @@ function init() {
     + '<div class="row" style="margin-top:8px"><div id="rcb" class="chp" role="group" aria-label="الفصل"></div><select id="rc" class="hide">' + CLS.concat(ALL).map(c => '<option>' + c + '</option>').join("") + '</select>'
     + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2"' + (P2_OPEN ? "" : " disabled") + '>' + (P2_OPEN ? "" : "🔒 ") + 'الفترة الثانية</option></select></label></div>'
     + '<div id="rg"></div></div>'
+    + '<div class="card"><h2 style="margin:0 0 4px">📝 رصد ورقة عمل أو اختبار ورقي</h2><details class="help"><summary>ⓘ لماذا أرصد من هنا؟</summary><p>كل ورقة أو اختبار ترصده هنا أو تستورده يُحسب في المؤشر المبكر، ويظهر للطالب بعد ٤ أوراق عمل و٣ اختبارات.</p></details><details><summary class="btn">فتح الرصد</summary><div id="pb"></div></details></div>'
     + '<div class="card" id="imp"><h2 style="margin:0 0 4px">📥 استيراد درجات من ورقة عمل أو اختبار أسبوعي أو فتري إلى المسودة</h2><div id="ib"></div></div>';
   $("rc").value = cls; $("rp").value = per;
   const paintC = () => { $("rcb").innerHTML = A5.concat(ALL).map(c => '<button type="button" class="chip-b' + (c === cls ? " on" : "") + '" data-c="' + c + '" aria-pressed="' + (c === cls) + '"' + (okCls(c) ? "" : ' disabled title="ليس من فصولك"') + '>' + clsName(c) + '</button>').join(""); };
