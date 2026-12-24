@@ -299,14 +299,21 @@ const REASON = {leave:"غادر الصفحة", time:"انتهى الوقت", reo
 
 const MC = {ws:"var(--ac)", weekly:"var(--c-blue)", exam:"var(--c-purple)", bank:"var(--c-green)"};
 let shown = null;
-function markType() { $("types").querySelectorAll(".type").forEach(b => { const on = b.dataset.m === shown; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
+const GIFT = document.getElementById("shBox"); /* صندوق الشهادات يتوسط الأيقونات */
+function markType() { $("types").querySelectorAll(".type").forEach(b => { const on = b.dataset.m === shown && !$("edit").classList.contains("hide"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
 function resetSheets() {
   paintTerm();
   $("termsw").onclick = e => { const b = e.target.closest("button"); if (!b || +b.dataset.term === TERM) return; TERM = +b.dataset.term; localStorage.setItem("bousla_term", TERM); resetSheets(); };
   shown = null; $("edit").innerHTML = ""; $("edit").classList.add("hide"); $("res").classList.add("hide");
   $("types").innerHTML = Object.entries(MODES).map(([k,v]) => '<button type="button" class="type" data-m="'+k+'" style="--dc:'+MC[k]+'"><i aria-hidden="true">'+v[0]+'</i>'+v[1]+'</button>').join("");
+  if (GIFT) { $("types").insertBefore(GIFT, $("types").children[2] || null); $("types").style.gridTemplateColumns = "repeat(2,1fr)"; GIFT.style.cssText = "grid-column:1/-1;margin:0"; }
   markType();
-  $("types").onclick = e => { const b = e.target.closest(".type"); if (b && b.dataset.m !== shown) newSheet(b.dataset.m); };
+  if (GIFT && !GIFT.dataset.w && (GIFT.dataset.w = 1)) GIFT.querySelector(".gb").addEventListener("click", () => { if (GIFT.classList.contains("open")) { $("edit").classList.add("hide"); $("res").classList.add("hide"); markType(); } });
+  $("types").onclick = e => { const b = e.target.closest(".type"); if (!b) return;
+    const bx = document.querySelector("#shBox.open .gb"); if (bx) bx.click(); /* فتح أيقونة يطوي الصندوق */
+    if (b.dataset.m !== shown) return newSheet(b.dataset.m);
+    /* ضغطة ثانية على الأيقونة نفسها تطوي كل شيء، وتبقى الكتابة محفوظة حتى تعود إليها */
+    const hide = !$("edit").classList.contains("hide"); $("edit").classList.toggle("hide", hide); if (hide) $("res").classList.add("hide"); markType(); };
 }
 function ddHtml(id, ph) { return '<div class="dd"><button type="button" class="field dd-b" id="'+id+'b"><span id="'+id+'t">'+ph+'</span><span class="dd-ar">▾</span></button><div class="dd-p hide" id="'+id+'p"></div></div>'; }
 function bindDD(id, items, onPick) {
@@ -588,7 +595,7 @@ async function results(w) {
 }
 </script>
 <div id="shBox"></div>
-<script src="../shahada/gift.js?v=4"></script>
+<script src="../shahada/gift.js?v=5"></script>
 </main>
 <script src="../contrast.js"></script>
 </body>
