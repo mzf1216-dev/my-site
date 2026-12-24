@@ -128,3 +128,8 @@ html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{flex-dir
 
 /* الأزرار الرئيسية بلون المنصة البرتقالي المحمر، لا بالوردي */
 html body .btn.btn-primary{background:#b85a34!important;border-color:#b85a34!important;color:#fff!important}
+
+/* إطار زر «عودة»: أزرق في الوضع الفاتح، وسكري في الداكن */
+html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{border-color:#2a4170!important}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body a.homeback.bkx,html:not([data-theme="light"]) body .ph a.back.bkx,html:not([data-theme="light"]) body #bkRow .bkx{border-color:#ffe6c2!important}}
+html[data-theme="dark"] body a.homeback.bkx,html[data-theme="dark"] body .ph a.back.bkx,html[data-theme="dark"] body #bkRow .bkx{border-color:#ffe6c2!important}

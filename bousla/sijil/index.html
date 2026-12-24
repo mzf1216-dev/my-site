@@ -240,8 +240,20 @@ button.kp:hover,.lg button:hover{outline:2px solid var(--ac)}
 /* الأسابيع: بطاقات متقابلة نابضة */
 #wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:12px}
 #wk>.empty{grid-column:1/-1}
-html body #wk>.box{margin:0;padding:0;overflow:hidden;background:#fff3e0;color:#2a4170;border:2px solid #2a4170;border-radius:18px;animation:wkp 2.4s ease-in-out infinite}
-html body #wk>.box:nth-child(even){border-color:#b85a34;animation-delay:1.2s}
+html body #wk>.box{margin:0;padding:0;overflow:hidden;background:#fff3e0;color:#2a4170;border:2px solid #2a4170;border-radius:18px;}
+html body #wk>.box:nth-child(even){border-color:#b85a34}
+html body #wk>.box.on{animation:wkp 2.5s ease-in-out}
+html body #wk>.box>b{position:relative;display:flex;align-items:center;justify-content:center;min-height:3em}
+html body #wk>.box>b>i{position:absolute;top:50%;transform:translateY(-50%);width:max-content;height:auto;margin:0;padding:3px 7px;border-radius:10px;font-style:normal;font-size:.8rem;font-weight:800;line-height:1.3;opacity:0;white-space:pre;text-align:center}
+html body #wk>.box>b>i::before{content:attr(data-d)}
+html body #wk>.box>b>i.wkd0{right:5px;left:auto}
+html body #wk>.box>b>i.wkd1{left:5px;right:auto}
+/* لون مغاير: برتقالي فوق الكحلي، وكحلي فوق البرتقالي */
+html body #wk>.box:nth-child(odd)>b>i{background:#b85a34;color:#fff}
+html body #wk>.box:nth-child(even)>b>i{background:#2a4170;color:#fff}
+@media (max-width:640px){html body #wk>.box>b{align-items:flex-start;min-height:5em;font-size:1rem}html body #wk>.box>b>i{top:auto;bottom:4px;transform:none;font-size:.7rem;padding:2px 6px}}
+#wk>.box.on>b>i{animation:wkdi 2.5s ease-in-out}
+@keyframes wkdi{0%,100%{opacity:0}20%,80%{opacity:1}}
 #wk>.box>b{display:block;text-align:center;font-size:1.1rem;font-weight:800;padding:9px 6px;background:#2a4170;color:#fff}
 #wk>.box:nth-child(even)>b{background:#b85a34}
 #wk ul{list-style:none;margin:0;padding:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}#wk li{margin:0;padding:0;min-width:0}
@@ -251,7 +263,7 @@ html body #wk>.box:nth-child(odd) button.lk{background:#b85a34!important;color:#
 html body #wk>.box:nth-child(even) button.lk{background:#2a4170!important;color:#fff!important;border-color:#2a4170!important}
 @keyframes wkp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(184,90,52,0)}50%{transform:scale(1.025);box-shadow:0 6px 18px 2px rgba(184,90,52,.35)}}
 @media (max-width:360px){#wk{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html body #wk>.box{animation:none}}
+@media (prefers-reduced-motion:reduce){html body #wk>.box.on{animation:none}html body #wk>.box>b>i{opacity:1}}
 .btg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
 .btl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:right;border:2px solid var(--bc);border-radius:var(--r-md);padding:14px;background:color-mix(in srgb,var(--bc) 8%,var(--card));color:var(--tx);min-height:118px;transition:transform .15s,box-shadow .15s}
 .btl b{font-size:1.25rem;color:var(--bc)}
@@ -1333,7 +1345,12 @@ lvc.addEventListener("change",function(){S.lv.sort(function(a,b){return b.min-a.
 lvc.addEventListener("click",function(e){if(e.target.id=="lvo"){S.lv=JSON.parse(JSON.stringify(OFF))}else if(e.target.id=="lva"&&S.lv.length<5){S.lv.push({min:0,name:"مستوى جديد"})}else if(e.target.id=="lvd"&&S.lv.length>2){S.lv.pop()}else return;save();syncLV();lvcfg();all()});
 document.getElementById("hdr").addEventListener("input",function(e){if(e.target.id=="sem"){snapSem();S.sem=e.target.value}if(e.target.id=="per"){S.cp=e.target.value=="2"?"2":"1";S.per=PER[S.cp];bind();save();all()}else save()});
 function renderLsOld(){var h=S.ls.map(function(l){var w=l.w||"";return'<details class="box" data-lid="'+l.id+'"><summary><b class="lt">'+esc(l.t||"درس بلا عنوان")+'</b>'+(w?" (الأسبوع "+esc(w)+")":"")+'</summary><div class="cfg"><label>عنوان الدرس<input type="text" style="width:260px" data-f="t" value="'+esc(l.t||"")+'"></label><label>الأسبوع<input type="text" inputmode="numeric" data-f="w" value="'+esc(w)+'"></label></div>'+lsExtra(l)+'<label class="ta">ملخص الدرس<textarea class="field" data-f="sum" rows="4">'+esc(l.sum||"")+'</textarea></label><label class="ta">أسئلة الفهم القرائي (سؤال في كل سطر)<textarea class="field" data-f="q" rows="4">'+esc(l.q||"")+'</textarea></label><label class="ta">الخطة العلاجية للدرس<textarea class="field" data-f="rem" rows="4">'+esc(l.rem||"")+'</textarea></label><div class="row"><button class="btn" data-dl="'+l.id+'">حذف الدرس</button></div></details>'}).join("");document.getElementById("lsl").innerHTML=h||'<div class="empty">لا توجد دروس بعد. اضغط إضافة درس.</div>';renderWk()}
-function renderWk(){var g={};S.ls.forEach(function(l){var k=l.w?+l.w:0;(g[k]=g[k]||[]).push({t:l.t||"درس بلا عنوان",id:l.id})});var ks=Object.keys(g).map(Number).sort(function(a,b){return(a||99)-(b||99)});document.getElementById("wk").innerHTML=ks.length?ks.map(function(k){return'<div class="box"><b>'+(k?"الأسبوع "+k:"دروس بلا أسبوع محدد")+'</b><ul>'+g[k].map(function(o){return'<li><button class="lk" data-go="'+o.id+'">'+esc(o.t)+'</button></li>'}).join("")+'</ul></div>'}).join(""):'<div class="empty">أضف الدروس وحدد أسابيعها ليظهر التوزيع.</div>'}
+/* تواريخ أسابيع الفترة الثانية 1448 (manhaj/tawzee-islamic-g9-f2-1448.md) */
+var WKD="9/8-13/8,16/8-20/8,23/8-27/8,30/8-4/9,7/9-11/9,14/9-18/9,6/10-10/10,13/10-17/10,20/10-24/10,27/10-1/11,4/11-8/11,11/11-15/11,18/11-22/11,25/11-29/11,17/12-21/12,24/12-28/12,1/1-5/1,8/1-12/1,15/1-19/1".split(",");
+function wkDates(k,i){var r=WKD[k-1];if(!r)return"";var M={1:"محرم",8:"شعبان",9:"رمضان",10:"شوال",11:"ذو القعدة",12:"ذو الحجة"},f=r.split("-").map(function(d){var x=d.split("/");return x[0].replace(/\d/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[c]})+" "+M[x[1]]});return'<i class="wkd'+i+'" data-d="'+(i?"إلى":"من")+'&#10;'+f[i]+'"></i>'}
+/* النبضة تنتقل من أسبوع إلى التالي ويظهر تاريخه معها ثم يختفي */
+var wkAt=-1;setInterval(function(){var d=document.querySelector(".wkd"),l=[].slice.call(document.querySelectorAll("#wk>.box[data-w]")).filter(function(b){return b.querySelector("b>i")});if(!d||!d.open||!d.offsetParent||!l.length){wkAt=-1;return}l.forEach(function(b){b.classList.remove("on")});wkAt=(wkAt+1)%l.length;void l[wkAt].offsetWidth;l[wkAt].classList.add("on")},2600);
+function renderWk(){var g={};S.ls.forEach(function(l){var k=l.w?+l.w:0;(g[k]=g[k]||[]).push({t:l.t||"درس بلا عنوان",id:l.id})});var ks=Object.keys(g).map(Number).sort(function(a,b){return(a||99)-(b||99)});document.getElementById("wk").innerHTML=ks.length?ks.map(function(k){return'<div class="box" data-w="'+k+'"><b>'+wkDates(k,0)+'<span class="wkt">'+(k?"الأسبوع "+k:"دروس بلا أسبوع محدد")+'</span>'+wkDates(k,1)+'</b><ul>'+g[k].map(function(o){return'<li><button class="lk" data-go="'+o.id+'">'+esc(o.t)+'</button></li>'}).join("")+'</ul></div>'}).join(""):'<div class="empty">أضف الدروس وحدد أسابيعها ليظهر التوزيع.</div>'}
 function renderLp(){var a=S.ls.filter(function(l){return l.rem&&l.rem.trim()});document.getElementById("lp").innerHTML=a.length?"<h3>الخطط العلاجية للدروس</h3>"+a.map(function(l){return'<details class="box"><summary>'+esc(l.t||"درس بلا عنوان")+'</summary><div class="pw">'+esc(l.rem)+'</div></details>'}).join(""):""}
 var lsl=document.getElementById("lsl");
 
