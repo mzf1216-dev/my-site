@@ -1,0 +1,26 @@
+/* صندوق الشهادات: ينفتح ويخرج ما فيه ثم ينغلق، وبالضغط عليه تظهر القوالب */
+(function () {
+  var box = document.getElementById("shBox"); if (!box) return;
+  var q = window.AR4 ? "s=ar4&" : "";
+  var T = [["شهادة تفوق", 0, 0, "🏆"], ["تحسن ملحوظ", 0, 1, "📈"], ["أخلاق وانضباط", 0, 2, "🌟"], ["مشاركة وتفاعل", 0, 3, "🙋"], ["واجبات وأوراق عمل", 0, 4, "📝"], ["عمل جماعي", 1, 0, "🤝"], ["مشروع الفريق", 1, 1, "🚀"]];
+  var css = "#shBox{margin:10px 0 70px}#shBox .gb{display:block;width:100%;border:0;border-radius:20px;background:linear-gradient(135deg,#FFF3E0,#ffe6c2)!important;color:#2a4170!important;font:inherit;font-weight:800;cursor:pointer;padding:34px 10px 10px!important;box-shadow:0 4px 14px #0002}"
+    + "#shBox svg{display:block;margin:0 auto;width:150px;height:112px;overflow:visible}"
+    + "#shBox .lid{transform-origin:122px 56px;animation:shLid 4s ease-in-out infinite}#shBox .it{animation:shIt 4s ease-in-out infinite;opacity:0}"
+    + "#shBox .gb b{display:block;font-size:1.15rem}#shBox .gb small{display:block;font-size:.85rem;color:#b85a34!important}"
+    + "@keyframes shLid{0%,12%,88%,100%{transform:none}22%,76%{transform:translate(14px,-22px) rotate(28deg)}}"
+    + "@keyframes shIt{0%,16%{opacity:0;transform:translate(0,30px) scale(.4)}32%,66%{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}82%,100%{opacity:0;transform:translate(0,30px) scale(.4)}}"
+    + "#shBox .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}#shBox .gl[hidden]{display:none}"
+    + "#shBox .gl a{display:block;text-align:center;text-decoration:none;border-radius:16px;padding:10px 6px;font-weight:800;background:#2a4170;color:#fff;animation:shPop .45s ease-out both}#shBox .gl a:nth-child(even){background:#b85a34}#shBox .gl a span{display:block;font-size:1.6rem}"
+    + "@keyframes shPop{from{opacity:0;transform:translateY(-22px) scale(.6)}to{opacity:1;transform:none}}"
+    + "@media (prefers-reduced-motion:reduce){#shBox .lid,#shBox .it,#shBox .gl a{animation:none}#shBox .it{opacity:1;transform:translate(var(--x),var(--y))}}";
+  function item(ch, x, y, d) { return '<g class="it" style="--x:' + x + "px;--y:" + y + "px;animation-delay:" + d + 's"><text x="75" y="56" font-size="26" text-anchor="middle">' + ch + "</text></g>"; }
+  box.innerHTML = "<style>" + css + "</style>"
+    + '<button type="button" class="gb" aria-expanded="false"><svg viewBox="0 0 150 112" aria-hidden="true">'
+    + item("🏅", -44, -22, 0) + item("📜", 0, -40, .1) + item("⭐", 44, -22, .2) + item("🎉", -62, 14, .15) + item("✨", 62, 14, .25)
+    + '<rect x="34" y="58" width="82" height="50" rx="6" fill="#b85a34"/><rect x="68" y="58" width="14" height="50" fill="#ffd27a"/>'
+    + '<g class="lid"><rect x="28" y="46" width="94" height="16" rx="5" fill="#2a4170"/><rect x="68" y="46" width="14" height="16" fill="#ffd27a"/><path d="M75 46C62 28 46 34 54 44Q62 48 75 46C88 28 104 34 96 44Q88 48 75 46Z" fill="#ffd27a" stroke="#c9891a" stroke-width="2"/></g></svg>'
+    + "<b>شهادات الشكر</b><small>اضغط لتفتح القوالب</small></button>"
+    + '<div class="gl" hidden>' + T.map(function (t, i) { return '<a href="../shahada/?' + q + (t[1] ? "m=g&" : "") + "t=" + t[2] + '" style="animation-delay:' + i * .06 + 's"><span>' + t[3] + "</span>" + t[0] + "</a>"; }).join("") + "</div>";
+  var b = box.querySelector(".gb"), L = box.querySelector(".gl");
+  b.onclick = function () { L.hidden = !L.hidden; b.setAttribute("aria-expanded", !L.hidden); b.querySelector("small").textContent = L.hidden ? "اضغط لتفتح القوالب" : "اختر قالبًا · اضغط الصندوق لإغلاقها"; };
+})();

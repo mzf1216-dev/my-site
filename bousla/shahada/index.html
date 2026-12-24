@@ -143,7 +143,7 @@ $("td").onclick=function(){$("dt").value=hijri();draw()};
 $("md").onchange=function(){$("ok").checked=false;fillT(0)};$("sts").onchange=draw;$("gx").oninput=draw;$("nm").oninput=draw;
 ["st","cl"].forEach(function(i){$(i).addEventListener("change",function(){$("ok").checked=false})});
 window.addEventListener("beforeprint",function(){if(!$("pr").firstChild)build()});window.addEventListener("afterprint",function(){$("pr").innerHTML=""});
-fillS();fillT(0);
+var Q=new URLSearchParams(location.search);if(Q.get("m")==="g")$("md").value="g";fillS();fillT(Math.min(Math.max(parseInt(Q.get("t"),10)||0,0),base().length-1));
 })();
 </script>
 </body>

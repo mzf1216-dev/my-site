@@ -186,8 +186,6 @@ html body:has(.dd-p:not(.hide)) :is(.homeback,.theme-toggle){visibility:hidden}
 </head>
 <body>
 <main>
-<a id="shA" href="../shahada/" style="display:block;text-align:center;margin:6px 0;padding:8px;border-radius:14px;background:#b85a34;color:#fff;font-weight:800;text-decoration:none">🏅 شهادات الشكر</a>
-<script>if(window.AR4)document.getElementById("shA").href="../shahada/?s=ar4"</script>
 
 <a class="homeback bkx" id="hb" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span id="hbt">عودة للملف الرئيسي</span></a>
 <div id="auth" class="hello"></div>
@@ -589,6 +587,8 @@ async function results(w) {
   unsub = onSnapshot(collection(db,"worksheets",w.id,"subs"), draw, e => $("sb").textContent = "تعذّر قراءة النتائج ("+e.code+")");
 }
 </script>
+<div id="shBox"></div>
+<script src="../shahada/gift.js?v=2"></script>
 </main>
 <script src="../contrast.js"></script>
 </body>
