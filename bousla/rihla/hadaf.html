@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>أثر الهدف — نموذج للمراجعة</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#FFF3E0;color:#2a4170;font:700 16px/1.8 Cairo,sans-serif;padding:14px}main{max-width:620px;margin:auto}
+.tag{text-align:center;background:#ffe6c2;border:2px dashed #b85a34;border-radius:12px;font-size:.88rem;padding:4px}h1{font:700 2.1rem/1.8 "Aref Ruqaa",serif;color:#b85a34;text-align:center}
+.lsn{text-align:center;margin-bottom:10px}.o{background:#fffaf1;border:2px solid #2a4170;border-radius:18px;padding:12px;margin-bottom:14px}
+.lv{display:inline-block;background:#2a4170;color:#fff;border-radius:10px;padding:0 10px;font-size:.85rem}h2{font-size:1.08rem;margin:6px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:6px 12px;background:#b85a34;color:#fff;font-weight:800}button.alt{background:#ffe6c2;color:#2a4170}
+details{margin:6px 0}summary{cursor:pointer;color:#b85a34}
+.in{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px 0}.in output{min-width:3.4em;text-align:center;font-size:1.5rem}.in button{width:42px;height:42px;font-size:1.4rem;padding:0}
+.bar{display:flex;height:30px;border-radius:10px;overflow:hidden;background:#b85a34}.bar i{display:block;background:#2a4170;transition:width .5s}
+.res{text-align:center;margin:6px 0}.box{background:#ffe6c2;border-radius:12px;padding:8px 12px;margin-top:8px}.box b{color:#b85a34;display:block}
+.card{background:#2a4170;color:#FFF3E0;border-radius:20px;border:3px solid #c9891a;text-align:center;padding:14px}.card h3{font:700 1.7rem/1.6 "Aref Ruqaa",serif;color:#ffd27a}
+</style></head><body><main>
+<p class="tag">نموذج للمراجعة — غير منشور. الأعداد تجريبية، ولا تُحفظ أسماء</p>
+<h1>من الهدف إلى الأثر</h1>
+<p class="lsn">لغتي · الرابع الابتدائي<br>مدخل الوحدة: آداب وواجبات</p>
+<div id="o"></div>
+<div class="card"><h3>أثرك في هذا الدرس</h3><p id="imp"></p></div>
+</main>
+<script>
+var N=25,A="٠١٢٣٤٥٦٧٨٩",ar=function(n){return String(n).replace(/\d/g,function(d){return A[d]})};
+var O=[
+{l:"فهم",t:"أن يصنّف الطالب أمثلة إلى آداب وواجبات.",q:["مما يُعد من الواجبات…","إماطة الأذى عن الطريق أدب من آداب…"],
+ r:"لوحتان على السبورة: «أدب» و«واجب». يضع كل طالب مثالًا في إحداهما ويبيّن السبب.",e:"يأتي بمثالين من بيته، ويسأل زميله أن يصنّفهما.",v:14},
+{l:"تحليل",t:"أن يربط الطالب الأدب بالدليل أو الموقف المناسب له.",q:["«يا غلام، سمِّ الله وكل بيمينك» يعلمنا أدب…","التوسع في المجلس ليجلس القادم من…"],
+ r:"مواقف قصيرة يعمل عليها الطلاب في أزواج: ما الأدب هنا؟ وما دليله أو سببه؟",e:"يؤلف موقفًا جديدًا ويطلب من زملائه تحديد أدبه.",v:9}];
+var box=document.getElementById("o");
+O.forEach(function(o){
+ var d=document.createElement("section");d.className="o";o.a=null;
+ d.innerHTML='<span class="lv">'+o.l+'</span><h2>'+o.t+'</h2><details><summary>السؤالان اللذان يقيسانه</summary><ul>'+o.q.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></details>'
+ +'<p class="res">كم طالبًا أجاب عن السؤالين صوابًا؟ (من '+ar(N)+')</p><div class="in"><button type="button" data-d="1" aria-label="زيادة">+</button><output></output><button type="button" data-d="-1" aria-label="نقص">−</button></div>'
+ +'<div class="bar"><i></i></div><p class="res s"></p><div class="res"><button type="button" class="g">العلاج والإثراء</button></div><div class="h" hidden><div class="box"><b>للمحتاجين إلى دعم</b>'+o.r+'</div><div class="box"><b>للمتقنين</b>'+o.e+'</div><div class="res" style="margin-top:8px"><button type="button" class="alt m">طبقتُ العلاج، أعيد القياس</button></div></div>';
+ var out=d.querySelector("output"),h=d.querySelector(".h");
+ o.paint=function(){var n=o.a==null?o.v:o.a,p=Math.round(n/N*100);out.textContent=ar(n);d.querySelector(".bar i").style.width=p+"%";d.querySelector(".s").textContent="أتقنه "+ar(n)+"، ويحتاج دعمًا "+ar(N-n)+" · "+ar(p)+"٪"+(p>=80?" ✓ تحقق الهدف":"")};
+ d.onclick=function(e){var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.d){var k=o.a==null?"v":"a";o[k]=Math.max(0,Math.min(N,o[k]+ +b.dataset.d))}
+  if(b.classList.contains("g"))h.hidden=!h.hidden;
+  if(b.classList.contains("m")){o.a=o.a==null?o.v:o.a;h.hidden=true;b.textContent="أعيد القياس";d.querySelector(".res").textContent="بعد العلاج: كم طالبًا أتقن الآن؟"}
+  o.paint();card()};
+ o.paint();box.appendChild(d)});
+function card(){var t=O.filter(function(o){return o.a!=null}).map(function(o){var x=Math.round(o.v/N*100),y=Math.round(o.a/N*100);return"هدف "+o.l+": من "+ar(x)+"٪ إلى "+ar(y)+"٪"+(y>x?" 🌟":"")});
+ document.getElementById("imp").innerHTML=t.length?t.join("<br>"):"طبّق العلاج ثم أعد القياس، فيظهر أثرك هنا."}
+card();
+</script></body></html>
