@@ -640,7 +640,10 @@ html body #al button.btn[data-av].on::before,html body #al button.btn[data-avp].
 #plE .plI textarea{flex:1;min-width:0;border:0;background:transparent;color:#2a4170;font:inherit;font-weight:700;font-size:14px;line-height:1.6;resize:none;overflow:hidden;padding:4px 0;margin:0;box-shadow:none;min-height:0}
 #plE .plX{flex:none;border:0;background:transparent;color:#b85a34;font-size:15px;font-weight:800;cursor:pointer;padding:6px}
 #plE .plAdd{width:100%;border:2px dashed currentColor;background:transparent;color:inherit;border-radius:14px;padding:7px;font:inherit;font-weight:800;cursor:pointer}
-#fb .plA .ar{display:flex;flex-wrap:wrap;gap:8px}</style>
+#fb .plA .ar,#plW .ar{display:flex;flex-wrap:wrap;gap:8px}
+#plW{margin-top:10px}#plW .plWb{width:100%;border:0;border-radius:14px;padding:10px;font:inherit;font-weight:800;background:#1f7a4a;color:#fff;cursor:pointer}
+#plW label{display:block;text-align:right;font-weight:700;margin:8px 0}#plW textarea,#plW input[type=tel]{width:100%;box-sizing:border-box;background:#FFF3E0;color:#2a4170;border:2px solid #2a4170;border-radius:12px;padding:8px;font:inherit;font-weight:700;margin-top:4px}
+#plW .waC{display:flex;gap:8px;align-items:center}</style>
 </head>
 <body>
 <main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
@@ -933,7 +936,24 @@ function add(v,focus){var d=document.createElement("div");d.className="plI";d.in
 var t=d.querySelector("textarea"),x=document.createElement("textarea");x.innerHTML=v;t.value=ar(x.value);L.appendChild(d);num();fit(t);
 t.oninput=function(){fit(t);sync()};d.querySelector(".plX").onclick=function(){d.remove();num();sync()};if(focus)t.focus()}
 PLCUR.items.forEach(function(v){add(v)});sync();
-box.querySelector(".plAdd").onclick=function(){add("",true)};}
+box.querySelector(".plAdd").onclick=function(){add("",true)};plWa();}
+/* إرسال لولي الأمر بواتساب: رسالة يراجعها المعلم ويرسلها بنفسه، والرقم يُحفظ مع الطالب في هذا الجهاز */
+function plWa(){var box=document.getElementById("plE");if(!box||!PLCUR)return;var st=S.st.filter(function(x){return x.id==PLCUR.sid})[0];if(!st)return;
+var k=PLCUR.kind||(PLCUR.pct<50?"u":PLCUR.pct<70?"r":PLCUR.pct<90?"f":"e");
+var head={u:"يحتاج ابنكم إلى دعم عاجل، ونحن على ثقة بأن تعاوننا سيرفع مستواه.",r:"يحتاج ابنكم إلى متابعة علاجية في بعض المهارات.",f:"مستوى ابنكم جيد، وبمتابعة يسيرة يصل إلى الإتقان.",e:"يسرنا إبلاغكم بتميز ابنكم، ونقترح له ما يثري تعلمه."}[k];
+var tips=k=="e"?["شجعوه وأثنوا على تميزه.","وفروا له قراءة أو نشاطًا إضافيًا يحبه.","اطلبوا منه أن يشرح لكم ما تعلمه."]:["خصصوا له ربع ساعة يوميًا للمراجعة في مكان هادئ.","تابعوا تسليم واجباته وأوراق العمل في وقتها.","اطلبوا منه أن يشرح لكم ما تعلمه، وشجعوه على كل تقدم."];
+var msg="السلام عليكم ورحمة الله وبركاته\nولي أمر الطالب: "+st.name+"\n"+head+"\nالمادة: "+SN+"\n\nكيف تساعدونه في البيت:\n"+tips.map(function(t){return"• "+t}).join("\n")+"\n\nنشكر لكم تعاونكم.\nمعلم المادة";
+var w=document.createElement("div");w.id="plW";w.innerHTML='<button type="button" class="plWb" aria-expanded="false">📱 إرسال لولي الأمر (واتساب)</button><div class="plWp" hidden><label>نص الرسالة (عدّله كما تريد)<textarea id="waT" rows="9"></textarea></label><label>رقم جوال ولي الأمر (اختياري)<input type="tel" id="waN" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr"></label><label class="waC"><input type="checkbox" id="waOk"> تأكدت أن هذا رقم ولي أمر هذا الطالب</label><div class="ar"><button type="button" class="btn btn-primary" id="waS">إرسال إلى الرقم</button><button type="button" class="btn" id="waP">اختيار المحادثة من واتساب</button><button type="button" class="btn" id="waY">نسخ الرسالة</button></div><p class="plHint">بلا رقم: اضغط «نسخ الرسالة»، وافتح قروب أولياء الأمور، واضغط على اسم ولي الأمر ثم «مراسلة» وألصقها في الخاص.</p><div id="waM" class="sub" role="status"></div></div>';
+var old=document.getElementById("plW");if(old)old.remove();var a=box.parentNode.querySelector(".plA");a.parentNode.insertBefore(w,a.nextSibling);
+var T=w.querySelector("#waT"),N=w.querySelector("#waN"),OK=w.querySelector("#waOk"),M=w.querySelector("#waM");T.value=msg;N.value=st.ph||"";OK.checked=!!st.ph;
+w.querySelector(".plWb").onclick=function(){var p=w.querySelector(".plWp");p.hidden=!p.hidden;this.setAttribute("aria-expanded",!p.hidden)};
+N.oninput=function(){OK.checked=false};
+w.querySelector("#waS").onclick=function(){var d=N.value.replace(/[٠-٩]/g,function(c){return"٠١٢٣٤٥٦٧٨٩".indexOf(c)}).replace(/\D/g,"").replace(/^00/,"").replace(/^0?(5\d{8})$/,"966$1");
+if(!/^9665\d{8}$/.test(d)){M.textContent="اكتب رقم جوال صحيحًا يبدأ بـ 05";return}
+if(!OK.checked){M.textContent="تأكد من الرقم ثم ضع علامة التأكيد.";return}
+st.ph="0"+d.slice(3);save();M.textContent="فُتح واتساب، وراجع الرسالة ثم اضغط إرسال.";window.open("https://wa.me/"+d+"?text="+encodeURIComponent(T.value),"_blank","noopener")};
+w.querySelector("#waP").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(T.value),"_blank","noopener")};
+w.querySelector("#waY").onclick=function(){navigator.clipboard.writeText(T.value).then(function(){M.textContent="نُسخت الرسالة ✓"},function(){T.select();M.textContent="حدّدت النص، فانسخه."})};}
 function renderPlan(){renderNeed();
 var sel=document.getElementById("sel");
 sel.innerHTML=S.st.map(function(s){return'<option value="'+s.id+'"'+(s.id==S.sel?" selected":"")+">"+esc(s.name)+"</option>"}).join("");
