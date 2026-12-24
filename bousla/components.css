@@ -106,6 +106,9 @@ html body .obn::after,
 html body .dd-n::after,
 html body .mxn::after{content:"";position:absolute;left:50%;top:0;width:2.2em;height:2.2em;transform:translateX(-50%);background:var(--bnum,var(--ac));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M4 17C2 39 42 39 40 17' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='40.5' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M4 17C2 39 42 39 40 17' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='40.5' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
 .chip-b .bnum,button[data-c] .bnum,.qn .bnum,.mxn{--bnum:currentColor}
+/* لا تأخذ شارة الباء خلفية أو إطارًا أو سطرًا مستقلًا من أنماط الحاوية */
+html body .bnum{display:inline-block!important;background:none!important;border:0!important;box-shadow:none!important}
+.mdPl .bnum,#stp .chips .bnum,.lk .bnum,.obpg .bnum,.obh .bnum,#ptsum .bnum,#mine .bnum{--bnum:currentColor}
 @media print{.bnum::after,
 html body .no::after,
 html body .obn::after,
