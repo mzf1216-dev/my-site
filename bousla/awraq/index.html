@@ -210,6 +210,11 @@ html body:has(.dd-p:not(.hide)) :is(.homeback,.theme-toggle){visibility:hidden}
 #rkGo small{display:block;font-size:.9rem}
 @keyframes rkB{50%{box-shadow:0 0 0 2px #b85a34,0 0 20px 4px rgba(255,201,77,.8)}}
 @media(prefers-reduced-motion:reduce){#rkGo{animation:none}}
+#rkMenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:0 0 12px}#rkMenu[hidden]{display:none}
+html body #rkMenu button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:3px solid #c9891a;border-radius:18px;background:#FFF3E0!important;color:#2a4170!important;cursor:pointer;font-family:Cairo,sans-serif;animation:rkPop .45s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.12s)}
+#rkMenu i{font-style:normal;font-size:2rem;line-height:1.4}#rkMenu .hrk{font-size:2rem;font-weight:800;color:#b85a34}#rkMenu b{font-size:1.1rem;font-weight:800}#rkMenu small{font-size:.8rem;font-weight:700}
+@keyframes rkPop{from{opacity:0;transform:translateY(-24px) scale(.6)}}
+@media(prefers-reduced-motion:reduce){#rkMenu button{animation:none!important}}
 /* شاشة «ركّبها صح» */
 #edit.rkmode>:not(#rkw){display:none!important}
 #edit.rkmode{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
@@ -238,7 +243,7 @@ html body #edit #rkw [data-s="3"]>.pbx>b{display:none}
 <header class="brand"><img src="../logo.svg" alt="" width="96" height="96"><div class="bn">بوصلة</div><h1>التقويم التفاعلي</h1>
 <ul><li><span aria-hidden="true">📝</span>أوراق عمل واختبارات أسبوعية وفترية</li><li><span aria-hidden="true">🔗</span>تنشرها للطلاب برابط</li><li><span aria-hidden="true">📥</span>ترصد درجاتها في المسودة، ثم تستوردها إلى السجل</li></ul></header>
 <div class="clsbar" id="awc" role="group" aria-label="الفصل"></div>
-<nav class="doors"><a class="door d1" href="#sheets" aria-label="أوراق العمل والاختبارات وشهادات الشكر وتحدّي ركّبها صح"><span class="fl ic" aria-hidden="true"><b style="--i:0">📝</b><b style="--i:1">🧪</b><b style="--i:2">🏅</b><b style="--i:3">🚀</b><b style="--i:4">⚡</b></span><span class="fl tx" aria-hidden="true"><b style="--i:0">أوراق العمل</b><b style="--i:1">الاختبارات</b><b style="--i:2">شهادات الشكر</b><b style="--i:3">أنشئ وانشر وتابع</b><b style="--i:4">ركّبها صح</b></span></a><a class="door d2" href="#rasd" aria-label="رصد الدرجات (المسودة)"><svg viewBox="0 0 64 64" class="gbk" aria-hidden="true"><rect x="9" y="8" width="46" height="52" rx="8" fill="#FFF3E0"/><rect x="23" y="3" width="18" height="11" rx="5" fill="#c9891a"/><rect class="br" style="--i:0" x="17" y="38" width="8" height="14" rx="2" fill="#2a4170"/><rect class="br" style="--i:1" x="28" y="30" width="8" height="22" rx="2" fill="#b85a34"/><rect class="br" style="--i:2" x="39" y="22" width="8" height="30" rx="2" fill="#c9891a"/><circle cx="51" cy="51" r="11" fill="#b85a34" stroke="#fff" stroke-width="3"/><path d="M46 51l4 4 7-8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="msw">رصد الدرجات<b>المسودة</b></span></a></nav>
+<nav class="doors"><a class="door d1" href="#sheets" aria-label="أوراق العمل والاختبارات وشهادات الشكر ولعبة العبها صح"><span class="fl ic" aria-hidden="true"><b style="--i:0">📝</b><b style="--i:1">🧪</b><b style="--i:2">🏅</b><b style="--i:3">🚀</b><b style="--i:4">🎮</b></span><span class="fl tx" aria-hidden="true"><b style="--i:0">أوراق العمل</b><b style="--i:1">الاختبارات</b><b style="--i:2">شهادات الشكر</b><b style="--i:3">أنشئ وانشر وتابع</b><b style="--i:4">العبها صح</b></span></a><a class="door d2" href="#rasd" aria-label="رصد الدرجات (المسودة)"><svg viewBox="0 0 64 64" class="gbk" aria-hidden="true"><rect x="9" y="8" width="46" height="52" rx="8" fill="#FFF3E0"/><rect x="23" y="3" width="18" height="11" rx="5" fill="#c9891a"/><rect class="br" style="--i:0" x="17" y="38" width="8" height="14" rx="2" fill="#2a4170"/><rect class="br" style="--i:1" x="28" y="30" width="8" height="22" rx="2" fill="#b85a34"/><rect class="br" style="--i:2" x="39" y="22" width="8" height="30" rx="2" fill="#c9891a"/><circle cx="51" cy="51" r="11" fill="#b85a34" stroke="#fff" stroke-width="3"/><path d="M46 51l4 4 7-8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="msw">رصد الدرجات<b>المسودة</b></span></a></nav>
 </div>
 <div id="rasd" class="hide"></div>
 <div id="pWork" class="hide">
@@ -354,8 +359,12 @@ function resetSheets() {
   if (GIFT) { $("types").insertBefore(GIFT, $("types").children[2] || null); $("types").style.gridTemplateColumns = "repeat(2,1fr)"; GIFT.style.cssText = "grid-column:1/-1;margin:0"; }
   markType();
   /* زر ظاهر للتحدي بين أنواع الأوراق */
-  if (window.RAKIB && !$("rkGo")) { $("types").insertAdjacentHTML("beforebegin", '<button type="button" id="rkGo">⚡ تحدّي «ركّبها صح»<small>اضغط ثم اختر الدرس</small></button>');
-    $("rkGo").onclick = rkScreen; }
+  if (window.RAKIB && !$("rkGo")) {
+    const cards = (AR4 ? [["imla","✍️","أملِها صح","التاء والهمزات"],["jumal","🧩","ركّبها صح","رتّب الجملة"],["shakl","<span class=\"hrk\">بُ</span>","شكّلها صح","اضبط آخر الكلمة"]] : [["jumal","🧩","ركّبها صح","رتّب الجملة"]]);
+    $("types").insertAdjacentHTML("beforebegin", '<button type="button" id="rkGo" aria-expanded="false">🎮 العبها صح<small>اضغط واختر اللعبة</small></button><div id="rkMenu" hidden>'+cards.map((c,i) => '<button type="button" data-k="'+c[0]+'" style="--i:'+i+'"><i aria-hidden="true">'+c[1]+'</i><b>'+c[2]+'</b><small>'+c[3]+'</small></button>').join("")+'</div>');
+    $("rkGo").onclick = () => { const m = $("rkMenu"); m.hidden = !m.hidden; $("rkGo").setAttribute("aria-expanded", !m.hidden); };
+    $("rkMenu").onclick = e => { const b = e.target.closest("[data-k]"); if (b) rkScreen(b.dataset.k); };
+  }
   if (GIFT && !GIFT.dataset.w && (GIFT.dataset.w = 1)) GIFT.querySelector(".gb").addEventListener("click", () => { if (GIFT.classList.contains("open")) { $("edit").classList.add("hide"); $("res").classList.add("hide"); markType(); } });
   $("types").onclick = e => { const b = e.target.closest(".type"); if (!b) return;
     const bx = document.querySelector("#shBox.open .gb"); if (bx) bx.click(); /* فتح أيقونة يطوي الصندوق */
@@ -416,7 +425,7 @@ function newSheet(m) {
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.shield+'</span><div><b>وضع الاختبار الآمن</b><small>يُقفل الرابط إذا غادر الطالب الصفحة</small></div></div><span class="sw"><input type="checkbox" id="sc"'+(d.sc?" checked":"")+'><i></i></span></label>'
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.user+'</span><div><b>منع الدخول بنفس الاسم</b><small>من جهاز آخر</small></div></div><span class="sw"><input type="checkbox" id="uq"'+(d.uq?" checked":"")+'><i></i></span></label>'
     +'</div><details class="help"><summary>ⓘ ما معنى وضع الاختبار الآمن ومنع الاسم؟</summary><ol><li><b>الاختبار الآمن:</b> إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا، وتُرسل إجاباته، ولا يُفتح مرة أخرى.</li><li><b>منع الاسم المكرر:</b> يمنع الدخول بالاسم نفسه من جهاز آخر، ويتطلب تحديث قواعد Firebase أولًا.</li></ol></details></section>'
-    +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aqm" type="button">+ مزاوجة (من أسئلتي)</button><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button><button class="btn" id="aq3">+ تركيب جملة</button></div>'+(window.RAKIB?'<div class="pbx"><b>⚡ تحدّي «ركّبها صح» الجاهز</b><select class="field" id="rk" aria-label="درس التحدي"><option value="">— اختر الدرس —</option>'+Object.keys(AR4?RAKIB:RAKIB9).map(function(k){return"<option>"+esc(k)+"</option>"}).join("")+'</select><div class="row" id="rkb" hidden><button type="button" class="btn btn-primary" id="rks">💾 احفظ تعديلي</button><button type="button" class="btn" id="rkr">العودة للأصل</button></div><small class="mut" id="rkm" role="status"></small><small class="mut">عدّل أي جملة أو كلمة أدناه ثم احفظ، فتجدها في المرة القادمة. ثلاث جمل تُركَّب وحتى خمسة أسئلة اختيار، ويرى الطالب الصواب فورًا.</small></div>':"")+''
+    +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aqm" type="button">+ مزاوجة (من أسئلتي)</button><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button><button class="btn" id="aq3">+ تركيب جملة</button></div>'+(window.RAKIB?'<div class="pbx"><b>⚡ تحدّي «ركّبها صح» الجاهز</b><select class="field" id="rk" aria-label="درس التحدي"><option value="">— اختر الدرس —</option>'+(AR4&&window.IMLA?'<optgroup label="الإملاء: نموذج لكل أسبوع">'+Object.keys(IMLA).map(n=>'<option>'+n+'</option>').join("")+'</optgroup><optgroup label="تركيب الجمل حسب الدرس">':"")+Object.keys(AR4?RAKIB:RAKIB9).map(function(k){return"<option>"+esc(k)+"</option>"}).join("")+(AR4&&window.IMLA?'</optgroup>':"")+'</select><div class="row" id="rkb" hidden><button type="button" class="btn btn-primary" id="rks">💾 احفظ تعديلي</button><button type="button" class="btn" id="rkr">العودة للأصل</button></div><small class="mut" id="rkm" role="status"></small><small class="mut">عدّل أي جملة أو كلمة أدناه ثم احفظ، فتجدها في المرة القادمة. ثلاث جمل تُركَّب وحتى خمسة أسئلة اختيار، ويرى الطالب الصواب فورًا.</small></div>':"")+''
     +'<div class="pbx"><b>أرسلها إلى أي فصل؟</b><div class="chp" id="pubc"></div></div>'
     +'<div class="pubw"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
   $("aq1").onclick = () => { sync(); qs.push({t:"mcq", q:"", opts:["",""], a:0}); drawQs(); };
@@ -500,22 +509,27 @@ function rkMine() { try { return JSON.parse(localStorage.getItem(rkKey())) || {}
 function rkSave() {
   sync(); const n = $("rk").value; if (!n) return;
   const o = qs.filter(q => q.t === "order" && q.q.trim()).map(q => q.q.trim().replace(/\s+/g," "));
-  const m = rkMine(); m[n] = {o}; localStorage.setItem(rkKey(), JSON.stringify(m)); $("rkm").textContent = "حُفظ تعديلك ✓";
+  const c = qs.filter(q => q.t === "mcq" && q.q.trim() && q.opts.every(x => x.trim())).map(q => [q.q.trim(), q.opts[q.a].trim()].concat(q.opts.filter((_,i) => i !== q.a).map(x => x.trim())));
+  const m = rkMine(); m[n] = {o, c}; localStorage.setItem(rkKey(), JSON.stringify(m)); $("rkm").textContent = "حُفظ تعديلك ✓";
 }
 function rkReset() {
   const n = $("rk").value; if (!n || !confirm("ترجع جمل هذا الدرس إلى أصلها، ويُحذف تعديلك؟")) return;
   const m = rkMine(); delete m[n]; localStorage.setItem(rkKey(), JSON.stringify(m)); qs = [{t:"mcq", q:"", opts:["",""], a:0}]; rkLoad(n); $("rkm").textContent = "رجعت إلى الأصل ✓";
 }
 /* شاشة التحدي المستقلة: ثلاث خطوات لا غير */
-function rkScreen() {
-  newSheet("ws");
+let rkKind = "jumal";
+const RKN = {imla:"أملِها صح", jumal:"ركّبها صح", shakl:"شكّلها صح"};
+const rkSet = k => k === "imla" ? window.IMLA : k === "shakl" ? window.SHAKL : AR4 ? window.RAKIB : window.RAKIB9;
+function rkScreen(kind) {
+  rkKind = kind; newSheet("ws");
   const e = $("edit"), w = document.createElement("div"), sel = $("rk"), row = $("rkb"), msg = $("rkm"), old = sel.closest(".pbx");
   w.id = "rkw";
-  w.innerHTML = '<div class="rks"><b><i>١</i> اختر الدرس</b><div data-s="1"></div></div><div class="rks more"><b><i>٢</i> راجع الجمل، وعدّل ما تشاء</b><div data-s="2"></div></div><div class="rks more"><b><i>٣</i> أرسلها للفصل</b><div data-s="3"></div></div><button type="button" class="btn" id="rkx">✕ إغلاق</button>';
+  w.innerHTML = '<div class="rks"><b><i>١</i> '+RKN[kind]+': اختر النموذج</b><div data-s="1"></div></div><div class="rks more"><b><i>٢</i> راجع، وعدّل ما تشاء</b><div data-s="2"></div></div><div class="rks more"><b><i>٣</i> أرسلها للفصل</b><div data-s="3"></div></div><button type="button" class="btn" id="rkx">✕ إغلاق</button>';
   e.prepend(w);
   const at = n => w.querySelector('[data-s="'+n+'"]');
   at(1).append(sel);
-  const add = document.createElement("button"); add.type = "button"; add.className = "btn"; add.textContent = "+ أضف جملة"; add.onclick = () => { sync(); qs.push({t:"order", q:"", fast:true}); drawQs(); };
+  sel.innerHTML = '<option value="">— اختر —</option>' + Object.keys(rkSet(kind)).map(n => '<option>'+esc(n)+'</option>').join("");
+  const add = document.createElement("button"); add.type = "button"; add.className = "btn"; add.textContent = "+ أضف سؤالًا"; add.onclick = () => { sync(); qs.push(qs.some(q => q.t === "mcq" && q.fast) ? {t:"mcq", q:"", opts:["","",""], a:0, fast:true} : {t:"order", q:"", fast:true}); drawQs(); };
   at(2).append($("qs"), add, row, msg);
   at(3).append($("pubc").closest(".pbx"), $("pub").closest(".pubw"), $("em"));
   old.remove();
@@ -526,10 +540,11 @@ function rkScreen() {
 }
 /* يملأ الورقة بتحدّي الدرس المختار */
 function rkLoad(n) {
-  const R = rkMine()[n] || (window.RAKIB && (AR4?RAKIB:RAKIB9)[n]); $("rkb").hidden = !R; $("rkm").textContent = ""; if (!R) return;
+  const R = rkMine()[n] || (rkSet(rkKind)||{})[n]; $("rkb").hidden = !R; $("rkm").textContent = ""; if (!R) return;
   if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) return;
-  qs = R.o.map(s => ({t:"order", q:s, fast:true}));
-  $("ti").value = "تحدّي ركّبها صح: " + n; $("ls").value = n; drawQs();
+  qs = (R.o||[]).map(s => ({t:"order", q:s, fast:true})).concat((R.c||[]).map(c => {
+    const idx = shuffle(c.slice(1).map((_,i)=>i)); return {t:"mcq", q:c[0], opts:idx.map(i => c[i+1]), a:idx.indexOf(0), fast:true}; }));
+  $("ti").value = RKN[rkKind] + ": " + n.replace(/^تشكيل: /, ""); $("ls").value = n; drawQs();
 }
 function rkH(t){var h=5381;String(t).split("").forEach(function(c){h=(h*33+c.charCodeAt(0))>>>0});return h}
 function mzEdit(q) {
@@ -742,6 +757,8 @@ async function results(w) {
 </script>
 <div id="shBox"></div>
 <script src="rakib.js"></script>
+<script src="imla.js?v=1"></script>
+<script src="shakl.js?v=1"></script>
 <script src="match.js?v=2"></script>
 <script src="../shahada/gift.js?v=6"></script>
 </main>
