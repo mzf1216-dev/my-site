@@ -466,6 +466,12 @@ body.allmode #wel{display:none!important}
 @media print{#wel{display:none!important}}
 .sxl{max-height:320px;overflow:auto;display:grid;gap:8px;margin-top:6px}.sxo{text-align:right;font:inherit;cursor:pointer;border:2px solid #c9891a;border-radius:12px;background:#ffe6c2;color:#2a4170;padding:8px 10px}.sxo b{display:block}.sxo span{font-size:.9rem}.sxadd{margin-top:10px}
 .mxq summary{cursor:pointer;font-weight:700}.mxed textarea{width:100%}
+/* نبضة الخريطة: العبارة تتقدم ثم تعود، وما تحتها يظهر واحدًا بعد واحد */
+@keyframes mxbeat{0%{transform:scale(.9);opacity:0}55%{transform:scale(1.07);opacity:1}100%{transform:scale(1)}}
+.mxb[open]>summary,.mxq[open]>summary{animation:mxbeat .55s ease both}
+.mxb[open]>ul>li,.mxq[open]>span,.mxq[open]>small{display:block;animation:mxbeat .6s ease both}
+.mxb[open]>ul>li:nth-child(2){animation-delay:.18s}.mxb[open]>ul>li:nth-child(3){animation-delay:.36s}.mxb[open]>ul>li:nth-child(4){animation-delay:.54s}.mxb[open]>ul>li:nth-child(n+5){animation-delay:.72s}
+@media(prefers-reduced-motion:reduce){.mx *{animation:none!important}}
 </style>
 <style>
 /* شاشة الغياب */
