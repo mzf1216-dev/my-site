@@ -84,3 +84,25 @@ if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",s
   st.textContent='html body .kb-cur{outline:4px solid #b85a34!important;outline-offset:2px}html body tr.kb-cur>td{background:#ffe6c2!important;color:#2a4170!important}';
   document.head.appendChild(st);
 })();
+
+/* رابع ابتدائي: كل الأرقام هندية، عدا أرقام الدرجات */
+(function(){
+  if(!/[?&]s=ar4(&|$)/.test(location.search))return;
+  var SKIP='script,style,textarea,code,[contenteditable],#tbl,#cfg,#cfgmsg,#grInfo,#an,#rg,#rasd,#rpv td';
+  function hi(s){return s.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});}
+  function one(n){
+    var e=n.parentElement; if(!e||!/\d/.test(n.nodeValue)||/https?:\/\//.test(n.nodeValue)||e.closest(SKIP))return;
+    if(e.tagName==='OPTION'&&!e.hasAttribute('value'))e.setAttribute('value',e.value); /* تبقى القيمة كما هي */
+    n.nodeValue=hi(n.nodeValue);
+  }
+  function all(r){
+    if(r.nodeType===3){one(r);return;}
+    var w=document.createTreeWalker(r,4),l=[],n; while((n=w.nextNode()))l.push(n); l.forEach(one);
+  }
+  function start(){
+    all(document.body);
+    new MutationObserver(function(m){m.forEach(function(x){if(x.type==='characterData')one(x.target);else [].forEach.call(x.addedNodes,all);});})
+      .observe(document.body,{subtree:true,childList:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
