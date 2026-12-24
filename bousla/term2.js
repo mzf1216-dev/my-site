@@ -28,6 +28,21 @@
       localStorage.setItem(mark, "1");
     } catch (_) {}
   });
+  /* روابط عروض وفيديو دروس الفترة الأولى تخرج من المكتبة إلى arch.md1 (تُحفظ ولا تُمسح) */
+  ["", "_c2", "_c3", "_c4", "_c5"].forEach(function (x) {
+    var key = "is_g9_tracker_v1" + x, mark = "bousla_t2md_" + key;
+    try {
+      if (localStorage.getItem(mark)) return;
+      var r = JSON.parse(localStorage.getItem(key) || "null");
+      if (r && r.md) {
+        var ids = ((r.arch && r.arch.ls1) || []).map(function (l) { return String(l.id); });
+        var old = function (m) { return T1.indexOf(String(m.ln || "").replace(/^[^:]*:\s*/, "")) > -1 || (m.lid && ids.indexOf(String(m.lid)) > -1 && !(r.ls || []).some(function (l) { return String(l.id) == String(m.lid); })); };
+        var out = r.md.filter(old);
+        if (out.length) { r.arch = r.arch || {}; r.arch.md1 = (r.arch.md1 || []).concat(out); r.md = r.md.filter(function (m) { return !old(m); }); localStorage.setItem(key, JSON.stringify(r)); }
+      }
+      localStorage.setItem(mark, "1");
+    } catch (_) {}
+  });
   /* الفترة الدراسية الأولى مقفلة: شاشة «اختر بياناتك» تبدأ على الثانية، الفترة الأولى منها */
   try {
     var g = JSON.parse(localStorage.getItem("bousla_gate_last") || "{}") || {};
