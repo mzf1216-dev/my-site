@@ -465,6 +465,7 @@ body.allmode #wel{display:none!important}
 @media (prefers-reduced-motion:reduce){#wel .wn,#wel.in{animation:none}#wel .wq p,#wel .wd button,#wel .wgo{transition:none}}
 @media print{#wel{display:none!important}}
 .sxl{max-height:320px;overflow:auto;display:grid;gap:8px;margin-top:6px}.sxo{text-align:right;font:inherit;cursor:pointer;border:2px solid #c9891a;border-radius:12px;background:#ffe6c2;color:#2a4170;padding:8px 10px}.sxo b{display:block}.sxo span{font-size:.9rem}.sxadd{margin-top:10px}
+.mxq summary{cursor:pointer;font-weight:700}.mxed textarea{width:100%}
 </style>
 <style>
 /* شاشة الغياب */
@@ -2792,11 +2793,29 @@ return h+'<div class="row rcw">'+waA(rcAll(l,r,0),"إرسال الملخص وا�
 lsl.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("summary");if(s&&s.parentNode.classList.contains("lpn")){e.preventDefault();var d=s.parentNode,o=!d.open;Array.prototype.forEach.call(d.parentNode.children,function(x){if(x.classList.contains("lpn"))x.open=false});d.open=o;return}
 var p=e.target.closest&&e.target.closest("[data-pn]");if(!p)return;var c=p.closest("details.lc");if(!c)return;e.preventDefault();c.open=true;Array.prototype.forEach.call(c.querySelectorAll("details.lpn"),function(x){x.open=x.getAttribute("data-pk")==p.getAttribute("data-pn")})},true);
 function mmOf(l){return l.mm||MM[(l.type||"")+"|"+lsParts(l)[1]]||null}
-function mmHtml(l){var m=mmOf(l);if(!m)return'<div class="ove">ستُبنى الخريطة الذهنية لهذا الدرس من كتاب الطالب قريبًا.</div>';var C=["var(--c-navy)","var(--c-teal)","var(--c-orange)","var(--c-purple)","var(--c-rose)","var(--c-cyan)"],pts=0;
+function mmHtml(l){var m=mmOf(l);if(!m)return'<div class="ove">لا خريطة لهذا الدرس بعد. ابنِ خريطتك بأفكارك وأسئلتك.</div><div class="row"><button type="button" class="btn btn-primary" data-me="new">＋ أنشئ خريطتك</button></div>';var C=["var(--c-navy)","var(--c-teal)","var(--c-orange)","var(--c-purple)","var(--c-rose)","var(--c-cyan)"],pts=0;
 m.b.forEach(function(b){pts+=b.n.length});
-var br=function(b,i){var k=C[i%C.length];return'<details class="mxb" open style="--k:'+k+';order:'+(i+1)+'"><summary><span class="mxn">'+(i+1)+'</span><b>'+esc(b.t)+'</b><em>'+b.n.length+'</em></summary><ul>'+b.n.map(function(n){return'<li>'+(n.h?'<b>'+esc(n.h)+'</b>':'')+(n.x?'<span>'+esc(n.x)+'</span>':'')+(n.d?'<small>'+esc(n.d)+'</small>':'')+'</li>'}).join("")+'</ul></details>'};
+var br=function(b,i){var k=C[i%C.length];return'<details class="mxb" style="--k:'+k+';order:'+(i+1)+'"><summary><span class="mxn">'+(i+1)+'</span><b>'+esc(b.t)+'</b><em>'+b.n.length+'</em></summary><ul>'+b.n.map(function(n){if(n.q)return'<li><details class="mxq"><summary>❓ '+esc(n.q)+'</summary><span>'+esc(n.a||"")+'</span></details></li>';if(n.h&&n.d)return'<li><details class="mxq"><summary>'+esc(n.h)+'</summary>'+(n.x?'<span>'+esc(n.x)+'</span>':'')+'<small>'+esc(n.d)+'</small></details></li>';return'<li>'+(n.h?'<b>'+esc(n.h)+'</b>':'')+(n.x?'<span>'+esc(n.x)+'</span>':'')+(n.d?'<small>'+esc(n.d)+'</small>':'')+'</li>'}).join("")+'</ul></details>'};
 var R=[],L=[];m.b.forEach(function(b,i){(i%2?L:R).push(br(b,i))});
-return'<div class="mx"><div class="mxc"><div class="mxo"><i>خريطة ذهنية</i><b>'+esc(m.c||lsParts(l)[1])+'</b><small>'+m.b.length+' محاور · '+pts+' نقطة</small></div></div><div class="mxr">'+R.join("")+'</div><div class="mxl">'+L.join("")+'</div><div class="mxs">المصدر: '+esc(m.src||"")+'</div></div>'}
+return'<div class="mx"><div class="mxc"><div class="mxo"><i>خريطة ذهنية</i><b>'+esc(m.c||lsParts(l)[1])+'</b><small>'+m.b.length+' محاور · '+pts+' نقطة</small></div></div><div class="mxr">'+R.join("")+'</div><div class="mxl">'+L.join("")+'</div><div class="mxs">'+(l.mm?"خريطة عدّلتها بيدك":"المصدر: "+esc(m.src||""))+'</div></div><div class="row"><button type="button" class="btn" data-me="edit">✎ عدّل الخريطة أو أضف</button></div>'}
+/* محرر الخريطة: سطر لكل فكرة، وسطر لكل سؤال وجوابه؛ ما لم يُغيَّر يبقى كما في الأصل */
+function mmLine(n){return n.q?"":[n.h,n.x,n.d].filter(Boolean).join(" — ")}
+function mmQ(n){return n.q?n.q+" = "+(n.a||""):""}
+function mmBranch(b,i){return'<div class="box mxed" data-i="'+i+'"><label class="ta">الفكرة الرئيسية<textarea class="field" rows="1" data-k="t">'+esc(b.t||"")+'</textarea></label><label class="ta">الأفكار الفرعية (فكرة في كل سطر)<textarea class="field" rows="4" data-k="n">'+esc(b.n.map(mmLine).filter(Boolean).join("\n"))+'</textarea></label><label class="ta">أسئلة وأجوبتها (في كل سطر: السؤال = الجواب)<textarea class="field" rows="2" data-k="q">'+esc(b.n.map(mmQ).filter(Boolean).join("\n"))+'</textarea></label><button type="button" class="btn" data-me="del">احذف هذا المحور</button></div>'}
+function mmForm(l){var m=mmOf(l)||{c:lsParts(l)[1],b:[{t:"",n:[]}]};return'<label class="ta">عنوان الخريطة<textarea class="field" rows="1" data-k="c">'+esc(m.c||lsParts(l)[1]||"")+'</textarea></label><div class="mxeds">'+m.b.map(mmBranch).join("")+'</div><div class="row"><button type="button" class="btn" data-me="add">＋ محور جديد</button><button type="button" class="btn btn-primary" data-me="save">حفظ الخريطة</button><button type="button" class="btn" data-me="cancel">إلغاء</button>'+(l.mm?'<button type="button" class="btn" data-me="reset">العودة للأصلية</button>':"")+'</div><p class="sub" role="status"></p>'}
+function mmRead(l,box){var old=mmOf(l),lines=function(e,k){return e.querySelector('[data-k="'+k+'"]').value.split("\n").map(function(z){return z.trim()}).filter(Boolean)};
+var b=Array.prototype.map.call(box.querySelectorAll(".mxed"),function(e){var i=+e.getAttribute("data-i"),o=old&&old.b[i]?old.b[i].n:[];
+var n=lines(e,"n").map(function(z){return o.filter(function(y){return mmLine(y)==z})[0]||{x:z}});
+lines(e,"q").forEach(function(z){var k=z.indexOf("=");n.push(k<0?{q:z,a:""}:{q:z.slice(0,k).trim(),a:z.slice(k+1).trim()})});
+return{t:e.querySelector('[data-k="t"]').value.trim(),n:n}}).filter(function(x){return x.t||x.n.length});
+return b.length?{c:box.querySelector('[data-k="c"]').value.trim(),src:old&&old.src||"",b:b}:null}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-me]");if(!t)return;var d=t.closest("[data-lid]");if(!d)return;var l=lsById(d.getAttribute("data-lid")),box=d.querySelector(".mmv"),a=t.getAttribute("data-me");
+if(a=="new"||a=="edit")box.innerHTML=mmForm(l);
+else if(a=="add"){var w=box.querySelector(".mxeds");w.insertAdjacentHTML("beforeend",mmBranch({t:"",n:[]},999))}
+else if(a=="del"){if(confirm("حذف هذا المحور؟"))t.closest(".mxed").remove()}
+else if(a=="save"){var m=mmRead(l,box);if(!m){box.querySelector("[role=status]").textContent="اكتب فكرة واحدة على الأقل.";return}l.mm=m;save();box.innerHTML=mmHtml(l)}
+else if(a=="cancel")box.innerHTML=mmHtml(l);
+else if(a=="reset"&&confirm("العودة للخريطة الأصلية وحذف تعديلك؟")){delete l.mm;save();box.innerHTML=mmHtml(l)}});
 function isQ(b){return b[0]=="قرآن وتجويد"}
 /* لغتي: المنهج ظاهر من أول فتح دون ضغط */
 if(window.AR4)setTimeout(function(){if(!ALLM&&!(S.ls||[]).length)lb.onclick()},0);
