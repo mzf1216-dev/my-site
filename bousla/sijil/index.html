@@ -633,6 +633,17 @@ body.home .ban{opacity:1;filter:none}
 <style>/* «الكل»: المحدد من الأزرار واضح */
 html body #al button.btn[data-av].on,html body #al button.btn[data-avp].on{background:#a84e2b!important;color:#fff!important;border:3px solid #ffe6c2!important}
 html body #al button.btn[data-av].on::before,html body #al button.btn[data-avp].on::before{content:"✓ "}</style>
+<style>#plE{margin:6px 0 10px}#plE .plHint{margin:0 0 6px;font-size:13px;opacity:.85;text-align:right}
+#plE .plI{display:flex;align-items:center;gap:8px;background:#FFF3E0;border:2px solid #b85a34;border-radius:14px;padding:4px 10px;margin:6px 0}
+#plE .plI:nth-child(even){border-color:#2a4170}
+#plE .plI .bnum{--bnum:#b85a34;color:#b85a34;font-weight:800;font-size:13px}
+#plE .plI textarea{flex:1;min-width:0;border:0;background:transparent;color:#2a4170;font:inherit;font-weight:700;font-size:14px;line-height:1.6;resize:none;overflow:hidden;padding:4px 0;margin:0;box-shadow:none;min-height:0}
+#plE .plX{flex:none;border:0;background:transparent;color:#b85a34;font-size:15px;font-weight:800;cursor:pointer;padding:6px}
+#plE .plAdd{width:100%;border:2px dashed currentColor;background:transparent;color:inherit;border-radius:14px;padding:7px;font:inherit;font-weight:800;cursor:pointer}
+#fb .plA .ar,#plW .ar{display:flex;flex-wrap:wrap;gap:8px}
+#plW{margin-top:10px}#plW .plWb{width:100%;border:0;border-radius:14px;padding:10px;font:inherit;font-weight:800;background:#1f7a4a;color:#fff;cursor:pointer}
+#plW label{display:block;text-align:right;font-weight:700;margin:8px 0}#plW textarea,#plW input[type=tel]{width:100%;box-sizing:border-box;background:#FFF3E0;color:#2a4170;border:2px solid #2a4170;border-radius:12px;padding:8px;font:inherit;font-weight:700;margin-top:4px}
+#plW .waC{display:flex;gap:8px;align-items:center}</style>
 </head>
 <body>
 <main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
@@ -660,6 +671,8 @@ html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
 <section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>الكل</option><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفترة الدراسية<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأولى"><option value="الثانية"></datalist></label><label>الفترة<select id="per"><option value="1">الفترة الأولى</option><option value="2" disabled>🔒 الفترة الثانية</option></select></label><label class="wlb"><span>تقويم الطالب</span><select id="exm"><option value="">تقويم مستمر</option><option value="1">اختبار نهاية الفترة الدراسية الأولى</option><option value="2">اختبار نهاية الفترة الدراسية الثانية</option></select></label></section><div id="exmN" class="box" style="display:none;margin:10px 0;text-align:center"></div>
 <div id="al" class="hide"></div>
+<a id="shL" href="../shahada/" style="display:block;text-align:center;margin:6px 0;padding:8px;border-radius:14px;background:#b85a34;color:#fff;font-weight:800;text-decoration:none">🏅 شهادات الشكر</a>
+<script>if(window.AR4)document.getElementById("shL").href="../shahada/?s=ar4"</script>
 <nav id="nav">
 <button class="btn" data-t="at">الحضور والغياب</button>
 <button class="btn" data-t="log">سجل الدرجات</button>
@@ -911,6 +924,39 @@ g.forEach(function(a,i){if(!a.length)return;a.sort(function(x,y){return x.p-y.p}
 document.getElementById("need").innerHTML=h||'<div class="empty">'+(any?"لا يوجد طلاب يحتاجون خطة علاجية حسب الدرجات الحالية.":"أدخل درجات الطلاب في السجل ليظهر من يحتاج خطة علاجية.")+"</div>"}
 function goPlan(id){S.sel=id;save();document.querySelector('#nav [data-t="plan"]').click();var f=document.getElementById("fb");if(f)f.scrollIntoView({behavior:"smooth",block:"start"})}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pl]");if(b)goPlan(b.getAttribute("data-pl"))});
+/* محرر بنود الخطة: بطاقات مرقمة يعدلها المعلم أو يحذفها أو يضيف عليها */
+function plEd(){var box=document.getElementById("plE");if(!box||!PLCUR)return;
+var old=(S.rpl||[]).filter(function(x){return x.sid==PLCUR.sid&&x.cp==PLCUR.cp&&x.s!="d"&&x.lo==PLCUR.lo})[0];
+if(old){PLCUR.items=old.items.slice();var n=document.getElementById("plN");if(n)n.value=old.note||""}
+box.innerHTML='<p class="plHint">اضغط على أي بند لتعديله.'+(old?' هذه خطتك المحفوظة.':'')+'</p><div id="plL"></div><button type="button" class="plAdd">＋ أضف بندًا</button>';
+var L=box.querySelector("#plL");
+function ar(t){return String(t).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+function fit(t){t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"}
+function num(){[].forEach.call(L.querySelectorAll(".bnum"),function(b,i){b.textContent=ar(i+1)})}
+function sync(){PLCUR.items=[].map.call(L.querySelectorAll("textarea"),function(t){return esc(t.value.trim())}).filter(Boolean)}
+function add(v,focus){var d=document.createElement("div");d.className="plI";d.innerHTML='<span class="bnum"></span><textarea rows="1" aria-label="بند الخطة" placeholder="اكتب البند"></textarea><button type="button" class="plX" title="حذف البند" aria-label="حذف البند">✕</button>';
+var t=d.querySelector("textarea"),x=document.createElement("textarea");x.innerHTML=v;t.value=ar(x.value);L.appendChild(d);num();fit(t);
+t.oninput=function(){fit(t);sync()};d.querySelector(".plX").onclick=function(){d.remove();num();sync()};if(focus)t.focus()}
+PLCUR.items.forEach(function(v){add(v)});sync();
+box.querySelector(".plAdd").onclick=function(){add("",true)};plWa();}
+/* إرسال لولي الأمر بواتساب: رسالة يراجعها المعلم ويرسلها بنفسه، والرقم يُحفظ مع الطالب في هذا الجهاز */
+function plWa(){var box=document.getElementById("plE");if(!box||!PLCUR)return;var st=S.st.filter(function(x){return x.id==PLCUR.sid})[0];if(!st)return;
+var k=PLCUR.kind||(PLCUR.pct<50?"u":PLCUR.pct<70?"r":PLCUR.pct<90?"f":"e");
+var head={u:"يحتاج ابنكم إلى دعم عاجل، ونحن على ثقة بأن تعاوننا سيرفع مستواه.",r:"يحتاج ابنكم إلى متابعة علاجية في بعض المهارات.",f:"مستوى ابنكم جيد، وبمتابعة يسيرة يصل إلى الإتقان.",e:"يسرنا إبلاغكم بتميز ابنكم، ونقترح له ما يثري تعلمه."}[k];
+var tips=k=="e"?["شجعوه وأثنوا على تميزه.","وفروا له قراءة أو نشاطًا إضافيًا يحبه.","اطلبوا منه أن يشرح لكم ما تعلمه."]:["خصصوا له ربع ساعة يوميًا للمراجعة في مكان هادئ.","تابعوا تسليم واجباته وأوراق العمل في وقتها.","اطلبوا منه أن يشرح لكم ما تعلمه، وشجعوه على كل تقدم."];
+var msg="السلام عليكم ورحمة الله وبركاته\nولي أمر الطالب: "+st.name+"\n"+head+"\nالمادة: "+SN+"\n\nكيف تساعدونه في البيت:\n"+tips.map(function(t){return"• "+t}).join("\n")+"\n\nنشكر لكم تعاونكم.\nمعلم المادة";
+var w=document.createElement("div");w.id="plW";w.innerHTML='<button type="button" class="plWb" aria-expanded="false">📱 إرسال لولي الأمر (واتساب)</button><div class="plWp" hidden><label>نص الرسالة (عدّله كما تريد)<textarea id="waT" rows="9"></textarea></label><label>رقم جوال ولي الأمر (اختياري)<input type="tel" id="waN" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr"></label><label class="waC"><input type="checkbox" id="waOk"> تأكدت أن هذا رقم ولي أمر هذا الطالب</label><div class="ar"><button type="button" class="btn btn-primary" id="waS">إرسال إلى الرقم</button><button type="button" class="btn" id="waP">اختيار المحادثة من واتساب</button><button type="button" class="btn" id="waY">نسخ الرسالة</button></div><p class="plHint">بلا رقم: اضغط «نسخ الرسالة»، وافتح قروب أولياء الأمور، واضغط على اسم ولي الأمر ثم «مراسلة» وألصقها في الخاص.</p><button type="button" class="btn" id="waG" style="width:100%;margin-top:8px">📢 رسالة إعلام لقروب أولياء الأمور (مرة واحدة)</button><div id="waM" class="sub" role="status"></div></div>';
+var old=document.getElementById("plW");if(old)old.remove();var a=box.parentNode.querySelector(".plA");a.parentNode.insertBefore(w,a.nextSibling);
+var T=w.querySelector("#waT"),N=w.querySelector("#waN"),OK=w.querySelector("#waOk"),M=w.querySelector("#waM");T.value=msg;N.value=st.ph||"";OK.checked=!!st.ph;
+w.querySelector(".plWb").onclick=function(){var p=w.querySelector(".plWp");p.hidden=!p.hidden;this.setAttribute("aria-expanded",!p.hidden)};
+N.oninput=function(){OK.checked=false};
+w.querySelector("#waS").onclick=function(){var d=N.value.replace(/[٠-٩]/g,function(c){return"٠١٢٣٤٥٦٧٨٩".indexOf(c)}).replace(/\D/g,"").replace(/^00/,"").replace(/^0?(5\d{8})$/,"966$1");
+if(!/^9665\d{8}$/.test(d)){M.textContent="اكتب رقم جوال صحيحًا يبدأ بـ 05";return}
+if(!OK.checked){M.textContent="تأكد من الرقم ثم ضع علامة التأكيد.";return}
+st.ph="0"+d.slice(3);save();M.textContent="فُتح واتساب، وراجع الرسالة ثم اضغط إرسال.";window.open("https://wa.me/"+d+"?text="+encodeURIComponent(T.value),"_blank","noopener")};
+w.querySelector("#waP").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(T.value),"_blank","noopener")};
+w.querySelector("#waG").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent("السلام عليكم ورحمة الله وبركاته\nأولياء الأمور الكرام، معكم معلم مادة "+SN+".\nسأحفظ أرقامكم الموجودة في هذا القروب في سجل المتابعة الخاص بي، لأتواصل مع كل ولي أمر على الخاص فيما يخص ابنه فقط: مستواه، وما يحتاجه من متابعة أو إثراء.\nالأرقام تبقى عندي ولا أشاركها مع أحد، ومن لا يرغب في ذلك فليبلغني على الخاص.\nشاكرًا لكم تعاونكم."),"_blank","noopener")};
+w.querySelector("#waY").onclick=function(){navigator.clipboard.writeText(T.value).then(function(){M.textContent="نُسخت الرسالة ✓"},function(){T.select();M.textContent="حدّدت النص، فانسخه."})};}
 function renderPlan(){renderNeed();
 var sel=document.getElementById("sel");
 sel.innerHTML=S.st.map(function(s){return'<option value="'+s.id+'"'+(s.id==S.sel?" selected":"")+">"+esc(s.name)+"</option>"}).join("");
@@ -928,10 +974,10 @@ var li=lvIdx(r.pct),T=LV.length>2?2:1;
 var fbs=["أقوى بند للطالب: "+nm(hiK)+" ("+Math.round(r.c[hiK])+"%).","أضعف بند للطالب: "+nm(lowK)+" ("+Math.round(r.c[lowK])+"%).",li<T?"مستواه مطمئن، والأنسب تعزيزه وإعطاؤه مهام إثرائية.":li<LV.length-1?"مستواه متوسط، ويحتاج متابعة في البند الأضعف قبل الاختبار القادم.":"مستواه منخفض، ويستحسن البدء بالخطة العلاجية الآن وإبلاغ ولي الأمر."];
 h+="<li>"+(li<T?"مستواه مطمئن، والأنسب تعزيزه وإعطاؤه مهام إثرائية.":li<LV.length-1?"مستواه متوسط، ويحتاج متابعة في البند الأضعف قبل الاختبار القادم.":"مستواه منخفض، ويستحسن البدء بالخطة العلاجية الآن وإبلاغ ولي الأمر.")+"</li></ul>";
 var weak=li>=T?lowK:null;
-if(weak){var g=weak.charAt(0)=="t"?"t":weak;h+="<h3>الخطة العلاجية المقترحة (بند: "+nm(weak)+")</h3><ul>"+PLAN[g].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>";
+if(weak){var g=weak.charAt(0)=="t"?"t":weak;h+="<h3>الخطة العلاجية المقترحة (بند: "+nm(weak)+")</h3><div id=\"plE\"></div>";
 PLCUR={sid:st.id,cp:S.cp,pct:Math.round(r.pct),lvl:tagTxt(r.pct),hi:nm(hiK),lo:nm(lowK),loP:Math.round(r.c[lowK]),fb:fbs,items:PLAN[g].slice()};
 h+='<div class="plA"><textarea id="plN" rows="2" placeholder="ملاحظات المعلم على الخطة (اختياري)"></textarea><div class="ar"><button class="btn btn-primary" data-pa="save">حفظ الخطة</button><button class="btn btn-primary" data-pa="start">حفظ وبدء الخطة</button><button class="btn" data-pa="prn">طباعة / PDF</button></div><div id="plM" class="sub" role="status"></div></div>'}else PLCUR=null;
-o.innerHTML=h;renderPlSaved()}
+o.innerHTML=h;plEd();renderPlSaved()}
 
 var PLCUR=null;
 function tagTxt(p){var d=document.createElement("div");d.innerHTML=tagHtml(p);return d.textContent}
@@ -949,7 +995,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 if(a){if(!PLCUR)return;var n=document.getElementById("plN"),note=n?n.value.trim():"";
 if(a=="prn"){var t=JSON.parse(JSON.stringify(PLCUR));t.date=tdy();t.note=note;plPrint(t);return}
 var ex=S.rpl.filter(function(x){return x.sid==PLCUR.sid&&x.cp==PLCUR.cp&&x.s!="d"&&x.lo==PLCUR.lo})[0];
-if(ex){if(a=="start"&&ex.s=="s"){ex.s="r";ex.start=tdy()}save();if(m)m.textContent=a=="start"?"الخطة محفوظة وبدأ تنفيذها ✓":"هذه الخطة محفوظة سابقًا (راجعها في القائمة أدناه) ✓";renderPlSaved();return}
+if(ex){ex.items=PLCUR.items.slice();ex.note=note;if(a=="start"&&ex.s=="s"){ex.s="r";ex.start=tdy()}save();if(m)m.textContent=a=="start"?"الخطة محفوظة وبدأ تنفيذها ✓":"تم حفظ التعديلات ✓";renderPlSaved();return}
 var o=JSON.parse(JSON.stringify(PLCUR));o.id=Date.now();o.date=tdy();o.note=note;o.s=a=="start"?"r":"s";if(a=="start")o.start=tdy();S.rpl.push(o);save();if(m)m.textContent=a=="start"?"تم الحفظ وبدء الخطة ✓":"تم حفظ الخطة ✓";renderPlSaved();return}
 var id=b.getAttribute("data-id"),x=S.rpl.filter(function(y){return y.id==id})[0];if(!x)return;var k=b.getAttribute("data-pb");
 if(k=="prn"){plPrint(x);return}
@@ -2864,7 +2910,8 @@ window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[]
     var other = weak === "w" ? "t" : "w";
     PLCUR = { sid: o.st.id, cp: S.cp, pct: Math.round(o.p), lvl: o.b.t, kind: o.b.k, hi: AREA[other], lo: AREA[weak], loP: Math.round(o[weak]), fb: fb, items: items };
     var f = document.getElementById("fb");
-    f.innerHTML = '<div class="box"><b>' + esc(o.st.name) + "</b>: " + Math.round(o.p) + '% <span class="tag" style="background:' + o.b.c + '">' + o.b.t + "</span></div><ul>" + fb.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul><h3>الخطة " + (o.b.k === "e" ? "الإثرائية" : o.b.k === "f" ? "المقترحة للمتابعة" : "العلاجية المقترحة") + "</h3><ul>" + items.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul><div class="plA"><textarea id="plN" rows="2" placeholder="ملاحظات المعلم على الخطة (اختياري)"></textarea><div class="ar"><button class="btn btn-primary" data-pa="save">حفظ الخطة</button><button class="btn btn-primary" data-pa="start">حفظ وبدء الخطة</button><button class="btn" data-pa="prn">طباعة / PDF</button></div><div id="plM" class="sub" role="status"></div></div>';
+    f.innerHTML = '<div class="box"><b>' + esc(o.st.name) + "</b>: " + Math.round(o.p) + '% <span class="tag" style="background:' + o.b.c + '">' + o.b.t + "</span></div><ul>" + fb.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul><h3>الخطة " + (o.b.k === "e" ? "الإثرائية" : o.b.k === "f" ? "المقترحة للمتابعة" : "العلاجية المقترحة") + "</h3><div id=\"plE\"></div>" + '<div class="plA"><textarea id="plN" rows="2" placeholder="ملاحظات المعلم على الخطة (اختياري)"></textarea><div class="ar"><button class="btn btn-primary" data-pa="save">حفظ الخطة</button><button class="btn btn-primary" data-pa="start">حفظ وبدء الخطة</button><button class="btn" data-pa="prn">طباعة / PDF</button></div><div id="plM" class="sub" role="status"></div></div>';
+    plEd();
     f.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   var rp = renderPlan, ra = renderAn;
