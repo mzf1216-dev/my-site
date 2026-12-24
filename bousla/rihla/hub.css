@@ -29,3 +29,8 @@ h1{font-size:2rem;line-height:1.5}.sub{margin:-8px 0 8px}#mood{margin-bottom:10p
 .tl{touch-action:manipulation}
 #grow.pan.on{display:flex;flex-wrap:wrap;gap:0 10px}#grow>*{width:100%}#grow>details.box:not([open]){width:calc(50% - 5px);text-align:center;display:grid;place-items:center;padding:12px 6px}
 #grow>details.box:not([open])>summary{list-style:none;font-size:1rem;line-height:1.6}#grow>details.box>summary::-webkit-details-marker{display:none}
+/* المعتمد: «تغذيتك الراجعة» لوحة تكريم، وكل ما يُختار ذهبي لا أزرق */
+*{-webkit-tap-highlight-color:rgba(201,137,26,.25)}
+#grow .box.me{background:linear-gradient(180deg,#fffdf6,#ffeec2);color:#4a3208;border:6px double #c9891a;border-radius:22px;text-align:center;font-size:1.12rem}
+#grow .box.me h2{color:#b85a34;font:700 1.9rem "Aref Ruqaa",serif;margin:0 0 8px}#grow .box.me p{margin:6px 0}#grow .box.me b{display:block;color:#a9740f}
+.faces button.on,.chip.on,.chips button.on,#mood .faces button.on,.tl.on{background:linear-gradient(135deg,#ffd98a,#c9891a)!important;border-color:#a9740f!important;color:#2a1c05!important}
