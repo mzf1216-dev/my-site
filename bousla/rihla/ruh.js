@@ -84,7 +84,7 @@ $("skd").onclick=function(){leaf("جرّبت: "+SP[si][1]);this.textContent="ص�
 $("skn").onclick=function(){si=(si+1)%SP.length;spark()};spark();
 
 /* شجرة الأثر */
-$("rpc").innerHTML='<div id="tree"></div><p class="rc" id="tc"></p><div id="tfr"></div><textarea id="tw" maxlength="300" placeholder="طالب ابتسم، سؤال أدهشك، حصة مشت كما تحب…"></textarea><button type="button" class="rbtn" id="ts">علّقها في الشجرة</button><button type="button" class="rbtn alt" id="tg">ذكّرني بلحظة جميلة</button><p class="got" id="tm" role="status"></p><p class="rn">تبقى في هذا المتصفح وحده، ولا يراها غيرك.</p>';
+$("rpc").innerHTML='<div id="tree"></div><p class="rc" id="tc"></p><div id="tfr"></div><textarea id="tw" maxlength="300" placeholder="طالب ابتسم، سؤال أدهشك، حصة مشت كما تحب…"></textarea><button type="button" class="rbtn" id="ts">علّقها في الشجرة</button><button type="button" class="rbtn alt" id="tg">ذكّرني بلحظة جميلة</button><p class="got" id="tm" role="status"></p><p class="rn">تبقى في هذا المتصفح وحده، ولا يراها غيرك.</p><button type="button" class="rz" id="tz">ابدأ شجرة جديدة</button>';
 function tree(){var up=ups(),n=jar().length,s='<svg viewBox="0 0 300 230" role="img" aria-label="شجرة أثرك"><path d="M150 224V140M150 172L112 140M150 158l40-34" stroke="#8a5a2b" stroke-width="11" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="92" rx="138" ry="86" fill="#2a4170" opacity=".08"/><path d="M90 226h120" stroke="#c9891a" stroke-width="5" stroke-linecap="round"/>';
  for(var i=0;i<Math.min(n,60);i++){var r=Math.sqrt((i+.6)/60),a=i*2.39996,x=150+Math.cos(a)*r*122,y=96+Math.sin(a)*r*72;s+='<circle class="lf'+(i===n-1?" new":"")+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="11" fill="'+["#b85a34","#c9891a","#2a4170"][i%3]+'"/>'}
  up.slice(0,8).forEach(function(u,i){s+='<circle class="fr" cx="'+(84+i*19)+'" cy="'+(118+(i%2)*16)+'" r="12"/>'});
@@ -93,6 +93,7 @@ function tree(){var up=ups(),n=jar().length,s='<svg viewBox="0 0 300 230" role="
  $("tc").textContent=n===0?"شجرتك تنتظر أول موقف.":n===1?"أول ورقة. بداية جميلة.":n===2?"ورقتان. الشجرة تكبر.":n<11?"في شجرتك "+nd(n)+" أوراق.":"في شجرتك "+nd(n)+" ورقة من أثرك."}
 $("ts").onclick=function(){var t=$("tw").value.trim();if(!t){$("tm").textContent="اكتب الموقف ولو في كلمتين.";return}var a=jar();a.push({id:Date.now(),t:t});if(!keep(a)){$("tm").textContent="تعذّر الحفظ في هذا المتصفح.";return}$("tw").value="";$("tm").textContent="عُلّقت. هذه لا تضيع منك.";tree()};
 var gi=-1;
+$("tz").onclick=function(){if(!jar().length){$("tm").textContent="شجرتك فارغة.";return}if(!confirm("ستُمسح كل أوراق الشجرة من هذا الجهاز، ولا ترجع. متابعة؟"))return;if(!keep([])){$("tm").textContent="تعذّر المسح في هذا المتصفح.";return}$("tm").textContent="بدأت شجرة جديدة.";tree()};
 $("tg").onclick=function(){var a=jar();if(!a.length){$("tm").textContent="لم تعلّق شيئًا بعد.";return}var j=Math.floor(Math.random()*a.length);if(j===gi&&a.length>1)j=(j+1)%a.length;gi=j;$("tm").textContent=new Date(a[j].id).toLocaleDateString("ar-SA")+" · "+a[j].t};
 tree();document.addEventListener("jar",tree);
 

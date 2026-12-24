@@ -23,3 +23,4 @@
 .rg{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:2px solid #2a4170;border-radius:18px;background:#fff;padding:8px 12px;margin-top:8px;text-decoration:none;color:#2a4170;font-weight:800}.rg b{display:block;font-size:1.2rem;color:#b85a34}
 .needle{width:96px;height:96px;animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#ruh *{animation:none!important}}
+.rz{display:block;margin:12px auto 0;border:2px solid #b85a34;border-radius:999px;background:none;color:#b85a34;font-weight:800;padding:4px 18px}
