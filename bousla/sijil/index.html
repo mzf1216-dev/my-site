@@ -940,10 +940,10 @@ function tdy(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)
 var PST={s:["محفوظة","var(--mut)"],r:["قيد التنفيذ","var(--l2)"],d:["منتهية","var(--l5)"]};
 function renderPlSaved(){var el=document.getElementById("rpl");if(!el)return;var a=(S.rpl||[]).slice().reverse();
 if(!a.length){el.innerHTML="";return}
-el.innerHTML="<h3>الخطط العلاجية المحفوظة ("+a.length+")</h3>"+a.map(function(x){var st=S.st.filter(function(y){return y.id==x.sid})[0],i=PST[x.s];
+el.innerHTML="<h3>الخطط المحفوظة ("+a.length+")</h3>"+a.map(function(x){var st=S.st.filter(function(y){return y.id==x.sid})[0],i=PST[x.s];
 return'<div class="box plS"><div class="nr" style="border:0;padding:0"><span><b>'+esc(st?st.name:"طالب محذوف")+'</b> — '+esc(x.lo)+' ('+x.loP+'%) <span class="tag" style="background:'+i[1]+'">'+i[0]+'</span></span><span class="mu">حُفظت: '+esc(dTxt(x.date))+(x.start?'، بدأت: '+esc(dTxt(x.start)):'')+(x.end?'، انتهت: '+esc(dTxt(x.end)):'')+'</span></div><div class="ar" style="margin-top:6px">'+(x.s=="s"?'<button class="btn btn-primary" data-pb="start" data-id="'+x.id+'">بدء الخطة</button>':x.s=="r"?'<button class="btn btn-primary" data-pb="done" data-id="'+x.id+'">إنهاء الخطة</button>':'')+'<button class="btn" data-pb="prn" data-id="'+x.id+'">طباعة / PDF</button><button class="btn" data-pb="del" data-id="'+x.id+'">حذف</button></div></div>'}).join("")}
 function plPrint(x){var st=S.st.filter(function(y){return y.id==x.sid})[0],P=document.getElementById("rplP");if(!P){P=document.createElement("div");P.id="rplP";document.querySelector("main").appendChild(P)}
-P.innerHTML='<h1>الخطة العلاجية</h1><table class="plT"><tr><th>الطالب</th><td>'+esc(st?st.name:"")+'</td><th>الشعبة</th><td>'+esc(CLS)+'</td></tr><tr><th>الفترة</th><td>'+esc(PER[x.cp]||"")+'</td><th>التقدير</th><td><bdi>'+x.pct+'%</bdi> — '+esc(x.lvl)+'</td></tr><tr><th>أقوى بند</th><td>'+esc(x.hi)+'</td><th>أضعف بند</th><td>'+esc(x.lo)+' ('+x.loP+'%)</td></tr><tr><th>تاريخ الخطة</th><td>'+esc(dTxt(x.date))+'</td><th>بدء التنفيذ</th><td>'+(x.start?esc(dTxt(x.start)):'........................')+'</td></tr></table><h2>سبب الخطة (التغذية الراجعة)</h2><ul>'+x.fb.map(function(f){return"<li>"+esc(f)+"</li>"}).join("")+'</ul><h2>الإجراءات العلاجية</h2><ol>'+x.items.map(function(f){return"<li>"+f+"</li>"}).join("")+'</ol>'+(x.note?'<h2>ملاحظات المعلم</h2><p>'+esc(x.note).replace(/\n/g,"<br>")+'</p>':'')+'<div class="plSg"><span>المعلم: ....................</span><span>ولي الأمر: ....................</span><span>التاريخ: ....................</span></div>';
+P.innerHTML='<h1>'+(x.kind=="e"?"الخطة الإثرائية":x.kind=="f"?"خطة المتابعة":"الخطة العلاجية")+'</h1><table class="plT"><tr><th>الطالب</th><td>'+esc(st?st.name:"")+'</td><th>الشعبة</th><td>'+esc(CLS)+'</td></tr><tr><th>الفترة</th><td>'+esc(PER[x.cp]||"")+'</td><th>التقدير</th><td><bdi>'+x.pct+'%</bdi> — '+esc(x.lvl)+'</td></tr><tr><th>أقوى بند</th><td>'+esc(x.hi)+'</td><th>أضعف بند</th><td>'+esc(x.lo)+' ('+x.loP+'%)</td></tr><tr><th>تاريخ الخطة</th><td>'+esc(dTxt(x.date))+'</td><th>بدء التنفيذ</th><td>'+(x.start?esc(dTxt(x.start)):'........................')+'</td></tr></table><h2>سبب الخطة (التغذية الراجعة)</h2><ul>'+x.fb.map(function(f){return"<li>"+esc(f)+"</li>"}).join("")+'</ul><h2>'+(x.kind=="e"?"الإجراءات الإثرائية":"الإجراءات")+'</h2><ol>'+x.items.map(function(f){return"<li>"+f+"</li>"}).join("")+'</ol>'+(x.note?'<h2>ملاحظات المعلم</h2><p>'+esc(x.note).replace(/\n/g,"<br>")+'</p>':'')+'<div class="plSg"><span>المعلم: ....................</span><span>ولي الأمر: ....................</span><span>التاريخ: ....................</span></div>';
 document.body.classList.add("ppl");window.print();setTimeout(function(){document.body.classList.remove("ppl")},500)}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pa],[data-pb]");if(!b||ALLM)return;var m=document.getElementById("plM"),a=b.getAttribute("data-pa");
 if(a){if(!PLCUR)return;var n=document.getElementById("plN"),note=n?n.value.trim():"";
@@ -2794,6 +2794,86 @@ load();document.getElementById("sem").value=S.sem;document.getElementById("per")
 window.addEventListener("storage",function(e){if(e.key==="bousla_draft_"+KEY&&!ALLM){drPanel();return}if(e.key===KEY&&!ALLM){load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;all()}});
 var cs=document.getElementById("cls");cs.value=CLS;cs.addEventListener("change",function(e){e.stopPropagation();localStorage.setItem("bousla_cls",cs.value);location.reload()});
 window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[];S.cs=[];S.sel=0;save();all()},cls:function(){return CLS},addNames:function(list){var base=Date.now(),nk=function(x){return String(x).replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064A ]/g," ").split(/\s+/).filter(function(w){return w&&w!="بن"&&w!="ابن"}).join(" ")},add=0,upd=0,have={};S.st=S.st.filter(function(x){return !x.ex});S.st.forEach(function(x){have[nk(x.name)]=x});list.forEach(function(nm,i){nm=nm.trim();if(!nm)return;var k=nk(nm),ex=have[k];if(ex){if(ex.name!==nm){ex.name=nm;upd++}return}var st={id:base+i,name:nm,ps:{"1":{},"2":{}}};have[k]=st;S.st.push(st);add++});bind();if(S.st.length&&!S.st.some(function(x){return x.id==S.sel}))S.sel=S.st[0].id;save();all();return{add:add,upd:upd}},students:function(){return S.st},max:function(k){return +S.max[k]},fields:FIELDS,period:function(){return PER[S.cp]},commit:function(){save();all()}};
+/* المؤشر المبكر من المسودة: يظهر للطالب بعد رصد 4 أوراق عمل و3 اختبارات على الأقل في الفترة.
+   يقرأ من المسودة فقط ولا ينقل شيئًا إلى السجل. الحدود: أقل من 50 عاجلة، 50–70 علاجية، 70–90 متابعة، 90 فأكثر إثرائية. */
+(function () {
+  var NW = 4, NT = 3;
+  var BANDS = [
+    { k: "u", max: 50, t: "علاجية عاجلة", c: "var(--l1)", items: ["حدّد المهارات غير المتقنة من أوراقه واختباراته، وابدأ بأهمها: مهارة واحدة في كل أسبوع.", "جلسة علاجية قصيرة (10 دقائق) مرتين في الأسبوع، بمثال محلول ثم تدريب بمساعدتك ثم تدريب بمفرده.", "قوّمه بعد كل جلسة بثلاثة أسئلة قصيرة، وسجّل تقدمه.", "أشعر ولي الأمر بالخطة، وأحل الحالة إلى الموجه الطلابي للمتابعة.", "امنحه فرصة لتحسين درجات أدوات التقويم قبل اختبارات نهاية الفترة."] },
+    { k: "r", max: 70, t: "علاجية", c: "var(--l2)", items: ["راجع معه أخطاءه المتكررة في آخر الأوراق والاختبارات، واطلب منه تصحيحها وشرح السبب.", "أعطه ورقة تدريب قصيرة أسبوعيًا على المهارة الأضعف، متدرجة من السهل إلى الصعب.", "اقرنه بزميل متقن في نشاط تعاوني محدد المهمة.", "أعد تقويمه في المهارة بعد أسبوعين، وأتح له تحسين درجته."] },
+    { k: "f", max: 90, t: "متابعة", c: "var(--l3)", items: ["حدّد له مهارة واحدة يرفعها إلى الإتقان، وأخبره بها.", "وجّه له أسئلة تطبيق وتحليل أثناء الحصة.", "راجع نتيجته بعد الاختبار القادم، وعزّز تقدمه."] },
+    { k: "e", max: 101, t: "إثرائية", c: "var(--l5)", items: ["مهمة إثرائية أسبوعية تتطلب تطبيقًا أو تحليلًا أو إنتاجًا يتجاوز الدرس.", "كلّفه بدور «المعلم الصغير» لمساندة زملائه في نشاط قصير.", "مشروع قصير من اختياره: بحث، أو لوحة، أو تقديم شفهي أمام الفصل.", "عزّز تميّزه برسالة شكر لولي الأمر، ورشّحه لبرامج المدرسة ومسابقاتها."] }
+  ];
+  var AREA = { w: "أوراق العمل", t: "الاختبارات" };
+  var AREA_DO = { w: "أضعف جانب: أوراق العمل. تابع إنجازها داخل الحصة، وصحّحها معه أولًا بأول.", t: "أضعف جانب: الاختبارات. درّبه على قراءة السؤال وتنظيم الوقت باختبار قصير تدريبي." };
+  var shown = {};
+  function logs() {
+    try { var d = JSON.parse(localStorage.getItem("bousla_draft_" + KEY) || "null"); return d && d.log && d.log[S.cp] || {}; } catch (e) { return {}; }
+  }
+  function avg(a) { return a.length ? a.reduce(function (s, x) { return s + x; }, 0) / a.length : null; }
+  function data() {
+    var L = logs(), ready = [], wait = [];
+    (S.st || []).filter(function (s) { return !s.ex; }).forEach(function (st) {
+      var w = [], t = [];
+      Object.keys(L[st.id] || {}).forEach(function (id) { var e = L[st.id][id]; (e.k === "ws" ? w : t).push(+e.p); });
+      if (w.length < NW || t.length < NT) { if (w.length + t.length) wait.push({ st: st, w: w.length, t: t.length }); return; }
+      var p = avg(w.concat(t)), o = { st: st, p: p, w: avg(w), t: avg(t), nw: w.length, nt: t.length };
+      o.b = BANDS.filter(function (b) { return p < b.max; })[0];
+      ready.push(o);
+    });
+    ready.sort(function (a, b) { return a.p - b.p; });
+    return { ready: ready, wait: wait };
+  }
+  function host(id, before) {
+    var el = document.getElementById(id);
+    if (!el) { el = document.createElement("div"); el.id = id; var ref = document.getElementById(before); ref.parentNode.insertBefore(el, ref); }
+    return el;
+  }
+  var HEAD = '<p class="sub" style="text-align:right">يظهر للطالب بعد رصد ' + NW + ' أوراق عمل و' + NT + ' اختبارات على الأقل. مؤشر من المسودة وليس درجة معتمدة.</p>';
+  function waiting(d) {
+    return d.wait.length ? '<div class="sub" style="text-align:right">لم يكتمل نصابهم بعد (' + d.wait.length + '): ' + d.wait.map(function (x) { return esc(x.st.name) + " (أوراق " + x.w + "، اختبارات " + x.t + ")"; }).join("، ") + "</div>" : "";
+  }
+  function drawPlan() {
+    if (ALLM) { var x = document.getElementById("earlyP"); if (x) x.innerHTML = ""; return; }
+    var d = data(), h = "<section><h2>مؤشر مبكر من المسودة</h2>" + HEAD;
+    BANDS.forEach(function (b) {
+      var a = d.ready.filter(function (o) { return o.b === b; });
+      if (!a.length) return;
+      h += '<div class="ng" style="border-color:' + b.c + '"><b style="color:' + b.c + '">' + b.t + " (" + a.length + ")</b>" + a.map(function (o) {
+        return '<div class="nr"><span><b>' + esc(o.st.name) + "</b> " + Math.round(o.p) + '%</span><span class="mu">أوراق العمل ' + Math.round(o.w) + "%، الاختبارات " + Math.round(o.t) + '%</span><button class="btn" data-early="' + esc(o.st.id) + '">خطته</button></div>';
+      }).join("") + "</div>";
+    });
+    if (!d.ready.length) h += '<div class="empty">لم يكتمل نصاب أي طالب بعد.</div>';
+    host("earlyP", "need").innerHTML = h + waiting(d) + "</section>";
+  }
+  function drawAn() {
+    if (ALLM) { var x = document.getElementById("earlyA"); if (x) x.innerHTML = ""; return; }
+    var d = data(), h = "<section><h2>مؤشر المسودة المبكر</h2>" + HEAD + '<div class="kpis">';
+    BANDS.forEach(function (b) {
+      h += '<div class="kp" style="border-top-color:' + b.c + '"><span>' + b.t + "</span><b>" + d.ready.filter(function (o) { return o.b === b; }).length + "</b><small>طالبًا</small></div>";
+    });
+    host("earlyA", "kpi").innerHTML = h + "</div>" + waiting(d) + "</section>";
+  }
+  function show(id) {
+    var o = data().ready.filter(function (x) { return String(x.st.id) === String(id); })[0]; if (!o) return;
+    S.sel = o.st.id; save(); renderPlan();
+    var weak = o.w <= o.t ? "w" : "t", items = o.b.items.slice();
+    if (o.b.k !== "e") items.push(AREA_DO[weak]);
+    if (window.AR4) items.push(o.b.k === "e" ? "درّبه على أسئلة متقدمة من نمط اختبار نهاية الفترة (40 درجة)." : "جهّزه لاختبار نهاية الفترة (40 درجة) بنموذج قصير على المهارات التي تعثر فيها.");
+    var fb = ["متوسط أوراق العمل: " + Math.round(o.w) + "% من " + o.nw + " أوراق.", "متوسط الاختبارات: " + Math.round(o.t) + "% من " + o.nt + " اختبارات.", "مؤشر مبكر من المسودة: " + o.b.t + "."];
+    var other = weak === "w" ? "t" : "w";
+    PLCUR = { sid: o.st.id, cp: S.cp, pct: Math.round(o.p), lvl: o.b.t, kind: o.b.k, hi: AREA[other], lo: AREA[weak], loP: Math.round(o[weak]), fb: fb, items: items };
+    var f = document.getElementById("fb");
+    f.innerHTML = '<div class="box"><b>' + esc(o.st.name) + "</b>: " + Math.round(o.p) + '% <span class="tag" style="background:' + o.b.c + '">' + o.b.t + "</span></div><ul>" + fb.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul><h3>الخطة " + (o.b.k === "e" ? "الإثرائية" : o.b.k === "f" ? "المقترحة للمتابعة" : "العلاجية المقترحة") + "</h3><ul>" + items.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul><div class="plA"><textarea id="plN" rows="2" placeholder="ملاحظات المعلم على الخطة (اختياري)"></textarea><div class="ar"><button class="btn btn-primary" data-pa="save">حفظ الخطة</button><button class="btn btn-primary" data-pa="start">حفظ وبدء الخطة</button><button class="btn" data-pa="prn">طباعة / PDF</button></div><div id="plM" class="sub" role="status"></div></div>';
+    f.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  var rp = renderPlan, ra = renderAn;
+  renderPlan = function () { rp.apply(this, arguments); drawPlan(); };
+  renderAn = function () { ra.apply(this, arguments); drawAn(); };
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-early]"); if (b) show(b.getAttribute("data-early")); });
+  drawPlan();
+})();
+
 })();
 </script>
 <script src="names-import.js"></script>
