@@ -587,8 +587,8 @@ async function results(w) {
   unsub = onSnapshot(collection(db,"worksheets",w.id,"subs"), draw, e => $("sb").textContent = "تعذّر قراءة النتائج ("+e.code+")");
 }
 </script>
-<a id="shA" href="../shahada/" style="display:block;text-align:center;margin:6px 0;padding:8px;border-radius:14px;background:#b85a34;color:#fff;font-weight:800;text-decoration:none">🏅 شهادات الشكر</a>
-<script>if(window.AR4)document.getElementById("shA").href="../shahada/?s=ar4"</script>
+<div id="shBox"></div>
+<script src="../shahada/gift.js?v=2"></script>
 </main>
 <script src="../contrast.js"></script>
 </body>
