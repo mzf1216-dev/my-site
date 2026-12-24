@@ -1489,21 +1489,25 @@ function sxDom(l){var o=l.obj||"",dm={};BL.forEach(function(g){g[1].split(",").f
 function sxRank(l){var dm=sxDom(l),tt=l.type=="تفسير"?["تفسير","قرآن وتجويد","حديث"]:[l.type];
 var r=SL.map(function(x,i){var sc=0;if(l.type&&tt.some(function(y){return x.t.indexOf(y)>-1}))sc+=3;var hit=x.m.filter(function(m){return dm[m]});sc+=hit.length*2;if(x.k=="حديثة")sc+=.5;
 var h=0,q=String(l.id)+i;for(var j=0;j<q.length;j++)h=(h*31+q.charCodeAt(j))%97;return{x:x,i:i,sc:sc+h/1000}}).sort(function(a,b){return b.sc-a.sc});
-return{list:r,dm:dm}}
+/* لا يُعرض إلا ما يوافق نوع الدرس ومجال أهدافه، وما يُنفَّذ داخل الحصة */
+var ds=Object.keys(dm),ty=r.filter(function(o){return o.x.g!="المعلم"&&(!l.type||tt.some(function(y){return o.x.t.indexOf(y)>-1}))}),ok=ds.length?ty.filter(function(o){return o.x.m.some(function(m){return dm[m]})}):ty;
+return{list:ok.length?ok:ty,dm:dm}}
+/* أهداف الدرس التي تخدمها الاستراتيجية */
+function sxGoals(l,x){return(l.obj||"").split("\n").filter(function(z){return z.trim()&&Object.keys(sxDom({obj:z})).some(function(m){return x.m.indexOf(m)>-1})}).slice(0,2)}
 /* استراتيجيات الدرس: ما اختاره المعلم، وإلا ثلاث تقترحها المنصة من نفسها */
 function sxLines(l){return(l.str||"").split("\n").map(function(z){return z.trim()}).filter(Boolean)}
 function sxName(z){return z.replace(/^-\s*/,"").trim().split(" — ")[0]}
 function sxLine(x,l){return"- "+x.n+" — "+x.ap.replace("{L}",lsParts(l)[1]||"هذا الدرس")}
-function sxCur(l){var a=sxLines(l);return a.length?a:sxRank(l).list.filter(function(o){return o.x.g!="المعلم"&&!/قبل|تحضير|حصص/.test(o.x.w)}).slice(0,3).map(function(o){return sxLine(o.x,l)})}
+function sxCur(l){var a=sxLines(l);return a.length?a:sxRank(l).list.filter(function(o){return!/قبل|حصص/.test(o.x.w)}).slice(0,2).map(function(o){return sxLine(o.x,l)})}
 function sxHas(l,n){return(l.str||"").split("\n").some(function(z){return z.replace(/^-\s*/,"").trim().split(" — ")[0]==n})}
 function stmHtml(l){var rk=sxRank(l),nm=lsParts(l)[1]||"هذا الدرس",own=!sxLines(l).length,cur=sxCur(l),names=cur.map(sxName),DC={"معرفي":"var(--c-navy)","وجداني":"var(--c-rose)","نفس حركي":"var(--c-green)"},ds=Object.keys(rk.dm);
 var others=rk.list.filter(function(o){return names.indexOf(o.x.n)<0});
 function pick(attr){return'<div class="sxl">'+others.map(function(o){return'<button type="button" class="sxo" '+attr+' data-to="'+o.i+'"><b>'+esc(o.x.n)+'</b><span>مثاله: '+esc(o.x.ap.replace("{L}",nm))+'</span></button>'}).join("")+'</div>'}
 var why='<div class="sxb"><b>'+(own?"جاهزة لدرسك":"استراتيجيات درسك")+'</b>'+(l.type?'<span class="sxk2">'+esc(l.type)+"</span>":"")+ds.map(function(d){return'<span class="sxk2">هدف '+d+"ي</span>"}).join("")+"</div>";
 var cards=cur.map(function(z,n){var name=sxName(z),x=SL.filter(function(y){return y.n==name})[0],c=x&&DC[x.m[0]]||"var(--c-purple)";
-var body=x?'<div class="sxm"><i>⏱ '+esc(x.w)+"</i><i>👥 "+esc(x.g)+'</i></div><div class="sxa"><b>طبّقها هكذا:</b> '+esc(x.ap.replace("{L}",nm))+'</div><details class="sxs"><summary>خطوات التنفيذ</summary><ol>'+x.s.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+"</ol></details>":'<p class="sxd">'+esc(z.replace(/^-\s*/,""))+"</p>";
+var g=x?sxGoals(l,x):[];var body=x?(g.length?'<p class="sxd"><b>تخدم هدفك:</b> '+g.map(function(t){return esc(t.replace(/^-\s*/,""))}).join("<br>")+'</p>':"")+'<div class="sxm"><i>⏱ '+esc(x.w)+"</i><i>👥 "+esc(x.g)+'</i></div><div class="sxa"><b>طبّقها هكذا:</b> '+esc(x.ap.replace("{L}",nm))+'</div><details class="sxs"><summary>خطوات التنفيذ</summary><ol>'+x.s.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+"</ol></details>":'<p class="sxd">'+esc(z.replace(/^-\s*/,""))+"</p>";
 return'<div class="sxc" style="--sc:'+c+'"><div class="sxh"><b>'+esc(x?name:"من إضافتك")+'</b></div>'+body+'<details class="sxs"><summary>⇄ بدّلها بغيرها</summary>'+pick('data-sw="'+n+'"')+'</details><button type="button" class="btn" data-sr="'+n+'">احذفها</button></div>'}).join("");
-return why+'<div class="sxg">'+cards+'</div><details class="sxs sxadd"><summary>＋ أضف استراتيجية</summary>'+pick('data-sa="1"')+'</details>'+(own?"":'<div class="row"><button type="button" class="btn" data-sz="1">العودة إلى ما تقترحه المنصة</button></div>')}
+return why+'<div class="sxg">'+cards+'</div>'+(cur.length<2?'<details class="sxs sxadd"><summary>＋ أضف استراتيجية ثانية</summary>'+pick('data-sa="1"')+'</details>':'<p class="sub">استراتيجيتان تكفيان للحصة. لتغيير إحداهما اضغط «بدّلها».</p>')+(own?"":'<div class="row"><button type="button" class="btn" data-sz="1">العودة إلى ما تقترحه المنصة</button></div>')}
 function lsExtra(l){
 var T=window.AR4?AR4DATA.order:["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
 var ty='<label class="ta">نوع الدرس<select class="field" data-f="type"><option value="">اختر</option>'+T.map(function(x){return'<option'+(l.type==x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></label>';
@@ -1522,8 +1526,8 @@ else{var bt=t.closest("[data-sw],[data-sr],[data-sa],[data-sz]");if(!bt)return;v
 if(bt.hasAttribute("data-sw"))cur[+bt.getAttribute("data-sw")]=sxLine(SL[+to],l);
 else if(bt.hasAttribute("data-sr"))cur.splice(+bt.getAttribute("data-sr"),1);
 else if(bt.hasAttribute("data-sz"))cur=[];
-else if(to!=null)cur.push(sxLine(SL[+to],l));
-else{var x=SL[+bt.getAttribute("data-sa")];if(!sxHas(l,x.n))cur.push(sxLine(x,l))}
+else if(to!=null){if(cur.length<2)cur.push(sxLine(SL[+to],l))}
+else{var x=SL[+bt.getAttribute("data-sa")];if(!sxHas(l,x.n)&&cur.length<2)cur.push(sxLine(x,l))}
 l.str=cur.join("\n");d.querySelector('[data-f="str"]').value=l.str;save();suggest(d,l)}});
 document.getElementById("wk").addEventListener("click",function(e){var id=e.target.getAttribute("data-go");if(!id)return;var d=openLc(id);if(!d)return;d.scrollIntoView({behavior:"smooth",block:"start"});d.classList.add("fl");setTimeout(function(){d.classList.remove("fl")},1800)});
 ["log","an","plan","ls"].forEach(function(id){var c=document.getElementById(id),r=document.createElement("div");r.className="row";r.innerHTML='<button class="btn btn-primary" data-save>حفظ</button><span class="okm" role="status"></span>';c.appendChild(r)});
