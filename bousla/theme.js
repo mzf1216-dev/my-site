@@ -41,6 +41,9 @@
 function wrap(el){var w=document.createTreeWalker(el,4),n,a=[];while(n=w.nextNode())if(!n.parentNode.closest(".bnum,option,select,textarea"))a.push(n);
 a.forEach(function(t){var s=t.nodeValue,m,last=0,f=null;R.lastIndex=0;while(m=R.exec(s)){f=f||document.createDocumentFragment();var i=m.index+m[1].length;f.appendChild(document.createTextNode(s.slice(last,i)));var b=document.createElement("span");b.className="bnum";b.textContent=m[2];f.appendChild(b);last=i+m[2].length}
 if(f){f.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(f,t)}})}
-function run(){[].forEach.call(document.querySelectorAll(SEL),wrap)}
+/* التقويم التفاعلي (المعلم والطالب): أرقام الترقيم بالهندية ١٢٣ */
+var HI=/\/(awraq|waraqa)\//.test(location.pathname);
+function hindi(el){var w=document.createTreeWalker(el,4),n;while(n=w.nextNode())if(/[0-9]/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/[0-9]/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+function run(){[].forEach.call(document.querySelectorAll(SEL),wrap);if(HI)[].forEach.call(document.querySelectorAll(".bnum,.dd-n,.obn,.no,.qo"),hindi)}
 function start(){run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})}
 if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",start);else start()})();
