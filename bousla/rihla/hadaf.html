@@ -32,7 +32,7 @@ O.forEach(function(o){
  +'<p class="res">كم طالبًا أجاب عن السؤالين صوابًا؟ (من '+ar(N)+')</p><div class="in"><button type="button" data-d="1" aria-label="زيادة">+</button><output></output><button type="button" data-d="-1" aria-label="نقص">−</button></div>'
  +'<div class="bar"><i></i></div><p class="res s"></p><div class="res"><button type="button" class="g">العلاج والإثراء</button></div><div class="h" hidden><div class="box"><b>للمحتاجين إلى دعم</b>'+o.r+'</div><div class="box"><b>للمتقنين</b>'+o.e+'</div><div class="res" style="margin-top:8px"><button type="button" class="alt m">طبقتُ العلاج، أعيد القياس</button></div></div>';
  var out=d.querySelector("output"),h=d.querySelector(".h");
- o.paint=function(){var n=o.a==null?o.v:o.a,p=Math.round(n/N*100);out.textContent=ar(n);d.querySelector(".bar i").style.width=p+"%";d.querySelector(".s").textContent="أتقنه "+ar(n)+"، ويحتاج دعمًا "+ar(N-n)+" · "+ar(p)+"٪"+(p>=80?" ✓ تحقق الهدف":"")};
+ o.paint=function(){var n=o.a==null?o.v:o.a,p=Math.round(n/N*100);out.textContent=ar(n);d.querySelector(".bar i").style.width=p+"%";d.querySelector(".s").textContent="أتقنه "+ar(n)+"، ويحتاج دعمًا "+ar(N-n)+"، ونسبة الإتقان "+ar(p)+"٪"+(p>=80?" ✓ تحقق الهدف":"")};
  d.onclick=function(e){var b=e.target.closest("button");if(!b)return;
   if(b.dataset.d){var k=o.a==null?"v":"a";o[k]=Math.max(0,Math.min(N,o[k]+ +b.dataset.d))}
   if(b.classList.contains("g"))h.hidden=!h.hidden;
