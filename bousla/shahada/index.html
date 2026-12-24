@@ -21,7 +21,10 @@ h1{text-align:center;margin:8px 0 12px;font-family:Lalezar,Cairo,sans-serif;font
 .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bt button{border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;background:#2a4170;color:#fff}
 .bt .main{background:#b85a34;flex:1}
-#pv img{display:block;width:100%;height:auto;border-radius:12px}
+#pv canvas{display:block;width:100%;height:auto;border-radius:12px}#pv canvas.mv{touch-action:none;cursor:grab}
+.em{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:8px}.em button{font-size:1.7rem;background:#fff!important;border:2px solid #b85a34;border-radius:12px;padding:4px;cursor:pointer}
+.shp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.shp button{padding:3px;border:3px solid transparent;border-radius:12px;background:#fff;cursor:pointer}.shp button.on{border-color:#b85a34}.shp canvas{display:block;width:100%;height:auto;border-radius:6px}.shp span{display:block;font-size:.75rem;font-weight:800;color:#2a4170}
+details summary{cursor:pointer;font-weight:800;margin:6px 0}
 .sts{display:flex;flex-wrap:wrap;gap:6px}.sts label{display:flex;align-items:center;gap:6px;margin:0;background:#fff;border:2px solid #b85a34;border-radius:12px;padding:2px 10px}.sts input{width:auto}
 .ck{display:flex!important;align-items:center;gap:8px}.pn .ck input{width:auto}
 #pr{display:none}
@@ -38,15 +41,19 @@ h1{text-align:center;margin:8px 0 12px;font-family:Lalezar,Cairo,sans-serif;font
 <div class="g2">
 <label>نوع الشهادة<select id="md"><option value="1">فردية</option><option value="g">جماعية (عمل مشترك)</option></select></label>
 <label>القالب<select id="tp"></select></label>
-<label>الشكل<select id="ds"><option value="d1">ملكي</option><option value="d2">زخرفي</option><option value="d3">نجوم</option></select></label>
+<label>الشكل<select id="ds"><option value="d1">ملكي</option><option value="d2">زخرفي</option><option value="d3">نجوم</option><option value="d4">نخيل</option><option value="d5">شريط أنيق</option></select></label>
 <label>الخط<select id="fn"><option value="'Aref Ruqaa'">رقعة أنيقة</option><option value="'Reem Kufi'">كوفي</option><option value="Amiri">نسخ (أميري)</option><option value="Lalezar">عريض بارز</option></select></label>
 <label>الفصل<select id="cl"></select></label>
 <label id="stL">الطالب<select id="st"></select></label>
 <label id="nmL">أو اكتب الاسم<input id="nm" maxlength="60"></label>
 </div>
 <div id="gbox" hidden><label>الطلاب المشاركون</label><div class="sts" id="sts"></div><label>أسماء أخرى (افصل بينها بفاصلة)<input id="gx" maxlength="200"></label></div>
-<label>عنوان الشهادة<input id="ti" maxlength="40"></label>
-<label>السطر قبل الاسم<input id="pre" maxlength="60"></label>
+<label>اسم القالب (لحفظه باسمك)<input id="tpn" maxlength="30" placeholder="مثال: نجم القراءة"></label>
+<label>شكل الشهادة (اضغط على ما يعجبك)</label><div class="shp" id="shp"></div>
+<label>عنوان الشهادة (اختر أو اكتب)<input id="ti" maxlength="40" list="tiL"></label>
+<datalist id="tiL"><option value="شهادة شكر وتقدير"><option value="شهادة تفوق وتميز"><option value="نجم الأسبوع"><option value="وسام الإبداع"><option value="بطل القراءة"><option value="الطالب المثالي"></datalist>
+<datalist id="preL"><option value="تُمنح للطالب"><option value="تُمنح للطالب المبدع"><option value="تُمنح للطالب المتميز"><option value="تُمنح لنجم الفصل"><option value="نشكر الطالب"><option value="يسعدني أن أكرّم الطالب"></datalist>
+<label>السطر قبل الاسم<input id="pre" maxlength="60" list="preL"></label>
 <label>نص الشهادة (اكتب بصيغتك)<textarea id="bd" rows="4" maxlength="320"></textarea></label>
 <div class="g2"><label>مسمى التوقيع الأيمن<input id="s1" maxlength="30"></label><label>مسمى التوقيع الأيسر<input id="s2" maxlength="30"></label></div>
 <label>التاريخ (اكتبه بنفسك)<input id="dt" maxlength="30" placeholder="مثال: ١٥ رجب ١٤٤٨هـ"></label>
@@ -57,6 +64,8 @@ h1{text-align:center;margin:8px 0 12px;font-family:Lalezar,Cairo,sans-serif;font
 <label>المدرسة<input id="sc" maxlength="60"></label>
 </div>
 <div class="bt"><button type="button" class="main" id="go">🖨️ طباعة / حفظ PDF</button><button type="button" id="sv">＋ حفظ كقالب جديد</button><button type="button" id="rm" hidden>حذف القالب</button></div>
+<details id="emD"><summary>🧰 صندوق الشعارات (اضغط الشعار ثم اسحبه على الشهادة)</summary><div class="em" id="em"></div>
+<div class="bt"><button type="button" id="up">🖼️ شعار من جهازك</button><button type="button" id="big">تكبير</button><button type="button" id="sml">تصغير</button><button type="button" id="del">حذف المحدد</button></div><input type="file" id="fl" accept="image/*" hidden></details>
 <label class="ck"><input type="checkbox" id="ok"> استأذنت ولي الأمر في إرسال الشهادة أو نشرها</label>
 <div class="bt"><button type="button" class="main" id="sh">📤 مشاركة الصورة (واتساب)</button><button type="button" id="pw">إرسال لولي الأمر على الخاص</button><button type="button" id="dl">⬇ حفظ الصورة</button></div>
 <div id="msg" role="status"></div>
@@ -81,10 +90,11 @@ var mine=get("bousla_shahada_tpl",[]),META=get("bousla_shahada_meta",{});
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var G=window.G||"ثالث",A5=[1,2,3,4,5].map(function(n){return G+" "+n}),my=get("bousla_my_cls",[]),CL=A5.filter(function(c){return my.indexOf(c)>=0});if(!CL.length)CL=A5;
 function roster(){var i=A5.indexOf($("cl").value),r=get("is_g9_tracker_v1"+(i>0?"_c"+(i+1):""),{});return(r.st||[]).filter(function(s){return!s.ex&&s.name})}
-function base(){return isG()?GRP:BASE}
+var BLANK=["قالب فارغ","","",""];
+function base(){return(isG()?GRP:BASE).concat([BLANK])}
 function tpls(){return base().concat(mine)}
 function fillT(sel){$("tp").innerHTML=tpls().map(function(t,i){return'<option value="'+i+'">'+esc(t[0])+(i>=base().length?" (قالبي)":"")+"</option>"}).join("");$("tp").value=sel||0;pick()}
-function pick(){var t=tpls()[+$("tp").value];$("ti").value=t[1];$("bd").value=t[2];$("pre").value=t[3]||(isG()?"تُمنح للطلاب":"تُمنح للطالب");$("rm").hidden=+$("tp").value<base().length;draw()}
+function pick(){var t=tpls()[+$("tp").value],own=+$("tp").value>=base().length;$("tpn").value=own?t[0]:"";if(t[4])$("ds").value=t[4];if(t[5])$("fn").value=t[5];if(own){stk=(t[6]||[]).map(function(k){return{e:k.e,x:k.x,y:k.y,s:k.s}});sel=-1}$("ti").value=t[1];$("bd").value=t[2];$("pre").value=t[3]||(isG()?"تُمنح للطلاب":"تُمنح للطالب");marks();$("rm").hidden=+$("tp").value<base().length;draw()}
 function fillS(){var R=roster();$("st").innerHTML='<option value="">— اكتب الاسم —</option>'+(R.length?'<option value="*">كل طلاب الفصل ('+R.length+")</option>":"")+R.map(function(s){return"<option>"+esc(s.name)+"</option>"}).join("");$("sts").innerHTML=R.map(function(s){return'<label><input type="checkbox" value="'+esc(s.name)+'"> '+esc(s.name)+"</label>"}).join("")||"<span>لا أسماء في السجل، اكتبها أدناه.</span>";draw()}
 function hijri(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){return""}}
 var W=2000,H=1414,NAVY="#2a4170",OR="#b85a34",GOLD="#c9891a";
@@ -96,24 +106,32 @@ function frame(x,d){
  var C=[[60,60],[W-60,60],[60,H-60],[W-60,H-60]];
  if(d==="d1"){rr(50,0,18,NAVY);rr(84,0,6,OR);C.forEach(function(p){dia(p[0],p[1],70,OR)})}
  else if(d==="d2"){rr(46,80,8,OR);rr(68,66,8,OR);rr(92,50,5,GOLD,[18,12]);C.forEach(function(p){dia(p[0],p[1],100,"#ffe6c2",NAVY)})}
+ else if(d==="d4"){rr(50,30,16,"#1f7a4a");rr(82,20,6,GOLD);x.font="150px sans-serif";[[190,230],[W-190,230],[190,H-110],[W-190,H-110]].forEach(function(p){x.fillText("🌴",p[0],p[1])})}
+ else if(d==="d5"){x.fillStyle=NAVY;x.fillRect(0,0,W,46);x.fillRect(0,H-46,W,46);x.fillStyle=OR;x.fillRect(0,46,W,22);x.fillRect(0,H-68,W,22);rr(110,24,4,GOLD)}
  else{rr(50,100,20,GOLD);x.font="140px sans-serif";[[OR,W-140,190],[GOLD,140,190],[NAVY,W-140,H-90],["#1f7a4a",140,H-90]].forEach(function(a){x.fillStyle=a[0];x.fillText("★",a[1],a[2])})}}
-function render(list){
+var stk=[],sel=-1,drag=null;
+function render(list,mark){
  var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),F=$("fn").value,g=isG();
  x.direction="rtl";x.textAlign="center";x.fillStyle="#FFF9EF";x.fillRect(0,0,W,H);frame(x,$("ds").value);
  var y=215;function line(t,px,f,col,gap,w){var s=px;x.font=font(s,f,w);while(x.measureText(t).width>W-360&&s>24){s-=4;x.font=font(s,f,w)}x.fillStyle=col;x.fillText(t,W/2,y);y+=gap}
- line($("sc").value,42,null,NAVY,160,800);line($("ti").value,124,F,OR,130);line($("pre").value,46,null,NAVY,125,800);
+ line($("sc").value,42,null,NAVY,160,800);line($("ti").value||(mark?"عنوان الشهادة":""),124,F,$("ti").value?OR:"#c9b8a8",130);line($("pre").value,46,null,NAVY,125,800);
  var nm=list.filter(Boolean),px=g?(nm.length>8?48:64):104,rows;x.font=font(px,F);
  rows=g?wrap(x,(nm.join(" ، ")||"أسماء الطلاب"),W-420):[nm[0]||"اسم الطالب"];
  rows.forEach(function(r){line(r,px,F,NAVY,px*1.35)});
  y-=px*.75;x.fillStyle=GOLD;x.fillRect(W/2-380,y,760,7);y+=90;
- x.font=font(48,null,800);wrap(x,$("bd").value,W-520).slice(0,5).forEach(function(r){line(r,48,null,NAVY,82,800)});
+ x.font=font(48,null,800);wrap(x,$("bd").value||(mark?"نص الشهادة بصيغتك":""),W-520).slice(0,5).forEach(function(r){line(r,48,null,$("bd").value?NAVY:"#c9b8a8",82,800)});
  x.font=font(38,null,800);x.fillStyle=NAVY;[[$("s1").value,$("tn").value,W-330],[$("s2").value,$("mg").value,330]].forEach(function(a){x.fillText(a[0],a[2],H-240);x.fillText(a[1]||"………………",a[2],H-175)});
- x.fillText("التاريخ",W/2,H-240);x.fillText($("dt").value.trim()||"………………",W/2,H-175);return c}
+ stk.forEach(function(k,i){if(k.im)x.drawImage(k.im,k.x-k.s/2,k.y-k.s/2,k.s,k.s*k.im.height/k.im.width);else{x.font=k.s+"px sans-serif";x.textBaseline="middle";x.fillStyle=GOLD;x.fillText(k.e,k.x,k.y);x.textBaseline="alphabetic"}if(mark&&i===sel){x.setLineDash([14,10]);x.lineWidth=5;x.strokeStyle=OR;x.strokeRect(k.x-k.s*.62,k.y-k.s*.62,k.s*1.24,k.s*1.24);x.setLineDash([])}});
+ x.textAlign="center";x.fillStyle=NAVY;x.font=font(38,null,800);x.fillText("التاريخ",W/2,H-240);x.fillText($("dt").value.trim()||"………………",W/2,H-175);return c}
 function picked(){return[].map.call($("sts").querySelectorAll("input:checked"),function(i){return i.value}).concat($("gx").value.split(/[،,]/).map(function(t){return t.trim()}).filter(Boolean))}
 /* كل عنصر = شهادة واحدة (قائمة أسمائها) */
 function sheets(){if(isG()){var g=picked();return g.length?[g]:[]}var v=$("st").value;if(v==="*")return roster().map(function(s){return[s.name]});var n=v||$("nm").value.trim();return n?[[n]]:[]}
+function paint(){var c=render(sheets()[0]||[],true);c.setAttribute("aria-label","معاينة الشهادة");if(stk.length)c.className="mv";var old=$("pv").firstChild;if(old&&old.width){var x=old.getContext("2d");x.clearRect(0,0,W,H);x.drawImage(c,0,0);old.className=c.className}else{$("pv").innerHTML="";$("pv").appendChild(c)}}
+function marks(){[].forEach.call($("shp").children,function(b){b.classList.toggle("on",b.dataset.d===$("ds").value)})}
+/* صور مصغرة للأشكال */
+function thumbs(){[].forEach.call($("shp").children,function(b){var c=b.firstChild,x=c.getContext("2d");x.save();x.scale(c.width/W,c.height/H);x.textAlign="center";x.fillStyle="#FFF9EF";x.fillRect(0,0,W,H);frame(x,b.dataset.d);x.restore()})}
 function draw(){var g=isG();$("gbox").hidden=!g;$("stL").style.display=g?"none":"";$("nmL").style.display=g||$("st").value?"none":"";
- var go=function(){var im=new Image();im.alt="معاينة الشهادة";im.src=render(sheets()[0]||[]).toDataURL("image/png");$("pv").innerHTML="";$("pv").appendChild(im)};
+ marks();var go=function(){paint();thumbs()};
  go();if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("700 40px "+$("fn").value,"شهادة"),document.fonts.load("800 40px Cairo","شهادة")]).then(go,function(){})}
 var sch=get(AR4?"bousla_school_ar4":"bousla_school",{});
 $("sc").value=META.sc||(sch.n?(/مدرسة|ابتدائية|متوسطة/.test(sch.n)?sch.n:(AR4?"ابتدائية ":"متوسطة ")+sch.n):"");
@@ -124,10 +142,10 @@ $("cl").innerHTML=CL.map(function(c){return"<option>"+c+"</option>"}).join("");
 ["ti","bd","pre","dt"].forEach(function(i){$(i).oninput=draw});
 ["tn","mg","sc","ds","fn","s1","s2"].forEach(function(i){$(i).addEventListener("input",function(){META[i]=$(i).value;set("bousla_shahada_meta",META);draw()})});
 $("tp").onchange=pick;$("cl").onchange=fillS;$("st").onchange=draw;
-$("sv").onclick=function(){var t=$("ti").value.trim(),b=$("bd").value.trim();if(!t||!b){$("msg").textContent="اكتب العنوان والنص أولًا.";return}mine.push([t,t,b,$("pre").value.trim()]);set("bousla_shahada_tpl",mine);fillT(tpls().length-1);$("msg").textContent="حُفظ في قوالبك ✓"};
+$("sv").onclick=function(){var t=$("ti").value.trim(),b=$("bd").value.trim(),nm2=$("tpn").value.trim()||t;if(!t||!b){$("msg").textContent="اكتب العنوان والنص أولًا.";return}mine.push([nm2,t,b,$("pre").value.trim(),$("ds").value,$("fn").value,stk.filter(function(k){return k.e}).map(function(k){return{e:k.e,x:k.x,y:k.y,s:k.s}})]);set("bousla_shahada_tpl",mine);fillT(tpls().length-1);$("msg").textContent="حُفظ في قوالبك ✓"};
 $("rm").onclick=function(){mine.splice(+$("tp").value-base().length,1);set("bousla_shahada_tpl",mine);fillT(0);$("msg").textContent="حُذف القالب."};
 function build(){$("pr").innerHTML=sheets().map(function(n){return'<img alt="" src="'+render(n).toDataURL("image/png")+'">'}).join("")}
-function need(){if($("bd").value.indexOf("(اكتب العمل)")>=0){$("msg").textContent="اكتب اسم العمل في نص الشهادة أولًا.";return false}if(!sheets().length){$("msg").textContent=isG()?"اختر الطلاب المشاركين.":"اختر الطالب أو اكتب اسمه.";return false}return true}
+function need(){if(!$("ti").value.trim()||!$("bd").value.trim()){$("msg").textContent="اكتب عنوان الشهادة ونصها أولًا.";return false}if($("bd").value.indexOf("(اكتب العمل)")>=0){$("msg").textContent="اكتب اسم العمل في نص الشهادة أولًا.";return false}if(!sheets().length){$("msg").textContent=isG()?"اختر الطلاب المشاركين.":"اختر الطالب أو اكتب اسمه.";return false}return true}
 function okd(){if(!$("ok").checked){$("msg").textContent="استأذن أولًا ثم ضع علامة الاستئذان.";return false}return true}
 function file(cb){render(sheets()[0]).toBlob(function(b){cb(b,new File([b],"shahada.png",{type:"image/png"}))},"image/png")}
 function save1(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="shahada.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
@@ -140,10 +158,22 @@ $("pw").onclick=function(){if(!need()||!okd())return;var S1=sheets();if(S1.lengt
  file(function(b){save1(b)});window.open("https://wa.me/"+(/^9665\d{8}$/.test(d)?d:"")+"?text="+encodeURIComponent(text()),"_blank","noopener");
  $("msg").textContent="حُفظت الصورة وفُتح واتساب: أرفقها في المحادثة ثم أرسل."+(d?"":" (لا يوجد رقم محفوظ للطالب، فاختر المحادثة.)")};
 $("td").onclick=function(){$("dt").value=hijri();draw()};
+var SPOT=[[260,300],[W-260,300],[260,760],[W-260,760],[560,H-200],[W-560,H-200]];
+function addS(k){if(stk.length>=8){$("msg").textContent="يكفي ثمانية شعارات.";return}var p=SPOT[stk.length%SPOT.length];k.x=p[0];k.y=p[1];k.s=k.s||170;stk.push(k);sel=stk.length-1;paint();$("pv").scrollIntoView({behavior:"smooth",block:"nearest"})}
+["🏅","🥇","🏆","👑","⭐","🌟","📚","✏️","💡","🎯","🚀","👏","💐","🎉","🕌","🌴","🎖️","✅","🧠","🤝"].forEach(function(e){var b=document.createElement("button");b.type="button";b.textContent=e;b.setAttribute("aria-label","أضف الشعار "+e);b.onclick=function(){addS({e:e})};$("em").appendChild(b)});
+$("up").onclick=function(){$("fl").click()};
+$("fl").onchange=function(){var f=this.files[0];if(!f)return;var im=new Image();im.onload=function(){addS({im:im,s:220});URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);this.value=""};
+function size(m){if(stk[sel]){stk[sel].s=Math.max(60,Math.min(520,stk[sel].s*m));paint()}}
+$("big").onclick=function(){size(1.2)};$("sml").onclick=function(){size(1/1.2)};$("del").onclick=function(){if(stk[sel]){stk.splice(sel,1);sel=-1;paint()}};
+function at(e){var r=$("pv").firstChild.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+$("pv").addEventListener("pointerdown",function(e){var p=at(e);sel=-1;for(var i=stk.length-1;i>=0;i--){var k=stk[i];if(Math.abs(p[0]-k.x)<k.s*.65&&Math.abs(p[1]-k.y)<k.s*.65){sel=i;drag=[k.x-p[0],k.y-p[1]];e.preventDefault();break}}paint()});
+window.addEventListener("pointermove",function(e){if(!drag||!stk[sel])return;var p=at(e);stk[sel].x=Math.max(60,Math.min(W-60,p[0]+drag[0]));stk[sel].y=Math.max(60,Math.min(H-60,p[1]+drag[1]));paint()});
+window.addEventListener("pointerup",function(){drag=null});window.addEventListener("pointercancel",function(){drag=null});
 $("md").onchange=function(){$("ok").checked=false;fillT(0)};$("sts").onchange=draw;$("gx").oninput=draw;$("nm").oninput=draw;
 ["st","cl"].forEach(function(i){$(i).addEventListener("change",function(){$("ok").checked=false})});
 window.addEventListener("beforeprint",function(){if(!$("pr").firstChild)build()});window.addEventListener("afterprint",function(){$("pr").innerHTML=""});
-var Q=new URLSearchParams(location.search);if(Q.get("m")==="g")$("md").value="g";fillS();fillT(Math.min(Math.max(parseInt(Q.get("t"),10)||0,0),base().length-1));
+[].forEach.call($("ds").options,function(o){var b=document.createElement("button");b.type="button";b.dataset.d=o.value;b.innerHTML="<canvas width='200' height='141'></canvas><span>"+o.text+"</span>";b.onclick=function(){$("ds").value=o.value;$("ds").dispatchEvent(new Event("input"));marks()};$("shp").appendChild(b)});$("ds").parentNode.style.display="none";
+var Q=new URLSearchParams(location.search);if(Q.get("m")==="g")$("md").value="g";fillS();var qt=Q.get("t");fillT(qt==="new"?base().length-1:Math.min(Math.max(parseInt(qt,10)||0,0),tpls().length-1));
 })();
 </script>
 </body>
