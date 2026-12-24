@@ -39,7 +39,7 @@ var T=[["a","رسالة لك",rd[0]],["b","شرارة",rd[1]],["c","شجرة أ�
 ["grow","طوِّر نفسك",wrap(gw)],["bank","اطمئنان",wrap(bv)],["f","دورة بوصلتك",rd[5]]];
 $("day").classList.add("on");$("trip").classList.add("on");grow.classList.add("on");
 $("more").hidden=true;$("top").hidden=true;$("now").hidden=true;
-grid.innerHTML=T.map(function(t,i){return'<button type="button" class="tl c'+(i%3)+'" data-k="'+t[0]+'" aria-expanded="false"><span class="ti"><svg viewBox="0 0 42 42">'+IC[t[0]]+'</svg></span><b>'+t[1]+'</b><em>✕</em></button>'}).join("");
+grid.innerHTML=T.map(function(t,i){return'<button type="button" class="tl c'+(i%3)+'" data-k="'+t[0]+'" aria-expanded="false"><span class="ti"><svg viewBox="0 0 42 42">'+IC[t[0]]+'</svg></span><b>'+t[1]+'</b></button>'}).join("");
 var open=null;
 function show(k){
  open=k;
