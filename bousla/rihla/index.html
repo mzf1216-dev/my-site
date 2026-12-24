@@ -1,29 +1,47 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>رحلة المعلم — نموذج للمراجعة</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلتي — بوصلة</title>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}body{background:#FFF3E0;color:#2a4170;font:700 16px/1.8 Cairo,sans-serif;padding:14px}main{max-width:680px;margin:auto}
-.tag{text-align:center;background:#ffe6c2;border:2px dashed #b85a34;border-radius:12px;padding:4px;font-size:.9rem}
-h1{font:700 2.3rem/1.7 "Aref Ruqaa",serif;color:#b85a34;text-align:center}
-button{font:inherit;cursor:pointer}
-.st{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:10px 14px;margin-bottom:14px;background:#2a4170;color:#fff;text-align:right;box-shadow:0 6px 0 #18284a}
-.st:nth-of-type(even){background:#b85a34;box-shadow:0 6px 0 #843d20}.st em{font-style:normal;font-size:1.8rem}.st span{flex:1;font-size:1.2rem}.st small{display:block;font-size:.85rem;color:#ffe6c2}
-.bn{flex:none;position:relative;width:42px;height:42px}.bn svg{width:42px;height:42px}.bn i{position:absolute;inset:0 0 14px;display:grid;place-items:center;font-style:normal;font-size:1.05rem}
-.open .st:not(.on){display:none}.pan{display:none;animation:in .35s ease-out}.pan.on{display:block}@keyframes in{from{opacity:0;transform:translateY(-14px)}}
-.box{background:#fffaf1;border:2px solid #2a4170;border-radius:18px;padding:12px 14px;margin-bottom:12px}h2{font-size:1.15rem;color:#b85a34;margin-bottom:6px}ul{padding-inline-start:20px}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cats button{border:2px solid #c9891a;border-radius:14px;background:#ffe6c2;color:#2a4170;font-weight:800;padding:6px}.cats button.on{background:#c9891a;color:#fff}
+*{box-sizing:border-box;margin:0}body{background:#FFF3E0;color:#2a4170;font:700 17px/1.85 Cairo,sans-serif;padding:14px 14px 40px}main{max-width:680px;margin:auto}
+[hidden]{display:none!important}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:#2a4170}
+.back{display:inline-block;background:#2a4170;color:#fff;border-radius:14px;padding:5px 18px;text-decoration:none}
+h1{font:700 2.5rem/1.7 "Aref Ruqaa",serif;color:#b85a34;text-align:center}.sub{text-align:center;margin:-8px 0 16px}
+.door,.st{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:20px;padding:13px 16px;margin-bottom:15px;background:#2a4170;color:#fff;text-align:right;text-decoration:none;box-shadow:0 6px 0 #18284a;transition:transform .15s}
+.door:active,.st:active{transform:translateY(4px)}.o{background:#b85a34;box-shadow:0 6px 0 #843d20}
+.door em,.st em{font-style:normal;font-size:2rem}.door span,.st span{flex:1;font-size:1.35rem}.door small,.st small{display:block;font-size:.9rem;color:#ffe6c2;line-height:1.7}
+.bn{flex:none;position:relative;width:42px;height:42px}.bn svg{width:42px;height:42px}.bn i{position:absolute;inset:0 0 14px;display:grid;place-items:center;font-style:normal;font-size:1.1rem}
+.open>.door:not(.on),.open>.st:not(.on){display:none}.pan{display:none}.pan.on{display:block;animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(-14px)}}
+.box{background:#fffaf1;border:2px solid #2a4170;border-radius:18px;padding:12px 14px;margin-bottom:13px}h2{font-size:1.18rem;color:#b85a34;margin-bottom:6px}ul{padding-inline-start:20px}p b{color:#b85a34}
+.me{background:#2a4170;color:#FFF3E0;border-color:#c9891a;font-size:1.12rem}.me h2,.me b{color:#ffd27a}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.row>*{flex:1 1 130px}
+.btn{border:0;border-radius:14px;background:#b85a34;color:#fff;font-weight:800;padding:9px 12px;text-align:center;text-decoration:none}.btn.alt{background:#ffe6c2;color:#2a4170;border:2px solid #c9891a}
+.chip{border:2px solid #c9891a;border-radius:14px;background:#ffe6c2;font-weight:800;padding:6px 10px}.chip.on{background:#2a4170;color:#fff;border-color:#2a4170}
 .sup{margin-top:8px;background:#ffe6c2;border-radius:12px;padding:8px 12px}.sup b{display:block;color:#b85a34}
-.q{margin-bottom:8px}.stars button{border:0;background:none;font-size:1.9rem;color:#d8c3a2;padding:0 3px;line-height:1.2}.stars button.on{color:#c9891a}
-textarea{width:100%;font:inherit;border:2px solid #b85a34;border-radius:12px;padding:8px;min-height:64px;background:#fff;color:#2a4170}
-.go{width:100%;margin-top:8px;border:0;border-radius:14px;background:#b85a34;color:#fff;font-weight:800;padding:9px}.msg{text-align:center;color:#1f7a4a}
-@media (prefers-reduced-motion:reduce){.pan{animation:none}}
-.me{background:#2a4170;color:#FFF3E0;border-color:#c9891a;font-size:1.1rem}.me h2{color:#ffd27a}p b{color:#b85a34}a{color:#2a4170;white-space:nowrap}.note{font-size:.85rem;text-align:center;margin-top:8px}
-</style></head><body><main id="m">
-<p class="tag">نموذج للمراجعة — غير منشور، ولا يراه المعلمون</p>
-<h1>رحلة المعلم مع بوصلة</h1>
+.stars button{border:0;background:none;font-size:2rem;color:#d8c3a2;padding:0 3px;line-height:1.2}.stars button.on{color:#c9891a}
+textarea,.txt{width:100%;border:2px solid #b85a34;border-radius:12px;padding:8px;background:#fff}textarea{min-height:64px}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.faces button{border:2px solid #e2cfae;border-radius:14px;background:#fff;padding:5px 2px;font-size:.82rem;line-height:1.5}.faces button i{display:block;font-style:normal;font-size:1.6rem}.faces button.on{border-color:#2a4170;background:#2a4170;color:#fff}
+.ind{border-bottom:1px dashed #c9891a;padding:8px 0}.ind:last-child{border:0}
+.bar{height:16px;border-radius:9px;background:#ffe6c2;overflow:hidden}.bar i{display:block;height:100%;background:#b85a34}
+details summary{cursor:pointer;color:#b85a34}.msg{text-align:center;color:#1f7a4a;min-height:1.4em}.note{font-size:.9rem;text-align:center;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.pan.on{animation:none}}
+</style></head><body><main>
+<a class="back" id="home" href="../#p1">→ عودة</a>
+<h1>رحلتي</h1><p class="sub">لك أنت أولًا، ثم لطلابك</p>
+<button type="button" data-tamin></button>
+<div id="top">
+<button type="button" class="door" data-p="day" aria-expanded="false"><em>☀️</em><span>يومي<small>كيف أقضي يومي: قبل الحصة وفيها وبعدها</small></span></button>
+<section class="pan" id="day"></section>
+<button type="button" class="door o" data-p="trip" aria-expanded="false"><em>🧭</em><span>رحلتي مع العام<small>خمس محطات، في كل محطة ما يطمئنك ثم ما ينفع طلابك</small></span></button>
+<section class="pan" id="trip"></section>
+<button type="button" class="door" data-p="grow" aria-expanded="false"><em>🌱</em><span>طوِّر نفسك<small>دقيقة في آخر يومك، تكتبها لنفسك وحدك</small></span></button>
+<section class="pan" id="grow"></section>
+<a class="door o" data-go="sijil/#bl"><em>🎯</em><span>أهدافي السلوكية<small>أفعال بلوم ومولّد الأهداف في سجل المتابعة</small></span></a>
+<a class="door" data-go="awraq/#sheets"><em>📊</em><span>أثري في طلابي<small>ورقة من بنك الدروس، ثم نتائج كل هدف وعلاجه</small></span></a>
+</div>
 </main>
-<p class="note">«ولطلابك» مختصر من «دليل برنامج تنمية الدافعية لرفع المستوى التحصيلي للطلبة» بوزارة التعليم. ورسائل المعلم وخطواته صياغة مقترحة على هديه، وليست من نصه.</p>
+<script src="tamin.js"></script>
 <script>
+var AR4=/[?&]s=ar4(&|$)/.test(location.search), Q4=AR4?"?s=ar4":"";
 var AR="٠١٢٣٤٥", CAT=["🌟 الموهوبون","♿ ذوو الإعاقة","🧩 المتعثرون"];
 var G="https://www.moe.gov.sa/media/uploads/dd/dd3e4abe4ba3942d6c1786e98265e6d88d63833b1b7c457c9f9300bdd9ea0a2a.pdf";
 /* 0 رمز · 1 المحطة · 2 العنوان · 3 لك أولًا · 4 خطوة صغيرة · 5 [الاستراتيجية، نصها من الدليل، الصفحة] · 6 الفئات */
@@ -54,22 +72,128 @@ var S=[
  [["التكريم وقصص النجاح","من استراتيجيات الدليل: التكريم، والإقرار بنجاح الطلبة، ومشاركة قصص النجاح والإلهام.",23]],
  ["شهادة تميز في مشروعه.","شهادة تقدير على تقدمه هو، لا مقارنة بغيره.","شهادة «تحسن ملحوظ»."]]];
 var Q=["شعرتُ بالأمان والدعم","جودة المنصة ومصادرها","أثرها في تيسير عملك وتطويرك","أثرها في تحصيل طلابك"];
-var m=document.getElementById("m");
-function badge(n){return '<div class="bn"><svg viewBox="0 0 42 42"><path d="M6 14c0 22 30 22 30 0" fill="none" stroke="#ffe6c2" stroke-width="4" stroke-linecap="round"/><circle cx="21" cy="38" r="3" fill="#ffd27a"/></svg><i>'+AR[n]+'</i></div>'}
+var G2=AR4?["دليل معلم صعوبات التعلم في المرحلة الابتدائية","94/94e3eedb7f6d45323ebe0b0eecc08d0a34284e6bb5de57e9f8e4e12c82b96fca"]:["دليل معلم صعوبات التعلم للمرحلة المتوسطة والثانوية","2c/2c54ba8ebc30f4a056cd7b515c6cf35fc6df4f05363e82fec4a806ed4eb098a4"];
+var REF=[["دليل فصول الموهوبين","10/1086cfffc9ec9f3fa0db4e6797879e8a7ee7a459e4f956fc08399c81d9d3f8e2"],["دليل المعلم الشامل لبرامج التوحد","e0/e0deaf6bdb9e6275aeae0e50d35dd9166a0b956454bebaeec3740edc12c1ccef"],G2];
+/* أدوات بوصلة المناسبة لكل محطة */
+var TOOLS=[[["جدولي","jadwal/"],["المنهج والتوزيع","sijil/"]],[["أسماء طلابي","sijil/"],["ورقة تشخيصية","awraq/#sheets"]],[["سجل المتابعة","sijil/"],["أوراق العمل","awraq/#sheets"]],[["التحليل والخطة العلاجية","sijil/#plan"]],[["شهادات الشكر","shahada/"],["النسخ الاحتياطي","sijil/"]]];
+function url(u){var a=u.split("#");return"../"+a[0]+Q4+(a[1]?"#"+a[1]:"")}
+function $(i){return document.getElementById(i)}
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function nd(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function badge(n){return'<div class="bn"><svg viewBox="0 0 42 42"><path d="M6 14c0 22 30 22 30 0" fill="none" stroke="#ffe6c2" stroke-width="4" stroke-linecap="round"/><circle cx="21" cy="38" r="3" fill="#ffd27a"/></svg><i>'+AR[n]+'</i></div>'}
+function toggle(btn,pan,wrap){var o=!pan.classList.contains("on");[].forEach.call(wrap.children,function(x){x.classList.remove("on");if(x.hasAttribute("aria-expanded"))x.setAttribute("aria-expanded","false")});btn.classList.toggle("on",o);pan.classList.toggle("on",o);wrap.classList.toggle("open",o);btn.setAttribute("aria-expanded",o)}
+$("home").href="../"+(AR4?"#p2":"#p1");
+[].forEach.call(document.querySelectorAll("[data-go]"),function(a){a.href=url(a.dataset.go)});
+[].forEach.call(document.querySelectorAll("[data-p]"),function(b){b.onclick=function(){if(b.dataset.p==="grow")grow();toggle(b,$(b.dataset.p),$("top"))}});
+
+/* ===== يومي ===== */
+var RS="https://www.aft.org/sites/default/files/media/2014/ae_spring2012.pdf",WHO="https://www.who.int/publications/i/item/9789240003927",IES="https://ies.ed.gov/ncee/wwc/PracticeGuide/29",QW="https://www.moe.gov.sa/ar/ministry/about-ministry/rpr";
+function src(n,u){return' <a href="'+u+'" target="_blank" rel="noopener">['+n+']</a>'}
+var DAY=[
+["🌤️","قبل الحصة","ثلاث دقائق",["حدّد هدفًا واحدًا: ماذا سيستطيع الطالب في آخر الحصة؟","جهّز مثالًا واحدًا تشرح به أمامهم"+src("مبادئ التدريس",RS),"حضّر سؤال الختام الذي يقيس الهدف"],[["جدولي","jadwal/"],["صياغة الهدف","sijil/#bl"]]],
+["🚪","أول خمس دقائق","أمان ثم مراجعة",["سلّم باسمًا، فالطمأنينة قبل المعلومة"+src("دليل الدافعية ص ٢٢",G+"#page=22"),"مراجعة قصيرة لما سبق"+src("مبادئ التدريس",RS),"أعلن الهدف بكلمات يفهمونها"],[]],
+["📖","أثناء الدرس","خطوة خطوة",["قدّم الجديد في خطوات صغيرة، وتدرّبوا بعد كل خطوة"+src("مبادئ التدريس",RS),"اسأل كثيرًا وتأكد من الفهم قبل أن تنتقل"+src("مبادئ التدريس",RS),"ابدؤوا التطبيق معًا، ثم في أزواج، ثم فرديًا","لمن يتعثر في القراءة: درّبه على تقطيع الكلمات الطويلة وعلى الطلاقة"+src("دليل القراءة ٤–٩",IES)],[["الشرائح والدروس","sijil/"]]],
+["🏁","ختام الحصة","دقيقتان",["سؤال واحد يقيس الهدف","أخبرهم بما أحسنوا فيه، ثم بما نكمله غدًا"+src("دليل الدافعية ص ٢٤",G+"#page=24")],[["ورقة عمل","awraq/#sheets"]]],
+["📝","بعد الحصة","دقيقة",["سجّل ملاحظة أو سلوكًا إيجابيًا وأنت تذكره"+src("قواعد السلوك: دور المعلم",QW),"انظر أي هدف يحتاج علاجًا، ولا تعالج الكل"],[["سجل المتابعة","sijil/"],["شهادة شكر","shahada/"]]],
+["🫶","دقيقة هدوء","متى ضاق صدرك",["تمهّل، وأخرج زفيرًا طويلًا","أحسّ بقدميك على الأرض، ولاحظ ثلاثة أشياء تراها وصوتًا تسمعه","ارجع إلى ما تفعله بلطف"+src("دليل منظمة الصحة العالمية",WHO),"وإن طال الضيق فالحديث مع مختص حق لك"],[]],
+["🌙","آخر اليوم","حاسب نفسك بلطف",["دقيقة في «طوِّر نفسك»، ثم اترك العمل لغدٍ"],[]]];
+DAY.forEach(function(s,i){
+ var T=$("day"),b=document.createElement("button");b.type="button";b.className="st"+(i%2?" o":"");b.setAttribute("aria-expanded","false");b.innerHTML=badge(i+1)+'<span>'+s[1]+'<small>'+s[2]+'</small></span><em>'+s[0]+'</em>';
+ var p=document.createElement("section");p.className="pan";p.innerHTML='<div class="box"><ul>'+s[3].map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><div class="row">'+s[4].map(function(t){return'<a class="btn alt" href="'+url(t[1])+'">'+t[0]+'</a>'}).join("")+'</div></div>';
+ b.onclick=function(){toggle(b,p,T)};T.appendChild(b);T.appendChild(p)});
+var rf=document.createElement("details");rf.className="box";rf.innerHTML='<summary>📚 مراجعنا</summary><ul>'+[["دليل برنامج تنمية الدافعية لرفع المستوى التحصيلي — وزارة التعليم",G],["قواعد السلوك والمواظبة ١٤٤٧ — صفحة الأنظمة بوزارة التعليم",QW],["مبادئ التدريس، باراك روزنشاين (٢٠١٢) — بالإنجليزية",RS],["تدخلات القراءة للصفوف ٤–٩ — معهد علوم التربية الأمريكي، بالإنجليزية",IES],["التصرف المهم في أوقات التوتر — منظمة الصحة العالمية",WHO]].map(function(r){return'<li><a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+'</a></li>'}).join("")+'</ul><p>الخطوات مختصرة بصياغتنا، فارجع إلى الأصل للتفصيل.</p>';$("day").appendChild(rf);
+
+/* ===== رحلتي مع العام ===== */
+var TK="bousla_rihla_v1";
 S.forEach(function(s,i){
- var b=document.createElement("button");b.type="button";b.className="st";b.setAttribute("aria-expanded","false");b.innerHTML=badge(i+1)+'<span>'+s[1]+'<small>'+s[2]+'</small></span><em>'+s[0]+'</em>';
- var p=document.createElement("section");p.className="pan";
+ var T=$("trip"),b=document.createElement("button");b.type="button";b.className="st"+(i%2?" o":"");b.setAttribute("aria-expanded","false");b.innerHTML=badge(i+1)+'<span>'+s[1]+'<small>'+s[2]+'</small></span><em>'+s[0]+'</em>';
+ var p=document.createElement("section");p.className="pan";var saved=get(TK,{})[i]||{v:[],t:""};
  p.innerHTML='<div class="box me"><h2>لك أنت أولًا 💛</h2><p>'+s[3]+'</p></div>'
- +'<div class="box"><h2>خطوة صغيرة (اختيارية)</h2><ul>'+s[4].map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></div>'
- +'<div class="box"><h2>ولطلابك: من دليل الوزارة</h2>'+s[5].map(function(x){return'<p><b>'+x[0]+':</b> '+x[1]+' <a href="'+G+'#page='+x[2]+'" target="_blank" rel="noopener">ص '+String(x[2]).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})+'</a></p>'}).join("")+'</div>'
- +'<div class="box"><h2>المواد الداعمة (اختر الفئة)</h2><div class="cats">'+CAT.map(function(c,k){return'<button type="button" data-k="'+k+'">'+c+'</button>'}).join("")+'</div><div class="sup" hidden></div></div>'
- +'<div class="box"><h2>كيف كنت في هذه المحطة؟ (اختياري)</h2>'+Q.map(function(q){return'<div class="q">'+q+'<div class="stars" data-v="0">'+[1,2,3,4,5].map(function(v){return'<button type="button" data-s="'+v+'" aria-label="'+v+' من 5">★</button>'}).join("")+'</div></div>'}).join("")
- +'<textarea placeholder="ملاحظتك أو تجربة ناجحة تود مشاركتها (بلا أسماء طلاب)"></textarea><button type="button" class="go">نسخ تقييمي لإرساله</button><p class="msg"></p></div>';
- b.onclick=function(){var o=!b.classList.contains("on");b.classList.toggle("on",o);p.classList.toggle("on",o);m.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};
+ +'<div class="box"><h2>خطوة صغيرة (اختيارية)</h2><ul>'+s[4].map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><div class="row">'+TOOLS[i].map(function(t){return'<a class="btn alt" href="'+url(t[1])+'">'+t[0]+'</a>'}).join("")+'</div></div>'
+ +'<div class="box"><h2>ولطلابك: من دليل الوزارة</h2>'+s[5].map(function(x){return'<p><b>'+x[0]+':</b> '+x[1]+' <a href="'+G+'#page='+x[2]+'" target="_blank" rel="noopener">ص '+nd(x[2])+'</a></p>'}).join("")+'</div>'
+ +'<div class="box"><h2>المواد الداعمة (اختر الفئة)</h2><div class="row">'+CAT.map(function(c,k){return'<button type="button" class="chip" data-k="'+k+'">'+c+'</button>'}).join("")+'</div><div class="sup" hidden></div></div>'
+ +'<div class="box"><h2>كيف كنت في هذه المحطة؟ (اختياري)</h2>'+Q.map(function(q,n){var v=saved.v[n]||0;return'<div>'+q+'<div class="stars" data-v="'+v+'">'+[1,2,3,4,5].map(function(x){return'<button type="button" data-s="'+x+'"'+(x<=v?' class="on"':'')+' aria-label="'+x+' من 5">★</button>'}).join("")+'</div></div>'}).join("")
+ +'<textarea placeholder="ملاحظتك أو تجربة ناجحة (بلا أسماء طلاب)">'+esc(saved.t)+'</textarea><button type="button" class="btn" data-copy style="width:100%;margin-top:8px">نسخ تقييمي لمشاركته إن شئت</button><p class="msg"></p></div>';
+ function keep(){var a=get(TK,{});a[i]={v:[].map.call(p.querySelectorAll(".stars"),function(x){return+x.dataset.v}),t:p.querySelector("textarea").value};put(TK,a);return a[i]}
+ b.onclick=function(){toggle(b,p,T)};
+ p.oninput=keep;
  p.onclick=function(e){var t=e.target.closest("button");if(!t)return;
-  if(t.dataset.k!=null){var d=p.querySelector(".sup"),on=!t.classList.contains("on");[].forEach.call(t.parentNode.children,function(x){x.classList.remove("on")});t.classList.toggle("on",on);d.hidden=!on;d.innerHTML="<b>إرشاد (اقتراح للنقاش)</b>"+s[6][t.dataset.k]}
-  else if(t.dataset.s){var w=t.parentNode;w.dataset.v=t.dataset.s;[].forEach.call(w.children,function(x){x.classList.toggle("on",+x.dataset.s<=+t.dataset.s)})}
-  else{var v=[].map.call(p.querySelectorAll(".stars"),function(x,k){return Q[k]+": "+(x.dataset.v==="0"?"—":x.dataset.v+"/5")}),txt="تقييم محطة «"+s[1]+"»\n"+v.join("\n")+"\n"+p.querySelector("textarea").value,g=p.querySelector(".msg");
-   var no=function(){g.textContent="تعذّر النسخ من هذه المعاينة."};navigator.clipboard?navigator.clipboard.writeText(txt).then(function(){g.textContent="نُسخ ✓"},no):no()}};
- m.appendChild(b);m.appendChild(p)});
+  if(t.dataset.k!=null){var d=p.querySelector(".sup"),on=!t.classList.contains("on"),k=+t.dataset.k;[].forEach.call(t.parentNode.children,function(x){x.classList.remove("on")});t.classList.toggle("on",on);d.hidden=!on;
+   d.innerHTML="<b>إرشاد (اقتراح)</b>"+s[6][k]+'<br><a href="https://www.moe.gov.sa/media/uploads/'+REF[k][1]+'.pdf" target="_blank" rel="noopener">للاستزادة: '+REF[k][0]+'</a>'}
+  else if(t.dataset.s){var w=t.parentNode;w.dataset.v=w.dataset.v===t.dataset.s?0:t.dataset.s;[].forEach.call(w.children,function(x){x.classList.toggle("on",+x.dataset.s<=+w.dataset.v)});keep()}
+  else{var r=keep(),g=p.querySelector(".msg"),txt="محطة «"+s[1]+"»\n"+Q.map(function(q,n){return q+": "+(r.v[n]?r.v[n]+"/5":"—")}).join("\n")+"\n"+r.t;
+   var no=function(){g.textContent="تعذّر النسخ من هذا المتصفح."};navigator.clipboard?navigator.clipboard.writeText(txt).then(function(){g.textContent="نُسخ ✓"},no):no()}};
+ T.appendChild(b);T.appendChild(p)});
+var fn=document.createElement("p");fn.className="note";fn.textContent="«ولطلابك» مختصر من «دليل برنامج تنمية الدافعية لرفع المستوى التحصيلي للطلبة» بوزارة التعليم. ورسائل المعلم وخطواته وإرشادات الفئات صياغة مقترحة وليست من نصه.";$("trip").appendChild(fn);
+
+/* ===== طوِّر نفسك ===== */
+var K="bousla_tawwer_v1";
+var IND={
+ safe:["شعر طلابي اليوم بالأمان والاحترام",["ابدأ حصة الغد بتحية باسمة وسؤال خفيف عن حالهم.","إذا أخطأ طالب فقل: «محاولة جيدة»، ثم صحّح.","صحّح السلوك على انفراد لا أمام الزملاء."]],
+ model:["كنت قدوة لهم في قولي وفعلي",["اختر خلقًا واحدًا تظهره غدًا، كالإنصات حتى يتم الطالب.","ابدأ حصتك في وقتها، وقل لهم إنك حرصت لأجلهم.","إن تعجّلت على طالب فاعتذر له بلطف."]],
+ praise:["شجّعت سلوكًا إيجابيًا رأيته",["اذكر غدًا سلوكًا محددًا: «أعجبني أنك ساعدت زميلك».","اختر طالبًا لم تشكره منذ مدة.","أرسل شهادة شكر واحدة من بوصلة."]],
+ goal:["تأكدت أن هدف الدرس وصل",["اختم الحصة بسؤال واحد يقيس الهدف.","قلّص أهداف الغد إلى هدف واحد واضح.","اطلب من ثلاثة طلاب أن يعيدوا الفكرة بكلماتهم."]],
+ see:["انتبهت لطالب يحتاج إليّ",["اختر طالبًا واحدًا، واجلس معه دقيقتين.","مرّ بين الصفوف وقت النشاط وابدأ بالأبعد عنك.","أعطه مهمة يقدر عليها ليذوق النجاح."]],
+ self:["رفقت بنفسي كما أرفق بطلابي",["خذ خمس دقائق هادئة بين حصتين.","أجّل عملًا واحدًا غير عاجل بلا لوم.","حدّث زميلًا تثق به عمّا أتعبك."]]};
+var FACE=[["🌱","أطمح للأفضل"],["😐","إلى حدٍّ ما"],["🙂","راضٍ"],["😊","راضٍ جدًا"]];
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function load(){var d=get(K,null)||{};d.days=d.days||{};d.own=d.own||[];d.off=d.off||[];return d}
+function name(d,id){if(IND[id])return IND[id][0];var o=d.own.filter(function(x){return x.id===id})[0];return o?o.t:""}
+function ids(d){return Object.keys(IND).concat(d.own.map(function(x){return x.id})).filter(function(i){return d.off.indexOf(i)<0})}
+function last(d,before){return Object.keys(d.days).filter(function(k){return k<before}).sort().pop()}
+function analyse(d,day){
+ var e=d.days[day],a=Object.keys(e.r).filter(function(i){return name(d,i)});if(!a.length)return null;
+ var by=a.slice().sort(function(x,y){return e.r[y]-e.r[x]}),best=by[0],low=by[by.length-1],prev=last(d,day),up=prev?a.filter(function(i){return d.days[prev].r[i]!=null&&e.r[i]>d.days[prev].r[i]}):[];
+ var tips=IND[low]?IND[low][1]:["اختر غدًا موقفًا واحدًا صغيرًا تطبّق فيه: «"+name(d,low)+"»."],n=Object.keys(d.days).filter(function(k){return k<day&&d.days[k].f===low}).length;
+ return{best:best,low:low,up:up,tip:e.r[low]===3?"":tips[n%tips.length]}}
+function card(d,day){
+ var x=analyse(d,day),e=d.days[day];if(!x)return"";
+ var h='<div class="box me"><h2>تغذيتك الراجعة</h2>';
+ if(e.hard)h+="<p>كان يومًا صعبًا، ومع ذلك وقفت مع طلابك. هذا يُحسب لك.</p>";
+ if(e.r[x.best]>=2)h+="<p><b>أحسنت في:</b> "+esc(name(d,x.best))+"</p>";
+ if(x.up.length)h+="<p><b>تقدمت عن المرة السابقة في:</b> "+x.up.map(function(i){return esc(name(d,i))}).join("، ")+"</p>";
+ h+=x.tip?"<p><b>خطوة واحدة لغدك:</b> "+esc(x.tip)+"</p>":"<p><b>يومك مُرضٍ في كل ما قسته.</b> حافظ على ما صنعته، ولا تزد على نفسك.</p>";
+ return h+"</div>"}
+function week(d){
+ var days=Object.keys(d.days).sort().slice(-7);if(days.length<2)return'<p>يظهر حصادك بعد يومين من التسجيل.</p>';
+ var h="<p>من آخر "+nd(days.length)+" أيام سجّلتها:</p>";
+ ids(d).forEach(function(i){var v=days.map(function(k){return d.days[k].r[i]}).filter(function(x){return x!=null});if(!v.length)return;
+  var p=Math.round(v.reduce(function(a,b){return a+b},0)/v.length/3*100),t=v.length>1&&v[v.length-1]>v[0]?" ↑":"";h+='<div class="ind">'+esc(name(d,i))+t+'<div class="bar"><i style="width:'+Math.max(p,6)+'%"></i></div></div>'});
+ var tr=days.filter(function(k){return d.days[k].did==="y"}).length;if(tr)h+="<p><b>خطوات نويتها وجرّبتها: "+nd(tr)+"</b></p>";return h}
+/* أثر الأهداف: من نتائج أوراق العمل المحفوظة في هذا الجهاز (نسب بلا أسماء) */
+function impact(){
+ var out=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),ar=k.indexOf("ar4:")===0;if((ar?k.slice(4):k).indexOf("bousla_impact_")!==0||ar!==AR4)continue;
+  var h=get(k,{}),a=Object.keys(h).map(function(x){return h[x]}).sort(function(x,y){return x.t-y.t});if(a.length<2)continue;
+  var f=a[0],l=a[a.length-1],ks=Object.keys(l.o).filter(function(o){return o in f.o});if(!ks.length)continue;
+  var av=function(z){return Math.round(ks.reduce(function(s,o){return s+z.o[o]},0)/ks.length)},cls=k.slice(k.lastIndexOf("_")+1);
+  out.push('<div class="ind">'+esc(l.n||"درس من بنك الدروس")+(cls==="all"?"":" · "+esc(cls))+"<br><b>من "+nd(av(f))+"٪ إلى "+nd(av(l))+"٪"+(av(l)>av(f)?" 🌟":"")+"</b></div>")}}catch(e){}
+ return out.length?out.join(""):"<p>أرسل ورقتين للدرس نفسه من «أثري في طلابي»، فيظهر هنا ما تغيّر.</p>"}
+var openD={};
+function grow(){
+ var d=load(),day=today(),e=d.days[day]||{r:{},hard:false},prev=last(d,day),P=prev&&d.days[prev],h="";
+ if(P&&P.f&&!P.did){var x=P.tip;if(x)h+='<div class="box"><h2>نويت في المرة السابقة</h2><p>'+esc(x)+'</p><div class="row"><button type="button" class="chip" data-did="y">جرّبتها</button><button type="button" class="chip" data-did="l">ليس بعد</button><button type="button" class="chip" data-did="n">لم تناسبني</button></div></div>'}
+ h+='<div class="box"><h2>كيف كان يومك؟</h2><p>اختر ما يهمك فقط، واضغط الوجه مرة أخرى لإلغائه.</p><button type="button" class="chip" data-hard>'+(e.hard?"✓ ":"")+'كان يومًا صعبًا</button>';
+ h+=ids(d).map(function(i){return'<div class="ind">'+esc(name(d,i))+'<div class="faces">'+FACE.map(function(f,v){return'<button type="button" data-i="'+i+'" data-v="'+v+'"'+(e.r[i]===v?' class="on"':'')+'><i>'+f[0]+'</i>'+f[1]+'</button>'}).join("")+'</div></div>'}).join("")+'</div>';
+ h+=d.days[day]?card(d,day):"";
+ var all=Object.keys(IND).map(function(i){return[i,IND[i][0]]}).concat(d.own.map(function(o){return[o.id,o.t]}));
+ h+='<details class="box" data-d="w"><summary>📅 حصادي الأسبوعي</summary>'+week(d)+'</details>'
+  +'<details class="box" data-d="i"><summary>📊 أثري في أهداف طلابي</summary>'+impact()+'</details>'
+  +'<details class="box" data-d="m"><summary>✏️ مؤشراتي (اختر واكتب)</summary><div class="row">'+all.map(function(a){return'<button type="button" class="chip'+(d.off.indexOf(a[0])<0?" on":"")+'" data-t="'+a[0]+'">'+esc(a[1])+'</button>'}).join("")+'</div><div class="row"><input class="txt" id="own" maxlength="80" placeholder="مؤشر بكلماتك"><button type="button" class="btn" data-add style="flex:0 0 90px">أضف</button></div></details>'
+  +'<details class="box" data-d="s"><summary>🔒 خصوصيتي ونسختي</summary><p>ما تكتبه هنا يُحفظ في <b>هذا المتصفح فقط</b>، ولا يُرسل لأحد. ومن يستعمل جهازك قد يراه. احفظ نسخة حتى لا يضيع.</p><div class="row"><button type="button" class="btn" data-save>احفظ نسختي</button><label class="btn alt">استرجاع<input type="file" id="imp" accept=".json" hidden></label><button type="button" class="btn alt" data-wipe>امسح الكل</button></div><p class="msg" id="gm"></p></details>';
+ var G3=$("grow");G3.innerHTML=h;
+ [].forEach.call(G3.querySelectorAll("details"),function(x){x.open=!!openD[x.dataset.d];x.ontoggle=function(){openD[x.dataset.d]=x.open}});
+ $("imp").onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){try{var o=JSON.parse(t);if(!o||typeof o.days!=="object")throw 0;var c=load();Object.keys(o.days).forEach(function(k){var v=o.days[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v.r==="object")c.days[k]=v});(o.own||[]).forEach(function(w){if(w&&/^u\d+$/.test(w.id)&&typeof w.t==="string"&&!c.own.some(function(z){return z.id===w.id}))c.own.push({id:w.id,t:w.t})});put(K,c);grow();$("gm").textContent="استُرجعت ✓"}catch(x){$("gm").textContent="الملف ليس نسخة صالحة."}})}}
+$("grow").onclick=function(ev){
+ var t=ev.target.closest("button");if(!t)return;var d=load(),day=today(),q=t.dataset;
+ function entry(){return d.days[day]=d.days[day]||{r:{},hard:false}}
+ function finish(){var e=d.days[day];if(e){var x=analyse(d,day);if(x){e.f=x.low;e.tip=x.tip}else{delete e.f;delete e.tip;if(!e.hard)delete d.days[day]}}if(!put(K,d))alert("تعذّر الحفظ في هذا المتصفح.");grow()}
+ if(q.v!=null){var e=entry();if(e.r[q.i]===+q.v)delete e.r[q.i];else e.r[q.i]=+q.v;finish()}
+ else if("hard"in q){var f=entry();f.hard=!f.hard;finish()}
+ else if(q.did){var p=last(d,day);if(p){d.days[p].did=q.did;put(K,d);grow()}}
+ else if(q.t){var n=d.off.indexOf(q.t);n<0?d.off.push(q.t):d.off.splice(n,1);put(K,d);grow()}
+ else if("add"in q){var v=$("own").value.trim();if(v){d.own.push({id:"u"+Date.now(),t:v});put(K,d);grow()}}
+ else if("save"in q){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));a.download="طور-نفسك.json";a.click();$("gm").textContent="حُفظ الملف في التنزيلات."}
+ else if("wipe"in q){if(confirm("سيُمسح كل ما سجلته في «طوِّر نفسك» من هذا الجهاز. متابعة؟")){try{localStorage.removeItem(K)}catch(x){}grow()}}};
 </script></body></html>
