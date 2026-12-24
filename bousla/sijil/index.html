@@ -1498,7 +1498,7 @@ function sxGoals(l,x){return(l.obj||"").split("\n").filter(function(z){return z.
 function sxLines(l){return(l.str||"").split("\n").map(function(z){return z.trim()}).filter(Boolean)}
 function sxName(z){return z.replace(/^-\s*/,"").trim().split(" — ")[0]}
 function sxLine(x,l){return"- "+x.n+" — "+x.ap.replace("{L}",lsParts(l)[1]||"هذا الدرس")}
-function sxCur(l){var a=sxLines(l);return a.length?a:sxRank(l).list.filter(function(o){return!/قبل|حصص/.test(o.x.w)}).slice(0,2).map(function(o){return sxLine(o.x,l)})}
+function sxCur(l){var a=sxLines(l);return a.length?a:sxRank(l).list.filter(function(o){return!/قبل|حصص|حصة كاملة/.test(o.x.w)}).slice(0,2).map(function(o){return sxLine(o.x,l)})}
 function sxHas(l,n){return(l.str||"").split("\n").some(function(z){return z.replace(/^-\s*/,"").trim().split(" — ")[0]==n})}
 function stmHtml(l){var rk=sxRank(l),nm=lsParts(l)[1]||"هذا الدرس",own=!sxLines(l).length,cur=sxCur(l),names=cur.map(sxName),DC={"معرفي":"var(--c-navy)","وجداني":"var(--c-rose)","نفس حركي":"var(--c-green)"},ds=Object.keys(rk.dm);
 var others=rk.list.filter(function(o){return names.indexOf(o.x.n)<0});
