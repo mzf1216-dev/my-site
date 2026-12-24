@@ -26,3 +26,4 @@
 #outs{margin-top:8px}@media (prefers-reduced-motion:reduce){#stage *{animation:none!important}}
 h1{font-size:2rem;line-height:1.5}.sub{margin:-8px 0 8px}#mood{margin-bottom:10px}#zad{margin-top:14px}
 #grow .faces button i{display:none}#grow .faces button{padding:4px 2px}#grow .box{padding:8px 10px}#grow .ind{padding:5px 0}
+.tl{touch-action:manipulation}.tl.on em{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#b85a34;color:#fff;font-size:1.4rem}

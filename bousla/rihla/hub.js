@@ -47,7 +47,7 @@ function show(k){
  [].forEach.call(grid.children,function(b){var on=b.dataset.k===k;b.hidden=!!k&&!on;b.classList.toggle("on",on);b.setAttribute("aria-expanded",on)});
  grid.classList.toggle("one",!!k);zad.hidden=!!k;mo.classList.toggle("off",!!k);
  if(k==="grow")window.grow_?window.grow_():0;
- if(k)grid.scrollIntoView({behavior:"smooth",block:"start"});
+ if(k&&grid.getBoundingClientRect().top<0)grid.scrollIntoView(); /* بلا تمرير متحرك: قد يبتلع أول ضغطة */
 }
 grid.onclick=function(e){var b=e.target.closest("button");if(b)show(open===b.dataset.k?null:b.dataset.k)};
 window.RUH=function(k){show(k);if(k==="a"&&!$("env").hidden)$("env").click();if(k==="c")$("tg").click()};
