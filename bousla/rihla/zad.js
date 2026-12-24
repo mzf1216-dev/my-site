@@ -40,7 +40,7 @@ var box=document.getElementById("zad");if(!box)return;
 var k=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%Z.length;
 function src(z){return z[4]?'<a href="'+z[4]+'" target="_blank" rel="noopener">'+z[3]+'</a>':z[3]}
 function item(z){return'<p class="zt">'+z[1]+'</p><p>'+z[2]+'</p><p class="zs">'+z[0]+' · '+src(z)+'</p>'}
-box.innerHTML='<div class="box me zad"><h2>زادك اليوم</h2><div id="zi"></div><div class="row"><button type="button" class="btn" id="zn">فكرة أخرى</button><button type="button" class="btn alt" id="zk">📌 أعجبتني، احفظها</button></div></div><details class="box" id="zd"><summary>✏️ دفتري: أفكاري وانطباعاتي</summary><textarea id="zw" maxlength="1000" placeholder="اكتب ما يجول بخاطرك، لنفسك"></textarea><button type="button" class="btn" id="zs" style="width:100%;margin-top:8px">احفظ</button><p class="msg" id="zm"></p><div id="zl"></div></details><details class="box"><summary>📚 بنك الاطمئنان كله</summary>'
+box.innerHTML='<div class="box me zad"><h2>زادك اليوم</h2><div id="zi"></div><div class="row"><button type="button" class="btn" id="zn">فكرة أخرى</button><button type="button" class="btn alt" id="zk">📌 أعجبتني، احفظها</button></div></div><details class="box" id="zd"><summary>✏️ دفتري: أفكاري وانطباعاتي</summary><p>ما مدى رضاك؟ (إن شئت)</p><div class="faces" id="zf">'+[["😊","راضٍ جدًا"],["🙂","راضٍ"],["😐","محايد"],["🌱","أطمح للأفضل"]].map(function(f){return'<button type="button" data-f="'+f[0]+" "+f[1]+'"><i>'+f[0]+'</i>'+f[1]+'</button>'}).join("")+'</div><textarea id="zw" maxlength="1000" placeholder="اكتب ما يجول بخاطرك، لنفسك"></textarea><button type="button" class="btn" id="zs" style="width:100%;margin-top:8px">احفظ</button><p class="msg" id="zm"></p><div id="zl"></div></details><details class="box"><summary>📚 بنك الاطمئنان كله</summary>'
  +[W,R,T].map(function(c){return'<h2>'+c+'</h2>'+Z.filter(function(z){return z[0]===c}).map(function(z){return'<div class="ind">'+item(z)+'</div>'}).join("")}).join("")
  +'</details>';
 function show(){document.getElementById("zi").innerHTML=item(Z[k])}
@@ -48,11 +48,12 @@ function show(){document.getElementById("zi").innerHTML=item(Z[k])}
 var NK="bousla_daftar_v1",$=function(i){return document.getElementById(i)};
 function notes(){try{var a=JSON.parse(localStorage.getItem(NK));return Array.isArray(a)?a:[]}catch(e){return[]}}
 function store(a){try{localStorage.setItem(NK,JSON.stringify(a));return true}catch(e){$("zm").textContent="تعذّر الحفظ في هذا المتصفح.";return false}}
+var mark="";$("zf").onclick=function(e){var b=e.target.closest("button");if(!b)return;var on=!b.classList.contains("on");[].forEach.call(this.children,function(x){x.classList.remove("on")});b.classList.toggle("on",on);mark=on?b.dataset.f:""};
 function add(t){var a=notes();if(a.some(function(n){return n.t===t}))return true;a.unshift({id:Date.now(),t:t});return store(a)}
 function list(){var box=$("zl");box.textContent="";notes().forEach(function(n){var d=document.createElement("div");d.className="ind";var p=document.createElement("p");p.style.whiteSpace="pre-wrap";p.textContent=n.t;
  var f=document.createElement("small");f.textContent=new Date(n.id).toLocaleDateString("ar-SA")+" ";var x=document.createElement("button");x.type="button";x.className="chip";x.textContent="احذف";
  x.onclick=function(){if(confirm("حذف هذه من دفترك؟")){store(notes().filter(function(m){return m.id!==n.id}));list()}};d.appendChild(p);d.appendChild(f);d.appendChild(x);box.appendChild(d)})}
-$("zs").onclick=function(){var t=$("zw").value.trim();if(!t){$("zm").textContent="اكتب شيئًا أولًا.";return}if(add(t)){$("zw").value="";$("zm").textContent="حُفظ في دفترك ✓";list()}};
+$("zs").onclick=function(){var t=$("zw").value.trim();if(!t&&!mark){$("zm").textContent="اكتب شيئًا أو اختر وجهًا.";return}t=(mark?mark+(t?"\n":""):"")+t;if(add(t)){$("zw").value="";mark="";[].forEach.call($("zf").children,function(x){x.classList.remove("on")});$("zm").textContent="حُفظ في دفترك ✓";list()}};
 $("zk").onclick=function(){if(add(Z[k][1]+" — "+Z[k][3])){this.textContent="✓ في دفترك";list()}};
 document.addEventListener("daftar",list);list();
 document.getElementById("zn").onclick=function(){k=(k+1)%Z.length;show();document.getElementById("zk").textContent="📌 أعجبتني، احفظها"};show();
