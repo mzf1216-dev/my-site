@@ -21,29 +21,14 @@ h1{text-align:center;margin:8px 0 12px;font-family:Lalezar,Cairo,sans-serif;font
 .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bt button{border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;background:#2a4170;color:#fff}
 .bt .main{background:#b85a34;flex:1}
-/* الشهادة: A4 بالعرض، وكل المقاسات نسبة من عرضها */
-.cert{container-type:inline-size;width:100%;aspect-ratio:297/210;position:relative;background:#FFF9EF;color:#2a4170;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.cert .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7cqw 9cqw;line-height:1.6}
-.cert .sc{font:800 1.9cqw Cairo,sans-serif}
-.cert .ti{font-family:var(--cf);font-weight:700;font-size:6.6cqw;color:#b85a34;line-height:1.4;margin:.6cqw 0}
-.cert .pre{font:800 2.2cqw Cairo,sans-serif}
-.cert .nm{font-family:var(--cf);font-weight:700;font-size:5.2cqw;line-height:1.5;border-bottom:.35cqw solid #c9891a;padding:0 4cqw;margin:.6cqw 0 1.6cqw}
-.cert .bd{font-family:Cairo,sans-serif;font-weight:800;font-size:2.4cqw;white-space:pre-line;max-width:74cqw}
-.cert .sg{display:flex;justify-content:space-between;width:100%;margin-top:3cqw;font:800 1.9cqw Cairo,sans-serif}
-.cert .fr{position:absolute;pointer-events:none}
-.d1 .fr.a{inset:2cqw;border:.9cqw solid #2a4170}.d1 .fr.b{inset:3.6cqw;border:.3cqw solid #b85a34}
-.d1 .co{position:absolute;width:6cqw;height:6cqw;background:#b85a34;transform:rotate(45deg)}
-.d2 .fr.a{inset:2cqw;border:1.3cqw double #b85a34;border-radius:4cqw}.d2 .fr.b{inset:4cqw;border:.25cqw dashed #c9891a;border-radius:3cqw}
-.d2 .co{position:absolute;width:9cqw;height:9cqw;border:.6cqw solid #2a4170;transform:rotate(45deg);background:#ffe6c2}
-.d3 .fr.a{inset:2cqw;border:1cqw solid #c9891a;border-radius:5cqw}
-.d3 .co{position:absolute;font-size:7cqw;line-height:1;color:#c9891a}.d3 .co::before{content:"★"}
-.co.c1{top:-1cqw;right:-1cqw}.co.c2{top:-1cqw;left:-1cqw}.co.c3{bottom:-1cqw;right:-1cqw}.co.c4{bottom:-1cqw;left:-1cqw}
-.d3 .co.c1{top:3cqw;right:4cqw}.d3 .co.c2{top:3cqw;left:4cqw;color:#b85a34}.d3 .co.c3{bottom:3cqw;right:4cqw;color:#2a4170}.d3 .co.c4{bottom:3cqw;left:4cqw;color:#1f7a4a}
+#pv img{display:block;width:100%;height:auto;border-radius:12px}
+.sts{display:flex;flex-wrap:wrap;gap:6px}.sts label{display:flex;align-items:center;gap:6px;margin:0;background:#fff;border:2px solid #b85a34;border-radius:12px;padding:2px 10px}.sts input{width:auto}
+.ck{display:flex!important;align-items:center;gap:8px}.pn .ck input{width:auto}
 #pr{display:none}
 @media print{@page{size:A4 landscape;margin:0}
  html,body{background:#fff!important;margin:0;padding:0}
  body>*:not(#pr){display:none!important}
- #pr{display:block}#pr .cert{width:297mm;height:209mm;page-break-after:always;break-after:page}#pr .cert:last-child{page-break-after:auto;break-after:auto}}
+ #pr{display:block}#pr img{display:block;width:297mm;height:209mm;page-break-after:always;break-after:page}#pr img:last-child{page-break-after:auto;break-after:auto}}
 </style>
 </head>
 <body>
@@ -51,13 +36,15 @@ h1{text-align:center;margin:8px 0 12px;font-family:Lalezar,Cairo,sans-serif;font
 <h1>🏅 شهادات الشكر</h1>
 <div class="pn">
 <div class="g2">
+<label>نوع الشهادة<select id="md"><option value="1">فردية</option><option value="g">جماعية (عمل مشترك)</option></select></label>
 <label>القالب<select id="tp"></select></label>
 <label>الشكل<select id="ds"><option value="d1">ملكي</option><option value="d2">زخرفي</option><option value="d3">نجوم</option></select></label>
 <label>الخط<select id="fn"><option value="'Aref Ruqaa'">رقعة أنيقة</option><option value="'Reem Kufi'">كوفي</option><option value="Amiri">نسخ (أميري)</option><option value="Lalezar">عريض بارز</option></select></label>
 <label>الفصل<select id="cl"></select></label>
-<label>الطالب<select id="st"></select></label>
+<label id="stL">الطالب<select id="st"></select></label>
 <label id="nmL">أو اكتب الاسم<input id="nm" maxlength="60"></label>
 </div>
+<div id="gbox" hidden><label>الطلاب المشاركون</label><div class="sts" id="sts"></div><label>أسماء أخرى (افصل بينها بفاصلة)<input id="gx" maxlength="200"></label></div>
 <label>عنوان الشهادة<input id="ti" maxlength="40"></label>
 <label>نص الشهادة (عدّله وأضف ما تريد)<textarea id="bd" rows="3" maxlength="260"></textarea></label>
 <div class="g2">
@@ -66,6 +53,8 @@ h1{text-align:center;margin:8px 0 12px;font-family:Lalezar,Cairo,sans-serif;font
 <label>المدرسة<input id="sc" maxlength="60"></label>
 </div>
 <div class="bt"><button type="button" class="main" id="go">🖨️ طباعة / حفظ PDF</button><button type="button" id="sv">＋ حفظ كقالب جديد</button><button type="button" id="rm" hidden>حذف القالب</button></div>
+<label class="ck"><input type="checkbox" id="ok"> استأذنت ولي الأمر في إرسال الشهادة أو نشرها</label>
+<div class="bt"><button type="button" class="main" id="sh">📤 مشاركة الصورة (واتساب)</button><button type="button" id="pw">إرسال لولي الأمر على الخاص</button><button type="button" id="dl">⬇ حفظ الصورة</button></div>
 <div id="msg" role="status"></div>
 </div>
 <div id="pv"></div>
@@ -80,33 +69,74 @@ var BASE=[
  ["أخلاق وانضباط","شهادة الطالب المثالي","لحسن خلقه وانضباطه واحترامه معلميه وزملاءه،\nبارك الله فيه ونفع به."],
  ["مشاركة وتفاعل","نجم المشاركة","لمشاركته الفاعلة وحماسه داخل الفصل في مادة "+SUBJ+"."],
  ["واجبات وأوراق عمل","شهادة المثابرة","لحرصه على إنجاز واجباته وأوراق عمله في وقتها بإتقان."]];
+var GRP=[["عمل جماعي","شهادة شكر جماعية","لتعاونهم المتميز في إنجاز: (اكتب العمل)،\nبارك الله في جهودهم."],["مشروع الفريق","الفريق المتميز","لعملهم بروح الفريق في مشروع مادة "+SUBJ+"،\nونتمنى لهم دوام التميز."]];
+function isG(){return $("md").value==="g"}
 function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var mine=get("bousla_shahada_tpl",[]),META=get("bousla_shahada_meta",{});
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var G=window.G||"ثالث",A5=[1,2,3,4,5].map(function(n){return G+" "+n}),my=get("bousla_my_cls",[]),CL=A5.filter(function(c){return my.indexOf(c)>=0});if(!CL.length)CL=A5;
 function roster(){var i=A5.indexOf($("cl").value),r=get("is_g9_tracker_v1"+(i>0?"_c"+(i+1):""),{});return(r.st||[]).filter(function(s){return!s.ex&&s.name})}
-function tpls(){return BASE.concat(mine)}
-function fillT(sel){$("tp").innerHTML=tpls().map(function(t,i){return'<option value="'+i+'">'+esc(t[0])+(i>=BASE.length?" (قالبي)":"")+"</option>"}).join("");$("tp").value=sel||0;pick()}
-function pick(){var t=tpls()[+$("tp").value];$("ti").value=t[1];$("bd").value=t[2];$("rm").hidden=+$("tp").value<BASE.length;draw()}
-function fillS(){var R=roster();$("st").innerHTML='<option value="">— اكتب الاسم —</option>'+(R.length?'<option value="*">كل طلاب الفصل ('+R.length+")</option>":"")+R.map(function(s){return"<option>"+esc(s.name)+"</option>"}).join("");draw()}
+function base(){return isG()?GRP:BASE}
+function tpls(){return base().concat(mine)}
+function fillT(sel){$("tp").innerHTML=tpls().map(function(t,i){return'<option value="'+i+'">'+esc(t[0])+(i>=base().length?" (قالبي)":"")+"</option>"}).join("");$("tp").value=sel||0;pick()}
+function pick(){var t=tpls()[+$("tp").value];$("ti").value=t[1];$("bd").value=t[2];$("rm").hidden=+$("tp").value<base().length;draw()}
+function fillS(){var R=roster();$("st").innerHTML='<option value="">— اكتب الاسم —</option>'+(R.length?'<option value="*">كل طلاب الفصل ('+R.length+")</option>":"")+R.map(function(s){return"<option>"+esc(s.name)+"</option>"}).join("");$("sts").innerHTML=R.map(function(s){return'<label><input type="checkbox" value="'+esc(s.name)+'"> '+esc(s.name)+"</label>"}).join("")||"<span>لا أسماء في السجل، اكتبها أدناه.</span>";draw()}
 function hijri(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){return""}}
-function cert(name){return'<div class="cert '+$("ds").value+'" style="--cf:'+$("fn").value.replace(/"/g,"")+',serif"><i class="fr a"></i><i class="fr b"></i><i class="co c1"></i><i class="co c2"></i><i class="co c3"></i><i class="co c4"></i><div class="in"><div class="sc">'+esc($("sc").value)+'</div><div class="ti">'+esc($("ti").value)+'</div><div class="pre">تُمنح للطالب</div><div class="nm">'+esc(name||"اسم الطالب")+'</div><div class="bd">'+esc($("bd").value)+'</div><div class="sg"><span>معلم المادة<br>'+esc($("tn").value||"………………")+'</span><span><br>'+hijri()+'</span><span>مدير المدرسة<br>'+esc($("mg").value||"………………")+"</span></div></div></div>"}
-function names(){var v=$("st").value;return v==="*"?roster().map(function(s){return s.name}):[v||$("nm").value.trim()]}
-function draw(){$("nmL").style.display=$("st").value?"none":"";$("pv").innerHTML=cert(names()[0])}
+var W=2000,H=1414,NAVY="#2a4170",OR="#b85a34",GOLD="#c9891a";
+function font(px,f,w){return(w||700)+" "+px+"px "+(f||"Cairo")+", sans-serif"}
+function wrap(x,t,max){var out=[];String(t).split("\n").forEach(function(p){var l="";p.split(" ").forEach(function(w){var n=l?l+" "+w:w;if(x.measureText(n).width>max&&l){out.push(l);l=w}else l=n});out.push(l)});return out}
+function frame(x,d){
+ function rr(m,r,w,c,dash){x.setLineDash(dash||[]);x.lineWidth=w;x.strokeStyle=c;x.beginPath();x.roundRect?x.roundRect(m,m,W-2*m,H-2*m,r):x.rect(m,m,W-2*m,H-2*m);x.stroke();x.setLineDash([])}
+ function dia(cx,cy,r,f,c){x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r,cy);x.closePath();x.fillStyle=f;x.fill();if(c){x.lineWidth=12;x.strokeStyle=c;x.stroke()}}
+ var C=[[60,60],[W-60,60],[60,H-60],[W-60,H-60]];
+ if(d==="d1"){rr(50,0,18,NAVY);rr(84,0,6,OR);C.forEach(function(p){dia(p[0],p[1],70,OR)})}
+ else if(d==="d2"){rr(46,80,8,OR);rr(68,66,8,OR);rr(92,50,5,GOLD,[18,12]);C.forEach(function(p){dia(p[0],p[1],100,"#ffe6c2",NAVY)})}
+ else{rr(50,100,20,GOLD);x.font="140px sans-serif";[[OR,W-140,190],[GOLD,140,190],[NAVY,W-140,H-90],["#1f7a4a",140,H-90]].forEach(function(a){x.fillStyle=a[0];x.fillText("★",a[1],a[2])})}}
+function render(list){
+ var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),F=$("fn").value,g=isG();
+ x.direction="rtl";x.textAlign="center";x.fillStyle="#FFF9EF";x.fillRect(0,0,W,H);frame(x,$("ds").value);
+ var y=215;function line(t,px,f,col,gap,w){var s=px;x.font=font(s,f,w);while(x.measureText(t).width>W-360&&s>24){s-=4;x.font=font(s,f,w)}x.fillStyle=col;x.fillText(t,W/2,y);y+=gap}
+ line($("sc").value,42,null,NAVY,160,800);line($("ti").value,124,F,OR,130);line(g?"تُمنح للطلاب":"تُمنح للطالب",46,null,NAVY,125,800);
+ var nm=list.filter(Boolean),px=g?(nm.length>8?48:64):104,rows;x.font=font(px,F);
+ rows=g?wrap(x,(nm.join(" ، ")||"أسماء الطلاب"),W-420):[nm[0]||"اسم الطالب"];
+ rows.forEach(function(r){line(r,px,F,NAVY,px*1.35)});
+ y-=px*.75;x.fillStyle=GOLD;x.fillRect(W/2-380,y,760,7);y+=90;
+ x.font=font(48,null,800);wrap(x,$("bd").value,W-520).slice(0,4).forEach(function(r){line(r,48,null,NAVY,82,800)});
+ x.font=font(38,null,800);x.fillStyle=NAVY;[["معلم المادة",$("tn").value,W-330],["مدير المدرسة",$("mg").value,330]].forEach(function(a){x.fillText(a[0],a[2],H-240);x.fillText(a[1]||"………………",a[2],H-175)});
+ x.fillText(hijri(),W/2,H-175);return c}
+function picked(){return[].map.call($("sts").querySelectorAll("input:checked"),function(i){return i.value}).concat($("gx").value.split(/[،,]/).map(function(t){return t.trim()}).filter(Boolean))}
+/* كل عنصر = شهادة واحدة (قائمة أسمائها) */
+function sheets(){if(isG()){var g=picked();return g.length?[g]:[]}var v=$("st").value;if(v==="*")return roster().map(function(s){return[s.name]});var n=v||$("nm").value.trim();return n?[[n]]:[]}
+function draw(){var g=isG();$("gbox").hidden=!g;$("stL").style.display=g?"none":"";$("nmL").style.display=g||$("st").value?"none":"";
+ var go=function(){var im=new Image();im.alt="معاينة الشهادة";im.src=render(sheets()[0]||[]).toDataURL("image/png");$("pv").innerHTML="";$("pv").appendChild(im)};
+ go();if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("700 40px "+$("fn").value,"شهادة"),document.fonts.load("800 40px Cairo","شهادة")]).then(go,function(){})}
 var sch=get(AR4?"bousla_school_ar4":"bousla_school",{});
 $("sc").value=META.sc||(sch.n?(/مدرسة|ابتدائية|متوسطة/.test(sch.n)?sch.n:(AR4?"ابتدائية ":"متوسطة ")+sch.n):"");
 $("tn").value=META.tn||localStorage.getItem("bousla_tname")||"";$("mg").value=META.mg||"";
 $("ds").value=META.ds||(AR4?"d3":"d1");$("fn").value=META.fn||"'Aref Ruqaa'";
 $("cl").innerHTML=CL.map(function(c){return"<option>"+c+"</option>"}).join("");
-["ti","bd","nm"].forEach(function(i){$(i).oninput=draw});
+["ti","bd"].forEach(function(i){$(i).oninput=draw});
 ["tn","mg","sc","ds","fn"].forEach(function(i){$(i).addEventListener("input",function(){META[i]=$(i).value;set("bousla_shahada_meta",META);draw()})});
 $("tp").onchange=pick;$("cl").onchange=fillS;$("st").onchange=draw;
 $("sv").onclick=function(){var t=$("ti").value.trim(),b=$("bd").value.trim();if(!t||!b){$("msg").textContent="اكتب العنوان والنص أولًا.";return}mine.push([t,t,b]);set("bousla_shahada_tpl",mine);fillT(tpls().length-1);$("msg").textContent="حُفظ في قوالبك ✓"};
-$("rm").onclick=function(){mine.splice(+$("tp").value-BASE.length,1);set("bousla_shahada_tpl",mine);fillT(0);$("msg").textContent="حُذف القالب."};
-function build(){$("pr").innerHTML=names().map(cert).join("")}
-$("go").onclick=function(){if(!names()[0]){$("msg").textContent="اختر الطالب أو اكتب اسمه.";return}build();(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){window.print()})};
-window.addEventListener("beforeprint",build);
+$("rm").onclick=function(){mine.splice(+$("tp").value-base().length,1);set("bousla_shahada_tpl",mine);fillT(0);$("msg").textContent="حُذف القالب."};
+function build(){$("pr").innerHTML=sheets().map(function(n){return'<img alt="" src="'+render(n).toDataURL("image/png")+'">'}).join("")}
+function need(){if($("bd").value.indexOf("(اكتب العمل)")>=0){$("msg").textContent="اكتب اسم العمل في نص الشهادة أولًا.";return false}if(!sheets().length){$("msg").textContent=isG()?"اختر الطلاب المشاركين.":"اختر الطالب أو اكتب اسمه.";return false}return true}
+function okd(){if(!$("ok").checked){$("msg").textContent="استأذن أولًا ثم ضع علامة الاستئذان.";return false}return true}
+function file(cb){render(sheets()[0]).toBlob(function(b){cb(b,new File([b],"shahada.png",{type:"image/png"}))},"image/png")}
+function save1(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="shahada.png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function text(){return"السلام عليكم ورحمة الله وبركاته\nيسرنا أن نشارككم "+$("ti").value+" المقدمة إلى: "+sheets()[0].join("، ")+"\nمع خالص الشكر والتقدير."}
+$("go").onclick=function(){if(!need())return;var f=document.fonts?document.fonts.ready:Promise.resolve();f.then(function(){build();setTimeout(function(){window.print()},300)})};
+$("dl").onclick=function(){if(!need())return;file(function(b){save1(b);$("msg").textContent="حُفظت الصورة ✓"})};
+$("sh").onclick=function(){if(!need()||!okd())return;file(function(b,f){if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:text()}).catch(function(){})}else{save1(b);$("msg").textContent="هذا المتصفح لا يشارك الصور مباشرة: حُفظت الصورة، فأرفقها في واتساب."}})};
+$("pw").onclick=function(){if(!need()||!okd())return;var S1=sheets();if(S1.length>1||S1[0].length>1){$("msg").textContent="الإرسال على الخاص لطالب واحد: اختر «فردية» ثم اسم الطالب.";return}
+ var st=roster().filter(function(s){return s.name===S1[0][0]})[0],d=String(st&&st.ph||"").replace(/\D/g,"").replace(/^0?(5\d{8})$/,"966$1");
+ file(function(b){save1(b)});window.open("https://wa.me/"+(/^9665\d{8}$/.test(d)?d:"")+"?text="+encodeURIComponent(text()),"_blank","noopener");
+ $("msg").textContent="حُفظت الصورة وفُتح واتساب: أرفقها في المحادثة ثم أرسل."+(d?"":" (لا يوجد رقم محفوظ للطالب، فاختر المحادثة.)")};
+$("md").onchange=function(){$("ok").checked=false;fillT(0)};$("sts").onchange=draw;$("gx").oninput=draw;$("nm").oninput=draw;
+["st","cl"].forEach(function(i){$(i).addEventListener("change",function(){$("ok").checked=false})});
+window.addEventListener("beforeprint",function(){if(!$("pr").firstChild)build()});window.addEventListener("afterprint",function(){$("pr").innerHTML=""});
 fillS();fillT(0);
 })();
 </script>
