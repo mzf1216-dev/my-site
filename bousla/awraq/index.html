@@ -166,6 +166,9 @@ html body:has(.dd-p:not(.hide)) :is(.homeback,.theme-toggle){visibility:hidden}
 /* أيقونات قصيرة: الرمز بجانب الاسم. وعند فتح صندوق الشهادات تجتمع الأربع فوقه */
 .types{gap:8px}.types .type{flex-direction:row;justify-content:center;gap:6px;padding:6px 4px;font-size:clamp(.95rem,3.9vw,1.15rem);white-space:nowrap;border-radius:16px}.types .type i{width:34px;height:34px;border-radius:11px;font-size:1.2rem}
 .types #shBox.open{order:1}
+/* أيقونة مفتوحة: تكبر وحدها وتختفي البقية حتى تُضغط ثانية */
+.types.focus>:not(.on){display:none!important}.types.focus .type.on{grid-column:1/-1;font-size:1.5rem;padding:14px 8px;gap:12px}.types.focus .type.on i{width:52px;height:52px;font-size:1.9rem}
+.types.focus .type.on::after{content:"✕ إغلاق";font-size:.85rem;border:2px solid var(--dc);border-radius:10px;padding:2px 8px;margin-inline-start:auto}
 .door i,.type i{font-style:normal;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;font-size:2rem;background:color-mix(in srgb,var(--dc) 15%,var(--card))}
 .door:hover,.door:focus-visible,.type:hover,.type:focus-visible{transform:translateY(-4px);border-color:var(--dc);box-shadow:0 14px 28px rgba(42,65,112,.18)}
 .type.on{border-color:var(--dc);background:color-mix(in srgb,var(--dc) 12%,var(--card));box-shadow:0 0 0 2px var(--dc) inset}
@@ -303,7 +306,7 @@ const REASON = {leave:"غادر الصفحة", time:"انتهى الوقت", reo
 const MC = {ws:"var(--ac)", weekly:"var(--c-blue)", exam:"var(--c-purple)", bank:"var(--c-green)"};
 let shown = null;
 const GIFT = document.getElementById("shBox"); /* صندوق الشهادات يتوسط الأيقونات */
-function markType() { $("types").querySelectorAll(".type").forEach(b => { const on = b.dataset.m === shown && !$("edit").classList.contains("hide"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
+function markType() { $("types").querySelectorAll(".type").forEach(b => { const on = b.dataset.m === shown && !$("edit").classList.contains("hide"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); $("types").classList.toggle("focus", !!$("types").querySelector(".type.on")); }
 function resetSheets() {
   paintTerm();
   $("termsw").onclick = e => { const b = e.target.closest("button"); if (!b || +b.dataset.term === TERM) return; TERM = +b.dataset.term; localStorage.setItem("bousla_term", TERM); resetSheets(); };
