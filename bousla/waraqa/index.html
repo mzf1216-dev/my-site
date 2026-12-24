@@ -25,7 +25,8 @@ h1{font-size:1.35rem;margin:0 0 4px}
 .prog .bar{height:9px;background:var(--bd);border-radius:var(--r-pill);overflow:hidden}
 .prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:var(--r-pill);transition:width .25s}
 .q .qh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
-.q .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--ac-ink);font-weight:700;display:grid;place-items:center;font-size:.95rem;margin-top:2px}
+/* ثالث متوسط: رقم السؤال داخل حرف الباء (من components.css)؛ الدائرة تبقى لرابع ابتدائي */
+html:not(.g3) .q .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--ac-ink);font-weight:700;display:grid;place-items:center;font-size:.95rem;margin-top:2px}
 .q .qt{font-weight:700;line-height:1.75}
 label.opt{display:flex;gap:11px;align-items:center;padding:12px 13px;border:2px solid var(--bd);border-radius:var(--r-md);margin:8px 0;cursor:pointer;background:var(--card);transition:.15s}
 label.opt:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
@@ -175,6 +176,7 @@ function render(ws, sub, subRef, uid, skew) {
   let h = hero(ws, nq)
     +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة" value="'+esc(sub?sub.name:"")+'"'+(sub&&(secure||timed||ws.uniq)?" readonly":"")+'>'+clsBox(ws, sub&&sub.cls)+'</div>'
     +'<div class="prog"><div class="t"><span id="pt">لم تجب بعد</span>'+(timed?'<span id="tm" class="tm">--:--</span>':"")+'<span id="pc">0 / '+nq+'</span></div><div class="bar"><i id="pb"></i></div></div>';
+  document.documentElement.classList.toggle("g3", !(ws.classes||[]).some(c=>String(c).startsWith("رابع")));
   (ws.questions||[]).forEach((q, i) => {
     const k = "q"+i;
     if (q.sec && q.sec !== (i ? ws.questions[i-1].sec : "")) h += '<h3 class="secH" style="margin:18px 0 6px;color:'+(UCOL[q.sec]||"var(--ac)")+';border-bottom:2px solid '+(UCOL[q.sec]||"var(--ac)")+';padding-bottom:4px">قسم '+esc(q.sec)+'</h3>';

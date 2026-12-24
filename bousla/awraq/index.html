@@ -67,6 +67,16 @@ code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg
 .dd-t{flex:1;color:var(--tx)}
 .dd-v{color:var(--c-orange);font-weight:700}
 .dd-p2{flex:none;font-size:.8rem;font-weight:500;color:var(--c-orange);background:color-mix(in srgb,var(--c-orange) 12%,var(--card));border-radius:var(--r-pill);padding:0 8px}
+/* ثالث متوسط: خط القوائم واضح وكبير، ودروس الأسبوع تلتف في سطر كامل (رابع ابتدائي مستقل) */
+html:not(.ar4) .dd-i{font-weight:700;font-size:1.05rem;line-height:1.6;padding:10px}
+html:not(.ar4) .dd-wk{flex-wrap:wrap}html:not(.ar4) .dd-wk .dd-n~.dd-p2,html:not(.ar4) .dd-wk .dd-t:has(+.dd-n){flex-grow:0}html:not(.ar4) .dd-wk .dd-n~.dd-p2:not(:empty){flex-grow:1}
+html:not(.ar4) .dd-wk .dd-p2:not(:empty){flex:1 0 100%;box-sizing:border-box;white-space:normal;font-size:.95rem;font-weight:700;border-radius:var(--r-md);padding:5px 12px}
+html:not(.ar4) .dd-p2:empty{display:none}
+/* رقم السؤال والمجموع: كان لونهما من لون خلفيتهما فيختفيان */
+html:not(.ar4) body [data-flip][data-flip] .qn,html:not(.ar4) body [data-flip][data-flip] .qn .bnum{color:var(--on-ac)!important}
+html:not(.ar4) body .pt-t,html:not(.ar4) body .pt-t strong{color:var(--on-ac)!important}
+/* القائمة المفتوحة لا يغطيها زر العودة ولا زر الوضع */
+html:not(.ar4) body:has(.dd-p:not(.hide)) :is(.homeback,.theme-toggle){visibility:hidden}
 /* صندوق الأهداف */
 .obx{margin-top:10px;border:1px solid var(--uc);border-radius:var(--r-md);overflow:hidden;background:var(--card)}
 .obh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:linear-gradient(135deg,var(--brand),var(--uc));color:#fff;padding:8px 14px;font-weight:700}
@@ -232,6 +242,7 @@ function firstName(u) { const w = String(u.displayName||u.email).trim().split(/[
 /* الفصول من ١ إلى ٥ والكل. اختيار الرئيسية («» = الكل) يسري على النشر والنتائج والمسودة */
 // مادة ثانية بالرابط ?s=ar4: لغتي للرابع (بلا رصد في المسودة حتى الآن)
 const AR4 = /[?&]s=ar4(&|$)/.test(location.search), G = AR4 ? "رابع" : "ثالث";
+document.documentElement.classList.toggle("ar4", AR4);
 const ALL5 = [1,2,3,4,5].map(n => G+" "+n);
 const clsName = c => c.replace(/^(?:ثالث|رابع) (\d)$/, (m,n) => "الفصل "+"١٢٣٤٥"[n-1]);
 /* قاعدة ثابتة: فصول المعلم التي اختارها من مادته هي المعتمدة. غيرها مظلل ومعطل، و«الكل» لفصوله فقط */
@@ -308,7 +319,11 @@ const planCfg = () => AR4 ? "ar4" : "f" + TERM;
 const getIdx = async u => u.includes("weekly") && PLAN.get(planCfg()) ? PLAN.index(planCfg()) : (await fetch(u+"?v="+Date.now(), {cache:"no-store"})).json();
 const getBank = async (dir, f) => f.startsWith("plan:") ? PLAN.test(f) : (await fetch("../manhaj/"+dir+"/"+f, {cache:"no-store"})).json();
 const lessonItems = list => list.map((x, n) => '<div class="dd-i" data-f="'+esc(x.file)+'" data-t="'+esc(x.title)+'" style="--uc:'+(UC[x.unit]||"var(--c-blue)")+'"><span class="dd-n">'+(n+1)+'</span>'+(x.unit?'<span class="dd-u">'+esc(x.unit)+'</span>':"")+'<span class="dd-t">'+esc(x.title).replace(/\(([\d\-–]+)\)/g,'(<span class="dd-v">$1</span>)')+'</span>'+(x.page?'<span class="dd-p2">ص '+x.page+(x.end&&x.end!==x.page?"–"+x.end:"")+'</span>':"")+'</div>');
-const weeklyItems = list => list.map(x => '<div class="dd-i" data-f="'+esc(x.file)+'" data-t="'+esc(x.title)+'" style="--uc:'+(x.kind==="exam"?"var(--c-purple)":"var(--c-teal)")+'"><span class="dd-u">'+(x.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="dd-t">'+esc(x.title)+'</span><span class="dd-p2">'+esc(x.sub||"")+'</span></div>');
+const weeklyItems = list => list.map(x => {
+  const ex = x.kind === "exam", wk = !AR4 && !ex && x.week;
+  return '<div class="dd-i dd-wk" data-f="'+esc(x.file)+'" data-t="'+esc(x.title)+'" style="--uc:'+(ex?"var(--c-purple)":"var(--c-teal)")+'">'
+    + (wk ? '<span class="dd-t">الأسبوع</span><span class="dd-n">'+esc(x.week)+'</span>' : '<span class="dd-u">'+(ex?"اختبار":"أسبوعي")+'</span><span class="dd-t">'+esc(x.title)+'</span>')
+    + '<span class="dd-p2">'+esc(x.sub||"")+'</span></div>'; });
 
 const IC = {
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
