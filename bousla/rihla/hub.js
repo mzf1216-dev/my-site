@@ -32,6 +32,7 @@ thought();bank.hidden=true;
 var grow=$("grow"),links=el("div","row");links.id="outs";
 [].forEach.call(document.querySelectorAll("#top a.door"),function(a){a.className="btn alt";a.textContent=a.querySelector("span").firstChild.textContent;links.appendChild(a)});
 var gw=el("div");gw.appendChild(grow);gw.appendChild(links);
+var gz=el("button","rz");gz.type="button";gz.textContent="صفّر «طوِّر نفسك»";gz.onclick=function(){var w=grow.querySelector("[data-wipe]");if(w)w.click()};gw.appendChild(gz);
 
 var T=[["a","رسالة لك",rd[0]],["b","شرارة",rd[1]],["c","شجرة أثرك",rd[2]],
 ["d","كلمة تُفرح",rd[3]],["e","عصارة المهنة",rd[4]],["book","دفتري",wrap(book)],

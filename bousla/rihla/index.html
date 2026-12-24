@@ -43,7 +43,7 @@ details summary{cursor:pointer;color:#b85a34}.msg{text-align:center;color:#1f7a4
 <a class="door" data-go="awraq/#sheets"><em>📊</em><span>أثري في طلابي<small>ورقة من بنك الدروس، ثم نتائج كل هدف وعلاجه</small></span></a>
 </div>
 </main>
-<script src="zad.js?v=2"></script>
+<script src="zad.js?v=3"></script>
 <script src="ruh.js?v=4"></script>
 <script>
 var AR4=/[?&]s=ar4(&|$)/.test(location.search), Q4=AR4?"?s=ar4":"";
@@ -125,8 +125,9 @@ S.forEach(function(s,i){
 var fn=document.createElement("p");fn.className="note";fn.textContent="«ولطلابك» مختصر من «دليل برنامج تنمية الدافعية لرفع المستوى التحصيلي للطلبة» بوزارة التعليم. ورسائل المعلم وخطواته وإرشادات الفئات صياغة مقترحة وليست من نصه.";$("trip").appendChild(fn);
 
 /* سؤال واحد في الفترة: ما الذي نرفعه عنك؟ */
-var lf=document.createElement("div");lf.className="box";lf.innerHTML='<h2>ما الذي أتعبك فنرفعه عنك؟</h2><textarea id="load1" placeholder="اكتب إن شئت، مرة في الفترة تكفي"></textarea><button type="button" class="btn" id="load2" style="width:100%;margin-top:8px">انسخه لترسله إلى من يدير المنصة</button><p class="msg" id="load3"></p>';$("trip").appendChild(lf);
+var lf=document.createElement("div");lf.className="box";lf.innerHTML='<h2>ما الذي أتعبك فنرفعه عنك؟</h2><textarea id="load1" placeholder="اكتب إن شئت، مرة في الفترة تكفي"></textarea><button type="button" class="btn" id="load2" style="width:100%;margin-top:8px">انسخه لترسله إلى من يدير المنصة</button><p class="msg" id="load3"></p><button type="button" class="rz" id="load0">امسح ما كتبت</button>';$("trip").appendChild(lf);
 $("load1").value=get("bousla_load_v1","");$("load1").oninput=function(){put("bousla_load_v1",this.value)};
+$("load0").onclick=function(){if($("load1").value&&!confirm("أمسح ما كتبت هنا؟"))return;$("load1").value="";put("bousla_load_v1","");$("load3").textContent="مُسح."};
 $("load2").onclick=function(){var g=$("load3"),v=$("load1").value.trim(),no=function(){g.textContent="تعذّر النسخ من هذا المتصفح."};if(!v){g.textContent="لم تكتب شيئًا بعد.";return}navigator.clipboard?navigator.clipboard.writeText(v).then(function(){g.textContent="نُسخ ✓"},no):no()};
 
 /* ===== طوِّر نفسك ===== */
@@ -232,4 +233,4 @@ mood();
 $("more").onclick=function(){var o=$("top").hidden;$("top").hidden=!o;this.setAttribute("aria-expanded",o);this.textContent=o?"✕ أخفِ المزيد":"المزيد متى أردت"};
 window.grow_=grow;
 </script>
-<script src="hub.js?v=2"></script></body></html>
+<script src="hub.js?v=3"></script></body></html>
