@@ -470,9 +470,17 @@ body.allmode #wel{display:none!important}
 .rpc{flex:1;min-width:180px;font-family:inherit;font-size:17px;font-weight:700;text-align:center;text-align-last:center;padding:11px 14px;color:var(--tx);background:var(--card);border:1.5px solid var(--bd);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
 .rpc:hover{border-color:var(--ac)}.rpc[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
 select.rpc option{background:var(--card);color:var(--tx)}
+/* لا خط نحيف في التقارير */
+html body #rp :is(p,td,th,label,small,.sub,.empty,.mu){font-weight:700}
+html body #rp table.rpt td,html body #rp table.rpt td *{font-size:1.05rem;opacity:1!important;color:var(--tx)!important;-webkit-text-fill-color:currentColor}
+#rpHub .rpP{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+html body #rpHub .rpc{min-width:0;font-weight:800;font-size:1.15rem;align-items:center;justify-content:center;border-width:2.5px}
+html body #rpHub .rpP .rpc{min-height:104px;font-size:1.3rem}
+#rpHub .rpP .bnum{--bnum:currentColor;font-size:1.5rem}
+html body #rpHub .rpc[aria-pressed="true"]{background:#b85a34;border-color:#b85a34;color:#fff;box-shadow:0 6px 16px rgba(184,90,52,.35)}
 #at .at-e{color:var(--c-green)}#at .at-u{color:var(--c-red)}#at .at-l{color:var(--c-amber)}#at .abc{color:var(--mut)}
 
-@media screen{html body #need .ng[data-flip="navy"]>b{color:#ffc4ba!important}
+@media screen{html body #need .ng[data-flip="navy"]>b{color:#ffe6c2!important}
 html body #need .ng[data-flip="cream"]>b{color:#a8231b!important}
 html body #lsl .btl[data-flip="navy"]:not(.on) b{color:color-mix(in srgb,var(--bc) 25%,#fff)}
 html body #bkAge{color:color-mix(in srgb,var(--bad) 40%,var(--tx))!important}
@@ -580,8 +588,8 @@ nav#nav .btn.wlit{transform:translateY(-5px);box-shadow:0 0 0 3px color-mix(in s
 @media print{nav#nav .btn.wlit{box-shadow:none;transform:none}}
 /* وضوح فوق الأزرق */
 html body #wFc#wFc{color:#2a4170!important;background:#fff6e8!important}
-:root[data-theme="dark"] body #wS span{color:#ffc4ba!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body #wS span{color:#ffc4ba!important}}
+:root[data-theme="dark"] body #wS span{color:#ffe6c2!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body #wS span{color:#ffe6c2!important}}
 </style>
 <style>
 /* تعاكس الألوان: الشعار والألسنة */
@@ -593,7 +601,7 @@ body.home .ban{opacity:1;filter:none}
 @media screen{:root:root:root main #wel{--brand:var(--tx);--on-brand:var(--bg)}:root:root:root main #wel .wk{opacity:1}:root:root:root main #wel .wst span{background:transparent;color:var(--tx)!important;border-color:var(--bd2);opacity:1}:root:root:root main #wel .wst span b{color:var(--tx)}:root:root:root:root main #wel .wgo{background:#a84e2b;color:#fff!important;-webkit-text-fill-color:#fff!important;border:0;opacity:1;font-size:1rem}}
 </style>
 <style>/* «الكل»: المحدد من الأزرار واضح */
-html body #al button.btn[data-av].on,html body #al button.btn[data-avp].on{background:#a84e2b!important;color:#fff!important;border:3px solid #f6b897!important}
+html body #al button.btn[data-av].on,html body #al button.btn[data-avp].on{background:#a84e2b!important;color:#fff!important;border:3px solid #ffe6c2!important}
 html body #al button.btn[data-av].on::before,html body #al button.btn[data-avp].on::before{content:"✓ "}</style>
 </head>
 <body>
@@ -685,7 +693,7 @@ html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
 </div>
 
 <div id="rp" class="hide">
-<section id="rpHead"><h2>التقارير</h2><div id="rpHub" role="group" aria-label="اختر التقرير"><select id="rpPer" class="rpc" aria-label="تقارير الفترة"><option value="" disabled selected hidden>تقارير الفترة</option><option value="p1">تقرير الفترة الأولى</option><option value="p2">تقرير الفترة الثانية</option></select><button type="button" class="rpc" data-rc="s">نهاية الفترة الدراسية</button><button type="button" class="rpc" data-rc="ab">تقارير الغياب</button></div></section>
+<section id="rpHead"><h2>التقارير</h2><div id="rpHub" role="group" aria-label="اختر التقرير"><div class="rpP" role="group" aria-label="اختر الفترة"><button type="button" class="rpc" data-rc="p1"><span class="bnum">١</span>الفترة الأولى</button><button type="button" class="rpc" data-rc="p2"><span class="bnum">٢</span>الفترة الثانية</button></div><button type="button" class="rpc" data-rc="s">نهاية الفترة الدراسية</button><button type="button" class="rpc" data-rc="ab">تقارير الغياب</button></div></section>
 <section id="rpv"></section>
 <section id="atR"><div class="rph"><div><h2>تقرير الغياب الأسبوعي</h2><p class="sub" style="text-align:right" id="atRt"></p></div><button class="btn btn-primary" id="atPrint">حفظ PDF / طباعة</button></div><label class="arw">الأسبوع<select id="arW"></select></label><div class="scroll"><table class="rpt" id="atL"></table></div><h2 style="margin-top:18px">ملخص الغياب الإجمالي</h2><div class="scroll"><table class="rpt" id="atS2"></table></div></section>
 </div>
@@ -1007,11 +1015,10 @@ function sem2Date(){try{return localStorage.getItem(SEM2K)||SEM2D}catch(e){retur
 var rpSel=null;
 function rpSemN(){return semKey(S.sem)||"1"}
 function rpKey(c){var n=rpSemN();return c=="s"?n+"s":n+c}
-function rpMark(){var per=document.getElementById("rpPer"),isP=rpSel=="p1"||rpSel=="p2";per.value=isP?rpSel:"";per.setAttribute("aria-pressed",isP);[].forEach.call(document.querySelectorAll("#rpHub [data-rc]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-rc")==rpSel)})}
+function rpMark(){[].forEach.call(document.querySelectorAll("#rpHub [data-rc]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-rc")==rpSel)})}
 function rpShow(){var isAb=rpSel=="ab";document.getElementById("rpv").classList.toggle("hide",!rpSel||isAb);document.getElementById("atR").classList.toggle("hide",!isAb);if(isAb)renderAtWeek();else if(rpSel){rpCur=rpKey(rpSel);rpDraw(rpCur)}rpMark()}
-function rpInit(){rpSel=null;rpShow()}
+function rpInit(){rpSel=S.cp=="2"?"p2":"p1";rpShow()}
 function rpPick(c){rpSel=c;rpShow();document.getElementById(c=="ab"?"atR":"rpv").scrollIntoView({behavior:"smooth",block:"nearest"})}
-document.getElementById("rpPer").addEventListener("change",function(){rpPick(this.value)});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rc]");if(b)rpPick(b.getAttribute("data-rc"))});
 document.addEventListener("click",function(e){if(e.target.id=="rpPrint"){var pg=document.createElement("style");pg.textContent="@page{size:A4 landscape;margin:10mm}";document.head.appendChild(pg);window.print();setTimeout(function(){pg.remove()},500)}});
 function rpDraw(k){var d=RP[k],src=rpSrc(k),el=document.getElementById("rpv");if(d[1]=="st"){el.innerHTML=STR_HTML;renderStR();return}
