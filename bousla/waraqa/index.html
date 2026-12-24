@@ -49,6 +49,8 @@ body.secure input,body.secure textarea{-webkit-user-select:text;user-select:text
 .wm{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.1}
 @media print{main,.wm{display:none!important}body::before{content:"لا يمكن طباعة هذه الصفحة";display:block;padding:40px;font-size:24px}}
 textarea.field{min-height:110px}
+.gm-t{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0;padding:8px 16px;border-radius:999px;background:#ffe6c2;color:#2a4170;font-weight:800;font-size:1.15rem}
+.gm-n{display:flex;justify-content:space-between;gap:10px;margin:12px 0}.gm-n button{flex:1}.gm-n [hidden],.card[hidden]{display:none!important}
 .rk-a{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:8px;border:3px dashed #c9891a;border-radius:16px;margin-bottom:10px}
 .rk-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 html body .rk .rk-w{font:800 1.2rem/1.6 Cairo,sans-serif;min-height:44px;padding:4px 18px;border:2px solid #b85a34;border-radius:14px;background:#ffe6c2!important;color:#2a4170!important;cursor:pointer;animation:rkP .35s ease}
@@ -230,6 +232,21 @@ function render(ws, sub, subRef, uid, skew) {
     upd(); verdict(+box.dataset.k.slice(1)); };
   app.addEventListener("change", e => { if (e.target.type === "radio") verdict(+e.target.name.slice(1)); });
   (ws.questions||[]).forEach((q, i) => { if (q.h != null) verdict(i); });
+  /* التحدي لعبة: سؤال واحد على الشاشة، ونجوم ومؤقّت */
+  if (!secure && !timed && (ws.questions||[]).some(q => q.h != null)) {
+    const cards = [...app.querySelectorAll(".card.q")], AR = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+    const top = document.createElement("div"), nav = document.createElement("div"); top.className = "gm-t"; nav.className = "gm-n";
+    nav.innerHTML = '<button type="button" class="btn btn-lg" data-g="-1">السابق</button><button type="button" class="btn btn-lg btn-primary" data-g="1">التالي</button>';
+    cards[0].before(top); cards[cards.length-1].after(nav);
+    let at = 0, secs = 0; const end = app.querySelector("#fn").closest(".card");
+    const paint = () => { const stars = app.querySelectorAll(".rk-f.ok").length;
+      top.innerHTML = '<span>⭐ ' + AR(stars) + '</span><b>' + AR(at+1) + ' من ' + AR(cards.length) + '</b><span>⏱ ' + AR(Math.floor(secs/60)) + ':' + AR(String(secs%60).padStart(2,"0")) + '</span>';
+      cards.forEach((c, i) => c.hidden = i !== at); nav.firstChild.disabled = at === 0; nav.lastChild.hidden = at === cards.length-1; end.hidden = at !== cards.length-1; };
+    nav.onclick = e => { const b = e.target.closest("[data-g]"); if (b) { at = Math.max(0, Math.min(cards.length-1, at + +b.dataset.g)); paint(); } };
+    app.addEventListener("click", () => setTimeout(paint, 0)); app.addEventListener("change", () => setTimeout(paint, 0));
+    const tick = setInterval(() => { if (!top.isConnected) return clearInterval(tick); if (app.querySelectorAll(".rk-f.ok").length < cards.length) secs++; paint(); }, 1000);
+    paint();
+  }
 
   let finished = false, busy = false;
   async function save(status, extra) {
