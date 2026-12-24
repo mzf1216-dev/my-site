@@ -89,6 +89,7 @@
     + "#stp .msg{border:2px solid #cb6e47;border-radius:12px;padding:10px;margin:0 0 12px;font-weight:800;text-align:center}"
     + "#stp .card1{border:2px solid #cb6e47;border-radius:16px;padding:18px;text-align:center}#stp .card1 h3{margin:10px 0 4px;font-size:24px}"
     + "#stp select{font:inherit;padding:8px;border-radius:10px;margin:0 8px}"
+    + "#stp .when{border:2px solid #cb6e47;border-radius:12px;padding:10px 14px;margin:0 0 14px;background:var(--card)}#stp .when summary{cursor:pointer;font-weight:800;font-size:17px}#stp .when ul{margin:8px 0 0;padding-inline-start:20px;font-weight:700;line-height:2}"
     + "@media print{#stp{display:none}}";
   document.head.appendChild(css);
 
@@ -106,6 +107,7 @@
   function draw() {
     var my = mine();
     var h = '<div class="in"><h2>بيانات الطلاب</h2>' + (note ? '<div class="msg" role="status">' + esc(note) + "</div>" : "");
+    h += '<details class="when"><summary>ⓘ متى يُنقل الطالب؟</summary><ul><li>بعد قرار من إدارة المدرسة فقط.</li><li>لا يملك المعلم نقله من نفسه.</li><li>عند النقل تنتقل معه درجاته وغيابه.</li></ul></details>';
     var r = cls && rec(cls), list = r ? r.st.filter(function (s) { return !s.ex; }).sort(byName) : [];
     var st = sid != null && list.filter(function (s) { return String(s.id) === String(sid); })[0];
     if (st) {
