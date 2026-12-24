@@ -32,6 +32,7 @@ thought();bank.hidden=true;
 var grow=$("grow"),links=el("div","row");links.id="outs";
 [].forEach.call(document.querySelectorAll("#top a.door"),function(a){a.className="btn alt";a.textContent=a.querySelector("span").firstChild.textContent;links.appendChild(a)});
 var gw=el("div");gw.appendChild(grow);gw.appendChild(links);
+var gz=el("button","rz");gz.type="button";gz.textContent="صفّر «طوِّر نفسك»";gz.onclick=function(){var w=grow.querySelector("[data-wipe]");if(w)w.click()};gw.appendChild(gz);
 
 var T=[["a","رسالة لك",rd[0]],["b","شرارة",rd[1]],["c","شجرة أثرك",rd[2]],
 ["d","كلمة تُفرح",rd[3]],["e","عصارة المهنة",rd[4]],["book","دفتري",wrap(book)],
@@ -39,7 +40,7 @@ var T=[["a","رسالة لك",rd[0]],["b","شرارة",rd[1]],["c","شجرة أ�
 ["grow","طوِّر نفسك",wrap(gw)],["bank","اطمئنان",wrap(bv)],["f","دورة بوصلتك",rd[5]]];
 $("day").classList.add("on");$("trip").classList.add("on");grow.classList.add("on");
 $("more").hidden=true;$("top").hidden=true;$("now").hidden=true;
-grid.innerHTML=T.map(function(t,i){return'<button type="button" class="tl c'+(i%3)+'" data-k="'+t[0]+'" aria-expanded="false"><span class="ti"><svg viewBox="0 0 42 42">'+IC[t[0]]+'</svg></span><b>'+t[1]+'</b><em>✕</em></button>'}).join("");
+grid.innerHTML=T.map(function(t,i){return'<button type="button" class="tl c'+(i%3)+'" data-k="'+t[0]+'" aria-expanded="false"><span class="ti"><svg viewBox="0 0 42 42">'+IC[t[0]]+'</svg></span><b>'+t[1]+'</b></button>'}).join("");
 var open=null;
 function show(k){
  open=k;
@@ -47,7 +48,7 @@ function show(k){
  [].forEach.call(grid.children,function(b){var on=b.dataset.k===k;b.hidden=!!k&&!on;b.classList.toggle("on",on);b.setAttribute("aria-expanded",on)});
  grid.classList.toggle("one",!!k);zad.hidden=!!k;mo.classList.toggle("off",!!k);
  if(k==="grow")window.grow_?window.grow_():0;
- if(k)grid.scrollIntoView({behavior:"smooth",block:"start"});
+ if(k&&grid.getBoundingClientRect().top<0)grid.scrollIntoView(); /* بلا تمرير متحرك: قد يبتلع أول ضغطة */
 }
 grid.onclick=function(e){var b=e.target.closest("button");if(b)show(open===b.dataset.k?null:b.dataset.k)};
 window.RUH=function(k){show(k);if(k==="a"&&!$("env").hidden)$("env").click();if(k==="c")$("tg").click()};
