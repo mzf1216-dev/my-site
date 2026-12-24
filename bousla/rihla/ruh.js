@@ -108,8 +108,8 @@ $("tpy").onclick=function(){var no=function(){$("tpm").textContent="تعذّر �
 fill();
 
 /* عصارة المهنة: واحدة مع كل ضغطة */
-var GO=[["b","خذ شرارة"],["d","اكتب له كلمة"],["awraq/#sheets","ورقة عمل"],["awraq/#sheets","ورقة عمل"],["sijil/#bl","صُغ هدفك"],["sijil/#plan","خطة العلاج"],["a","رسالة لك"]];
-function go(i){var g=GO[i];return g[0].length===1?'<button type="button" class="gl" data-o="'+g[0]+'">'+g[1]+'</button>':'<a class="gl" href="'+link(g[0])+'">'+g[1]+'</a>'}
+var GO=[["b","فكرة لاستقبالهم"],["d","اكتب له كلمة"],null,null,["sijil/#bl","صُغ هدف درسك"],["sijil/#plan","جهّز له خطة علاج"],["a","افتح رسالتك"]];
+function go(i){var g=GO[i];if(!g)return"";return g[0].length===1?'<button type="button" class="gl" data-o="'+g[0]+'">'+g[1]+'</button>':'<a class="gl" href="'+link(g[0])+'">'+g[1]+'</a>'}
 var shown=1;
 function gems(){$("rpe").innerHTML=GEM.slice(0,shown).map(function(g,i){return'<div class="gem'+(i===shown-1?" pop":"")+'">'+baa(i+1)+'<div><b>'+g[0]+'</b><p>'+g[1]+'</p>'+go(i)+'</div></div>'}).join("")+'<button type="button" class="rbtn" id="gn">'+(shown<GEM.length?"التالية":"من البداية")+'</button>';$("gn").onclick=function(){shown=shown<GEM.length?shown+1:1;gems()}}
 gems();
@@ -118,5 +118,5 @@ gems();
 var RING=[["jadwal/","جدولك","يحدد درس اليوم"],["sijil/","الدرس","ومنه الشرارة والورقة"],["awraq/#sheets","ورقة العمل","نتيجتها تُثمر في شجرتك"],["sijil/#plan","العلاج","لمن لم يصل بعد"],["c","شجرتك","تذكّرك في اليوم الثقيل"],["d","كلمتك","تعود ورقة جديدة"]];
 $("rpf").innerHTML='<svg class="needle" viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#2a4170"/><path d="M21 6l5 15h-10z" fill="#c9891a"/><path d="M21 36l-5-15h10z" fill="#fff3e0"/></svg>'+RING.map(function(r,i){var in1=r[0].length===1,t=baa(i+1)+'<span><b>'+r[1]+'</b>'+r[2]+'</span>';return in1?'<button type="button" class="rg" data-o="'+r[0]+'">'+t+'</button>':'<a class="rg" href="'+link(r[0])+'">'+t+'</a>'}).join("")+'<p class="rc">ثم تدور من جديد.</p>';
 window.RUH=function(k){var p=$("rp"+k);if(p.hidden)p.previousSibling.click();else p.previousSibling.scrollIntoView({behavior:"smooth"});if(k==="a")$("env").click();if(k==="c")$("tg").click()};
-box.addEventListener("click",function(e){var b=e.target.closest("[data-o]");if(b)window.RUH(b.dataset.o)});
+box.addEventListener("click",function(e){var b=e.target.closest("[data-o]");if(!b)return;if(b.dataset.o==="b"&&b.classList.contains("gl")){si=0;spark()}window.RUH(b.dataset.o)});
 })();
