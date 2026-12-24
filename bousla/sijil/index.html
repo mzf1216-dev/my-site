@@ -511,6 +511,20 @@ body.allmode #wel{display:none!important}
 #lsl .m4 .m4i{border-color:#c9891a!important}
 @keyframes m4spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.m4 *,.m4 *::before{animation:none!important}}
+/* نصوص كانت باهتة */
+html body .qit>span{background:#2a4170!important;color:#FFF3E0!important}
+html body .box span.tag{color:#fff;text-shadow:0 1px 2px #000a}
+html body #bl .bls li{background:#FFF3E0!important;color:#2a4170!important}
+html body #bl .bls li:nth-child(n+4){background:#b85a34!important;color:#fff!important}
+#bkTxt{max-width:100%;box-sizing:border-box}
+/* الجوال: البطاقات داخل الإطار، والخريطة كاملة دون تمرير داخلي، وعناوين الأقسام مقروءة */
+#lsl .m4 *{box-sizing:border-box}#lsl .m4 .m4c{min-width:0}
+.m4g{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
+#lsl .lpn[data-pk=mm]>.lpb{max-height:none;overflow:visible}
+#lsl .m4 .m4c b{overflow-wrap:anywhere}
+html body #lsl .lpn>summary.lph{background:#2a4170!important;color:#FFF3E0!important;opacity:1!important}
+html body #lsl .lpn[open]>summary.lph{background:#b85a34!important}
+html body #lsl .lpn>summary.lph *{color:inherit!important}
 /* «صاحب الرسالة» بوميض ذهبي بجانب الترحيب */
 #wG .wRs{display:inline-block;position:relative;margin-inline-start:10px;padding:1px 16px;border-radius:999px;background:linear-gradient(110deg,#c9891a 32%,#ffd98a 43%,#fffdf0 50%,#ffd98a 57%,#c9891a 68%) 0 0/250% 100%;color:#2a1c05!important;font-weight:800;animation:wRsG 2.2s linear infinite,wRsH 1.6s ease-in-out infinite}
 #wG .wRs::before,#wG .wRs::after{content:"✦";position:absolute;color:#ffe27a;font-size:1.2em;text-shadow:0 0 8px #ffd34d,0 0 14px #fff;animation:wRsT 1.6s ease-in-out infinite}
