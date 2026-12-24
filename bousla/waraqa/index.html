@@ -49,6 +49,16 @@ body.secure input,body.secure textarea{-webkit-user-select:text;user-select:text
 .wm{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.1}
 @media print{main,.wm{display:none!important}body::before{content:"لا يمكن طباعة هذه الصفحة";display:block;padding:40px;font-size:24px}}
 textarea.field{min-height:110px}
+.gm-t{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0;padding:8px 16px;border-radius:999px;background:#ffe6c2;color:#2a4170;font-weight:800;font-size:1.15rem}
+.gm-n{display:flex;justify-content:space-between;gap:10px;margin:12px 0}.gm-n button{flex:1}.gm-n [hidden],.card[hidden]{display:none!important}
+.rk-a{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:8px;border:3px dashed #c9891a;border-radius:16px;margin-bottom:10px}
+.rk-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+html body .rk .rk-w{font:800 1.2rem/1.6 Cairo,sans-serif;min-height:44px;padding:4px 18px;border:2px solid #b85a34;border-radius:14px;background:#ffe6c2!important;color:#2a4170!important;cursor:pointer;animation:rkP .35s ease}
+.rk-w[hidden]{display:none}
+.rk-f{margin-top:8px;font-weight:800;text-align:center;border-radius:12px}
+.rk-f.ok{background:#e5f4e4;color:#1d6b2a;padding:6px;animation:rkP .5s ease}
+.rk-f.no{background:#fdeadf;color:#9c4826;padding:6px}
+@keyframes rkP{0%{transform:scale(.7)}65%{transform:scale(1.08)}100%{transform:none}}
 </style>
 </head>
 <body>
@@ -169,6 +179,7 @@ function intro(ws, subRef, uid) {
   };
 }
 
+function rkH(t){var h=5381;String(t).split("").forEach(function(c){h=(h*33+c.charCodeAt(0))>>>0});return h}
 function render(ws, sub, subRef, uid, skew) {
   const saved = (sub && sub.answers) || {};
   const nq = (ws.questions||[]).length, LET = ["أ","ب","ج","د","هـ","و"];
@@ -185,9 +196,14 @@ function render(ws, sub, subRef, uid, skew) {
       (q.opts||[]).forEach((o, j) => {
         h += '<label class="opt"><input type="radio" name="'+k+'" value="'+j+'"'+(saved[k]===j?" checked":"")+'><span class="b">'+(LET[j]||j+1)+'</span><span>'+esc(o)+'</span></label>';
       });
+    } else if (q.t === "order") {
+      const got = String(saved[k]||"").split(" ").filter(Boolean), rest = got.slice();
+      h += '<div class="rk" data-k="'+k+'"><div class="rk-a" aria-live="polite">'+got.map(w => '<button type="button" class="rk-w">'+esc(w)+'</button>').join("")+'</div><div class="rk-b">'
+        +(q.words||[]).map(w => { const at = rest.indexOf(w); if (at > -1) rest.splice(at,1); return '<button type="button" class="rk-w"'+(at > -1?' hidden':'')+'>'+esc(w)+'</button>'; }).join("")+'</div></div>';
     } else {
       h += '<textarea class="field field-lg" data-k="'+k+'" maxlength="1000" placeholder="اكتب إجابتك هنا">'+esc(saved[k]||"")+'</textarea>';
     }
+    if (q.h != null) h += '<div class="rk-f" data-f="'+k+'" role="status"></div>';
     h += '</div>';
   });
   h += '<div class="card card-lg card-lg"><div class="row">'+(secure?"":'<button class="btn btn-lg" id="sv">حفظ</button>')+'<button class="btn btn-lg btn-primary" id="fn">إنهاء وإرسال</button></div><div id="st"></div>'
@@ -199,12 +215,38 @@ function render(ws, sub, subRef, uid, skew) {
     (ws.questions||[]).forEach((q, i) => {
       const k = "q"+i;
       if (q.t === "mcq") { const r = app.querySelector('input[name="'+k+'"]:checked'); if (r) a[k] = +r.value; }
+      else if (q.t === "order") { const t = [...app.querySelectorAll('.rk[data-k="'+k+'"] .rk-a .rk-w')].map(b => b.textContent).join(" "); if (t) a[k] = t; }
       else { const t = app.querySelector('textarea[data-k="'+k+'"]').value.trim(); if (t) a[k] = t; }
     });
     return a;
   };
   const upd = () => { const c = Object.keys(collect()).length; document.getElementById('pc').textContent = c+' / '+nq; document.getElementById('pb').style.width = (nq?c/nq*100:0)+'%'; document.getElementById('pt').textContent = c===nq?'أجبت عن كل الأسئلة':'لم تكتمل بعد'; };
   app.addEventListener('input', upd); app.addEventListener('change', upd); upd();
+  /* «ركّبها صح»: ضغطة تنقل الكلمة إلى الجملة، وأخرى تعيدها؛ والتحدي الجاهز يُظهر الصواب فورًا */
+  const verdict = (i) => { const q = ws.questions[i], k = "q"+i, el = app.querySelector('.rk-f[data-f="'+k+'"]'); if (!el) return;
+    const v = collect()[k], full = q.t === "order" ? v && v.split(" ").length === q.words.length : v !== undefined;
+    const ok = full && rkH(v) === q.h; el.textContent = !full ? "" : ok ? "⭐ أحسنت! صحيح" : "حاول مرة أخرى"; el.className = "rk-f" + (full ? (ok ? " ok" : " no") : ""); };
+  app.onclick = e => { const w = e.target.closest(".rk-w"); if (!w) return; const box = w.closest(".rk"), a = box.querySelector(".rk-a"), bank = box.querySelector(".rk-b");
+    if (w.parentNode === bank) { const c = w.cloneNode(true); a.appendChild(c); w.hidden = true; }
+    else { const back = [...bank.children].find(x => x.hidden && x.textContent === w.textContent); if (back) back.hidden = false; w.remove(); }
+    upd(); verdict(+box.dataset.k.slice(1)); };
+  app.addEventListener("change", e => { if (e.target.type === "radio") verdict(+e.target.name.slice(1)); });
+  (ws.questions||[]).forEach((q, i) => { if (q.h != null) verdict(i); });
+  /* التحدي لعبة: سؤال واحد على الشاشة، ونجوم ومؤقّت */
+  if (!secure && !timed && (ws.questions||[]).some(q => q.h != null)) {
+    const cards = [...app.querySelectorAll(".card.q")], AR = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+    const top = document.createElement("div"), nav = document.createElement("div"); top.className = "gm-t"; nav.className = "gm-n";
+    nav.innerHTML = '<button type="button" class="btn btn-lg" data-g="-1">السابق</button><button type="button" class="btn btn-lg btn-primary" data-g="1">التالي</button>';
+    cards[0].before(top); cards[cards.length-1].after(nav);
+    let at = 0, secs = 0; const end = app.querySelector("#fn").closest(".card");
+    const paint = () => { const stars = app.querySelectorAll(".rk-f.ok").length;
+      top.innerHTML = '<span>⭐ ' + AR(stars) + '</span><b>' + AR(at+1) + ' من ' + AR(cards.length) + '</b><span>⏱ ' + AR(Math.floor(secs/60)) + ':' + AR(String(secs%60).padStart(2,"0")) + '</span>';
+      cards.forEach((c, i) => c.hidden = i !== at); nav.firstChild.disabled = at === 0; nav.lastChild.hidden = at === cards.length-1; end.hidden = at !== cards.length-1; };
+    nav.onclick = e => { const b = e.target.closest("[data-g]"); if (b) { at = Math.max(0, Math.min(cards.length-1, at + +b.dataset.g)); paint(); } };
+    app.addEventListener("click", () => setTimeout(paint, 0)); app.addEventListener("change", () => setTimeout(paint, 0));
+    const tick = setInterval(() => { if (!top.isConnected) return clearInterval(tick); if (app.querySelectorAll(".rk-f.ok").length < cards.length) secs++; paint(); }, 1000);
+    paint();
+  }
 
   let finished = false, busy = false;
   async function save(status, extra) {

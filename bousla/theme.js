@@ -106,3 +106,10 @@ if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",s
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+/* يخفي زر العودة أثناء السحب ويعيده بعد التوقف */
+(function(){
+  var t,r=document.documentElement;
+  addEventListener('scroll',function(){r.classList.add('bk-scrolling');clearTimeout(t);t=setTimeout(function(){r.classList.remove('bk-scrolling')},800)},{passive:true,capture:true});
+  document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('.bkx'),function(b){if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',b.textContent.trim()||'عودة')})});
+})();
