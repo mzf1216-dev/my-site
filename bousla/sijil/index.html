@@ -512,9 +512,10 @@ body.allmode #wel{display:none!important}
 @keyframes m4spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.m4 *,.m4 *::before{animation:none!important}}
 /* «صاحب الرسالة» بوميض ذهبي بجانب الترحيب */
-#wG .wRs{display:inline-block;position:relative;margin-inline-start:10px;padding:1px 16px;border-radius:999px;background:linear-gradient(110deg,#c9891a 30%,#ffd98a 50%,#c9891a 70%) 0 0/250% 100%;color:#2a1c05!important;font-weight:800;animation:wRsG 2.8s linear infinite}
-#wG .wRs::before,#wG .wRs::after{content:"✦";position:absolute;color:#ffc94d;font-size:.95em;animation:wRsT 1.6s ease-in-out infinite}
+#wG .wRs{display:inline-block;position:relative;margin-inline-start:10px;padding:1px 16px;border-radius:999px;background:linear-gradient(110deg,#c9891a 32%,#ffd98a 43%,#fffdf0 50%,#ffd98a 57%,#c9891a 68%) 0 0/250% 100%;color:#2a1c05!important;font-weight:800;animation:wRsG 2.2s linear infinite,wRsH 1.6s ease-in-out infinite}
+#wG .wRs::before,#wG .wRs::after{content:"✦";position:absolute;color:#ffe27a;font-size:1.2em;text-shadow:0 0 8px #ffd34d,0 0 14px #fff;animation:wRsT 1.6s ease-in-out infinite}
 #wG .wRs::before{top:-.75em;right:-.3em}#wG .wRs::after{bottom:-.75em;left:-.2em;animation-delay:.8s}
+@keyframes wRsH{0%,100%{box-shadow:0 0 4px 0 rgba(255,201,77,.45)}50%{box-shadow:0 0 22px 5px rgba(255,214,110,.9)}}
 @keyframes wRsG{from{background-position:150% 0}to{background-position:-100% 0}}
 @keyframes wRsT{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
 @media(prefers-reduced-motion:reduce){#wG .wRs,#wG .wRs::before,#wG .wRs::after{animation:none}}
