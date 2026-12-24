@@ -391,13 +391,13 @@ function newSheet(m) {
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.shield+'</span><div><b>وضع الاختبار الآمن</b><small>يُقفل الرابط إذا غادر الطالب الصفحة</small></div></div><span class="sw"><input type="checkbox" id="sc"'+(d.sc?" checked":"")+'><i></i></span></label>'
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.user+'</span><div><b>منع الدخول بنفس الاسم</b><small>من جهاز آخر</small></div></div><span class="sw"><input type="checkbox" id="uq"'+(d.uq?" checked":"")+'><i></i></span></label>'
     +'</div><details class="help"><summary>ⓘ ما معنى وضع الاختبار الآمن ومنع الاسم؟</summary><ol><li><b>الاختبار الآمن:</b> إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا، وتُرسل إجاباته، ولا يُفتح مرة أخرى.</li><li><b>منع الاسم المكرر:</b> يمنع الدخول بالاسم نفسه من جهاز آخر، ويتطلب تحديث قواعد Firebase أولًا.</li></ol></details></section>'
-    +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button><button class="btn" id="aq3">+ تركيب جملة</button></div>'+(window.RAKIB?'<div class="pbx"><b>⚡ تحدّي «ركّبها صح» الجاهز</b><select class="field" id="rk" aria-label="درس التحدي"><option value="">— اختر الدرس —</option>'+Object.keys(AR4?RAKIB:RAKIB9).map(function(k){return"<option>"+esc(k)+"</option>"}).join("")+'</select><small class="mut">ثلاث جمل تُركَّب وحتى خمسة أسئلة اختيار، ويرى الطالب الصواب فورًا.</small></div>':"")+''
+    +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button><button class="btn" id="aq3">+ تركيب جملة</button></div>'+(window.RAKIB?'<div class="pbx"><b>⚡ تحدّي «ركّبها صح» الجاهز</b><select class="field" id="rk" aria-label="درس التحدي"><option value="">— اختر الدرس —</option>'+Object.keys(AR4?RAKIB:RAKIB9).map(function(k){return"<option>"+esc(k)+"</option>"}).join("")+'</select><div class="row" id="rkb" hidden><button type="button" class="btn btn-primary" id="rks">💾 احفظ تعديلي</button><button type="button" class="btn" id="rkr">العودة للأصل</button></div><small class="mut" id="rkm" role="status"></small><small class="mut">عدّل أي جملة أو كلمة أدناه ثم احفظ، فتجدها في المرة القادمة. ثلاث جمل تُركَّب وحتى خمسة أسئلة اختيار، ويرى الطالب الصواب فورًا.</small></div>':"")+''
     +'<div class="pbx"><b>أرسلها إلى أي فصل؟</b><div class="chp" id="pubc"></div></div>'
     +'<div class="pubw"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
   $("aq1").onclick = () => { sync(); qs.push({t:"mcq", q:"", opts:["",""], a:0}); drawQs(); };
   $("aq2").onclick = () => { sync(); qs.push({t:"text", q:""}); drawQs(); };
   $("aq3").onclick = () => { sync(); qs.push({t:"order", q:""}); drawQs(); };
-  if ($("rk")) $("rk").onchange = e => rkLoad(e.target.value);
+  if ($("rk")) { $("rk").onchange = e => rkLoad(e.target.value); $("rks").onclick = rkSave; $("rkr").onclick = rkReset; }
   $("pub").onclick = publish; drawQs();
   pubSel = new Set(awc ? [awc] : []); paintPub();
   $("pubc").onclick = e => { const b = e.target.closest("button"); if (!b) return; const c = b.dataset.c;
@@ -464,9 +464,22 @@ async function pickBank(file, dir, label, sid) {
   drawQs();
 }
 
+/* تعديلات المعلم على التحدي تُحفظ على جهازه */
+const rkKey = () => AR4 ? "bousla_rakib_ar4" : "bousla_rakib";
+function rkMine() { try { return JSON.parse(localStorage.getItem(rkKey())) || {}; } catch (e) { return {}; } }
+function rkSave() {
+  sync(); const n = $("rk").value; if (!n) return;
+  const o = qs.filter(q => q.t === "order" && q.q.trim()).map(q => q.q.trim().replace(/\s+/g," "));
+  const c = qs.filter(q => q.t === "mcq" && q.q.trim() && q.opts.every(x => x.trim())).map(q => [q.q.trim(), q.opts[q.a].trim()].concat(q.opts.filter((_,i) => i !== q.a).map(x => x.trim())));
+  const m = rkMine(); m[n] = {o, c}; localStorage.setItem(rkKey(), JSON.stringify(m)); $("rkm").textContent = "حُفظ تعديلك ✓";
+}
+function rkReset() {
+  const n = $("rk").value; if (!n || !confirm("ترجع جمل هذا الدرس إلى أصلها، ويُحذف تعديلك؟")) return;
+  const m = rkMine(); delete m[n]; localStorage.setItem(rkKey(), JSON.stringify(m)); qs = [{t:"mcq", q:"", opts:["",""], a:0}]; rkLoad(n); $("rkm").textContent = "رجعت إلى الأصل ✓";
+}
 /* يملأ الورقة بتحدّي الدرس المختار */
 function rkLoad(n) {
-  const R = window.RAKIB && (AR4?RAKIB:RAKIB9)[n]; if (!R) return;
+  const R = rkMine()[n] || (window.RAKIB && (AR4?RAKIB:RAKIB9)[n]); $("rkb").hidden = !R; $("rkm").textContent = ""; if (!R) return;
   if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) return;
   qs = R.o.map(s => ({t:"order", q:s, fast:true})).concat(R.c.map(c => { const idx = shuffle(c.slice(1).map((_,i)=>i)); return {t:"mcq", q:c[0], opts:idx.map(i => c[i+1]), a:idx.indexOf(0), fast:true}; }));
   $("ti").value = "تحدّي ركّبها صح: " + n; $("ls").value = n; drawQs();
