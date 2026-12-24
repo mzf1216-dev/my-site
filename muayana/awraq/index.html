@@ -494,8 +494,7 @@ function rkMine() { try { return JSON.parse(localStorage.getItem(rkKey())) || {}
 function rkSave() {
   sync(); const n = $("rk").value; if (!n) return;
   const o = qs.filter(q => q.t === "order" && q.q.trim()).map(q => q.q.trim().replace(/\s+/g," "));
-  const c = qs.filter(q => q.t === "mcq" && q.q.trim() && q.opts.every(x => x.trim())).map(q => [q.q.trim(), q.opts[q.a].trim()].concat(q.opts.filter((_,i) => i !== q.a).map(x => x.trim())));
-  const m = rkMine(); m[n] = {o, c}; localStorage.setItem(rkKey(), JSON.stringify(m)); $("rkm").textContent = "حُفظ تعديلك ✓";
+  const m = rkMine(); m[n] = {o}; localStorage.setItem(rkKey(), JSON.stringify(m)); $("rkm").textContent = "حُفظ تعديلك ✓";
 }
 function rkReset() {
   const n = $("rk").value; if (!n || !confirm("ترجع جمل هذا الدرس إلى أصلها، ويُحذف تعديلك؟")) return;
@@ -523,7 +522,7 @@ function rkScreen() {
 function rkLoad(n) {
   const R = rkMine()[n] || (window.RAKIB && (AR4?RAKIB:RAKIB9)[n]); $("rkb").hidden = !R; $("rkm").textContent = ""; if (!R) return;
   if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) return;
-  qs = R.o.map(s => ({t:"order", q:s, fast:true})).concat((AR4 ? R.c : []).map(c => { const idx = shuffle(c.slice(1).map((_,i)=>i)); return {t:"mcq", q:c[0], opts:idx.map(i => c[i+1]), a:idx.indexOf(0), fast:true}; }));
+  qs = R.o.map(s => ({t:"order", q:s, fast:true}));
   $("ti").value = "تحدّي ركّبها صح: " + n; $("ls").value = n; drawQs();
 }
 function rkH(t){var h=5381;String(t).split("").forEach(function(c){h=(h*33+c.charCodeAt(0))>>>0});return h}
@@ -720,7 +719,7 @@ async function results(w) {
 })();
 </script>
 <div id="shBox"></div>
-<script src="rakib.js?v=2"></script>
+<script src="rakib.js?v=3"></script>
 <script src="../shahada/gift.js?v=6"></script>
 </main>
 <script src="../contrast.js"></script>
