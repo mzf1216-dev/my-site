@@ -599,7 +599,26 @@ html body #al button.btn[data-av].on::before,html body #al button.btn[data-avp].
 <body>
 <main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
 
-<header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><div class="brand">بوصلة</div><h1>سجل المتابعة</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
+<style>/* رأس السجل: الشعار وحده في الأعلى وتحته العنوان، وأيقونات الأقسام تنزل وتدخل كدرجات السلّم */
+html body header.ban{display:flex!important;flex-direction:column!important;align-items:center;gap:10px;padding:22px 14px 16px}
+html body header.ban .lg0{width:96px!important;height:96px!important;margin:0!important;position:static!important}
+html body header.ban h1{margin:0}
+html body nav#nav{margin-top:26px!important;margin-bottom:18px!important}
+@keyframes sllm{0%{opacity:0;transform:translateY(34px) scale(.9)}70%{opacity:1;transform:translateY(-7px) scale(1.02)}100%{opacity:1;transform:none}}
+html body nav#nav .btn{animation:sllm .55s cubic-bezier(.3,.7,.3,1) backwards}
+html body nav#nav .btn:nth-child(1){animation-delay:0.26s}
+html body nav#nav .btn:nth-child(2){animation-delay:0.37s}
+html body nav#nav .btn:nth-child(3){animation-delay:0.48s}
+html body nav#nav .btn:nth-child(4){animation-delay:0.59s}
+html body nav#nav .btn:nth-child(5){animation-delay:0.70s}
+html body nav#nav .btn:nth-child(6){animation-delay:0.81s}
+html body nav#nav .btn:nth-child(7){animation-delay:0.92s}
+html body nav#nav .btn:nth-child(8){animation-delay:1.03s}
+html body nav#nav .btn:nth-child(9){animation-delay:1.14s}
+html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
+@media(prefers-reduced-motion:reduce){html body nav#nav .btn{animation:none}}
+</style>
+<header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><h1>سجل المتابعة</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
 <section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>الكل</option><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفترة الدراسية<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأولى"><option value="الثانية"></datalist></label><label>الفترة<select id="per"><option value="1">الفترة الأولى</option><option value="2" disabled>🔒 الفترة الثانية</option></select></label><label class="wlb"><span>تقويم الطالب</span><select id="exm"><option value="">تقويم مستمر</option><option value="1">اختبار نهاية الفترة الدراسية الأولى</option><option value="2">اختبار نهاية الفترة الدراسية الثانية</option></select></label></section><div id="exmN" class="box" style="display:none;margin:10px 0;text-align:center"></div>
 <div id="al" class="hide"></div>
