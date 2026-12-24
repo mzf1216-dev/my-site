@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورقة عمل</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../components.css">
+<script src="../theme.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.8 var(--font)}
+main{max-width:720px;margin:0 auto;padding:0 12px 28px}
+.hero{background:linear-gradient(135deg,var(--brand),var(--ac2) 60%,var(--c-blue));color:#fff;margin:0 -12px 14px;padding:22px 18px 26px;border-radius:0 0 24px 24px;text-align:center}
+.hero small{display:block;opacity:.85;font-size:.85rem;letter-spacing:.3px}
+.hero h1{font-size:1.45rem;margin:6px 0 2px;line-height:1.5}
+.hero .ls{opacity:.92;font-size:.95rem}
+.hero .chips{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.hero .chips span{background:#ffffff26;border-radius:var(--r-pill);padding:3px 13px;font-size:.85rem}
+h1{font-size:1.35rem;margin:0 0 4px}
+.nmc label{font-weight:700;display:block;margin-bottom:6px}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 2px 10px;margin:0 -2px 6px}
+.prog .t{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+.prog .bar{height:9px;background:var(--bd);border-radius:var(--r-pill);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:var(--r-pill);transition:width .25s}
+.q .qh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+/* ثالث متوسط: رقم السؤال داخل حرف الباء (من components.css)؛ الدائرة تبقى لرابع ابتدائي */
+html:not(.g3) .q .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--ac-ink);font-weight:700;display:grid;place-items:center;font-size:.95rem;margin-top:2px}
+.q .qt{font-weight:700;line-height:1.75}
+label.opt{display:flex;gap:11px;align-items:center;padding:12px 13px;border:2px solid var(--bd);border-radius:var(--r-md);margin:8px 0;cursor:pointer;background:var(--card);transition:.15s}
+label.opt:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
+label.opt .b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--bd2);display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--mut)}
+label.opt input{position:absolute;opacity:0;pointer-events:none}
+label.opt:has(input:checked){border-color:var(--ac);background:var(--soft)}
+label.opt:has(input:checked) .b{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+label.opt:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--ac) 33%,transparent)}
+.row .btn{flex:1;min-width:130px}
+.thx{text-align:center;padding:30px 18px}
+.thx .ck{width:76px;height:76px;border-radius:50%;background:var(--ok);color:var(--ac-ink);font-size:42px;display:grid;place-items:center;margin:0 auto 14px}
+.row{margin-top:10px}
+.secs{display:flex;flex-direction:column;gap:6px;margin-top:10px;align-items:center}
+.sc{background:#ffffff26;border-radius:var(--r-md);padding:3px 12px;font-size:.88rem;line-height:1.6}
+.sc b{background:#fff;color:var(--uc);border-radius:var(--r-pill);padding:0 10px;margin-inline-end:4px;font-weight:700}
+.tm{font-weight:700;color:var(--ac)} .tm.low{color:var(--bad);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.4}}
+body.secure{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.secure input,body.secure textarea{-webkit-user-select:text;user-select:text}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.1}
+@media print{main,.wm{display:none!important}body::before{content:"لا يمكن طباعة هذه الصفحة";display:block;padding:40px;font-size:24px}}
+textarea.field{min-height:110px}
+.gm-t{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0;padding:8px 16px;border-radius:999px;background:#ffe6c2;color:#2a4170;font-weight:800;font-size:1.15rem}
+.gm-n{display:flex;justify-content:space-between;gap:10px;margin:12px 0}.gm-n button{flex:1}.gm-n [hidden],.card[hidden]{display:none!important}
+.rk-a{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:8px;border:3px dashed #c9891a;border-radius:16px;margin-bottom:10px}
+.rk-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+html body .rk .rk-w{font:800 1.2rem/1.6 Cairo,sans-serif;min-height:44px;padding:4px 18px;border:2px solid #b85a34;border-radius:14px;background:#ffe6c2!important;color:#2a4170!important;cursor:pointer;animation:rkP .35s ease}
+.rk-w[hidden]{display:none}
+.rk-f{margin-top:8px;font-weight:800;text-align:center;border-radius:12px}
+.rk-f.ok{background:#e5f4e4;color:#1d6b2a;padding:6px;animation:rkP .5s ease}
+.rk-f.no{background:#fdeadf;color:#9c4826;padding:6px}
+@keyframes rkP{0%{transform:scale(.7)}65%{transform:scale(1.08)}100%{transform:none}}
+</style>
+</head>
+<body><div style="position:fixed;top:6px;left:6px;z-index:9999;pointer-events:none;background:#c9891a;color:#fff;font:800 12px Cairo,sans-serif;border-radius:99px;padding:2px 10px">معاينة</div>
+<main>
+<div id="app"><div class="card card-lg card-lg">جارٍ التحميل…</div></div>
+</main>
+<script>
+setTimeout(function(){var a=document.getElementById("app");if(a&&a.textContent.indexOf("جارٍ التحميل")>-1)a.innerHTML='<div class="card card-lg card-lg"><b>تعذّر تحميل الورقة.</b><br>تأكد من اتصال الإنترنت، وجرّب شبكة أخرى (بيانات الجوال) ثم حدّث الصفحة.</div>'},8000);
+</script>
+<script type="module">
+import { auth, db, esc } from "../firebase-config.js";
+import { signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const app = document.getElementById("app");
+const wid = new URLSearchParams(location.search).get("w");
+const show = h => app.innerHTML = h;
+const err = t => show('<div class="card card-lg card-lg"><div class="msg msg-err">'+esc(t)+'</div></div>');
+
+const UCOL = {"التوحيد":"var(--c-blue)","التفسير":"var(--c-teal)","الحديث":"var(--c-green)","الفقه":"var(--c-purple)"};
+const KIND = {ws:"ورقة عمل", weekly:"اختبار أسبوعي", exam:"اختبار فترة"};
+const REASON = {leave:"غادرتَ صفحة الاختبار", time:"انتهى الوقت المحدد", reopen:"أُعيد فتح الرابط بعد مغادرته", key:"محاولة تصوير أو طباعة الشاشة"};
+const LK = u => "bl_"+wid+"_"+u;
+const normName = s => String(s||"").replace(/[ً-ٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").replace(/[\/\\.#$\[\]]/g,"-").trim().toLowerCase();
+const fmt = ms => { const s = Math.max(0, Math.ceil(ms/1000)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+
+if (!wid) err("رابط ورقة العمل غير صحيح.");
+else start().catch(e => err("تعذّر فتح الورقة. تأكد من الاتصال بالإنترنت ثم أعد المحاولة. ("+(e.code||e.message)+")"));
+
+function secsHtml(ws) {
+  const s = ws.secs;
+  if (!s || !s.length) return ws.lesson ? '<div class="ls">'+esc(ws.lesson)+'</div>' : "";
+  return '<div class="secs">'+s.map(x => '<span class="sc" style="--uc:'+(UCOL[x.unit]||"var(--c-blue)")+'"><b>'+esc(x.unit)+'</b> / '+esc((x.lessons||[]).join("، "))+'</span>').join("")+'</div>';
+}
+function clsBox(ws, cur) {
+  const L = ws.classes || []; if (!L.length) return "";
+  const one = cur || (L.length === 1 ? L[0] : "");
+  return '<label for="cl">فصلك</label><select class="field field-lg" id="cl"'+(cur?" disabled":"")+'><option value="">اختر فصلك</option>'+L.map(c => '<option'+(c===one?" selected":"")+'>'+esc(c)+'</option>').join("")+'</select>';
+}
+const clsVal = () => document.getElementById("cl")?.value || "";
+function hero(ws, nq) {
+  return '<div class="hero">'+(ws.school?'<div><b>'+esc(ws.school)+'</b></div>':"")+'<small>'+esc(KIND[ws.kind]||KIND.ws)+'</small><h1>'+esc(ws.title)+'</h1>'+secsHtml(ws)
+    +'<div class="chips"><span>'+nq+' أسئلة</span>'+(+ws.mins>0?'<span>⏱ '+(+ws.mins)+' دقيقة</span>':"")+'<span>'+((ws.classes||[]).some(c=>String(c).startsWith("رابع"))?"لغتي الجميلة":"الدراسات الإسلامية")+'</span></div></div>';
+}
+
+async function start() {
+  const user = await new Promise((res, rej) => {
+    onAuthStateChanged(auth, u => u ? res(u) : signInAnonymously(auth).catch(rej));
+  });
+  const wsSnap = await getDoc(doc(db, "worksheets", wid));
+  if (!wsSnap.exists()) return err("لم نجد هذه الورقة. اطلب الرابط من معلمك.");
+  const ws = wsSnap.data();
+  const subRef = doc(db, "worksheets", wid, "subs", user.uid);
+  const subSnap = await getDoc(subRef);
+  const sub = subSnap.exists() ? subSnap.data() : null;
+
+  if (sub && sub.status === "done") return done(ws, sub);
+  // لا محاولة في الخادم (بداية جديدة أو أعادها المعلم): يُمسح أثر القفل القديم
+  if (!sub) localStorage.removeItem(LK(user.uid));
+  // غادر الصفحة سابقًا ولم يُسجَّل القفل في الخادم
+  const left = localStorage.getItem(LK(user.uid));
+  if (left && sub) { await writeDone(subRef, user.uid, sub, left); return done(ws, {...sub, locked:true, reason:left}); }
+  if (ws.secure && sub) { await writeDone(subRef, user.uid, sub, "reopen"); return done(ws, {...sub, locked:true, reason:"reopen"}); }
+  if (ws.closeAt && Date.now() > ws.closeAt && !sub) return err("انتهى وقت إتاحة هذه الورقة.");
+  if (!ws.open) return err("أُغلقت هذه الورقة ولم تعد تستقبل إجابات.");
+  if (!sub && (ws.secure || +ws.mins > 0 || ws.uniq)) return intro(ws, subRef, user.uid);
+  let skew = 0;
+  if (sub && +ws.mins > 0) skew = await calibrate(subRef);
+  render(ws, sub, subRef, user.uid, skew);
+}
+
+async function calibrate(subRef) {
+  try {
+    await setDoc(subRef, { seen: serverTimestamp() }, { merge: true });
+    const d = (await getDoc(subRef)).data();
+    return Date.now() - d.seen.toMillis();
+  } catch { return 0; }
+}
+async function writeDone(subRef, uid, sub, reason) {
+  try { await setDoc(subRef, { uid, name: sub.name, answers: sub.answers || {}, status: "done", locked: true, reason, updatedAt: serverTimestamp() }, { merge: true }); } catch {}
+}
+
+function done(ws, sub) {
+  if (sub && sub.locked) {
+    show('<div class="card card-lg thx"><div class="ck" style="background:var(--bad)">🔒</div><h1>أُقفل الرابط</h1><p class="mut" style="margin:4px 0 10px">'+esc(ws.title)+'</p>'
+      +'<div class="msg msg-err">'+esc(REASON[sub.reason]||"أُقفلت الورقة")+'. أُرسلت إجاباتك كما هي إلى معلمك، ولا يمكن فتح هذا الرابط مرة أخرى.</div></div>');
+    return;
+  }
+  show('<div class="card card-lg thx"><div class="ck">✓</div><h1>تم إرسال إجاباتك</h1><p class="mut" style="margin:4px 0 10px">'+esc(ws.title)+'</p><div class="msg msg-ok">شكرًا يا '+esc((sub&&sub.name)||"")+'، استلم معلمك إجاباتك ولا يمكن تعديلها.</div></div>');
+}
+
+function intro(ws, subRef, uid) {
+  const nq = (ws.questions||[]).length;
+  let rules = '';
+  if (+ws.mins > 0) rules += '<li>مدة الحل <b>'+(+ws.mins)+' دقيقة</b> تبدأ من لحظة الضغط على «ابدأ»، وتُرسل إجاباتك تلقائيًا عند انتهائها.</li>';
+  if (ws.secure) rules += '<li>لا تغادر هذه الصفحة ولا تبدّل التطبيق ولا تصوّر الشاشة. إن فعلت <b>يُقفل الرابط فورًا</b> وتُرسل إجاباتك كما هي ولا يفتح مرة أخرى.</li><li>لا يمكن اللصق ولا النسخ داخل الاختبار.</li>';
+  rules += '<li>بعد «إنهاء وإرسال» لا يمكنك التعديل.</li>';
+  show(hero(ws, nq)
+    +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة">'+clsBox(ws)+'</div>'
+    +'<div class="card card-lg"><b>تعليمات</b><ul style="margin:6px 18px 0;padding:0">'+rules+'</ul><div id="st"></div><div class="row"><button class="btn btn-lg btn-primary" id="go">ابدأ الحل</button></div></div>');
+  const st = (t, c) => document.getElementById("st").innerHTML = '<div class="msg msg-'+c+'">'+esc(t)+'</div>';
+  document.getElementById("go").onclick = async () => {
+    const name = document.getElementById("nm").value.trim();
+    if (!name) return st("اكتب اسمك أولًا.", "err");
+    const cls = clsVal();
+    if (ws.classes?.length && !cls) return st("اختر فصلك أولًا.", "err");
+    const b = document.getElementById("go"); b.disabled = true;
+    try {
+      if (ws.uniq) {
+        try { await setDoc(doc(db, "worksheets", wid, "names", normName(name)), { uid, t: serverTimestamp() }); }
+        catch (e) { b.disabled = false; return st("هذا الاسم بدأ الحل من جهاز آخر. إن كنت صاحب الاسم فراجع معلمك.", "err"); }
+      }
+      await setDoc(subRef, { uid, name, ...(cls ? {cls} : {}), answers: {}, status: "draft", startedAt: serverTimestamp(), seen: serverTimestamp(), updatedAt: serverTimestamp() });
+      const d = (await getDoc(subRef)).data();
+      const skew = Date.now() - d.seen.toMillis();
+      render(ws, { name, cls, answers: {}, startedAt: d.startedAt }, subRef, uid, skew);
+    } catch (e) { b.disabled = false; st("تعذّر البدء ("+(e.code||e.message)+"). حاول مرة أخرى.", "err"); }
+  };
+}
+
+function rkH(t){var h=5381;String(t).split("").forEach(function(c){h=(h*33+c.charCodeAt(0))>>>0});return h}
+function render(ws, sub, subRef, uid, skew) {
+  const saved = (sub && sub.answers) || {};
+  const nq = (ws.questions||[]).length, LET = ["أ","ب","ج","د","هـ","و"];
+  const timed = +ws.mins > 0 && sub && sub.startedAt, secure = !!ws.secure;
+  let h = hero(ws, nq)
+    +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة" value="'+esc(sub?sub.name:"")+'"'+(sub&&(secure||timed||ws.uniq)?" readonly":"")+'>'+clsBox(ws, sub&&sub.cls)+'</div>'
+    +'<div class="prog"><div class="t"><span id="pt">لم تجب بعد</span>'+(timed?'<span id="tm" class="tm">--:--</span>':"")+'<span id="pc">0 / '+nq+'</span></div><div class="bar"><i id="pb"></i></div></div>';
+  document.documentElement.classList.toggle("g3", !(ws.classes||[]).some(c=>String(c).startsWith("رابع")));
+  (ws.questions||[]).forEach((q, i) => {
+    const k = "q"+i;
+    if (q.sec && q.sec !== (i ? ws.questions[i-1].sec : "")) h += '<h3 class="secH" style="margin:18px 0 6px;color:'+(UCOL[q.sec]||"var(--ac)")+';border-bottom:2px solid '+(UCOL[q.sec]||"var(--ac)")+';padding-bottom:4px">قسم '+esc(q.sec)+'</h3>';
+    h += '<div class="card card-lg q"><div class="qh"><span class="no">'+(i+1)+'</span><div class="qt">'+esc(q.q)+'</div>'+(q.pts!=null&&q.pts!==""?'<span class="mut" style="flex:none;font-size:.8rem;border:1px solid var(--bd);border-radius:99px;padding:0 10px;align-self:flex-start">'+esc(String(q.pts).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]}))+' درجة</span>':"")+'</div>';
+    if (q.t === "mcq") {
+      (q.opts||[]).forEach((o, j) => {
+        h += '<label class="opt"><input type="radio" name="'+k+'" value="'+j+'"'+(saved[k]===j?" checked":"")+'><span class="b">'+(LET[j]||j+1)+'</span><span>'+esc(o)+'</span></label>';
+      });
+    } else if (q.t === "order") {
+      const got = String(saved[k]||"").split(" ").filter(Boolean), rest = got.slice();
+      h += '<div class="rk" data-k="'+k+'"><div class="rk-a" aria-live="polite">'+got.map(w => '<button type="button" class="rk-w">'+esc(w)+'</button>').join("")+'</div><div class="rk-b">'
+        +(q.words||[]).map(w => { const at = rest.indexOf(w); if (at > -1) rest.splice(at,1); return '<button type="button" class="rk-w"'+(at > -1?' hidden':'')+'>'+esc(w)+'</button>'; }).join("")+'</div></div>';
+    } else {
+      h += '<textarea class="field field-lg" data-k="'+k+'" maxlength="1000" placeholder="اكتب إجابتك هنا">'+esc(saved[k]||"")+'</textarea>';
+    }
+    if (q.h != null) h += '<div class="rk-f" data-f="'+k+'" role="status"></div>';
+    h += '</div>';
+  });
+  h += '<div class="card card-lg card-lg"><div class="row">'+(secure?"":'<button class="btn btn-lg" id="sv">حفظ</button>')+'<button class="btn btn-lg btn-primary" id="fn">إنهاء وإرسال</button></div><div id="st"></div>'
+    +'<p class="mut" style="margin:10px 0 0">'+(secure?"لا تغادر هذه الصفحة حتى تنتهي. بعد «إنهاء وإرسال» لا يمكنك التعديل.":"«حفظ» يحتفظ بإجاباتك لتكمل لاحقًا من نفس الجهاز. بعد «إنهاء وإرسال» لا يمكنك التعديل.")+'</p></div>';
+  show(h);
+  const st = (t, c) => document.getElementById("st").innerHTML = '<div class="msg msg-'+c+'">'+esc(t)+'</div>';
+  const collect = () => {
+    const a = {};
+    (ws.questions||[]).forEach((q, i) => {
+      const k = "q"+i;
+      if (q.t === "mcq") { const r = app.querySelector('input[name="'+k+'"]:checked'); if (r) a[k] = +r.value; }
+      else if (q.t === "order") { const t = [...app.querySelectorAll('.rk[data-k="'+k+'"] .rk-a .rk-w')].map(b => b.textContent).join(" "); if (t) a[k] = t; }
+      else { const t = app.querySelector('textarea[data-k="'+k+'"]').value.trim(); if (t) a[k] = t; }
+    });
+    return a;
+  };
+  const upd = () => { const c = Object.keys(collect()).length; document.getElementById('pc').textContent = c+' / '+nq; document.getElementById('pb').style.width = (nq?c/nq*100:0)+'%'; document.getElementById('pt').textContent = c===nq?'أجبت عن كل الأسئلة':'لم تكتمل بعد'; };
+  app.addEventListener('input', upd); app.addEventListener('change', upd); upd();
+  /* «ركّبها صح»: ضغطة تنقل الكلمة إلى الجملة، وأخرى تعيدها؛ والتحدي الجاهز يُظهر الصواب فورًا */
+  const verdict = (i) => { const q = ws.questions[i], k = "q"+i, el = app.querySelector('.rk-f[data-f="'+k+'"]'); if (!el) return;
+    const v = collect()[k], full = q.t === "order" ? v && v.split(" ").length === q.words.length : v !== undefined;
+    const ok = full && rkH(v) === q.h; el.textContent = !full ? "" : ok ? "⭐ أحسنت! صحيح" : "حاول مرة أخرى"; el.className = "rk-f" + (full ? (ok ? " ok" : " no") : ""); };
+  app.onclick = e => { const w = e.target.closest(".rk-w"); if (!w) return; const box = w.closest(".rk"), a = box.querySelector(".rk-a"), bank = box.querySelector(".rk-b");
+    if (w.parentNode === bank) { const c = w.cloneNode(true); a.appendChild(c); w.hidden = true; }
+    else { const back = [...bank.children].find(x => x.hidden && x.textContent === w.textContent); if (back) back.hidden = false; w.remove(); }
+    upd(); verdict(+box.dataset.k.slice(1)); };
+  app.addEventListener("change", e => { if (e.target.type === "radio") verdict(+e.target.name.slice(1)); });
+  (ws.questions||[]).forEach((q, i) => { if (q.h != null) verdict(i); });
+  /* التحدي لعبة: سؤال واحد على الشاشة، ونجوم ومؤقّت */
+  if (!secure && !timed && (ws.questions||[]).some(q => q.h != null)) {
+    const cards = [...app.querySelectorAll(".card.q")], AR = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+    const top = document.createElement("div"), nav = document.createElement("div"); top.className = "gm-t"; nav.className = "gm-n";
+    nav.innerHTML = '<button type="button" class="btn btn-lg" data-g="-1">السابق</button><button type="button" class="btn btn-lg btn-primary" data-g="1">التالي</button>';
+    cards[0].before(top); cards[cards.length-1].after(nav);
+    let at = 0, secs = 0; const end = app.querySelector("#fn").closest(".card");
+    const paint = () => { const stars = app.querySelectorAll(".rk-f.ok").length;
+      top.innerHTML = '<span>⭐ ' + AR(stars) + '</span><b>' + AR(at+1) + ' من ' + AR(cards.length) + '</b><span>⏱ ' + AR(Math.floor(secs/60)) + ':' + AR(String(secs%60).padStart(2,"0")) + '</span>';
+      cards.forEach((c, i) => c.hidden = i !== at); nav.firstChild.disabled = at === 0; nav.lastChild.hidden = at === cards.length-1; end.hidden = at !== cards.length-1; };
+    nav.onclick = e => { const b = e.target.closest("[data-g]"); if (b) { at = Math.max(0, Math.min(cards.length-1, at + +b.dataset.g)); paint(); } };
+    app.addEventListener("click", () => setTimeout(paint, 0)); app.addEventListener("change", () => setTimeout(paint, 0));
+    const tick = setInterval(() => { if (!top.isConnected) return clearInterval(tick); if (app.querySelectorAll(".rk-f.ok").length < cards.length) secs++; paint(); }, 1000);
+    paint();
+  }
+
+  let finished = false, busy = false;
+  async function save(status, extra) {
+    const name = document.getElementById("nm").value.trim();
+    if (!name) { st("اكتب اسمك أولًا.", "err"); return false; }
+    const cls = clsVal();
+    if (ws.classes?.length && !cls) { st("اختر فصلك أولًا.", "err"); return false; }
+    const btns = app.querySelectorAll("button"); btns.forEach(b => b.disabled = true);
+    try {
+      await setDoc(subRef, { uid, name, ...(cls ? {cls} : {}), answers: collect(), status, updatedAt: serverTimestamp(), ...(extra||{}) }, { merge: true });
+      return true;
+    } catch (e) {
+      st("تعذّر الحفظ ("+(e.code||e.message)+"). حاول مرة أخرى.", "err");
+      btns.forEach(b => b.disabled = false); return false;
+    }
+  }
+  // إنهاء قسري (قفل): يحفظ ما أُجيب ويغلق الرابط
+  async function lock(reason) {
+    if (finished) return; finished = true;
+    try { localStorage.setItem(LK(uid), reason); } catch {}
+    const name = (document.getElementById("nm")||{}).value || (sub&&sub.name) || "طالب";
+    const answers = collect();
+    app.innerHTML = '<div class="card card-lg">جارٍ إرسال إجاباتك…</div>';
+    try { await setDoc(subRef, { uid, name, answers, status: "done", locked: true, reason, updatedAt: serverTimestamp() }, { merge: true }); } catch {}
+    done(ws, { name, locked: true, reason });
+  }
+  if (document.getElementById("sv")) document.getElementById("sv").onclick = async () => {
+    if (await save("draft")) { st("تم الحفظ. يمكنك المتابعة لاحقًا.", "ok"); app.querySelectorAll("button").forEach(b => b.disabled = false); }
+  };
+  document.getElementById("fn").onclick = async () => {
+    const n = nq, a = collect(), c = Object.keys(a).length;
+    busy = true; const ok = confirm("أجبت عن "+c+" من "+n+" أسئلة. هل تريد الإنهاء والإرسال؟"); setTimeout(() => busy = false, 400);
+    if (!ok) return;
+    finished = true;
+    if (await save("done")) done(ws, { name: document.getElementById("nm").value.trim() }); else finished = false;
+  };
+
+  if (timed) {
+    const end = sub.startedAt.toMillis() + (+ws.mins)*60000 + skew;
+    const tick = () => {
+      if (finished) return clearInterval(iv);
+      const left = end - Date.now(), el = document.getElementById("tm");
+      if (el) { el.textContent = "⏱ "+fmt(left); el.classList.toggle("low", left < 60000); }
+      if (left <= 0) { clearInterval(iv); lock("time"); }
+    };
+    var iv = setInterval(tick, 1000); tick();
+  }
+  if (secure) {
+    document.body.classList.add("secure");
+    const wm = document.createElement("div"); wm.className = "wm";
+    const t = esc((document.getElementById("nm").value||"").slice(0,40));
+    wm.style.backgroundImage = 'url("data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="260" height="160"><text x="130" y="80" font-size="20" fill="#888" text-anchor="middle" transform="rotate(-25 130 80)" font-family="sans-serif">'+t.replace(/&/g,"&amp;")+'</text></svg>')+'")';
+    document.body.appendChild(wm);
+    const guard = e => { if (!finished && !busy) lock("leave"); };
+    document.addEventListener("visibilitychange", () => { if (document.hidden) guard(); });
+    window.addEventListener("pagehide", guard);
+    window.addEventListener("blur", guard);
+    ["copy","cut","paste","contextmenu","dragstart","selectstart"].forEach(ev => document.addEventListener(ev, e => { if (!(ev==="selectstart" && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) e.preventDefault(); }));
+    document.addEventListener("keydown", e => { if ((e.ctrlKey||e.metaKey) && /^[pPsSuU]$/.test(e.key)) e.preventDefault(); });
+    document.addEventListener("keyup", e => { if (e.key === "PrintScreen") { try { navigator.clipboard.writeText(" "); } catch {} lock("key"); } });
+    window.addEventListener("beforeprint", () => lock("key"));
+  }
+}
+</script>
+<script src="../contrast.js"></script>
+</body>
+</html>

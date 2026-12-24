@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta name="robots" content="noindex"><meta charset="utf-8"><script>/* لا دخول قبل تسجيل اسم المدرسة */try{if(!["bousla_school","bousla_school_ar4"].some(function(k){return String((JSON.parse(localStorage.getItem(k)||"{}")||{}).n||"").trim()}))location.replace("../#stages")}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جدولي — بوصلة</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../components.css">
+<script src="../theme.js"></script>
+<style>
+body{font-family:var(--font);background:var(--bg);margin:0;color:var(--tx)}
+main{max-width:980px;margin:0 auto;padding:14px 14px 76px}
+h1{font-size:22px;margin:6px 0}h2{font-size:17px;margin:18px 0 8px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--bd);padding:4px;text-align:center;font-size:13px}
+th{background:var(--soft)}select,input{font:inherit;padding:5px;border:2px solid var(--bd2);border-radius:var(--r-sm);background:var(--card);max-width:100%}
+.field{padding:5px}
+td .field{width:100%;margin:1px 0;font-size:12px;padding:5px;border-radius:var(--r-sm)}
+.warn{color:var(--bad);font-size:13px;margin:3px 0}.ok{color:var(--ok);font-size:13px;margin:3px 0}
+.p{background:var(--soft);border-radius:var(--r-sm);padding:8px 10px;margin:6px 0}
+.ovd{margin-top:10px}.ovd summary{cursor:pointer;color:var(--ac);font-weight:700}.ovr{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;margin:4px 0}.ovr.t{background:var(--soft);border-radius:var(--r-sm);padding:2px 4px}.cn{border:0;background:transparent;width:8ch;font:inherit;text-align:center;padding:0;color:inherit}.cn:focus{outline:2px solid var(--ac);border-radius:4px}.cd{border:0;background:none;color:var(--bad);cursor:pointer;font:inherit;padding:0 2px}.p b{color:var(--ac)}.muted{color:var(--mut);font-size:13px}
+.sh{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sh .btn{padding:3px 10px;font-size:12px;border-radius:999px;background:transparent;opacity:.85}
+/* بطاقات الأيام: لون معاكس للخلفية، وعنوان اليوم داخل إطار */
+.top{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:6px 0 16px;font-weight:700}
+.top a{color:var(--ac);font-weight:800}
+.days{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px}
+.day,.full{background:var(--tx);color:var(--bg);border:3px solid #b85a34;border-radius:22px;box-shadow:0 10px 24px rgba(0,0,0,.2);text-align:center}
+.day{width:calc(50% - 8px);min-width:0;box-sizing:border-box;padding:0 12px 12px;scroll-margin:12px}
+.day .open-b{min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ph1{font:700 23px/1.5 "El Messiri",var(--font)}.sum{font-size:16px}.now{font-style:normal;font-size:15px;font-weight:800;color:#b85a34}.open-b .bnum{--bnum:#b85a34}
+.open-b small.tap{display:inline-block;margin-top:auto;font-size:13px;padding:1px 14px;border-radius:99px;background:#a84e2b;color:#fff;opacity:1;animation:tap 1.8s ease-in-out infinite}
+@keyframes tap{50%{transform:scale(1.1)}}@media (prefers-reduced-motion:reduce){.open-b small.tap{animation:none}}
+.full[open]{position:fixed;inset:0;margin:auto;width:min(820px,94vw);max-width:94vw;max-height:94vh;box-sizing:border-box;overflow:auto;cursor:pointer}
+.full::backdrop{background:rgba(10,16,32,.75)}
+.full table{width:100%}.mk{position:absolute;top:8px;right:14px;width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #b85a34}@media (max-width:700px){.mk{width:34px;height:34px;right:10px}}.full[open] td{height:clamp(38px,6.5vh,56px)}
+.full #chk{margin-top:6px}.full #chk .warn,.full #chk .ok{color:var(--bg)!important}
+.shutb{display:block;margin:10px auto 0 0;margin-right:0;margin-left:auto;font:800 20px "El Messiri",var(--font);padding:8px 40px;border-radius:99px;border:3px solid #fff;background:#a84e2b;color:#fff;cursor:pointer}
+.ln .les em{font-style:normal;color:var(--ac)}.ln label.les{display:flex;align-items:center;gap:8px}.ln label.les>span{white-space:nowrap}.ln label.les select{flex:1;min-width:0;font:800 16px var(--font);padding:8px;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--tx);cursor:pointer}
+.back-o{display:block;width:100%;margin-top:8px;font:800 18px var(--font);padding:10px;border-radius:14px;border:3px solid #b85a34;background:var(--bg);color:var(--tx);cursor:pointer}
+.keep{border:0;background:none;color:inherit;font:700 14px var(--font);text-decoration:underline;margin-top:6px;cursor:pointer}
+.day.today{box-shadow:0 0 0 6px rgba(184,90,52,.35),0 10px 24px rgba(0,0,0,.2)}
+.tag{display:inline-block;margin:-2px 0 6px;padding:3px 34px;border-radius:0 0 18px 18px;background:#b85a34;color:#fff;font:700 24px/1.5 "El Messiri",var(--font)}
+.open-b{display:block;width:100%;border:0;background:none;color:inherit;font:800 18px/1.6 var(--font);cursor:pointer;padding:6px}
+.open-b small{display:block;font-size:15px;font-weight:700;opacity:.85}
+.ln{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;align-items:center;background:var(--bg);color:var(--tx);border-radius:14px;padding:8px 10px;margin-top:8px;text-align:right}
+.ln>.bnum{font-size:22px}
+.ln select,.pick>summary{width:100%;box-sizing:border-box;font:800 16px var(--font);padding:8px;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--tx);cursor:pointer}
+.ln .les{grid-column:2/-1;font-size:15px;font-weight:700;color:var(--mut)}
+.del{border:0;background:none;color:var(--bad);font:800 20px var(--font);cursor:pointer;padding:4px 6px}
+.pick{position:relative}.pick>summary{list-style:none;text-align:center}.pick>summary::-webkit-details-marker{display:none}.pick>summary:after{content:" ▾"}
+.menu{position:absolute;z-index:20;top:calc(100% + 4px);right:0;left:0;min-width:150px;background:var(--bg);border:2px solid var(--ac);border-radius:14px;padding:6px;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.menu button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:var(--tx);font:800 17px var(--font);padding:8px 10px;border-radius:10px;cursor:pointer}
+.menu button:hover:not(:disabled){background:var(--soft)}
+.menu button:disabled{cursor:not-allowed;background:var(--soft);color:var(--mut);box-shadow:inset 0 0 12px rgba(0,0,0,.18)}
+.addp{margin-top:10px}.addp>summary{background:none!important;color:inherit!important;border:2px dashed currentColor!important;font-size:17px!important;padding:10px!important}
+.addp>summary:after{content:""}.grid7[class]{position:static;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+.acts{display:flex;gap:8px;margin-top:10px}.acts button{flex:1;font:800 18px var(--font);padding:10px;border-radius:14px;border:2px solid #fff;background:#a84e2b;color:#fff;cursor:pointer}.acts button.x{flex:0 0 auto;background:none;color:inherit;border-color:currentColor;padding-inline:18px}
+.msg{font-weight:800;margin-top:8px}.msg:empty{display:none}
+.full{padding:0 12px 12px;text-align:center}.full table{border-collapse:separate;border-spacing:4px}
+.full th{background:none;border:0;color:inherit;font-size:16px}.full th .bnum{color:#b85a34;--bnum:#b85a34}
+.full td{border:0;border-radius:10px;height:46px;font-size:14px;font-weight:700}.full td.on{background:var(--bg);color:var(--tx)}.full td.emp{background:color-mix(in srgb,var(--bg) 14%,transparent)}.full td b{display:block;font-size:15px}
+.fold{margin-top:16px}.fold>summary{cursor:pointer;font:800 19px "El Messiri",var(--font)}
+@media (max-width:700px){.full{padding:0 4px 8px}.full table{border-spacing:2px;table-layout:fixed}.full th,.full td,.full td b{font-size:12px;padding:2px 0;overflow-wrap:anywhere}.day{width:100%}.ln{grid-template-columns:auto 1fr auto}.ln .pick{grid-column:2}.ln>select{grid-column:2}.ln .del{grid-column:3;grid-row:1}.ln .les{grid-column:1/-1}}
+html body main #chk .warn{color:var(--bad)}
+@media (max-width:700px){.full th{font-size:11px!important;white-space:nowrap;overflow:visible}.full th:first-child{width:36px;font-size:0!important}.full th:first-child .bnum{font-size:14px}}
+/* الشعار فوق العنوان، وبطاقات أصغر: ثلاث في الصف، واليوم المفتوح يأخذ الصف كله */
+.jc{position:relative;width:96px;height:96px;margin:0 auto}.jc svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ac);animation:jspin 9s linear infinite}.jc img{position:absolute;inset:13px;width:70px;height:70px;border-radius:50%;box-shadow:0 0 0 3px var(--tx)}
+@keyframes jspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.jc svg{animation:none}}
+.days{gap:12px}.day{width:calc(33.333% - 8px);padding:0 8px 8px;border-radius:18px}.day.wide{width:100%;max-width:640px}
+.day>.tag{font-size:19px;padding:1px 22px;margin-bottom:2px}.day .open-b{min-height:88px;gap:2px;padding:2px}.day .ph1{font-size:18px}.day .sum{font-size:14px}.day .now{font-size:13px}
+@media (max-width:700px){.day{width:calc(50% - 6px)}.day.wide{width:100%}.day .ph1{font-size:16px}}
+.day .now,.day .open-b .bnum,.day .add,.day .msg{--ob:color-mix(in srgb,var(--bg) 55%,#b85a34)}.day .now{color:var(--ob)}.day .open-b .bnum{--bnum:var(--ob);color:var(--bg)}
+/* الجوال: «عودة» في آخر الصفحة لا تطفو فوق البطاقات */
+@media screen and (max-width:899px){html body main a.homeback.bkx.bkx{position:static!important;width:max-content;max-width:100%;margin:20px auto 0}html body:has(.bkx) main{padding-bottom:80px}}
+.qsm{display:inline-grid;vertical-align:middle;text-align:center;padding:2px 20px;border-radius:50%/50%;background:#a84e2b;color:#fff;border:2px solid #ffe6c2;line-height:1.7}
+.qsm span{grid-area:1/1;white-space:nowrap;animation:qsm 5.4s ease-in-out infinite}.qsm span:nth-child(2){animation-delay:-3.6s}.qsm span:nth-child(3){animation-delay:-1.8s}
+@keyframes qsm{0%{opacity:0;transform:translateY(9px) scale(.8)}6%,29%{opacity:1;transform:none}35%,100%{opacity:0;transform:translateY(-9px) scale(.8)}}
+@media (prefers-reduced-motion:reduce){.qsm{display:inline-block}.qsm span{animation:none}.qsm span+span::before{content:" "}}
+/* تعاكس الألوان */
+:root[data-theme="dark"] .jc img{content:url(../logo-inv.svg)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jc img{content:url(../logo-inv.svg)}}:root[data-theme="light"] #fullD img.mk{content:url(../logo-inv.svg)}@media (prefers-color-scheme:light){:root:not([data-theme]) #fullD img.mk{content:url(../logo-inv.svg)}}main #wk{background:var(--tx);color:var(--bg);border-color:var(--ac)}main #wk option{background:var(--bg);color:var(--tx)}
+html body main #plan select{color:#2a4170!important;background-color:#fff8ef!important;font-weight:700;min-width:8.5em}
+</style></head><body><div style="position:fixed;top:6px;left:6px;z-index:9999;pointer-events:none;background:#c9891a;color:#fff;font:800 12px Cairo,sans-serif;border-radius:99px;padding:2px 10px">معاينة</div><main>
+<div class="jc"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1.5 6.8"/><path d="M56 0l6 13H50z" fill="currentColor"/></svg><img src="../logo.svg" alt="بوصلة"></div>
+<h1 style="text-align:center">جدولي — الدراسات الإسلامية، الثالث المتوسط</h1>
+<details class="help"><summary>ⓘ محتار؟ من أين أبدأ في جدولي</summary><ol><li>اضغط على <b>اليوم</b>.</li><li>اختر <b>الحصة</b>، ثم <b>الفصل</b> و<b class="qsm"><span>القسم</span><span>خاص</span><span>الدراسات الإسلامية</span></b>.</li><li>يظهر <b>الدرس</b> حسب الأسبوع، ولك أن تغيّره من القائمة.</li><li>اضغط <b>حفظ</b>، فينتقل اليوم إلى <b>الشامل</b>؛ اضغط بطاقته ليُفتح كبيرًا.</li><li>إذا عدّلت يومًا محفوظًا ظهر فيه <b>العودة للأصل</b>.</li><li>فصولك هي التي اخترتها من البداية، وتغيّرها من <b>تعديل فصولي</b>.</li></ol></details>
+<div class="termsw" id="termsw" role="group" aria-label="الفترة الدراسية" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px"><button type="button" class="btn" data-term="1">الفترة الدراسية الأولى</button><button type="button" class="btn" data-term="2">الفترة الدراسية الثانية</button></div>
+<div class="top">الأسبوع: <select class="field field-auto" id="wk"></select> <a href="../#cls">تعديل فصولي</a></div>
+<div id="need"></div>
+<details class="help" id="plan" style="display:none"><summary>🗂️ توزيعي للدروس على الأسابيع</summary><div id="planb"></div></details>
+<div class="days" id="days"></div>
+<dialog class="full" id="fullD" aria-label="الجدول الشامل"><img class="mk" src="../logo.svg" alt="بوصلة"><span class="tag">الشامل</span><div id="grid2" style="overflow-x:auto"></div><div id="chk"></div><button type="button" class="shutb" id="shut">عودة</button></dialog>
+<a class="homeback bkx bk-flow" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
+</main>
+<script src="../plan.js"></script>
+<script>
+(function(){
+var DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"],SUBS=["القرآن","التوحيد","التفسير","الحديث","الفقه"],NP=7,KEY="bousla_jadwal_v1";
+/* مادة ثانية بالرابط ?s=ar4: لغتي للرابع، بلا أقسام، وبحفظ مستقل */
+var AR4=/[?&]s=ar4(&|$)/.test(location.search),G=AR4?"رابع":"ثالث",CLSRE=new RegExp("^"+G+" [1-5]$");
+document.documentElement.classList.toggle("ar4",AR4);
+if(AR4){SUBS=["لغتي"];KEY="bousla_jadwal_ar4"}
+var st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st)st={cells:{}};if(!st.cells)st.cells={};
+if(!st.ov)st.ov={};if(!st.off)st.off={};
+var MINE=[];try{MINE=(JSON.parse(localStorage.getItem(AR4?"bousla_my_cls_ar4":"bousla_my_cls"))||[]).filter(function(c){return CLSRE.test(c)}).sort()}catch(e){}
+/* ترحيل أسماء الفصول القديمة المكتوبة يدويًا إلى «ثالث 1..5»، مع حفظ نسخة من الأصل مرة واحدة */
+(function(){var map=function(n){if(!n||n=="انتظار"||/^ثالث [1-5]$/.test(n))return n;var m=String(n).replace(/[١-٥]/g,function(d){return"١٢٣٤٥".indexOf(d)+1}).trim().match(/^(?:(?:ثالث|3|٣)\s*[\/\-]?\s*)?([1-5])$/);return m?"ثالث "+m[1]:n},ch=false;
+ [st.cells,st.ov].forEach(function(o){Object.keys(o).forEach(function(k){var n=map(o[k].cls);if(n!==o[k].cls){o[k].cls=n;ch=true}})});
+ Object.keys(st.off).forEach(function(k){var n=map(k);if(n!==k){st.off[n]=st.off[k];delete st.off[k];ch=true}});
+ if(ch){if(!localStorage.getItem(KEY+"_bak"))localStorage.setItem(KEY+"_bak",localStorage.getItem(KEY));localStorage.setItem(KEY,JSON.stringify(st))}})();
+st.classes=MINE.slice();
+var AR=function(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})},B=function(n){return'<span class="bnum">'+AR(n)+'</span>'};
+var clsName=function(c){return CLSRE.test(c)?"الفصل "+AR(c.slice(-1)):c};
+/* حصص الفصول غير المختارة تبقى محفوظة ولا تُعرض */
+function seen(c){return!!c&&!!(c.cls||c.sub)&&!(CLSRE.test(c.cls)&&MINE.indexOf(c.cls)<0)}
+function CLS(){return MINE}
+/* قراءة فقط لصفحة «رحلتي»: دروس اليوم كما يعرضها الجدول. null ما دام التوزيع لم يصل */
+window.todayLessons=function(){var g=new Date().getDay(),rows=g<5?rowsOf(g):[];if(rows.length&&!D)return null;
+ return rows.map(function(r,i){var x=document.createElement("div");x.innerHTML=lessonPick(r,g+"|"+i);var s=x.querySelector("select");
+  return{cls:r.cls,sub:r.sub,title:s?s.options[s.selectedIndex].text.replace(/^⭐ /,"").replace(/ — ص .*$/,"").replace(/ \(تابع\)$/,""):""}})};
+/* التعديل صار في بطاقة اليوم نفسها؛ «الأصل» هو ما كان قبل أول تعديل */
+if(!st.orig)st.orig={};
+if(Object.keys(st.ov).length){if(!localStorage.getItem(KEY+"_bak"))localStorage.setItem(KEY+"_bak",JSON.stringify(st));st.ov={};localStorage.setItem(KEY,JSON.stringify(st))}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+var D=null,ORIG=null;
+/* توزيع المعلم: أسبوع لكل درس، لكل مادة وفترة؛ الحفظ يعيد بناء الجدول وتتبعه الاختبارات */
+function planUI(msg){var p=PLAN.get(CFG)||{},G={},order=[],last=PLAN.last(CFG);el("plan").style.display="";
+ PLAN.rows(ORIG,CFG).forEach(function(x){if(!G[x.group]){G[x.group]="";order.push(x.group)}var w=p[x.key]||x.week,o="";for(var i=1;i<=last;i++)o+='<option value="'+i+'"'+(i==w?" selected":"")+">أسبوع "+i+"</option>";
+  G[x.group]+='<label style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0;font-size:1.05rem"><span>'+esc(x.label)+'</span><select class="field field-auto" data-plan="'+esc(x.key)+'" data-def="'+x.week+'">'+o+"</select></label>"});
+ el("planb").innerHTML='<p style="font-size:1.05rem">اختر أسبوع كل درس ثم اضغط «حفظ التوزيع». يتغير الجدول والاختبارات الأسبوعية واختبارا الفترتين.</p>'+order.map(function(g){return'<details style="margin:8px 0"><summary style="font-size:1.15rem">'+esc(g)+"</summary>"+G[g]+"</details>"}).join("")+
+ '<div class="acts"><button type="button" class="btn btn-primary" id="planSave">حفظ التوزيع</button><button type="button" class="btn" id="planReset">العودة للتوزيع الأصلي</button></div><div role="status" style="font-weight:700">'+(msg||"")+"</div>"}
+document.addEventListener("click",function(e){var id=e.target.id;if(id!="planSave"&&id!="planReset")return;var p={};
+ if(id=="planSave")document.querySelectorAll("[data-plan]").forEach(function(s){if(s.value!=s.dataset.def)p[s.dataset.plan]=+s.value});
+ PLAN.set(CFG,p);D=PLAN.apply(ORIG,CFG);st[OF]={};save();days();planUI(id=="planSave"?"حُفظ التوزيع ✓":"رجع التوزيع الأصلي ✓")});
+/* الفصل الدراسي: لكل فصل توزيعه وأسبوعه المختار وتغييرات دروسه */
+/* لإقفال الفترة الثانية: TERM2_OPEN=false هنا وفي awraq */
+/* الفترة الأولى تُقفل تلقائيًا بعد انتهاء اختباراتها يوم الخميس 29/7/1448 (7 يناير 2027): أي من 8 يناير */
+var TERM2_OPEN=true,T1_CLOSED=true,TERM=AR4||T1_CLOSED||(TERM2_OPEN&&localStorage.getItem("bousla_term")=="2")?2:1,OF=TERM==2?"off2":"off",WK=TERM==2?"wk2":"wk";if(!st[OF])st[OF]={};
+var CFG=AR4?"ar4":"f"+TERM;
+document.querySelectorAll("#termsw button").forEach(function(b){var on=+b.dataset.term==TERM;b.classList.toggle("btn-primary",on);b.setAttribute("aria-pressed",on);if(b.dataset.term=="1"&&T1_CLOSED){b.disabled=true;b.textContent="🔒 الفترة الدراسية الأولى (مغلقة)";b.style.opacity=".55";b.style.cursor="not-allowed"}if(b.dataset.term=="2"&&!TERM2_OPEN){b.disabled=true;b.textContent="🔒 الفترة الدراسية الثانية (مغلقة)";b.style.opacity=".55";b.style.cursor="not-allowed"}b.onclick=function(){if(on)return;localStorage.setItem("bousla_term",b.dataset.term);location.reload()}});
+function el(i){return document.getElementById(i)}
+var ORD=["","الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة"],OPEN=-1,DR={},MSG={},PHR=["🌅 استمتع بأسبوعك","🌱 أبدع في حصصك","🔥 واصل تألقك","✨ اصنع أثرك","🏁 اختم بإبداع"];
+function rowsOf(d){var a=[];for(var p=1;p<=NP;p++){var c=st.cells[d+"-"+p];if(seen(c))a.push({p:p,cls:c.cls||"",sub:c.sub||""})}return a}
+/* قائمة دروس القسم المختار وحده؛ يظهر درس الأسبوع جاهزًا، وما يختاره المعلم يكمل منه هذا الفصل */
+/* دروس القسم مرتبة مع أسبوع كل منها؛ «لغتي» قد يكون لها أكثر من درس في الأسبوع */
+function VL(n){var a=[];D.weeks.forEach(function(x){if(AR4)(x.lessons||[]).forEach(function(l){a.push({week:x.week,it:{title:l.title,book:{start:l.page}}})});else if(x.days&&x.days[n])(x.all?x.all[n]:[x.days[n]]).forEach(function(it){a.push({week:x.week,it:it})})});return a}
+function lessonPick(r,key){if(!D||!r.cls||!r.sub||r.cls=="انتظار")return"";var w=+el("wk").value,wk=D.weeks.filter(function(x){return x.week==w})[0],n=SUBS.indexOf(r.sub);
+ if(!wk||!(AR4?wk.lessons.length:wk.days))return'<div class="les">📖 '+esc(wk&&wk.title||"لا دروس في هذا الأسبوع")+'</div>';
+ var V=VL(n),now=0,best=0,sk=offKey(r,key.split("|")[0]);V.forEach(function(x,k){if(x.week<=w&&x.week!=best){best=x.week;now=k}});var cur=Math.max(0,Math.min(V.length-1,now+offOf(r.cls,sk))),prev="";
+ return'<label class="les"><span>الدرس'+(cur!=now?' <em>(غيّرته)</em>':"")+'</span><select data-les="'+key+'" data-now="'+now+'">'+V.map(function(x,k){var it=x.it,t=it.title,pg=it.book&&it.book.start?" — ص "+it.book.start:"",again=t==prev;prev=t;
+  return'<option value="'+k+'"'+(k==cur?" selected":"")+'>'+(k==now?"⭐ ":"")+esc(t)+(again?" (تابع)":pg)+'</option>'}).join("")+'</select></label>'}
+function sig(a){return JSON.stringify(a.map(function(r){return[r.p,r.cls,r.cls=="انتظار"?"":r.sub]}))}
+function origOf(d){return(st.orig[d]||[]).filter(seen)}
+function writeDay(d,rows){for(var p=1;p<=NP;p++){var k=d+"-"+p;if(seen(st.cells[k]))delete st.cells[k]}rows.forEach(function(r){st.cells[d+"-"+r.p]={cls:r.cls,sub:r.cls=="انتظار"?"":r.sub}})}
+function menu(d,i,r){var h='<details class="pick"><summary>'+(r.cls?esc(clsName(r.cls)).replace(/[١-٥]/,'<span class="bnum">$&</span>'):"اختر الفصل")+'</summary><div class="menu">';
+ [1,2,3,4,5].forEach(function(n){var c=G+" "+n,ok=MINE.indexOf(c)>-1;h+='<button type="button" data-pick="'+d+"|"+i+"|"+c+'"'+(ok?"":' disabled title="ليس من فصولك"')+'><span>الفصل '+B(n)+'</span>'+(ok?"":'<span aria-label="ممنوع">🚫</span>')+'</button>'});
+ return h+'<button type="button" data-pick="'+d+"|"+i+'|انتظار"><span>حصة انتظار</span></button></div></details>'}
+function days(){var g=new Date().getDay();el("days").innerHTML=DAYS.map(function(name,d){var saved=rowsOf(d),open=OPEN==d,h='<div class="day'+(g==d?" today":"")+(open?" wide":"")+'" data-day="'+d+'"><span class="tag">'+name+'</span>';
+ if(!open){var subs=saved.map(function(r){return r.cls=="انتظار"?"انتظار":r.sub}).filter(function(x,n,a){return x&&a.indexOf(x)==n});
+  h+='<button type="button" class="open-b" data-open="'+d+'">'+(g==d?'<em class="now">⭐ يومك الآن</em>':"")+'<span class="ph1">'+PHR[d]+'</span>'+(DR[d]?'<span class="sum">✎ تعديلات لم تُحفظ بعد</span>':saved.length?'<span class="sum">'+subs.join(" · ")+'<br>عدد حصصك: '+B(saved.length)+(st.orig[d]?" · معدّل":"")+'</span>':"")+'<small class="tap">اضغط هنا</small></button>';return h+'</div>'}
+ var rows=DR[d]||saved;
+ rows.forEach(function(r,i){h+='<div class="ln"><span class="bnum" title="الحصة '+ORD[r.p]+'">'+AR(r.p)+'</span>'+menu(d,i,r)+
+  (AR4?"":'<select data-sub="'+d+"|"+i+'" aria-label="القسم"'+(r.cls=="انتظار"?" disabled":"")+'><option value="">اختر القسم</option>'+SUBS.map(function(x){return'<option'+(r.sub==x?" selected":"")+'>'+x+'</option>'}).join("")+'</select>')+
+  '<button type="button" class="del" data-del="'+d+"|"+i+'" aria-label="حذف الحصة '+ORD[r.p]+'">✕</button>'+lessonPick(r,d+"|"+i)+'</div>'});
+ h+='<details class="pick addp"><summary>＋ اختر الحصة</summary><div class="menu grid7">';
+ for(var p=1;p<=NP;p++){var used=rows.some(function(r){return r.p==p});h+='<button type="button" data-add="'+d+"|"+p+'"'+(used?' disabled title="مضافة"':"")+'><span>الحصة '+B(p)+'</span>'+(used?"<span>✓</span>":"")+'</button>'}
+ return h+'</div></details><div class="acts"><button type="button" data-save="'+d+'">حفظ</button><button type="button" class="x" data-close="'+d+'">إغلاق</button></div>'+(st.orig[d]?'<button type="button" class="back-o" data-back="'+d+'">العودة للأصل</button><button type="button" class="keep" data-keep="'+d+'">اجعل هذا هو الأصل</button>':'')+'<div class="msg" role="status">'+(MSG[d]||"")+'</div></div>'}).join("")+allCard()}
+function allCard(){var n=0;for(var d=0;d<5;d++)n+=rowsOf(d).length;return'<div class="day allc"><span class="tag">الشامل</span><button type="button" class="open-b" data-all="1"><span class="ph1">🗓 أسبوعك كله في لمحة</span>'+(n?'<span class="sum">حصص أسبوعك: '+B(n)+'</span>':"")+'<small class="tap">اضغط هنا</small></button></div>'}
+function draft(d){return DR[d]||(DR[d]=rowsOf(d))}
+function full(){var h='<table><tr><th>الحصة</th>'+DAYS.map(function(d){return'<th>'+d+'</th>'}).join('')+'</tr>';
+ for(var p=1;p<=NP;p++){h+='<tr><th>'+B(p)+'</th>';for(var d=0;d<5;d++){var c=st.cells[d+"-"+p];h+=seen(c)?'<td class="on"><b>'+esc(c.cls=="انتظار"?"انتظار":c.sub||"—")+'</b>'+(c.cls&&c.cls!="انتظار"?esc(clsName(c.cls)):"")+'</td>':'<td class="emp">—</td>'}h+='</tr>'}
+ el("grid2").innerHTML=h+'</table>'}
+function grid(){DR={};days();full();el("need").innerHTML=MINE.length?"":'<div class="help" style="text-align:center">لم تختر فصولك بعد. <a href="'+(AR4?"../#cls4":"../#cls")+'">اختر فصولك أولًا</a></div>'}
+function saveDay(d){var rows=draft(d),bad=rows.filter(function(r){return!r.cls||(r.cls!="انتظار"&&!r.sub)})[0];
+ if(bad){MSG[d]="أكمل "+(AR4?"الفصل":"الفصل والقسم")+" للحصة "+ORD[bad.p]+".";days();return}
+ var was=rowsOf(d);
+ if(was.length&&sig(was)!=sig(rows)&&!st.orig[d])st.orig[d]=was;
+ if(st.orig[d]&&sig(origOf(d))==sig(rows))delete st.orig[d];
+ writeDay(d,rows);delete DR[d];delete MSG[d];OPEN=-1;save();days();full();check();el("days").querySelector('[data-day="'+d+'"]').scrollIntoView({block:"nearest",behavior:"smooth"})}
+function backDay(d){writeDay(d,origOf(d));delete st.orig[d];delete DR[d];MSG[d]="رجع يومك كما كان ✓";save();days();full();check()}
+document.addEventListener("click",function(e){var t=e.target.closest("button");
+ document.querySelectorAll(".pick[open]").forEach(function(x){if(!x.contains(e.target))x.open=false});
+ if(!t)return;var a;
+ if(t.dataset.all){el("fullD").showModal();el("fullD").scrollTop=0}
+ else if(t.dataset.open!==undefined){OPEN=+t.dataset.open;days()}
+ else if(t.dataset.close!==undefined){OPEN=-1;delete MSG[t.dataset.close];days()}
+ else if(t.dataset.save!==undefined)saveDay(+t.dataset.save);
+ else if(t.dataset.back!==undefined)backDay(+t.dataset.back);
+ else if(t.dataset.keep!==undefined){delete st.orig[t.dataset.keep];MSG[t.dataset.keep]="صار هذا هو الأصل ✓";save();days()}
+
+ else if(t.dataset.add){a=t.dataset.add.split("|");var rows=draft(+a[0]);rows.push({p:+a[1],cls:"",sub:""});rows.sort(function(x,y){return x.p-y.p});delete MSG[a[0]];days()}
+ else if(t.dataset.del){a=t.dataset.del.split("|");draft(+a[0]).splice(+a[1],1);days()}
+ else if(t.dataset.pick){a=t.dataset.pick.split("|");var r=draft(+a[0])[+a[1]];r.cls=a[2];if(a[2]=="انتظار")r.sub="";else if(AR4)r.sub="لغتي";delete MSG[a[0]];days()}});
+document.addEventListener("change",function(e){var t=e.target,a;
+ if(t.dataset.sub){a=t.dataset.sub.split("|");draft(+a[0])[+a[1]].sub=t.value;delete MSG[a[0]];days()}
+ else if(t.dataset.les){a=t.dataset.les.split("|");var r=(DR[a[0]]||rowsOf(+a[0]))[+a[1]];if(!st[OF][r.cls])st[OF][r.cls]={};st[OF][r.cls][offKey(r,a[0])]=+t.value-+t.dataset.now;save();days()}
+ else if(t.id=="wk")days()});
+/* إغلاق الشامل: زر «عودة»، أو ضغطة ثانية في أي مكان، أو Esc */
+el("fullD").addEventListener("click",function(){this.close()});
+addEventListener("beforeunload",function(e){if(Object.keys(DR).some(function(d){return JSON.stringify(DR[d])!=JSON.stringify(rowsOf(+d))})){e.preventDefault();e.returnValue=""}});
+function check(){
+ var CL=CLS(),m={};CL.forEach(function(c){m[c]={}});
+ Object.keys(st.cells).forEach(function(k){var c=st.cells[k];if(c.cls&&m[c.cls]&&c.sub)m[c.cls][c.sub]=(m[c.cls][c.sub]||0)+1});
+ el("chk").innerHTML=!CL.length?'':CL.map(function(c){var miss=[],dup=[];SUBS.forEach(function(s){var n=m[c][s]||0;if(!n)miss.push(s);if(n>1)dup.push(s)});
+  if(AR4){var k=m[c]["لغتي"]||0;return k==5?'<div class="ok">'+clsName(c)+': مكتمل (5 حصص) ✓</div>':'<div class="warn">'+clsName(c)+': '+(k<5?'ينقص '+(5-k):'يزيد '+(k-5))+' من 5 حصص لغتي</div>'}
+  return miss.length||dup.length?'<div class="warn">'+clsName(c)+': '+(miss.length?'ينقص '+miss.join("، "):'')+(dup.length?' — مكرر '+dup.join("، "):'')+'</div>':'<div class="ok">'+clsName(c)+': مكتمل (5 حصص، لكل مادة حصة) ✓</div>'}).join('')}
+/* لغتي خمس حصص في الأسبوع: لكل حصة درسها المحفوظ؛ والإسلامية حصة لكل قسم */
+function offKey(r,d){return AR4?r.sub+"@"+d+"-"+r.p:r.sub}
+function offOf(c,sb){return (st[OF][c]&&st[OF][c][sb])||0}
+function hijri(){try{var f=new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura",{month:"numeric",day:"numeric",year:"numeric"}).formatToParts(new Date()),o={};f.forEach(function(x){o[x.type]=+x.value});return o}catch(e){return null}}
+function init(){
+ el("wk").innerHTML=D.weeks.map(function(w){return'<option value="'+w.week+'">أسبوع '+w.week+' ('+w.start+')</option>'}).join('');
+ var sun=function(d){var x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-x.getDay());return x},iso=function(x){return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)};
+ if(!st[WK]&&TERM==1)st[WK]={w:16,anchor:iso(sun(new Date()))};
+ /* الفترة الثانية: قبل أن يختار المعلم يتبع الأسبوع تواريخ التوزيع الهجرية، ولا يُحفظ */
+ var byDate=function(){var h=hijri(),key=function(m,d){return(m<7?m+12:m)*100+d},n=1;if(h)D.weeks.forEach(function(x){var p=x.start.split("/");if(key(+p[0],+p[1])<=key(h.month,h.day))n=x.week});return n};
+ var diff=!st[WK]?0:Math.round((sun(new Date())-sun(st[WK].anchor+"T12:00:00"))/604800000),pick=!st[WK]?byDate():Math.max(1,Math.min(19,st[WK].w+diff));
+ el("wk").onchange=function(){st[WK]={w:+el("wk").value,anchor:iso(sun(new Date()))};save();days()};
+ el("wk").value=pick;days()}
+if(AR4){document.querySelector("h1").textContent="جدولي — لغتي الجميلة، الرابع الابتدائي";document.querySelector('#termsw [data-term="1"]').style.display="none";document.querySelector('.top a[href="../#cls"]').setAttribute("href","../#cls4");document.querySelector("a.homeback").setAttribute("href","../#p2");
+ var hp=document.querySelector("details.help ol");if(hp)hp.children[1].innerHTML="اختر <b>الحصة</b> ثم <b>الفصل</b>."}
+grid();check();
+fetch(AR4?"../manhaj/tawzee-ar4-f2.json":"../manhaj/tawzee-f"+TERM+"-1448.json").then(function(r){return r.json()}).then(function(j){ORIG=j;D=PLAN.apply(j,CFG);init();planUI()}).catch(function(){el("need").innerHTML='<div class="help" style="text-align:center">تعذر تحميل توزيع المنهج.</div>'});
+})();
+</script><script src="../contrast.js"></script>
+</body></html>

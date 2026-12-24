@@ -1,0 +1,366 @@
+[
+ {
+  "file": "alimaan-bilqadar.json",
+  "title": "الإيمان بالقدر",
+  "unit": "التوحيد",
+  "page": 14,
+  "end": 16
+ },
+ {
+  "file": "alhadhar-dalal-qadar.json",
+  "title": "الحذر من الضلال في القدر",
+  "unit": "التوحيد",
+  "page": 17,
+  "end": 18
+ },
+ {
+  "file": "alsabr.json",
+  "title": "الصبر",
+  "unit": "التوحيد",
+  "page": 19,
+  "end": 22
+ },
+ {
+  "file": "istimal-law.json",
+  "title": "استعمال (لو) في الكلام",
+  "unit": "التوحيد",
+  "page": 23,
+  "end": 26
+ },
+ {
+  "file": "nisbat-alniam.json",
+  "title": "نسبة النعم",
+  "unit": "التوحيد",
+  "page": 28,
+  "end": 32
+ },
+ {
+  "file": "sab-aldahr.json",
+  "title": "سب الدهر",
+  "unit": "التوحيد",
+  "page": 34,
+  "end": 36
+ },
+ {
+  "file": "sab-alrih.json",
+  "title": "سب الريح",
+  "unit": "التوحيد",
+  "page": 37,
+  "end": 38
+ },
+ {
+  "file": "alsihr.json",
+  "title": "السحر",
+  "unit": "التوحيد",
+  "page": 40,
+  "end": 41
+ },
+ {
+  "file": "alsihr-walsahara.json",
+  "title": "الواجب تجاه السحر والسحرة",
+  "unit": "التوحيد",
+  "page": 42,
+  "end": 45
+ },
+ {
+  "file": "alkahana-walarafa.json",
+  "title": "الكهانة والعرافة",
+  "unit": "التوحيد",
+  "page": 46,
+  "end": 50
+ },
+ {
+  "file": "altanjeem.json",
+  "title": "التنجيم",
+  "unit": "التوحيد",
+  "page": 52,
+  "end": 55
+ },
+ {
+  "file": "abraj-alhazz.json",
+  "title": "أبراج الحظ",
+  "unit": "التوحيد",
+  "page": 56,
+  "end": 58
+ },
+ {
+  "file": "alistisqa-bilanwa.json",
+  "title": "الاستسقاء بالأنواء",
+  "unit": "التوحيد",
+  "page": 59,
+  "end": 61
+ },
+ {
+  "file": "tafsir-hujurat-1-5.json",
+  "title": "تفسير الآيات (1-5) من سورة الحجرات",
+  "unit": "التفسير",
+  "page": 64,
+  "end": 66
+ },
+ {
+  "file": "tafsir-hujurat-6-10.json",
+  "title": "تفسير الآيات (6-10) من سورة الحجرات",
+  "unit": "التفسير",
+  "page": 67,
+  "end": 70
+ },
+ {
+  "file": "tafsir-hujurat-11-14.json",
+  "title": "تفسير الآيات (11-14) من سورة الحجرات",
+  "unit": "التفسير",
+  "page": 71,
+  "end": 75
+ },
+ {
+  "file": "tafsir-kahf-1-8.json",
+  "title": "تفسير الآيات (1-8) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 76,
+  "end": 78
+ },
+ {
+  "file": "tafsir-kahf-9-16.json",
+  "title": "تفسير الآيات (9-16) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 79,
+  "end": 82
+ },
+ {
+  "file": "tafsir-kahf-17-20.json",
+  "title": "تفسير الآيات (17-20) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 83,
+  "end": 86
+ },
+ {
+  "file": "tafsir-kahf-21-26.json",
+  "title": "تفسير الآيات (21-26) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 87,
+  "end": 90
+ },
+ {
+  "file": "tafsir-kahf-27-29.json",
+  "title": "تفسير الآيات (27-29) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 91,
+  "end": 93
+ },
+ {
+  "file": "tafsir-kahf-32-44.json",
+  "title": "تفسير الآيات (32-44) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 94,
+  "end": 98
+ },
+ {
+  "file": "tafsir-kahf-60-64.json",
+  "title": "تفسير الآيات (60-64) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 99,
+  "end": 101
+ },
+ {
+  "file": "tafsir-kahf-65-73.json",
+  "title": "تفسير الآيات (65-73) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 102,
+  "end": 104
+ },
+ {
+  "file": "tafsir-kahf-74-82.json",
+  "title": "تفسير الآيات (74-82) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 105,
+  "end": 108
+ },
+ {
+  "file": "tafsir-kahf-107-110.json",
+  "title": "تفسير الآيات (107-110) من سورة الكهف",
+  "unit": "التفسير",
+  "page": 112,
+  "end": 114
+ },
+ {
+  "file": "ikhlas-alamal.json",
+  "title": "إخلاص العمل لله",
+  "unit": "الحديث",
+  "page": 118,
+  "end": 120
+ },
+ {
+  "file": "altafakkur-fi-khalq-allah.json",
+  "title": "التفكر في خلق الله",
+  "unit": "الحديث",
+  "page": 121,
+  "end": 123
+ },
+ {
+  "file": "istighlal-awqat-alfaragh.json",
+  "title": "استغلال أوقات الفراغ",
+  "unit": "الحديث",
+  "page": 124,
+  "end": 126
+ },
+ {
+  "file": "tariq-alrida.json",
+  "title": "طريق الرضا",
+  "unit": "الحديث",
+  "page": 127,
+  "end": 129
+ },
+ {
+  "file": "huquq-alraai-walraiya.json",
+  "title": "حقوق الراعي والرعية",
+  "unit": "الحديث",
+  "page": 131,
+  "end": 133
+ },
+ {
+  "file": "hifz-allisan.json",
+  "title": "حفظ اللسان",
+  "unit": "الحديث",
+  "page": 134,
+  "end": 136
+ },
+ {
+  "file": "alyusr-walsamaha.json",
+  "title": "اليسر والسماحة",
+  "unit": "الحديث",
+  "page": 138,
+  "end": 140
+ },
+ {
+  "file": "alsadaqa.json",
+  "title": "الصدقة",
+  "unit": "الحديث",
+  "page": 141,
+  "end": 143
+ },
+ {
+  "file": "altakaful.json",
+  "title": "التكافل الاجتماعي",
+  "unit": "الحديث",
+  "page": 144,
+  "end": 146
+ },
+ {
+  "file": "altawadu.json",
+  "title": "التواضع",
+  "unit": "الحديث",
+  "page": 147,
+  "end": 148
+ },
+ {
+  "file": "alistiqama.json",
+  "title": "الاستقامة",
+  "unit": "الحديث",
+  "page": 149,
+  "end": 150
+ },
+ {
+  "file": "alaffa.json",
+  "title": "العفة",
+  "unit": "الحديث",
+  "page": 151,
+  "end": 153
+ },
+ {
+  "file": "aldalala-ala-alkhayr.json",
+  "title": "الدلالة على الخير",
+  "unit": "الحديث",
+  "page": 154,
+  "end": 155
+ },
+ {
+  "file": "islah-bayn-alnas.json",
+  "title": "الإصلاح بين الناس",
+  "unit": "الحديث",
+  "page": 156,
+  "end": 157
+ },
+ {
+  "file": "ahkam-alatima-walashriba.json",
+  "title": "أحكام الأطعمة والأشربة",
+  "unit": "الفقه",
+  "page": 161,
+  "end": 163
+ },
+ {
+  "file": "anwaa-alatima-1.json",
+  "title": "أنواع الأطعمة وأحكامها (1)",
+  "unit": "الفقه",
+  "page": 164,
+  "end": 170
+ },
+ {
+  "file": "anwaa-alatima-2.json",
+  "title": "أنواع الأطعمة وأحكامها (2)",
+  "unit": "الفقه",
+  "page": 171,
+  "end": 177
+ },
+ {
+  "file": "aldhakat.json",
+  "title": "الذكاة",
+  "unit": "الفقه",
+  "page": 179,
+  "end": 181
+ },
+ {
+  "file": "shurut-aldhakat.json",
+  "title": "شروط الذكاة وسننها ومكروهاتها",
+  "unit": "الفقه",
+  "page": 182,
+  "end": 186
+ },
+ {
+  "file": "alsayd.json",
+  "title": "الصيد",
+  "unit": "الفقه",
+  "page": 188,
+  "end": 192
+ },
+ {
+  "file": "altaamul-maa-alhayawan.json",
+  "title": "التعامل مع الحيوان",
+  "unit": "الفقه",
+  "page": 193,
+  "end": 194
+ },
+ {
+  "file": "aldiyafa.json",
+  "title": "الضيافة",
+  "unit": "الفقه",
+  "page": 196,
+  "end": 198
+ },
+ {
+  "file": "adab-alta3am.json",
+  "title": "آداب الطعام والشراب",
+  "unit": "الفقه",
+  "page": 199,
+  "end": 201
+ },
+ {
+  "file": "ahkam-almudtar-wal-tadawi.json",
+  "title": "أحكام المضطر وحكم التداوي",
+  "unit": "الفقه",
+  "page": 203,
+  "end": 207
+ },
+ {
+  "file": "alaymaan.json",
+  "title": "الأيمان",
+  "unit": "الفقه",
+  "page": 208,
+  "end": 210
+ },
+ {
+  "file": "alhanth-fi-alyamin.json",
+  "title": "الحنث في اليمين",
+  "unit": "الفقه",
+  "page": 211,
+  "end": 213
+ }
+]
