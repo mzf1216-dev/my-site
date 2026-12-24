@@ -10,7 +10,7 @@
 .tl.on .ti{width:44px;height:44px;background:#b85a34}.tl.on b{font-size:1.3rem;flex:1;text-align:right}
 .tl[hidden]{display:none}
 #stage>.hp,#stage .rd{animation:pop .35s ease-out}#stage .rd{margin:0}#stage .rh{display:none}#stage .rp{margin-top:0}
-#stage summary{display:none}#today{margin:0}
+#stage .hp>details>summary{display:none}#today{margin:0}
 /* القوائم داخل الأقسام: أيقونات لا مستطيلات */
 #day.pan.on,#trip.pan.on{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#day.open,#trip.open{display:block!important}
 #day>.st,#trip>.st{flex-direction:column;gap:2px;text-align:center;padding:8px 4px;margin:0;border-radius:18px}
@@ -27,3 +27,5 @@
 h1{font-size:2rem;line-height:1.5}.sub{margin:-8px 0 8px}#mood{margin-bottom:10px}#zad{margin-top:14px}
 #grow .faces button i{display:none}#grow .faces button{padding:4px 2px}#grow .box{padding:8px 10px}#grow .ind{padding:5px 0}
 .tl{touch-action:manipulation}
+#grow.pan.on{display:flex;flex-wrap:wrap;gap:0 10px}#grow>*{width:100%}#grow>details.box:not([open]){width:calc(50% - 5px);text-align:center;display:grid;place-items:center;padding:12px 6px}
+#grow>details.box:not([open])>summary{list-style:none;font-size:1rem;line-height:1.6}#grow>details.box>summary::-webkit-details-marker{display:none}
