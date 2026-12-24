@@ -225,6 +225,7 @@ html body #edit #rkw [data-s="3"]>.pbx>b{display:none}
 #rkw .q .qt,#rkw .q .qo,#rkw .q .ptl,#rkw [data-ao],#rkw [data-ao]+.mut{display:none!important}
 #rkw .q{margin:0}
 #rkw textarea{min-height:56px;font-size:1.1rem;font-weight:700}
+.mze{display:flex;flex-direction:column;gap:8px}.mzr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mzr>b{flex:none;width:30px;text-align:center;font-size:1.2rem}.mzr .field{flex:1;min-width:120px;margin:0}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 </head>
@@ -263,7 +264,7 @@ view()})();
 setTimeout(function(){var a=document.getElementById("auth");if(a&&!a.innerHTML.trim())a.innerHTML='<div class="msg msg-err"><b>تعذّر تحميل خدمة Firebase.</b><br>غالبًا الشبكة الحالية (مثل شبكة المدرسة) تحجب موقع www.gstatic.com أو googleapis.com. جرّب شبكة بيانات الجوال (هوت سبوت) ثم حدّث الصفحة.</div>'},5000);
 </script>
 <script src="../plan.js"></script>
-<script type="module" src="rasd.js?v=e1"></script>
+<script type="module" src="rasd.js?v=mz1"></script>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -415,14 +416,18 @@ function newSheet(m) {
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.shield+'</span><div><b>وضع الاختبار الآمن</b><small>يُقفل الرابط إذا غادر الطالب الصفحة</small></div></div><span class="sw"><input type="checkbox" id="sc"'+(d.sc?" checked":"")+'><i></i></span></label>'
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.user+'</span><div><b>منع الدخول بنفس الاسم</b><small>من جهاز آخر</small></div></div><span class="sw"><input type="checkbox" id="uq"'+(d.uq?" checked":"")+'><i></i></span></label>'
     +'</div><details class="help"><summary>ⓘ ما معنى وضع الاختبار الآمن ومنع الاسم؟</summary><ol><li><b>الاختبار الآمن:</b> إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا، وتُرسل إجاباته، ولا يُفتح مرة أخرى.</li><li><b>منع الاسم المكرر:</b> يمنع الدخول بالاسم نفسه من جهاز آخر، ويتطلب تحديث قواعد Firebase أولًا.</li></ol></details></section>'
-    +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button><button class="btn" id="aq3">+ تركيب جملة</button></div>'+(window.RAKIB?'<div class="pbx"><b>⚡ تحدّي «ركّبها صح» الجاهز</b><select class="field" id="rk" aria-label="درس التحدي"><option value="">— اختر الدرس —</option>'+Object.keys(AR4?RAKIB:RAKIB9).map(function(k){return"<option>"+esc(k)+"</option>"}).join("")+'</select><div class="row" id="rkb" hidden><button type="button" class="btn btn-primary" id="rks">💾 احفظ تعديلي</button><button type="button" class="btn" id="rkr">العودة للأصل</button></div><small class="mut" id="rkm" role="status"></small><small class="mut">عدّل أي جملة أو كلمة أدناه ثم احفظ، فتجدها في المرة القادمة. ثلاث جمل تُركَّب وحتى خمسة أسئلة اختيار، ويرى الطالب الصواب فورًا.</small></div>':"")+''
+    +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aqm" type="button">+ مزاوجة (من أسئلتي)</button><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button><button class="btn" id="aq3">+ تركيب جملة</button></div>'+(window.RAKIB?'<div class="pbx"><b>⚡ تحدّي «ركّبها صح» الجاهز</b><select class="field" id="rk" aria-label="درس التحدي"><option value="">— اختر الدرس —</option>'+Object.keys(AR4?RAKIB:RAKIB9).map(function(k){return"<option>"+esc(k)+"</option>"}).join("")+'</select><div class="row" id="rkb" hidden><button type="button" class="btn btn-primary" id="rks">💾 احفظ تعديلي</button><button type="button" class="btn" id="rkr">العودة للأصل</button></div><small class="mut" id="rkm" role="status"></small><small class="mut">عدّل أي جملة أو كلمة أدناه ثم احفظ، فتجدها في المرة القادمة. ثلاث جمل تُركَّب وحتى خمسة أسئلة اختيار، ويرى الطالب الصواب فورًا.</small></div>':"")+''
     +'<div class="pbx"><b>أرسلها إلى أي فصل؟</b><div class="chp" id="pubc"></div></div>'
     +'<div class="pubw"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
   $("aq1").onclick = () => { sync(); qs.push({t:"mcq", q:"", opts:["",""], a:0}); drawQs(); };
   $("aq2").onclick = () => { sync(); qs.push({t:"text", q:""}); drawQs(); };
   $("aq3").onclick = () => { sync(); qs.push({t:"order", q:""}); drawQs(); };
   if ($("rk")) { $("rk").onchange = e => rkLoad(e.target.value); $("rks").onclick = rkSave; $("rkr").onclick = rkReset; }
-  $("pub").onclick = publish; drawQs();
+  $("pub").onclick = publish; $("aqm").onclick = () => { sync();
+    /* إن كان في الورقة ثلاثة أسئلة اختيار مكتملة تحوّلت إلى مزاوجة، وإلا فسؤال فارغ */
+    const full = qs.filter(q => q.t === "mcq" && q.q.trim() && q.opts.every(o => o.trim())), mz = MATCH.make(full, 1);
+    if (mz.out.length) { const m = mz.out[0]; m.pts = Math.round([...mz.used].reduce((a, q) => a + ptsOf(q), 0)*100)/100; qs = [m].concat(qs.filter(q => !mz.used.has(q))); drawQs(); return; }
+    qs.push({t:"match", q:"زاوج: ضع رقم العبارة من العمود (أ) أمام ما يناسبها في العمود (ب)", p:[["",""],["",""],["",""]], x:["",""], pts:3}); drawQs(); }; drawQs();
   pubSel = new Set(awc ? [awc] : []); paintPub();
   $("pubc").onclick = e => { const b = e.target.closest("button"); if (!b) return; const c = b.dataset.c;
     if (c === "*") pubSel = new Set(pubSel.size === MY.length ? [] : MY); else if (!pubSel.delete(c)) pubSel.add(c);
@@ -471,10 +476,11 @@ async function pickBank(file, dir, label, sid) {
   const t = $(sid+"t"); if (t) t.textContent = label || b.title;
   if (b.kind) { $("ti").value = b.kind === "exam" ? b.title : "اختبار "+b.title; $("ls").value = b.kind === "exam" ? (AR4 ? b.questions.length+" سؤالًا من دروس المادة" : "30 سؤالًا من الأقسام الأربعة") : (secsOf(b)||[]).map(s => s.unit+": "+s.lessons.join("، ")).join(" - ").slice(0,100); }
   else { $("ti").value = b.title+": تقويم الدرس"; $("ls").value = b.title+" (ص "+b.book.pages[0]+")"; }
-  qs = b.questions.map(q => {
+  const mz = MATCH.make(b.questions, b.kind === "exam" ? 3 : b.kind ? 2 : 1);
+  qs = mz.out.concat(b.questions.filter(q => !mz.used.has(q)).map(q => {
     if (q.t === "mcq") { const idx = shuffle(q.opts.map((_,i)=>i)); return {t:"mcq", q:q.q, opts:idx.map(i=>q.opts[i]), a:idx.indexOf(q.a), obj:q.obj, bloom:q.bloom, sec:q.unit}; }
     return {t:"text", q:q.q, obj:q.obj, bloom:q.bloom, m:q.m, sec:q.unit};
-  });
+  }));
   const DC = {"معرفي":"var(--c-blue)","وجداني":"var(--c-purple)","مهاري":"var(--c-green)"};
   if (b.kind) {
     $("ob").innerHTML = '<div class="obx" style="--uc:var(--c-teal)"><div class="obh"><span>🎯 أهداف '+esc(b.title)+'</span><span class="obm"><span class="obu">'+(b.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="obpg">'+b.questions.length+' سؤالًا</span></span></div><ol class="obl">'
@@ -526,12 +532,17 @@ function rkLoad(n) {
   $("ti").value = "تحدّي ركّبها صح: " + n; $("ls").value = n; drawQs();
 }
 function rkH(t){var h=5381;String(t).split("").forEach(function(c){h=(h*33+c.charCodeAt(0))>>>0});return h}
+function mzEdit(q) {
+  const inp = (f, j, v, h) => '<input type="text" class="field" data-f="'+f+'" data-j="'+j+'" value="'+esc(v)+'" placeholder="'+h+'" aria-label="'+h+'">';
+  return '<div class="mze">' + q.p.map((r, j) => '<div class="mzr"><b>'+"١٢٣"[j]+'</b>'+inp("pa", j, r[0], "العمود (أ)")+inp("pb", j, r[1], "ما يناسبه في (ب)")+'</div>').join("")
+    + q.x.map((v, j) => '<div class="mzr"><b>+</b>'+inp("px", j, v, "خيار زائد في (ب)")+'</div>').join("") + '<span class="mut">تُخلط خيارات العمود (ب) للطالب، ودرجة لكل توصيلة صحيحة.</span></div>';
+}
 function drawQs() {
   const LT = ["أ","ب","ج","د","هـ","و"];
   $("qs").innerHTML = qs.map((q, i) => '<div class="q'+(q.t==="mcq"?"":" essay")+'" data-i="'+i+'"><div class="qh"><span class="qn">سؤال '+(i+1)+'</span>'
-    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":q.t==="order"?"تركيب جملة":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<label class="ptl">الدرجة <input type="text" inputmode="decimal" class="field" data-f="pts" aria-label="درجة السؤال '+(i+1)+'" value="'+esc(q.pts==null||q.pts===""?"1":q.pts)+'"></label><button class="btn btn-danger del" data-x="'+i+'" aria-label="حذف السؤال '+(i+1)+'"><i class="dot" aria-hidden="true"></i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>'
+    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":q.t==="order"?"تركيب جملة":q.t==="match"?"مزاوجة":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<label class="ptl">الدرجة <input type="text" inputmode="decimal" class="field" data-f="pts" aria-label="درجة السؤال '+(i+1)+'" value="'+esc(q.pts==null||q.pts===""?"1":q.pts)+'"></label><button class="btn btn-danger del" data-x="'+i+'" aria-label="حذف السؤال '+(i+1)+'"><i class="dot" aria-hidden="true"></i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>'
     +'<textarea class="field" data-f="q" placeholder="'+(q.t==="order"?"اكتب الجملة صحيحة، وتُبعثر كلماتها للطالب":"نص السؤال")+'">'+esc(q.q)+'</textarea>'
-    +(q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><span class="lt">'+LT[j]+'</span><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
+    +(q.t==="match" ? mzEdit(q) : q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><span class="lt">'+LT[j]+'</span><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
       +'<input type="text" class="field" data-f="o" data-j="'+j+'" placeholder="الخيار '+LT[j]+'" value="'+esc(o)+'"></div>').join("")
       +'<div class="row"><button class="btn" data-ao="'+i+'">+ إضافة خيار</button><span class="mut">علّم دائرة الإجابة الصحيحة</span></div>') : (q.m ? '<div class="qm"><b>إجابة نموذجية (لك فقط، لا تظهر للطالب):</b> '+esc(q.m)+'</div>' : ""))
     +'</div>').join("");
@@ -566,6 +577,10 @@ function sync() {
     const q = qs[+el.dataset.i]; if (!q) return;
     q.q = el.querySelector('[data-f="q"]').value;
     const pe = el.querySelector('[data-f="pts"]'); if (pe) q.pts = pe.value;
+    if (q.t === "match") {
+      const v = f => [...el.querySelectorAll('[data-f="'+f+'"]')].map(x => x.value);
+      const a = v("pa"), b = v("pb"); q.p = a.map((s, j) => [s, b[j]]); q.x = v("px");
+    }
     if (q.t === "mcq") {
       q.opts = [...el.querySelectorAll('[data-f="o"]')].map(x => x.value);
       const r = el.querySelector('[data-f="a"]:checked'); q.a = r ? +r.value : 0;
@@ -583,10 +598,17 @@ async function publish() {
     if (!q.q.trim()) return bad("نص السؤال "+(i+1)+" فارغ.");
     if (q.t==="mcq" && q.opts.some(o => !o.trim())) return bad("خيارات السؤال "+(i+1)+" فيها خانة فارغة.");
   }
+  for (const [i,q] of qs.entries()) if (q.t==="match") {
+    const col = q.p.map(r => r[1].trim()).concat(q.x.map(s => s.trim()));
+    if (q.p.some(r => !r[0].trim()) || col.some(s => !s)) return bad("سؤال المزاوجة "+(i+1)+" فيه خانة فارغة.");
+    if (new Set(col).size !== col.length) return bad("العمود (ب) في السؤال "+(i+1)+" فيه خيار مكرر.");
+  }
   if (!pubSel.size) return bad("اختر الفصل الذي ترسلها إليه.");
   for (const [i,q] of qs.entries()) if (q.t==="order" && q.q.trim().split(/\s+/).length < 3) return bad("جملة السؤال "+(i+1)+" تحتاج ثلاث كلمات على الأقل.");
-  const questions = qs.map(q => { let o = q.t==="mcq" ? {t:"mcq", q:q.q.trim(), opts:q.opts.map(o=>o.trim())} : {t:"text", q:q.q.trim()}; if (q.t==="order") { const s = q.q.trim().replace(/\s+/g," "); let w = shuffle(s.split(" ")); if (w.join(" ")===s) w = w.reverse(); o = {t:"order", q:"ركّب الجملة", words:w}; if (q.fast) o.h = rkH(s); } else if (q.t==="mcq" && q.fast) o.h = rkH(q.a); o.pts = ptsOf(q); if (q.obj) o.obj = q.obj; if (q.sec) o.sec = q.sec; return o; });
+  const mzKey = {};
+  const questions = qs.map((q, qi) => { if (q.t === "match") { const col = MATCH.mix(q.p.map((r, k) => [r[1].trim(), k+1]).concat(q.x.map(s => [s.trim(), 0]))); mzKey["q"+qi] = col.map(c => c[1]).join(""); return {t:"match", q:q.q.trim(), a:q.p.map(r => r[0].trim()), b:col.map(c => c[0]), objs:q.objs || [], pts:ptsOf(q)}; } let o = q.t==="mcq" ? {t:"mcq", q:q.q.trim(), opts:q.opts.map(o=>o.trim())} : {t:"text", q:q.q.trim()}; if (q.t==="order") { const s = q.q.trim().replace(/\s+/g," "); let w = shuffle(s.split(" ")); if (w.join(" ")===s) w = w.reverse(); o = {t:"order", q:"ركّب الجملة", words:w}; if (q.fast) o.h = rkH(s); } else if (q.t==="mcq" && q.fast) o.h = rkH(q.a); o.pts = ptsOf(q); if (q.obj) o.obj = q.obj; if (q.sec) o.sec = q.sec; return o; });
   const key = {}; qs.forEach((q,i) => { if (q.t==="mcq") key["q"+i] = q.a; else if (q.t==="order") key["q"+i] = q.q.trim().replace(/\s+/g," "); });
+  Object.assign(key, mzKey);
   try {
     const mins = parseInt($("mn").value, 10) || 0, caV = $("ca").value, closeAt = caV ? new Date(caV).getTime() : 0;
     const settings = {kind:mode, mins, secure:$("sc").checked, uniq:$("uq").checked, ...(closeAt ? {closeAt} : {}), ...(secsOf(bank) ? {secs:secsOf(bank)} : {})};
@@ -618,14 +640,14 @@ function objPanel(w, key, done, fc) {
   if (!objs.length) { $("obp").innerHTML = ""; return; }
   const h = ['<h3 style="margin:14px 0 6px">تحقق الأهداف ('+done.length+' طالب أنهى)</h3><table><tr><th>الهدف</th><th>أسئلته</th><th>متوسط الإتقان</th><th>أتقنه</th><th>الحكم</th></tr>'];
   objs.forEach((o, n) => {
-    const idx = w.questions.map((q,i) => q.obj===o.id && q.t!=="text" && key["q"+i]!==undefined ? i : -1).filter(i => i>=0);
+    const idx = w.questions.map((q,i) => (q.obj===o.id || (q.objs||[]).includes(o.id)) && q.t!=="text" && key["q"+i]!==undefined ? i : -1).filter(i => i>=0);
     const hasEssay = w.questions.some(q => q.obj===o.id && q.t==="text");
     let cells;
     if (!idx.length) cells = '<td>-</td><td>-</td><td>-</td><td class="mut">'+(hasEssay?"يُقيَّم من الإجابة المقالية":"يُقاس بالملاحظة في الحصة")+'</td>';
     else if (!done.length) cells = '<td>'+idx.length+'</td><td>-</td><td>-</td><td class="mut">بانتظار الطلاب</td>';
     else {
       let sum = 0, mastered = 0;
-      done.forEach(s => { const c = idx.filter(i => s.answers && s.answers["q"+i] === key["q"+i]).length / idx.length; sum += c; if (c >= 0.7) mastered++; });
+      done.forEach(s => { const c = idx.reduce((n, i) => n + MATCH.frac(w.questions[i], s.answers && s.answers["q"+i], key["q"+i], w.questions[i].t === "match" ? o.id : null), 0) / idx.length; sum += c; if (c >= 0.7) mastered++; });
       const avg = Math.round(sum/done.length*100), pct = Math.round(mastered/done.length*100);
       now[o.id] = pct;
       const v = pct >= 80 ? ["تحقق","var(--ok)"] : pct >= 60 ? ["يحتاج دعمًا","var(--l3)"] : ["لم يتحقق","var(--bad)"];
@@ -701,7 +723,7 @@ async function results(w) {
     $("sb").className = "scroll";
     $("sb").innerHTML = (other ? '<div class="msg">وصلت '+other+' إجابة من فصول ليست ضمن فصولك، فلا تظهر هنا.</div>' : "") + (rows.length ? "" : '<div class="msg">لم يصل أحد من '+(fc ? "هذا الفصل" : "فصولك")+' بعد.</div>') + '<table><tr><th>الطالب</th>'+(cl.length?"<th>الفصل</th>":"")+'<th>الحالة</th><th>الاختيارات'+(nM?" (من "+nM+")":"")+'</th><th>الإجابات المقالية</th></tr>'
       + rows.map(s => {
-        const sc = Math.round(w.questions.reduce((a, q, i) => a + (q.t!=="text" && key["q"+i]!==undefined && s.answers && s.answers["q"+i] === key["q"+i] ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
+        const sc = Math.round(w.questions.reduce((a, q, i) => a + (q.t!=="text" && key["q"+i]!==undefined && s.answers ? (q.pts==null?1:+q.pts) * MATCH.frac(q, s.answers["q"+i], key["q"+i]) : 0), 0)*100)/100;
         const tx = w.questions.map((q,i) => q.t==="text" && s.answers?.["q"+i] ? '<div><b>'+(i+1)+'.</b> '+esc(s.answers["q"+i])+'</div>' : "").join("");
         return '<tr><td>'+esc(s.name)+'</td>'+(cl.length?'<td>'+esc(s.cls||"-")+'</td>':'')+'<td><span class="chip chip-solid" style="background:'+(s.locked?"var(--bad)":s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.locked?"قُفل: "+(REASON[s.reason]||""):s.status==="done"?"أنهى":"مسودة")+'</span>'+(w.kind==="exam"||w.kind==="weekly"?'<button type="button" class="btn redo" data-u="'+esc(s.uid)+'">↺ إعادة الاختبار</button>':"")+'</td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
       }).join("") + '</table>';
@@ -720,6 +742,7 @@ async function results(w) {
 </script>
 <div id="shBox"></div>
 <script src="rakib.js"></script>
+<script src="match.js?v=2"></script>
 <script src="../shahada/gift.js?v=6"></script>
 </main>
 <script src="../contrast.js"></script>

@@ -267,12 +267,12 @@ async function loadSubs() {
 function preview(out) {
   const { w, col, key, pts, total, subs } = cur, studs = roster(), mx = capOf(col);
   const essays = (w.questions || []).map((x, i) => x.t === "text" ? i : -1).filter(i => i >= 0);
-  const mcqMax = rnd((w.questions || []).reduce((a, x, i) => a + (x.t === "mcq" && key["q" + i] !== undefined ? pts[i] : 0), 0));
+  const mcqMax = rnd((w.questions || []).reduce((a, x, i) => a + ((x.t === "mcq" || x.t === "match") && key["q" + i] !== undefined ? pts[i] : 0), 0));
   if (!studs.length) { out.innerHTML = msg("لا يوجد طلاب في " + cls + ". أضف الأسماء من سجل المتابعة أولًا."); return; }
   out.innerHTML = '<div class="mut">مجموع درجات الورقة: <b>' + ar(total) + '</b> ← تُحوَّل إلى ' + ar(mx) + ' (الخانة: ' + esc(FIELDS.find(f => f[0] === col)[1]) + ').</div><div class="scroll"><table><tr><th>اعتماد</th><th>الطالب في الورقة</th><th>الحالة</th><th>الاختيارات (من ' + ar(mcqMax) + ')</th>'
     + essays.map(i => '<th>مقالي ' + ar(i + 1) + ' (من ' + ar(pts[i]) + ')</th>').join("") + '<th>الدرجة</th><th>طالب السجل</th></tr>'
     + subs.map((s, n) => {
-      const earned = (w.questions || []).reduce((a, x, i) => a + (x.t === "mcq" && key["q" + i] !== undefined && s.answers && s.answers["q" + i] === key["q" + i] ? pts[i] : 0), 0);
+      const earned = (w.questions || []).reduce((a, x, i) => a + ((x.t === "mcq" || x.t === "match") && key["q" + i] !== undefined && s.answers ? pts[i] * window.MATCH.frac(x, s.answers["q" + i], key["q" + i]) : 0), 0);
       const done = s.status === "done", sid = match(s.name, studs);
       return '<tr data-i="' + n + '" data-c="' + rnd(earned) + '"><td><input type="checkbox" class="wsk"' + (done && sid ? " checked" : "") + '></td><td>' + esc(s.name) + '</td><td>' + (done ? "أنهى" : "مسودة") + '</td><td>' + ar(rnd(earned)) + '</td>'
         + essays.map(i => '<td><div style="min-width:140px;max-width:240px;white-space:normal">' + esc((s.answers && s.answers["q" + i]) || "—") + '</div><input type="text" inputmode="decimal" class="wse field" data-i="' + i + '" value="0" style="width:64px" aria-label="درجة المقالي ' + (i + 1) + '"></td>').join("")
