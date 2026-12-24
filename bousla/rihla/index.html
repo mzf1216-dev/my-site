@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>رحلة المعلم — نموذج للمراجعة</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#FFF3E0;color:#2a4170;font:700 16px/1.8 Cairo,sans-serif;padding:14px}main{max-width:680px;margin:auto}
+.tag{text-align:center;background:#ffe6c2;border:2px dashed #b85a34;border-radius:12px;padding:4px;font-size:.9rem}
+h1{font:700 2.3rem/1.7 "Aref Ruqaa",serif;color:#b85a34;text-align:center}
+button{font:inherit;cursor:pointer}
+.st{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:10px 14px;margin-bottom:14px;background:#2a4170;color:#fff;text-align:right;box-shadow:0 6px 0 #18284a}
+.st:nth-of-type(even){background:#b85a34;box-shadow:0 6px 0 #843d20}.st em{font-style:normal;font-size:1.8rem}.st span{flex:1;font-size:1.2rem}.st small{display:block;font-size:.85rem;color:#ffe6c2}
+.bn{flex:none;position:relative;width:42px;height:42px}.bn svg{width:42px;height:42px}.bn i{position:absolute;inset:0 0 14px;display:grid;place-items:center;font-style:normal;font-size:1.05rem}
+.open .st:not(.on){display:none}.pan{display:none;animation:in .35s ease-out}.pan.on{display:block}@keyframes in{from{opacity:0;transform:translateY(-14px)}}
+.box{background:#fffaf1;border:2px solid #2a4170;border-radius:18px;padding:12px 14px;margin-bottom:12px}h2{font-size:1.15rem;color:#b85a34;margin-bottom:6px}ul{padding-inline-start:20px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cats button{border:2px solid #c9891a;border-radius:14px;background:#ffe6c2;color:#2a4170;font-weight:800;padding:6px}.cats button.on{background:#c9891a;color:#fff}
+.sup{margin-top:8px;background:#ffe6c2;border-radius:12px;padding:8px 12px}.sup b{display:block;color:#b85a34}
+.q{margin-bottom:8px}.stars button{border:0;background:none;font-size:1.9rem;color:#d8c3a2;padding:0 3px;line-height:1.2}.stars button.on{color:#c9891a}
+textarea{width:100%;font:inherit;border:2px solid #b85a34;border-radius:12px;padding:8px;min-height:64px;background:#fff;color:#2a4170}
+.go{width:100%;margin-top:8px;border:0;border-radius:14px;background:#b85a34;color:#fff;font-weight:800;padding:9px}.msg{text-align:center;color:#1f7a4a}
+@media (prefers-reduced-motion:reduce){.pan{animation:none}}
+</style></head><body><main id="m">
+<p class="tag">نموذج للمراجعة — غير منشور، ولا يراه المعلمون</p>
+<h1>رحلة المعلم مع بوصلة</h1>
+</main>
+<script>
+var AR="٠١٢٣٤٥", CAT=["🌟 الموهوبون","♿ ذوو الإعاقة","🧩 المتعثرون"];
+var S=[
+["🧭","قبل بدء العام","هيّئ أدواتك",["أدخل اسم مدرستك وفصولك","تصفّح توزيع الدروس على الأسابيع","اطّلع على الشرائح وبنك الأسئلة"],
+ ["جهّز «ركن التحدي»: مهام مفتوحة لمن ينهي مبكرًا.","اسأل المرشد عن الاحتياجات، وجهّز مقاعد قريبة وخطًا مكبّرًا.","جهّز بطاقات مراجعة للمهارات السابقة."]],
+["🤝","الأسبوع الأول","تعرّف على طلابك",["أضف أسماء الطلاب","نشاط تعارف وورقة تشخيصية قصيرة","اتفاق الفصل وآلية المشاركة"],
+ ["لاحظ السابقين في التشخيص وكلّفهم بدور «المساعد».","اشرح التعليمات شفهيًا ومكتوبة معًا، وأعط وقتًا أطول.","حدّد المهارة الناقصة من التشخيص، وابدأ بها."]],
+["📈","خلال العام","درّس وتابع",["سجل المتابعة والحضور","أوراق عمل واختبارات أسبوعية وفترية","الخطط العلاجية والإثرائية وشهادات الشكر"],
+ ["مشروع إثرائي كل فترة يعرضه على زملائه.","قسّم المهمة إلى خطوات، ونوّع طريقة الإجابة.","خطة علاجية قصيرة بمهارة واحدة، ثم إعادة قياس."]],
+["🎯","قبل ختام الفصل","راجع واستعد",["حلّل النتائج وحدّد المهارات الأضعف","مراجعة مركّزة","أبلغ أولياء الأمور بعد التأكد من الرقم"],
+ ["يصمم أسئلة مراجعة لزملائه.","هيّئ مكان الاختبار وطريقته بحسب احتياجه.","مراجعة في مجموعة صغيرة على المهارات الأضعف."]],
+["🏆","الختام","احصد وكرّم",["التقرير الشامل ونتيجة الفصل","شهادات فردية وجماعية","احفظ نسخة احتياطية"],
+ ["شهادة تميز في مشروعه.","شهادة تقدير على تقدمه هو، لا مقارنة بغيره.","شهادة «تحسن ملحوظ»."]]];
+var Q=["جودة المنصة ومصادرها","أثرها في تيسير عملك وتطويرك","أثرها في تحصيل طلابك"];
+var m=document.getElementById("m");
+function badge(n){return '<div class="bn"><svg viewBox="0 0 42 42"><path d="M6 14c0 22 30 22 30 0" fill="none" stroke="#ffe6c2" stroke-width="4" stroke-linecap="round"/><circle cx="21" cy="38" r="3" fill="#ffd27a"/></svg><i>'+AR[n]+'</i></div>'}
+S.forEach(function(s,i){
+ var b=document.createElement("button");b.type="button";b.className="st";b.setAttribute("aria-expanded","false");b.innerHTML=badge(i+1)+'<span>'+s[1]+'<small>'+s[2]+'</small></span><em>'+s[0]+'</em>';
+ var p=document.createElement("section");p.className="pan";
+ p.innerHTML='<div class="box"><h2>أدوات المحطة</h2><ul>'+s[3].map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></div>'
+ +'<div class="box"><h2>المواد الداعمة (اختر الفئة)</h2><div class="cats">'+CAT.map(function(c,k){return'<button type="button" data-k="'+k+'">'+c+'</button>'}).join("")+'</div><div class="sup" hidden></div></div>'
+ +'<div class="box"><h2>قيّم المحطة</h2>'+Q.map(function(q){return'<div class="q">'+q+'<div class="stars" data-v="0">'+[1,2,3,4,5].map(function(v){return'<button type="button" data-s="'+v+'" aria-label="'+v+' من 5">★</button>'}).join("")+'</div></div>'}).join("")
+ +'<textarea placeholder="ملاحظتك أو تجربة ناجحة تود مشاركتها (بلا أسماء طلاب)"></textarea><button type="button" class="go">نسخ تقييمي لإرساله</button><p class="msg"></p></div>';
+ b.onclick=function(){var o=!b.classList.contains("on");b.classList.toggle("on",o);p.classList.toggle("on",o);m.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};
+ p.onclick=function(e){var t=e.target.closest("button");if(!t)return;
+  if(t.dataset.k!=null){var d=p.querySelector(".sup"),on=!t.classList.contains("on");[].forEach.call(t.parentNode.children,function(x){x.classList.remove("on")});t.classList.toggle("on",on);d.hidden=!on;d.innerHTML="<b>إرشاد للمعلم</b>"+s[4][t.dataset.k]}
+  else if(t.dataset.s){var w=t.parentNode;w.dataset.v=t.dataset.s;[].forEach.call(w.children,function(x){x.classList.toggle("on",+x.dataset.s<=+t.dataset.s)})}
+  else{var v=[].map.call(p.querySelectorAll(".stars"),function(x,k){return Q[k]+": "+(x.dataset.v==="0"?"—":x.dataset.v+"/5")}),txt="تقييم محطة «"+s[1]+"»\n"+v.join("\n")+"\n"+p.querySelector("textarea").value,g=p.querySelector(".msg");
+   var no=function(){g.textContent="تعذّر النسخ من هذه المعاينة."};navigator.clipboard?navigator.clipboard.writeText(txt).then(function(){g.textContent="نُسخ ✓"},no):no()}};
+ m.appendChild(b);m.appendChild(p)});
+</script></body></html>
