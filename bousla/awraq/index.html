@@ -163,6 +163,9 @@ html body:has(.dd-p:not(.hide)) :is(.homeback,.theme-toggle){visibility:hidden}
 .door{padding:22px 16px;font-size:1.45rem;border-top:6px solid var(--dc)}
 .door small{font:700 1.05rem/1.6 var(--font);color:var(--mut)}
 .type{padding:18px 8px;font-size:1.25rem}
+/* أيقونات قصيرة: الرمز بجانب الاسم. وعند فتح صندوق الشهادات تجتمع الأربع فوقه */
+.types{gap:8px}.types .type{flex-direction:row;justify-content:center;gap:6px;padding:6px 4px;font-size:clamp(.95rem,3.9vw,1.15rem);white-space:nowrap;border-radius:16px}.types .type i{width:34px;height:34px;border-radius:11px;font-size:1.2rem}
+.types #shBox.open{order:1}
 .door i,.type i{font-style:normal;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;font-size:2rem;background:color-mix(in srgb,var(--dc) 15%,var(--card))}
 .door:hover,.door:focus-visible,.type:hover,.type:focus-visible{transform:translateY(-4px);border-color:var(--dc);box-shadow:0 14px 28px rgba(42,65,112,.18)}
 .type.on{border-color:var(--dc);background:color-mix(in srgb,var(--dc) 12%,var(--card));box-shadow:0 0 0 2px var(--dc) inset}
@@ -595,7 +598,7 @@ async function results(w) {
 }
 </script>
 <div id="shBox"></div>
-<script src="../shahada/gift.js?v=5"></script>
+<script src="../shahada/gift.js?v=6"></script>
 </main>
 <script src="../contrast.js"></script>
 </body>
