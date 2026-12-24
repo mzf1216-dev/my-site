@@ -2,7 +2,10 @@
 (function () {
   var box = document.getElementById("shBox"); if (!box) return;
   var q = window.AR4 ? "s=ar4&" : "";
-  var T = [["شهادة تفوق", 0, 0, "🏆"], ["تحسن ملحوظ", 0, 1, "📈"], ["أخلاق وانضباط", 0, 2, "🌟"], ["مشاركة وتفاعل", 0, 3, "🙋"], ["واجبات وأوراق عمل", 0, 4, "📝"], ["عمل جماعي", 1, 0, "🤝"], ["مشروع الفريق", 1, 1, "🚀"]];
+  var T = [["شهادة تفوق", 0, 0, "🏆"], ["تحسن ملحوظ", 0, 1, "📈"], ["أخلاق وانضباط", 0, 2, "🌟"], ["مشاركة وتفاعل", 0, 3, "🙋"], ["واجبات وأوراق عمل", 0, 4, "📝"], ["عمل جماعي", 1, 0, "🤝"], ["مشروع الفريق", 1, 1, "🚀"], ["قالب فارغ (سمِّه)", 0, "new", "➕"]];
+  var mine = []; try { mine = JSON.parse(localStorage.getItem("bousla_shahada_tpl")) || []; } catch (e) {}
+  /* قوالب المعلم المحفوظة تظهر بعد الجاهزة */
+  mine.forEach(function (m, i) { T.push([String(m[0]).replace(/[<>&"]/g, ""), 0, 6 + i, "💾"]); });
   var css = "#shBox{margin:10px 0 70px}#shBox .gb{display:block;width:100%;border:0;border-radius:20px;background:linear-gradient(135deg,#FFF3E0,#ffe6c2)!important;color:#2a4170!important;font:inherit;font-weight:800;cursor:pointer;padding:34px 10px 10px!important;box-shadow:0 4px 14px #0002}"
     + "#shBox svg{display:block;margin:0 auto;width:150px;height:112px;overflow:visible}"
     + "#shBox .lid{transform-origin:122px 56px;animation:shLid 4s ease-in-out infinite}#shBox .it{animation:shIt 4s ease-in-out infinite;opacity:0}"
@@ -10,7 +13,7 @@
     + "@keyframes shLid{0%,12%,88%,100%{transform:none}22%,76%{transform:translate(14px,-22px) rotate(28deg)}}"
     + "@keyframes shIt{0%,16%{opacity:0;transform:translate(0,30px) scale(.4)}32%,66%{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}82%,100%{opacity:0;transform:translate(0,30px) scale(.4)}}"
     + "#shBox .gl{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:8px}#shBox .gl[hidden]{display:none}"
-    + "#shBox .gl a{display:block;text-align:center;text-decoration:none;border-radius:16px;grid-column:span 2;padding:10px 4px;font-weight:800;font-size:clamp(.78rem,3.2vw,1rem);line-height:1.5;background:#2a4170;color:#fff;animation:shPop .45s ease-out both}#shBox .gl a:nth-child(5){grid-column:2/span 2}#shBox .gl a:nth-child(even){background:#b85a34}#shBox .gl a span{display:block;font-size:1.6rem}"
+    + "#shBox .gl a{display:block;text-align:center;text-decoration:none;border-radius:16px;grid-column:span 2;padding:10px 4px;font-weight:800;font-size:clamp(.78rem,3.2vw,1rem);line-height:1.5;background:#2a4170;color:#fff;animation:shPop .45s ease-out both}#shBox .gl a:nth-child(even){background:#b85a34}#shBox .gl a span{display:block;font-size:1.6rem}"
     + "@keyframes shPop{from{opacity:0;transform:translateY(-22px) scale(.6)}to{opacity:1;transform:none}}"
     + "@media (prefers-reduced-motion:reduce){#shBox .lid,#shBox .it,#shBox .gl a{animation:none}#shBox .it{opacity:1;transform:translate(var(--x),var(--y))}}";
   function item(ch, x, y, d) { return '<g class="it" style="--x:' + x + "px;--y:" + y + "px;animation-delay:" + d + 's"><text x="75" y="56" font-size="26" text-anchor="middle">' + ch + "</text></g>"; }
