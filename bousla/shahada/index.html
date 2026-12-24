@@ -46,7 +46,9 @@ h1{text-align:center;margin:8px 0 12px;font-family:Lalezar,Cairo,sans-serif;font
 </div>
 <div id="gbox" hidden><label>الطلاب المشاركون</label><div class="sts" id="sts"></div><label>أسماء أخرى (افصل بينها بفاصلة)<input id="gx" maxlength="200"></label></div>
 <label>عنوان الشهادة<input id="ti" maxlength="40"></label>
-<label>نص الشهادة (عدّله وأضف ما تريد)<textarea id="bd" rows="3" maxlength="260"></textarea></label>
+<label>السطر قبل الاسم<input id="pre" maxlength="60"></label>
+<label>نص الشهادة (اكتب بصيغتك)<textarea id="bd" rows="4" maxlength="320"></textarea></label>
+<div class="g2"><label>مسمى التوقيع الأيمن<input id="s1" maxlength="30"></label><label>مسمى التوقيع الأيسر<input id="s2" maxlength="30"></label></div>
 <div class="g2">
 <label>اسم المعلم<input id="tn" maxlength="40"></label>
 <label>مدير المدرسة<input id="mg" maxlength="40"></label>
@@ -80,7 +82,7 @@ function roster(){var i=A5.indexOf($("cl").value),r=get("is_g9_tracker_v1"+(i>0?
 function base(){return isG()?GRP:BASE}
 function tpls(){return base().concat(mine)}
 function fillT(sel){$("tp").innerHTML=tpls().map(function(t,i){return'<option value="'+i+'">'+esc(t[0])+(i>=base().length?" (قالبي)":"")+"</option>"}).join("");$("tp").value=sel||0;pick()}
-function pick(){var t=tpls()[+$("tp").value];$("ti").value=t[1];$("bd").value=t[2];$("rm").hidden=+$("tp").value<base().length;draw()}
+function pick(){var t=tpls()[+$("tp").value];$("ti").value=t[1];$("bd").value=t[2];$("pre").value=t[3]||(isG()?"تُمنح للطلاب":"تُمنح للطالب");$("rm").hidden=+$("tp").value<base().length;draw()}
 function fillS(){var R=roster();$("st").innerHTML='<option value="">— اكتب الاسم —</option>'+(R.length?'<option value="*">كل طلاب الفصل ('+R.length+")</option>":"")+R.map(function(s){return"<option>"+esc(s.name)+"</option>"}).join("");$("sts").innerHTML=R.map(function(s){return'<label><input type="checkbox" value="'+esc(s.name)+'"> '+esc(s.name)+"</label>"}).join("")||"<span>لا أسماء في السجل، اكتبها أدناه.</span>";draw()}
 function hijri(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){return""}}
 var W=2000,H=1414,NAVY="#2a4170",OR="#b85a34",GOLD="#c9891a";
@@ -97,13 +99,13 @@ function render(list){
  var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),F=$("fn").value,g=isG();
  x.direction="rtl";x.textAlign="center";x.fillStyle="#FFF9EF";x.fillRect(0,0,W,H);frame(x,$("ds").value);
  var y=215;function line(t,px,f,col,gap,w){var s=px;x.font=font(s,f,w);while(x.measureText(t).width>W-360&&s>24){s-=4;x.font=font(s,f,w)}x.fillStyle=col;x.fillText(t,W/2,y);y+=gap}
- line($("sc").value,42,null,NAVY,160,800);line($("ti").value,124,F,OR,130);line(g?"تُمنح للطلاب":"تُمنح للطالب",46,null,NAVY,125,800);
+ line($("sc").value,42,null,NAVY,160,800);line($("ti").value,124,F,OR,130);line($("pre").value,46,null,NAVY,125,800);
  var nm=list.filter(Boolean),px=g?(nm.length>8?48:64):104,rows;x.font=font(px,F);
  rows=g?wrap(x,(nm.join(" ، ")||"أسماء الطلاب"),W-420):[nm[0]||"اسم الطالب"];
  rows.forEach(function(r){line(r,px,F,NAVY,px*1.35)});
  y-=px*.75;x.fillStyle=GOLD;x.fillRect(W/2-380,y,760,7);y+=90;
- x.font=font(48,null,800);wrap(x,$("bd").value,W-520).slice(0,4).forEach(function(r){line(r,48,null,NAVY,82,800)});
- x.font=font(38,null,800);x.fillStyle=NAVY;[["معلم المادة",$("tn").value,W-330],["مدير المدرسة",$("mg").value,330]].forEach(function(a){x.fillText(a[0],a[2],H-240);x.fillText(a[1]||"………………",a[2],H-175)});
+ x.font=font(48,null,800);wrap(x,$("bd").value,W-520).slice(0,5).forEach(function(r){line(r,48,null,NAVY,82,800)});
+ x.font=font(38,null,800);x.fillStyle=NAVY;[[$("s1").value,$("tn").value,W-330],[$("s2").value,$("mg").value,330]].forEach(function(a){x.fillText(a[0],a[2],H-240);x.fillText(a[1]||"………………",a[2],H-175)});
  x.fillText(hijri(),W/2,H-175);return c}
 function picked(){return[].map.call($("sts").querySelectorAll("input:checked"),function(i){return i.value}).concat($("gx").value.split(/[،,]/).map(function(t){return t.trim()}).filter(Boolean))}
 /* كل عنصر = شهادة واحدة (قائمة أسمائها) */
@@ -113,13 +115,14 @@ function draw(){var g=isG();$("gbox").hidden=!g;$("stL").style.display=g?"none":
  go();if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("700 40px "+$("fn").value,"شهادة"),document.fonts.load("800 40px Cairo","شهادة")]).then(go,function(){})}
 var sch=get(AR4?"bousla_school_ar4":"bousla_school",{});
 $("sc").value=META.sc||(sch.n?(/مدرسة|ابتدائية|متوسطة/.test(sch.n)?sch.n:(AR4?"ابتدائية ":"متوسطة ")+sch.n):"");
+$("s1").value=META.s1||"معلم المادة";$("s2").value=META.s2||"مدير المدرسة";
 $("tn").value=META.tn||localStorage.getItem("bousla_tname")||"";$("mg").value=META.mg||"";
 $("ds").value=META.ds||(AR4?"d3":"d1");$("fn").value=META.fn||"'Aref Ruqaa'";
 $("cl").innerHTML=CL.map(function(c){return"<option>"+c+"</option>"}).join("");
-["ti","bd"].forEach(function(i){$(i).oninput=draw});
-["tn","mg","sc","ds","fn"].forEach(function(i){$(i).addEventListener("input",function(){META[i]=$(i).value;set("bousla_shahada_meta",META);draw()})});
+["ti","bd","pre"].forEach(function(i){$(i).oninput=draw});
+["tn","mg","sc","ds","fn","s1","s2"].forEach(function(i){$(i).addEventListener("input",function(){META[i]=$(i).value;set("bousla_shahada_meta",META);draw()})});
 $("tp").onchange=pick;$("cl").onchange=fillS;$("st").onchange=draw;
-$("sv").onclick=function(){var t=$("ti").value.trim(),b=$("bd").value.trim();if(!t||!b){$("msg").textContent="اكتب العنوان والنص أولًا.";return}mine.push([t,t,b]);set("bousla_shahada_tpl",mine);fillT(tpls().length-1);$("msg").textContent="حُفظ في قوالبك ✓"};
+$("sv").onclick=function(){var t=$("ti").value.trim(),b=$("bd").value.trim();if(!t||!b){$("msg").textContent="اكتب العنوان والنص أولًا.";return}mine.push([t,t,b,$("pre").value.trim()]);set("bousla_shahada_tpl",mine);fillT(tpls().length-1);$("msg").textContent="حُفظ في قوالبك ✓"};
 $("rm").onclick=function(){mine.splice(+$("tp").value-base().length,1);set("bousla_shahada_tpl",mine);fillT(0);$("msg").textContent="حُذف القالب."};
 function build(){$("pr").innerHTML=sheets().map(function(n){return'<img alt="" src="'+render(n).toDataURL("image/png")+'">'}).join("")}
 function need(){if($("bd").value.indexOf("(اكتب العمل)")>=0){$("msg").textContent="اكتب اسم العمل في نص الشهادة أولًا.";return false}if(!sheets().length){$("msg").textContent=isG()?"اختر الطلاب المشاركين.":"اختر الطالب أو اكتب اسمه.";return false}return true}
