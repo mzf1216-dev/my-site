@@ -11,6 +11,7 @@
 <script src="../theme.js"></script>
 <script src="ar4.js"></script>
 <script src="../school.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -472,6 +473,44 @@ body.allmode #wel{display:none!important}
 .mxb[open]>ul>li,.mxq[open]>span,.mxq[open]>small{display:block;animation:mxbeat .6s ease both}
 .mxb[open]>ul>li:nth-child(2){animation-delay:.18s}.mxb[open]>ul>li:nth-child(3){animation-delay:.36s}.mxb[open]>ul>li:nth-child(4){animation-delay:.54s}.mxb[open]>ul>li:nth-child(n+5){animation-delay:.72s}
 @media(prefers-reduced-motion:reduce){.mx *{animation:none!important}}
+.m4{display:flex;flex-direction:column;align-items:center;gap:20px;background:#FFF3E0;color:#2a4170;border-radius:22px;padding:24px 12px;font-weight:700}
+.m4 [hidden]{display:none!important}
+.m4 button{font-family:inherit;cursor:pointer}
+.m4o{position:relative;width:230px;height:230px;display:flex;align-items:center;justify-content:center}
+.m4o::before{content:"";position:absolute;inset:0;border:5px dashed #c9891a;border-radius:50%;animation:m4spin 40s linear infinite}
+.m4o>div{width:196px;height:196px;border-radius:50%;background:#2a4170;box-shadow:0 0 0 9px #ffe6c2;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box}
+.m4 h3{margin:0;color:#FFF3E0;font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:2rem;line-height:1.4}
+.m4g{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+#lsl .m4 .m4c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:140px;padding:12px 8px;border-radius:22px;border:4px solid #2a4170;background:#fffaf2;color:#2a4170;box-shadow:none;margin:0;width:100%}
+#lsl .m4 .m4c.alt{border-color:#b85a34;color:#b85a34}
+#lsl .m4 .m4c[aria-pressed=true]{background:#2a4170;color:#fff;animation:mxbeat .55s ease both}
+#lsl .m4 .m4c.alt[aria-pressed=true]{background:#b85a34}
+.m4b{position:relative;display:block;width:62px;height:58px}.m4b svg{position:absolute;inset:0;width:62px;height:58px}.m4b i{position:absolute;top:0;left:0;right:0;font-style:normal;font-size:1.4rem;font-weight:800}
+#lsl .m4 .m4c b{font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:1.6rem;line-height:1.4}#lsl .m4 .m4c b.long{font-family:Cairo,sans-serif;font-weight:800;font-size:1.05rem}
+.m4p{width:100%;max-width:760px;display:flex;flex-direction:column;gap:12px}
+.m4i{background:#fff;border:3px solid #c9891a;border-radius:18px;padding:14px 16px;text-align:center;animation:mxbeat .6s ease both}
+#lsl .m4 .m4i>button{display:block;width:100%;border:0;background:none;color:#2a4170;font-weight:800;font-size:1.25rem;line-height:1.9}
+.m4i p{margin:0;font-size:1.25rem;line-height:1.9}
+.m4i em{display:block;font-style:normal;font-size:.95rem;color:#9c4826}
+.m4a{margin-top:8px;background:#ffe6c2;color:#8a3d1f;border-radius:12px;padding:8px 14px;font-size:1.3rem;line-height:2;animation:mxbeat .6s ease both}
+#lsl .m4 .m4n{align-self:center;min-height:54px;padding:6px 44px;border:0;border-radius:999px;background:#b85a34;color:#fff;font-size:1.3rem;font-weight:800}
+.m4s{margin:0;font-size:.85rem;color:#55658c;text-align:center}
+/* تثبيت ألوان الخريطة أمام قواعد ألوان الموقع العامة */
+#lsl .m4{background:#FFF3E0!important;color:#2a4170!important}
+#lsl .m4 .m4o>div{background:#2a4170!important}
+#lsl .m4 h3{color:#FFF3E0!important}
+#lsl .m4 .m4i{background:#fff!important;color:#2a4170!important}
+#lsl .m4 .m4i p,#lsl .m4 .m4i>button,#lsl .m4 .m4i>button span{color:#2a4170!important}
+#lsl .m4 .m4a{background:#ffe6c2!important;color:#8a3d1f!important}
+#lsl .m4 .m4s{color:#55658c!important}
+#lsl .m4 .m4c{background:#fffaf2!important;color:#2a4170!important;border-color:#2a4170!important}
+#lsl .m4 .m4c.alt{color:#b85a34!important;border-color:#b85a34!important}
+#lsl .m4 .m4c[aria-pressed=true]{background:#2a4170!important;color:#fff!important}
+#lsl .m4 .m4c.alt[aria-pressed=true]{background:#b85a34!important}
+#lsl .m4 .m4c b,#lsl .m4 .m4c i{color:inherit!important}
+#lsl .m4 .m4i{border-color:#c9891a!important}
+@keyframes m4spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.m4 *,.m4 *::before{animation:none!important}}
 </style>
 <style>
 /* شاشة الغياب */
@@ -2806,10 +2845,24 @@ lsl.addEventListener("click",function(e){var s=e.target.closest&&e.target.closes
 var p=e.target.closest&&e.target.closest("[data-pn]");if(!p)return;var c=p.closest("details.lc");if(!c)return;e.preventDefault();c.open=true;Array.prototype.forEach.call(c.querySelectorAll("details.lpn"),function(x){x.open=x.getAttribute("data-pk")==p.getAttribute("data-pn")})},true);
 function mmOf(l){var n=lsParts(l)[1],B=window.MMB&&MMB[window.AR4?"ar4":"g9"];return l.mm||MM[(l.type||"")+"|"+n]||(B&&B[n])||null}
 function mmHtml(l){var m=mmOf(l);if(!m)return'<div class="ove">لا خريطة لهذا الدرس بعد. ابنِ خريطتك بأفكارك وأسئلتك.</div><div class="row"><button type="button" class="btn btn-primary" data-me="new">＋ أنشئ خريطتك</button></div>';var C=["var(--c-navy)","var(--c-teal)","var(--c-orange)","var(--c-purple)","var(--c-rose)","var(--c-cyan)"],pts=0;
+if(window.AR4)return mm4Html(l,m);
 m.b.forEach(function(b){pts+=b.n.length});
 var br=function(b,i){var k=C[i%C.length];return'<details class="mxb" style="--k:'+k+';order:'+(i+1)+'"><summary><span class="mxn">'+(i+1)+'</span><b>'+esc(b.t)+'</b><em>'+b.n.length+'</em></summary><ul>'+b.n.map(function(n){if(n.q)return'<li><details class="mxq"><summary>❓ '+esc(n.q)+'</summary><span>'+esc(n.a||"")+'</span></details></li>';if(n.h&&n.d)return'<li><details class="mxq"><summary>'+esc(n.h)+'</summary>'+(n.x?'<span>'+esc(n.x)+'</span>':'')+'<small>'+esc(n.d)+'</small></details></li>';return'<li>'+(n.h?'<b>'+esc(n.h)+'</b>':'')+(n.x?'<span>'+esc(n.x)+'</span>':'')+(n.d?'<small>'+esc(n.d)+'</small>':'')+'</li>'}).join("")+'</ul></details>'};
 var R=[],L=[];m.b.forEach(function(b,i){(i%2?L:R).push(br(b,i))});
 return'<div class="mx"><div class="mxc"><div class="mxo"><i>خريطة ذهنية</i><b>'+esc(m.c||lsParts(l)[1])+'</b><small>'+m.b.length+' محاور · '+pts+' نقطة</small></div></div><div class="mxr">'+R.join("")+'</div><div class="mxl">'+L.join("")+'</div><div class="mxs">'+(l.mm?"خريطة عدّلتها بيدك":"المصدر: "+esc(m.src||""))+'</div></div><div class="row"><button type="button" class="btn" data-me="edit">✎ عدّل الخريطة أو أضف</button></div>'}
+/* خريطة الرابع: فكرة تنبض، ثم عناصرها واحدًا واحدًا، ثم الجواب بالضغط */
+function mm4Html(l,m){var hd=function(n){return String(n).replace(/[0-9]/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})};
+var cards=m.b.map(function(b,i){return'<button type="button" class="m4c'+(i%2?" alt":"")+'" data-m4="'+i+'" aria-pressed="false"><span class="m4b"><svg aria-hidden="true" viewBox="0 0 62 58"><path d="M7 22 C5 46 57 46 55 22" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="31" cy="52" r="5" fill="currentColor"/></svg><i>'+hd(i+1)+'</i></span><b'+(b.t.length>24?' class="long"':"")+'>'+esc(b.t)+'</b></button>'}).join("");
+var panels=m.b.map(function(b,i){var items=b.n.map(function(n,k){var top=n.q||n.h||n.x||"",hide=n.q?(n.a||""):[n.h?n.x:"",n.d].filter(Boolean).join(" ");
+return'<div class="m4i"'+(k?" hidden":"")+'>'+(hide?'<button type="button" data-m4a aria-expanded="false"><span>'+esc(top)+'</span><em>اضغط ليظهر الجواب</em></button><div class="m4a" hidden>'+esc(hide)+'</div>':'<p>'+esc(top)+'</p>')+'</div>'}).join("");
+return'<div class="m4p" data-p="'+i+'" hidden>'+items+(b.n.length>1?'<button type="button" class="m4n" data-m4n>التالي</button>':"")+'</div>'}).join("");
+return'<div class="m4"><div class="m4o"><div><h3>'+esc(m.c||lsParts(l)[1])+'</h3></div></div><div class="m4g">'+cards+'</div>'+panels+'<p class="m4s">'+(l.mm?"خريطة عدّلتها بيدك":esc(m.src||""))+'</p></div><div class="row"><button type="button" class="btn" data-me="edit">✎ عدّل الخريطة أو أضف</button></div>'}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-m4],[data-m4a],[data-m4n]");if(!t)return;var box=t.closest(".m4");
+if(t.hasAttribute("data-m4a")){var a=t.nextElementSibling;a.hidden=!a.hidden;t.setAttribute("aria-expanded",!a.hidden);t.querySelector("em").hidden=!a.hidden;return}
+if(t.hasAttribute("data-m4n")){var nx=t.parentNode.querySelector(".m4i[hidden]");if(nx)nx.hidden=false;if(!t.parentNode.querySelector(".m4i[hidden]"))t.hidden=true;return}
+var on=t.getAttribute("aria-pressed")!="true",i=t.getAttribute("data-m4");[].forEach.call(box.querySelectorAll("[data-m4]"),function(c){c.setAttribute("aria-pressed",c==t&&on)});
+[].forEach.call(box.querySelectorAll(".m4p"),function(p){p.hidden=!(on&&p.getAttribute("data-p")==i);[].forEach.call(p.querySelectorAll(".m4i"),function(x,k){x.hidden=k>0});[].forEach.call(p.querySelectorAll(".m4a"),function(x){x.hidden=true});[].forEach.call(p.querySelectorAll("em"),function(x){x.hidden=false});var n=p.querySelector(".m4n");if(n)n.hidden=false})});
+
 /* محرر الخريطة: سطر لكل فكرة، وسطر لكل سؤال وجوابه؛ ما لم يُغيَّر يبقى كما في الأصل */
 function mmLine(n){return n.q?"":[n.h,n.x,n.d].filter(Boolean).join(" — ")}
 function mmQ(n){return n.q?n.q+" = "+(n.a||""):""}
