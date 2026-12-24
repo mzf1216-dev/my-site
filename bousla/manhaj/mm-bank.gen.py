@@ -19,5 +19,7 @@ for g,d in (('g9','manhaj/bank-f2'),('ar4','manhaj/bank-ar4-f2')):
             b.append({'t':o['text'].rstrip('.'),'n':n})
         pg=j.get('book',{}).get('pages') or []
         out[g][j['title']]={'src':'من أهداف الدرس وبنك أسئلته'+(' (كتاب الطالب ص %d إلى %d)'%tuple(pg) if len(pg)==2 else '')+'، وتنتظر مراجعة المعلم','b':b}
+# خرائط صيغت من الكتاب تحل محل المولّدة
+for g,v in json.load(open('manhaj/mm-bank.hand.json')).items(): out[g].update(v)
 open('sijil/mm-bank.js','w').write('window.MMB='+json.dumps(out,ensure_ascii=False,separators=(',',':'))+';\n')
 print({g:len(v) for g,v in out.items()})
