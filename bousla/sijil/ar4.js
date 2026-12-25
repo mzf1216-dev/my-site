@@ -10,7 +10,7 @@ if (window.AR4) (function () {
     k = String(k);
     if (k === "bousla_my_cls") return "bousla_my_cls_ar4";
     if (k === "bousla_jadwal_v1") return "bousla_jadwal_ar4";
-    if (/_ar4$/.test(k) || /^bousla_(theme|tname|term)$/.test(k)) return k;
+    if (/_ar4$/.test(k) || /^bousla_(theme|tname|tgender|term)$/.test(k)) return k;
     return /^(bousla_|is_g9)/.test(k) ? "ar4:" + k : k;
   }
   ["getItem", "setItem", "removeItem"].forEach(function (n) {
