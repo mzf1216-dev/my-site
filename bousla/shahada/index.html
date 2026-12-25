@@ -122,7 +122,7 @@ function wm(x,dk){var cx=W/2,cy=H/2,m=Math.min(W,H);x.save();x.beginPath();x.rec
 var stk=[],sel=-1,drag=null;
 function render(list,mark){
  var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),F=$("fn").value,g=isG();
- x.direction="rtl";x.textAlign="center";var dk=$("bg").value=="n";if(dk){NAVY="#FFF3E0";OR="#f0a070"}x.fillStyle=dk?"#2a4170":"#FFF9EF";x.fillRect(0,0,W,H);frame(x,$("ds").value);wm(x,dk);
+ x.direction="rtl";x.textAlign="center";var dk=$("bg").value=="n";if(dk){NAVY="#FFF3E0";OR="#f0a070"}x.fillStyle=dk?"#35508a":"#FFF9EF";x.fillRect(0,0,W,H);frame(x,$("ds").value);wm(x,dk);
  var y=215;function line(t,px,f,col,gap,w){var s=px;x.font=font(s,f,w);while(x.measureText(t).width>W-360&&s>24){s-=4;x.font=font(s,f,w)}x.fillStyle=col;x.fillText(t,W/2,y);y+=gap}
  line($("sc").value,58,"'Aref Ruqaa'",NAVY,160,800);line($("ti").value||(mark?"عنوان الشهادة":""),124,F,$("ti").value?OR:"#c9b8a8",130);line($("pre").value,46,null,NAVY,125,800);
  var nm=list.filter(Boolean),px=g?(nm.length>8?48:64):104,rows;x.font=font(px,F);
