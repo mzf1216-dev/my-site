@@ -185,6 +185,7 @@
         if ((await D.getDoc(D.doc(db, "admins", u.uid))).exists()) { set(OK, "g9,ar4"); set(LOCK, ""); return open(); }
         var ref = D.doc(db, "teachers", u.uid), t = await D.getDoc(ref);
         if (!t.exists()) {
+          set(LOCK, "");
           if (!ready()) { set(OK, ""); return signBtn("<p>أكمل بياناتك، ثم اضغط الدخول.</p>"); }
           var rec = {name: HOME ? myName() + " · " + mySchool() + REQ[pick] : String(u.displayName || "").slice(0, 40) + (REQ[S] || ""), email: String(u.email || "").slice(0, 120), status: "pending", subjects: [], createdAt: D.serverTimestamp()};
           await D.setDoc(ref, rec);
