@@ -7,15 +7,31 @@
     var n = clean(o.n).trim();
     return !n || /مدرسة|ابتدائية|متوسطة|ثانوية|مجمع/.test(n) ? n : STAGE + " " + n;
   }
+  /* اسم المعلم كما سجّله في سجل المتابعة: يُذيَّل به كل ما يُطبع أو يُصدَّر */
+  function teacher() {
+    var n = "", g = "";
+    try { n = clean(localStorage.getItem("bousla_tname")).trim(); g = localStorage.getItem("bousla_tgender"); } catch (_) {}
+    return n ? (g === "f" ? "المعلمة: " : g === "m" ? "المعلم: " : "المعلم/ة: ") + n : "";
+  }
   /* الاسم يُعرض كما كتبه المعلم عند الدخول: للقراءة فقط، وتعديله من صفحة الدخول */
   var FONT = "'Aref Ruqaa','El Messiri',serif";
   var ln = document.createElement("link"); ln.rel = "stylesheet";
   ln.href = "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap";
   var st = document.createElement("style");
   function paint() {
-    var f = full();
+    var f = full(), t = teacher();
     st.textContent = ".schbox{margin:8px 0;text-align:center}.schbox span{display:inline-block;max-width:100%;box-sizing:border-box;padding:2px 20px;border:2px solid #cb6e47;border-radius:999px;background:#FFF3E0!important;color:#2a4170!important;font:700 1.15rem/1.9 " + FONT + "}.schbox span:empty{display:none}"
-      + "@media print{.schbox{display:none!important}" + (f ? 'body::before{content:"' + f + '";display:block;text-align:center;font:700 18px ' + FONT + ';margin:0 0 8px}' : "") + "}";
+      + "#schph,#schpf{display:none}@media print{.schbox{display:none!important}"
+      + "html body main>#schph#schph{display:" + (f ? "block" : "none") + "!important;text-align:center;font:700 18px " + FONT + ";color:#111;margin:0 0 8px}"
+      + "html body main>#schpf#schpf{display:" + (t ? "block" : "none") + "!important;text-align:left;font:700 16px " + FONT + ";color:#111;margin:14px 0 0 24px;break-inside:avoid}}";
+    line("schph", f, true); line("schpf", t, false);
+  }
+  /* سطر الطباعة: المدرسة أعلى الصفحة، واسم المعلم أسفلها */
+  function line(id, text, first) {
+    var m = document.querySelector("main"); if (!m) return;
+    var el = document.getElementById(id) || document.createElement("div");
+    el.id = id; el.textContent = text;
+    if (first ? m.firstChild !== el : m.lastChild !== el) m.insertBefore(el, first ? m.firstChild : null);
   }
   function fill(el) {
     el.innerHTML = "<span></span>";
@@ -23,12 +39,13 @@
   }
   /* بعد تعديل الاسم: من تبويب آخر، أو بالرجوع إلى صفحة محفوظة */
   function refresh() { paint(); [].forEach.call(document.querySelectorAll(".schbox"), fill); }
-  window.addEventListener("storage", refresh); window.addEventListener("pageshow", refresh);
+  window.addEventListener("storage", refresh); window.addEventListener("pageshow", refresh); window.addEventListener("beforeprint", paint);
   function scan() { [].forEach.call(document.querySelectorAll(".schbox:empty"), fill); }
-  window.SCHOOL = { full: full };
+  window.SCHOOL = { full: full, teacher: teacher };
   document.head.appendChild(ln); document.head.appendChild(st); paint();
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", function () {
+    paint();
     /* سجل المتابعة: سجل الدرجات، والتحليل والرسم البياني، والتقارير، والخطة العلاجية */
     ["log", "an", "rp", "plan"].forEach(function (id) { var sec = document.getElementById(id); if (sec && !sec.querySelector(".schbox")) sec.insertAdjacentHTML("afterbegin", '<div class="schbox"></div>'); });
     scan();
