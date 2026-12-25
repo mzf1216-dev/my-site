@@ -3,6 +3,11 @@
 (function () {
   var me = document.currentScript.src, home = new URL("./", me).href;
   var d = new URLSearchParams(location.search).get("d") || "";
+  /* في الرئيسية لا تظهر إلا عند الانتقال من الفترة الدراسية إلى المراحل */
+  var HOME = document.currentScript.hasAttribute("data-home");
+  function want() { return !HOME || /^#(stages|elem|middle|g3|g4|cls4?|p[12])$/.test(location.hash); }
+  function vis() { if (box) box.style.display = want() ? "flex" : "none"; }
+  if (HOME) addEventListener("hashchange", vis);
   if (d.indexOf("bio2-") === 0) return; /* الأحياء خارج البوابة حتى تكتمل */
   var S = d.indexOf("ar4/") === 0 || /[?&]s=ar4(&|$)/.test(location.search) ? "ar4" : "g9";
   var NAMES = {g9: "الدراسات الإسلامية · ثالث متوسط", ar4: "لغتي · رابع ابتدائي"};
@@ -39,8 +44,8 @@
       st.textContent = "#tgate .tgc{margin:auto;width:min(420px,100%);background:#2a4170!important;border:2px solid #c9891a!important;border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(42,65,112,.14)}#tgate img{width:104px;height:104px;margin:0}#tgate h2{font:400 2rem/1.3 Lalezar,Cairo,sans-serif;letter-spacing:0}#tgate .tgq{min-height:5.4em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#f3c56b}#tgate .tgq span{animation:tgin .6s both}#tgate .tgq small{font-size:.75rem;color:#FFF3E0;opacity:.75}@keyframes tgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#tgate .tgs{background:#c9891a;height:3px;width:56px;border-radius:9px}#tgate button,#tgate a{font:800 1.05rem/1.8 Cairo,sans-serif;border:2px solid #2a4170;border-radius:99px;padding:8px 28px;background:#2a4170;color:#FFF3E0;cursor:pointer;text-decoration:none;box-shadow:none;width:100%;max-width:280px;margin:0;box-sizing:border-box}#tgate #tgin,#tgate #tgre{background:#a84f2b;border-color:#a84f2b}#tgate a{background:#FFF3E0;border-color:#FFF3E0;color:#2a4170}#tgate .tgc p,#tgate .tgc h2{margin:0;color:#FFF3E0!important;background:none;border:0;padding:0}#tgate p:empty{display:none}#tgate .tgt{position:absolute;inset:0;background:#FFF3E0;display:flex;padding:16px;overflow:auto}#tgate .tgt .tgc{gap:8px;padding:16px}#tgate img.tgs1{width:auto;height:min(54vh,520px);max-width:100%;border-radius:18px;border:3px solid #FFF3E0}#tgate .tgn{display:flex;gap:10px;width:100%;justify-content:center}#tgate .tgn button{width:auto;flex:1;max-width:160px}#tgate .tgn .tgx{background:#a84f2b;border-color:#a84f2b}#tgate .tgn .tgp,#tgate #tgtour{background:#FFF3E0;border-color:#FFF3E0;color:#2a4170}@media print{#tgate{display:none!important}}";
       document.head.appendChild(fl); document.head.appendChild(st); words();
     }
-    box.innerHTML = '<div class="tgc"><img src="' + new URL("logo-inv.svg", me).href + '" alt="شعار بوصلة"><h2>بوصلة</h2><p>' + NAMES[S] + '</p><span class="tgs"></span>' + html + '<div class="tgq"></div></div>';
-    say();
+    box.innerHTML = '<div class="tgc"><img src="' + new URL("logo-inv.svg", me).href + '" alt="شعار بوصلة"><h2>بوصلة</h2><p>' + (HOME ? "فعّل حسابك" : NAMES[S]) + '</p><span class="tgs"></span>' + html + '<div class="tgq"></div></div>';
+    say(); vis();
     return box;
   }
   /* جولة للزائر: صور للأدوات قبل أن يُعتمد */
@@ -57,7 +62,7 @@
     var b = box.querySelector("#tgtour"); if (b) b.onclick = function () { tour(0); };
   }
   function open() { if (box) { box.remove(); box = null; } }
-  function allowed() { return get(OK).split(",").indexOf(S) > -1; }
+  function allowed() { return HOME ? get(OK) !== "" : get(OK).split(",").indexOf(S) > -1; }
   if (get(ON) === "1" && !allowed()) show("<p>جارٍ التحقق من الدخول…</p>");
 
   var F = "https://www.gstatic.com/firebasejs/11.0.2/";
@@ -75,7 +80,7 @@
       tourBtn();
     }
     async function check(u) {
-      if (!u || u.isAnonymous) { set(OK, ""); return signBtn("<p>ادخل بحسابك ليفتح لك المشرف مادتك.</p>"); }
+      if (!u || u.isAnonymous) { set(OK, ""); return signBtn(HOME ? "<p>حتى تتابع إلى الأدوات، فعّل حسابك بالدخول بحساب قوقل.</p>" : "<p>ادخل بحسابك ليفتح لك المشرف مادتك.</p>"); }
       try {
         if ((await D.getDoc(D.doc(db, "admins", u.uid))).exists()) { set(OK, "g9,ar4"); return open(); }
         var ref = D.doc(db, "teachers", u.uid), t = await D.getDoc(ref);
