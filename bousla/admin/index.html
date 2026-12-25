@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>لوحة التحكم</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Lalezar&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FFF3E0;color:#2a4170;font:700 1.05rem/1.8 Cairo,sans-serif}
+main{max-width:640px;margin:auto;padding:16px 12px 40px;text-align:center}h1{font:400 2.2rem/1.5 Lalezar,Cairo,sans-serif;margin:0 0 8px}
+button{font:800 1rem Cairo,sans-serif;border:0;border-radius:99px;min-height:44px;padding:4px 20px;margin:4px;background:#2a4170;color:#FFF3E0;cursor:pointer}
+button.go{background:#a84f2b;color:#fff}
+.c{background:#fff;color:#2a4170;border:2px solid #c9891a;border-radius:16px;padding:12px;margin:0 0 12px;text-align:start;overflow-wrap:anywhere}
+.c label{display:flex;gap:10px;align-items:center;margin:4px 0}.c input{width:22px;height:22px;accent-color:#a84f2b}
+.tag{display:inline-block;background:#ffe6c2;color:#2a4170;border-radius:99px;padding:0 12px;font-size:.9rem}
+code{display:block;direction:ltr;background:#ffe6c2;color:#2a4170;border-radius:10px;padding:8px;user-select:all;overflow-wrap:anywhere}
+</style></head><body><main><h1>لوحة التحكم</h1><div id="app">جارٍ التحميل…</div></main>
+<script type="module">
+import { auth, db, esc } from "../firebase-config.js";
+import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+const app = document.getElementById("app");
+const SUBS = {g9:"الدراسات الإسلامية · ثالث متوسط", ar4:"لغتي · رابع ابتدائي"};
+const ST = {pending:"ينتظر", approved:"معتمد", blocked:"موقوف"};
+let user;
+onAuthStateChanged(auth, u => {
+  user = u && !u.isAnonymous ? u : null;
+  if (user) return draw();
+  app.innerHTML = '<p>ادخل بحسابك.</p><button class="go" id="in">دخول بحساب قوقل</button><p id="er"></p>';
+  document.getElementById("in").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => document.getElementById("er").textContent = "تعذّر الدخول (" + e.code + ")");
+});
+async function draw() {
+  let admin = false;
+  try { admin = (await getDoc(doc(db, "admins", user.uid))).exists(); } catch {}
+  if (!admin) {
+    app.innerHTML = '<div class="c"><p>لم يُسجَّل هذا الحساب مشرفًا بعد. رقم حسابك (اضغط عليه لتحديده ثم انسخه):</p><code>' + esc(user.uid) + '</code></div><button id="re">تحقّق مرة أخرى</button><button id="out">خروج</button>';
+    document.getElementById("re").onclick = draw; document.getElementById("out").onclick = () => signOut(auth); return;
+  }
+  try {
+    const g = await getDoc(doc(db, "settings", "gate")), on = !!(g.exists() && g.data().on);
+    const list = (await getDocs(collection(db, "teachers"))).docs.map(d => ({id:d.id, ...d.data()})).sort((a, b) => (b.status === "pending") - (a.status === "pending"));
+    app.innerHTML = '<div class="c" style="text-align:center"><b>التحكم في الدخول: ' + (on ? "يعمل" : "متوقف") + '</b><br><button class="go" id="sw">' + (on ? "إيقافه" : "تشغيله") + '</button></div>'
+      + (list.length ? list.map(t => '<div class="c" data-id="' + esc(t.id) + '"><b>' + esc(t.name || "بلا اسم") + '</b> <span class="tag">' + (ST[t.status] || "") + '</span><br>' + esc(t.email)
+        + Object.entries(SUBS).map(([k, v]) => '<label><input type="checkbox" value="' + k + '"' + ((t.subjects || []).includes(k) ? " checked" : "") + '>' + v + '</label>').join("")
+        + '<button class="go" data-a="approved">قبول</button><button data-a="blocked">إيقاف</button><button data-a="del">حذف</button></div>').join("") : "<p>لا توجد طلبات بعد.</p>")
+      + '<button id="re">تحديث</button><button id="out">خروج</button>';
+    document.getElementById("sw").onclick = () => setDoc(doc(db, "settings", "gate"), {on:!on}).then(draw, fail);
+    document.getElementById("re").onclick = draw; document.getElementById("out").onclick = () => signOut(auth);
+    app.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+      const c = b.closest("[data-id]"), ref = doc(db, "teachers", c.dataset.id), a = b.dataset.a;
+      const subjects = [...c.querySelectorAll("input:checked")].map(i => i.value);
+      if (a === "approved" && !subjects.length) return alert("أشّر على المادة أولًا.");
+      if (a === "del") { if (confirm("حذف طلب هذا المعلم؟")) deleteDoc(ref).then(draw, fail); return; }
+      updateDoc(ref, {status:a, subjects}).then(draw, fail);
+    });
+  } catch (e) { fail(e); }
+}
+function fail(e) { alert("تعذّر التنفيذ (" + (e.code || e.message) + ")"); }
+</script></body></html>
