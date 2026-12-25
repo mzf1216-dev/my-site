@@ -45,6 +45,7 @@ details summary{cursor:pointer;font-weight:800;margin:6px 0}
 <label>نوع الشهادة<select id="md"><option value="1">فردية</option><option value="g">جماعية (عمل مشترك)</option></select></label>
 <label>القالب<select id="tp"></select></label>
 <label>الشكل<select id="ds"><option value="d1">ملكي</option><option value="d2">زخرفي</option><option value="d3">نجوم</option><option value="d4">نخيل</option><option value="d5">شريط أنيق</option></select></label>
+<label>لون الخلفية<select id="bg"><option value="c">سكرية (للطباعة)</option><option value="n">زرقاء (للإرسال بالجوال)</option></select></label>
 <label>الخط<select id="fn"><option value="'Aref Ruqaa'">رقعة أنيقة</option><option value="'Reem Kufi'">كوفي</option><option value="Amiri">نسخ (أميري)</option><option value="Lalezar">عريض بارز</option></select></label>
 <label>الفصل<select id="cl"></select></label>
 <label id="stL">الطالب<select id="st"></select></label>
@@ -113,15 +114,15 @@ function frame(x,d){
  else if(d==="d5"){x.fillStyle=NAVY;x.fillRect(0,0,W,46);x.fillRect(0,H-46,W,46);x.fillStyle=OR;x.fillRect(0,46,W,22);x.fillRect(0,H-68,W,22);rr(110,24,4,GOLD)}
  else{rr(50,100,20,GOLD);x.font="140px sans-serif";[[OR,W-140,190],[GOLD,140,190],[NAVY,W-140,H-90],["#1f7a4a",140,H-90]].forEach(function(a){x.fillStyle=a[0];x.fillText("★",a[1],a[2])})}}
 /* علامة بوصلة خفيفة: حلقات كخلفية المنصة، وفي مركزها حوض الباء ونقطتها */
-function wm(x){var cx=W/2,cy=H/2,m=Math.min(W,H);x.save();x.beginPath();x.rect(100,100,W-200,H-200);x.clip();x.lineCap="round";
- x.strokeStyle="#2a4170";x.lineWidth=3;x.globalAlpha=.09;for(var i=2;i<=9;i++){x.beginPath();x.arc(cx,cy,m*.085*i,0,7);x.stroke()}
+function wm(x,dk){var cx=W/2,cy=H/2,m=Math.min(W,H);x.save();x.beginPath();x.rect(100,100,W-200,H-200);x.clip();x.lineCap="round";
+ x.strokeStyle=dk?"#FFF3E0":"#2a4170";x.lineWidth=3;x.globalAlpha=dk?.1:.09;for(var i=2;i<=9;i++){x.beginPath();x.arc(cx,cy,m*.085*i,0,7);x.stroke()}
  x.setLineDash([4,26]);x.lineWidth=16;x.beginPath();x.arc(cx,cy,m*.3825,0,7);x.stroke();x.setLineDash([]);
- var k=m*.0062;x.translate(cx-60*k,cy-62*k);x.scale(k,k);x.globalAlpha=.05;x.strokeStyle=x.fillStyle="#cb6e47";x.lineWidth=8;
+ var k=m*.0062;x.translate(cx-60*k,cy-62*k);x.scale(k,k);x.globalAlpha=dk?.13:.05;x.strokeStyle=x.fillStyle=dk?"#FFE6C2":"#cb6e47";x.lineWidth=8;
  x.beginPath();x.moveTo(20,44);x.bezierCurveTo(20,86,100,86,100,44);x.stroke();x.beginPath();x.arc(60,100,6.5,0,7);x.fill();x.restore()}
 var stk=[],sel=-1,drag=null;
 function render(list,mark){
  var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),F=$("fn").value,g=isG();
- x.direction="rtl";x.textAlign="center";x.fillStyle="#FFF9EF";x.fillRect(0,0,W,H);frame(x,$("ds").value);wm(x);
+ x.direction="rtl";x.textAlign="center";var dk=$("bg").value=="n";if(dk){NAVY="#FFF3E0";OR="#f0a070"}x.fillStyle=dk?"#2a4170":"#FFF9EF";x.fillRect(0,0,W,H);frame(x,$("ds").value);wm(x,dk);
  var y=215;function line(t,px,f,col,gap,w){var s=px;x.font=font(s,f,w);while(x.measureText(t).width>W-360&&s>24){s-=4;x.font=font(s,f,w)}x.fillStyle=col;x.fillText(t,W/2,y);y+=gap}
  line($("sc").value,58,"'Aref Ruqaa'",NAVY,160,800);line($("ti").value||(mark?"عنوان الشهادة":""),124,F,$("ti").value?OR:"#c9b8a8",130);line($("pre").value,46,null,NAVY,125,800);
  var nm=list.filter(Boolean),px=g?(nm.length>8?48:64):104,rows;x.font=font(px,F);
@@ -131,7 +132,7 @@ function render(list,mark){
  x.font=font(48,null,800);wrap(x,$("bd").value||(mark?"نص الشهادة بصيغتك":""),W-520).slice(0,5).forEach(function(r){line(r,48,null,$("bd").value?NAVY:"#c9b8a8",82,800)});
  x.font=font(38,null,800);x.fillStyle=NAVY;[[$("s1").value,$("tn").value,W-330],[$("s2").value,$("mg").value,330]].forEach(function(a){x.fillText(a[0],a[2],H-240);x.fillText(a[1]||"………………",a[2],H-175)});
  stk.forEach(function(k,i){if(k.im)x.drawImage(k.im,k.x-k.s/2,k.y-k.s/2,k.s,k.s*k.im.height/k.im.width);else{x.font=k.s+"px sans-serif";x.textBaseline="middle";x.fillStyle=GOLD;x.fillText(k.e,k.x,k.y);x.textBaseline="alphabetic"}if(mark&&i===sel){x.setLineDash([14,10]);x.lineWidth=5;x.strokeStyle=OR;x.strokeRect(k.x-k.s*.62,k.y-k.s*.62,k.s*1.24,k.s*1.24);x.setLineDash([])}});
- x.textAlign="center";x.fillStyle=NAVY;x.font=font(38,null,800);x.fillText("التاريخ",W/2,H-240);x.fillText($("dt").value.trim()||"………………",W/2,H-175);return c}
+ x.textAlign="center";x.fillStyle=NAVY;x.font=font(38,null,800);x.fillText("التاريخ",W/2,H-240);x.fillText($("dt").value.trim()||"………………",W/2,H-175);NAVY="#2a4170";OR="#b85a34";return c}
 function picked(){return[].map.call($("sts").querySelectorAll("input:checked"),function(i){return i.value}).concat($("gx").value.split(/[،,]/).map(function(t){return t.trim()}).filter(Boolean))}
 /* كل عنصر = شهادة واحدة (قائمة أسمائها) */
 function sheets(){if(isG()){var g=picked();return g.length?[g]:[]}var v=$("st").value;if(v==="*")return roster().map(function(s){return[s.name]});var n=v||$("nm").value.trim();return n?[[n]]:[]}
@@ -146,10 +147,10 @@ var sch=get(AR4?"bousla_school_ar4":"bousla_school",{});
 $("sc").value=(sch.n?(/مدرسة|ابتدائية|متوسطة/.test(sch.n)?sch.n:(AR4?"ابتدائية ":"متوسطة ")+sch.n):"");
 $("s1").value=META.s1||"معلم المادة";$("s2").value=META.s2||"مدير المدرسة";
 $("tn").value=META.tn||localStorage.getItem("bousla_tname")||"";$("mg").value=META.mg||"";
-$("ds").value=META.ds||(AR4?"d3":"d1");$("fn").value=META.fn||"'Aref Ruqaa'";
+$("ds").value=META.ds||(AR4?"d3":"d1");$("fn").value=META.fn||"'Aref Ruqaa'";$("bg").value=META.bg||"c";
 $("cl").innerHTML=CL.map(function(c){return"<option>"+c+"</option>"}).join("");
 ["ti","bd","pre","dt"].forEach(function(i){$(i).oninput=draw});
-["tn","mg","sc","ds","fn","s1","s2"].forEach(function(i){$(i).addEventListener("input",function(){META[i]=$(i).value;set("bousla_shahada_meta",META);draw()})});
+["tn","mg","sc","ds","fn","bg","s1","s2"].forEach(function(i){$(i).addEventListener("input",function(){META[i]=$(i).value;set("bousla_shahada_meta",META);draw()})});
 $("tp").onchange=pick;$("cl").onchange=fillS;$("st").onchange=draw;
 $("sv").onclick=function(){var t=$("ti").value.trim(),b=$("bd").value.trim(),nm2=$("tpn").value.trim()||t;if(!t||!b){$("msg").textContent="اكتب العنوان والنص أولًا.";return}mine.push([nm2,t,b,$("pre").value.trim(),$("ds").value,$("fn").value,stk.filter(function(k){return k.e}).map(function(k){return{e:k.e,x:k.x,y:k.y,s:k.s}})]);set("bousla_shahada_tpl",mine);fillT(tpls().length-1);$("msg").textContent="حُفظ في قوالبك ✓"};
 $("rm").onclick=function(){mine.splice(+$("tp").value-base().length,1);set("bousla_shahada_tpl",mine);fillT(0);$("msg").textContent="حُذف القالب."};
