@@ -11,12 +11,14 @@ service cloud.firestore {
         get(/databases/$(database)/documents/worksheets/$(w)).data.owner == request.auth.uid;
     }
 
-    // المشرف: تُنشأ وثيقته يدويًا من لوحة Firebase (admins/رقم حسابه)
+    // المشرف: من له وثيقة في admins/رقم_حسابه
     function isAdmin() {
       return isTeacher() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
     match /admins/{u} {
       allow get: if isTeacher() && u == request.auth.uid;
+      // للتسجيل الأول من لوحة التحكم، أضف في Firebase (برقم حسابك بدل ADMIN_UID):
+      // allow create: if isTeacher() && u == request.auth.uid && u == 'ADMIN_UID';
     }
     // تشغيل بوابة المعلمين وإيقافها
     match /settings/{d} {

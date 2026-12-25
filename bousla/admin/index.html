@@ -28,6 +28,8 @@ onAuthStateChanged(auth, u => {
 async function draw() {
   let admin = false;
   try { admin = (await getDoc(doc(db, "admins", user.uid))).exists(); } catch {}
+  // التسجيل الأول: لا ينجح إلا للحساب المحدد في قواعد الحماية
+  if (!admin) try { await setDoc(doc(db, "admins", user.uid), {role:"admin"}); admin = true; } catch {}
   if (!admin) {
     app.innerHTML = '<div class="c"><p>لم يُسجَّل هذا الحساب مشرفًا بعد. رقم حسابك (اضغط عليه لتحديده ثم انسخه):</p><code>' + esc(user.uid) + '</code></div><button id="re">تحقّق مرة أخرى</button><button id="out">خروج</button>';
     document.getElementById("re").onclick = draw; document.getElementById("out").onclick = () => signOut(auth); return;
