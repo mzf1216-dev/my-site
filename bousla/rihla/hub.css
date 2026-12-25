@@ -34,3 +34,6 @@ h1{font-size:2rem;line-height:1.5}.sub{margin:-8px 0 8px}#mood{margin-bottom:10p
 #grow .box.me{background:linear-gradient(180deg,#fffdf6,#ffeec2);color:#4a3208;border:6px double #c9891a;border-radius:22px;text-align:center;font-size:1.12rem}
 #grow .box.me h2{color:#b85a34;font:700 1.9rem "Aref Ruqaa",serif;margin:0 0 8px}#grow .box.me p{margin:6px 0}#grow .box.me b{display:block;color:#a9740f}
 .faces button.on,.chip.on,.chips button.on,#mood .faces button.on,.tl.on{background:linear-gradient(135deg,#ffd98a,#c9891a)!important;border-color:#a9740f!important;color:#2a1c05!important}
+
+/* «زادك اليوم» صار دائرة في صفحة المرحلة */
+#zad .box.me.zad{display:none}
