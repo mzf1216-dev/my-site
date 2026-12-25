@@ -36,12 +36,25 @@
       var fl = document.createElement("link"); fl.rel = "stylesheet";
       fl.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Lalezar&family=Amiri:wght@700&display=swap";
       var st = document.createElement("style");
-      st.textContent = "#tgate .tgc{margin:auto;width:min(420px,100%);background:#2a4170!important;border:2px solid #c9891a!important;border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(42,65,112,.14)}#tgate img{width:104px;height:104px;margin:0}#tgate h2{font:400 2rem/1.3 Lalezar,Cairo,sans-serif;letter-spacing:0}#tgate .tgq{min-height:5.4em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#f3c56b}#tgate .tgq span{animation:tgin .6s both}#tgate .tgq small{font-size:.75rem;color:#FFF3E0;opacity:.75}@keyframes tgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#tgate .tgs{background:#c9891a;height:3px;width:56px;border-radius:9px}#tgate button,#tgate a{font:800 1.05rem/1.8 Cairo,sans-serif;border:2px solid #2a4170;border-radius:99px;padding:8px 28px;background:#2a4170;color:#FFF3E0;cursor:pointer;text-decoration:none;box-shadow:none;width:100%;max-width:280px;margin:0;box-sizing:border-box}#tgate #tgin,#tgate #tgre{background:#a84f2b;border-color:#a84f2b}#tgate a{background:#FFF3E0;border-color:#FFF3E0;color:#2a4170}#tgate .tgc p,#tgate .tgc h2{margin:0;color:#FFF3E0!important;background:none;border:0;padding:0}#tgate p:empty{display:none}@media print{#tgate{display:none!important}}";
+      st.textContent = "#tgate .tgc{margin:auto;width:min(420px,100%);background:#2a4170!important;border:2px solid #c9891a!important;border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(42,65,112,.14)}#tgate img{width:104px;height:104px;margin:0}#tgate h2{font:400 2rem/1.3 Lalezar,Cairo,sans-serif;letter-spacing:0}#tgate .tgq{min-height:5.4em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#f3c56b}#tgate .tgq span{animation:tgin .6s both}#tgate .tgq small{font-size:.75rem;color:#FFF3E0;opacity:.75}@keyframes tgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#tgate .tgs{background:#c9891a;height:3px;width:56px;border-radius:9px}#tgate button,#tgate a{font:800 1.05rem/1.8 Cairo,sans-serif;border:2px solid #2a4170;border-radius:99px;padding:8px 28px;background:#2a4170;color:#FFF3E0;cursor:pointer;text-decoration:none;box-shadow:none;width:100%;max-width:280px;margin:0;box-sizing:border-box}#tgate #tgin,#tgate #tgre{background:#a84f2b;border-color:#a84f2b}#tgate a{background:#FFF3E0;border-color:#FFF3E0;color:#2a4170}#tgate .tgc p,#tgate .tgc h2{margin:0;color:#FFF3E0!important;background:none;border:0;padding:0}#tgate p:empty{display:none}#tgate .tgt{position:absolute;inset:0;background:#FFF3E0;display:flex;padding:16px;overflow:auto}#tgate .tgt .tgc{gap:8px;padding:16px}#tgate img.tgs1{width:auto;height:min(54vh,520px);max-width:100%;border-radius:18px;border:3px solid #FFF3E0}#tgate .tgn{display:flex;gap:10px;width:100%;justify-content:center}#tgate .tgn button{width:auto;flex:1;max-width:160px}#tgate .tgn .tgx{background:#a84f2b;border-color:#a84f2b}#tgate .tgn .tgp,#tgate #tgtour{background:#FFF3E0;border-color:#FFF3E0;color:#2a4170}@media print{#tgate{display:none!important}}";
       document.head.appendChild(fl); document.head.appendChild(st); words();
     }
     box.innerHTML = '<div class="tgc"><img src="' + new URL("logo-inv.svg", me).href + '" alt="شعار بوصلة"><h2>بوصلة</h2><p>' + NAMES[S] + '</p><span class="tgs"></span>' + html + '<div class="tgq"></div></div>';
     say();
     return box;
+  }
+  /* جولة للزائر: صور للأدوات قبل أن يُعتمد */
+  var TOUR = [["sijil", "سجل المتابعة", "الحضور والدرجات والتحليل والخطة العلاجية"], ["jadwal", "جدولي", "حصصك اليوم والدرس المطابق لكل حصة"], ["awraq", "التقويم التفاعلي", "أوراق عمل واختبارات ورصد للدرجات"], ["play", "شرائح الدروس", "عرض جاهز للفصل، تنسدل عناصره واحدًا واحدًا"]];
+  function tour(i) {
+    var t = box.querySelector(".tgt");
+    if (!t) { t = document.createElement("div"); t.className = "tgt"; box.appendChild(t); }
+    var x = TOUR[i], last = i === TOUR.length - 1;
+    t.innerHTML = '<div class="tgc"><h2>' + x[1] + "</h2><p>" + x[2] + '</p><img class="tgs1" alt="' + x[1] + '" src="' + new URL("tour/" + S + "-" + x[0] + ".webp", me).href + '"><p>' + "١٢٣٤"[i] + ' من ٤</p><div class="tgn"><button type="button" class="tgp">' + (i ? "السابق" : "إغلاق") + '</button><button type="button" class="tgx">' + (last ? "إنهاء الجولة" : "التالي") + "</button></div></div>";
+    t.querySelector(".tgp").onclick = function () { if (i) tour(i - 1); else t.remove(); };
+    t.querySelector(".tgx").onclick = function () { if (last) t.remove(); else tour(i + 1); };
+  }
+  function tourBtn() {
+    var b = box.querySelector("#tgtour"); if (b) b.onclick = function () { tour(0); };
   }
   function open() { if (box) { box.remove(); box = null; } }
   function allowed() { return get(OK).split(",").indexOf(S) > -1; }
@@ -51,13 +64,15 @@
   Promise.all([import(new URL("firebase-config.js", me).href), import(F + "firebase-auth.js"), import(F + "firebase-firestore.js")]).then(function (m) {
     var cfg = m[0], A = m[1], D = m[2], db = cfg.db, auth = cfg.auth;
     function signBtn(text) {
-      show(text + '<button type="button" id="tgin">دخول بحساب قوقل</button><p id="tger"></p><a href="' + home + '">رجوع</a>')
+      show(text + '<button type="button" id="tgin">دخول بحساب قوقل</button><button type="button" id="tgtour">جولة في بوصلة</button><p id="tger"></p><a href="' + home + '">رجوع</a>')
         .querySelector("#tgin").onclick = function () { A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch(function (e) { var p = document.getElementById("tger"); if (p) p.textContent = "تعذّر الدخول، أعد المحاولة. (" + e.code + ")"; }); };
+      tourBtn();
     }
     function other(msg) {
-      show("<p>" + msg + '</p><button type="button" id="tgre">تحقّق مرة أخرى</button><button type="button" id="tgout">دخول بحساب آخر</button><a href="' + home + '">رجوع</a>');
+      show("<p>" + msg + '</p><button type="button" id="tgre">تحقّق مرة أخرى</button><button type="button" id="tgout">دخول بحساب آخر</button><button type="button" id="tgtour">جولة في بوصلة</button><a href="' + home + '">رجوع</a>');
       document.getElementById("tgre").onclick = function () { location.reload(); };
       document.getElementById("tgout").onclick = function () { A.signOut(auth); };
+      tourBtn();
     }
     async function check(u) {
       if (!u || u.isAnonymous) { set(OK, ""); return signBtn("<p>ادخل بحسابك ليفتح لك المشرف مادتك.</p>"); }
