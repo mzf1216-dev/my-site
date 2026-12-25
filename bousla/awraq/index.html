@@ -393,6 +393,15 @@ const weeklyItems = list => list.map(x => {
     + (wk ? '<span class="dd-t">الأسبوع</span><span class="dd-n">'+esc(x.week)+'</span>' : '<span class="dd-u">'+(ex?"اختبار":"أسبوعي")+'</span><span class="dd-t">'+esc(x.title)+'</span>')
     + '<span class="dd-p2">'+esc(x.sub||"")+'</span></div>'; });
 
+/* اختبار الفترة: لكل فترة النموذج الجاهز إن وُجد، ثم «نموذج من إعدادك» */
+const examItems = list => [["الأولى", /p1(\.json)?$/], ["الثانية", /p2(\.json)?$/]].flatMap(([n, re]) => ['<div class="mut" style="padding:10px 8px 2px;font-weight:800">الفترة '+n+'</div>']
+  .concat(weeklyItems(list.filter(x => re.test(x.file))), '<div class="dd-i dd-wk" data-f="own:'+n+'" data-t="اختبار الفترة '+n+'" style="--uc:var(--c-teal)"><span class="dd-t">نموذج من إعدادك</span></div>'));
+function ownExam(title, sid) {
+  if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) return;
+  bank = null; const t = $(sid+"t"); if (t) t.textContent = title+" · من إعدادك";
+  $("ob").innerHTML = ""; $("ti").value = title; $("ls").value = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs();
+}
+
 const IC = {
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
@@ -414,7 +423,7 @@ function newSheet(m) {
   const d = DEF[mode], sid = SEL[mode];
   const pickBox = mode === "ws"
     ? '<b>ابدأ من درس جاهز (اختياري)</b><div class="mut">اختر درسًا فتُملأ الورقة بأسئلة تقيس أهدافه، أو اتركها فارغة واكتب أسئلتك.</div>'+ddHtml(sid, "— اختر الورقة —")
-    : '<b>'+(mode==="weekly"?"اختر الأسبوع":(TERM===2?"اختبار الفترة":"اختبار الفترة الأولى"))+'</b><div class="mut">'+(mode==="weekly"?(AR4?"أسئلة من دروس الأسبوع حسب توزيعك.":"8 أسئلة من الأقسام الأربعة: 6 اختيار من متعدد وسؤالان مقاليان."):(AR4?"أسئلة من دروس الأسابيع حسب توزيعك.":"30 سؤالًا موزعة على الأقسام الأربعة."))+' راجعها وعدّل ما تشاء قبل النشر.</div>'+ddHtml(sid, "— اختر الاختبار —");
+    : '<b>'+(mode==="weekly"?"اختر الأسبوع":"اختبار الفترة")+'</b><div class="mut">'+(mode==="weekly"?(AR4?"أسئلة من دروس الأسبوع حسب توزيعك.":"8 أسئلة من الأقسام الأربعة: 6 اختيار من متعدد وسؤالان مقاليان."):(AR4?"أسئلة من دروس الأسابيع حسب توزيعك.":"30 سؤالًا موزعة على الأقسام الأربعة."))+' راجعها وعدّل ما تشاء قبل النشر.</div>'+ddHtml(sid, "— اختر الاختبار —");
   e.innerHTML = '<div class="pbx">'+pickBox+'<div id="ob"></div></div>'
     +'<div class="schbox"></div>'
     +'<label>عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'<input type="text" class="field" id="ti" maxlength="100" placeholder="اكتب عنوان '+(mode==="ws"?"الورقة":"الاختبار")+'"></label>'
@@ -450,6 +459,7 @@ function newSheet(m) {
   (async () => {
     try {
       if (mode === "ws") bindDD(sid, ["<div class=\"dd-i dd-empty\" data-f=\"\">— ورقة فارغة —</div>"].concat(lessonItems(await getIdx("../manhaj/"+BK()+"/index.json"))), (f, it) => pickBank(f, BK(), it.dataset.t, sid));
+      else if (mode === "exam") bindDD(sid, examItems((await getIdx("../manhaj/"+WKD()+"/index.json")).filter(x => x.kind === "exam" && (TERM === 2 || !/p2(\.json)?$/.test(x.file)))), (f, it) => f.startsWith("own:") ? ownExam(it.dataset.t, sid) : pickBank(f, WKD(), it.dataset.t, sid));
       else bindDD(sid, weeklyItems((await getIdx("../manhaj/"+WKD()+"/index.json")).filter(x => x.kind === mode && (TERM === 2 || !/p2(\.json)?$/.test(x.file)))), (f, it) => pickBank(f, WKD(), it.dataset.t, sid));
     } catch { const ob = $("ob"); if (ob) ob.innerHTML = '<div class="mut">تعذّر تحميل البنك.</div>'; }
   })();
