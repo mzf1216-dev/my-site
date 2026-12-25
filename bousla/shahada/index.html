@@ -112,10 +112,16 @@ function frame(x,d){
  else if(d==="d4"){rr(50,30,16,"#1f7a4a");rr(82,20,6,GOLD);x.font="150px sans-serif";[[190,230],[W-190,230],[190,H-110],[W-190,H-110]].forEach(function(p){x.fillText("🌴",p[0],p[1])})}
  else if(d==="d5"){x.fillStyle=NAVY;x.fillRect(0,0,W,46);x.fillRect(0,H-46,W,46);x.fillStyle=OR;x.fillRect(0,46,W,22);x.fillRect(0,H-68,W,22);rr(110,24,4,GOLD)}
  else{rr(50,100,20,GOLD);x.font="140px sans-serif";[[OR,W-140,190],[GOLD,140,190],[NAVY,W-140,H-90],["#1f7a4a",140,H-90]].forEach(function(a){x.fillStyle=a[0];x.fillText("★",a[1],a[2])})}}
+/* علامة بوصلة خفيفة: حلقات كخلفية المنصة، وفي مركزها حوض الباء ونقطتها */
+function wm(x){var cx=W/2,cy=H/2,m=Math.min(W,H);x.save();x.beginPath();x.rect(100,100,W-200,H-200);x.clip();x.lineCap="round";
+ x.strokeStyle="#2a4170";x.lineWidth=3;x.globalAlpha=.09;for(var i=2;i<=9;i++){x.beginPath();x.arc(cx,cy,m*.085*i,0,7);x.stroke()}
+ x.setLineDash([4,26]);x.lineWidth=16;x.beginPath();x.arc(cx,cy,m*.3825,0,7);x.stroke();x.setLineDash([]);
+ var k=m*.0062;x.translate(cx-60*k,cy-62*k);x.scale(k,k);x.globalAlpha=.05;x.strokeStyle=x.fillStyle="#cb6e47";x.lineWidth=8;
+ x.beginPath();x.moveTo(20,44);x.bezierCurveTo(20,86,100,86,100,44);x.stroke();x.beginPath();x.arc(60,100,6.5,0,7);x.fill();x.restore()}
 var stk=[],sel=-1,drag=null;
 function render(list,mark){
  var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),F=$("fn").value,g=isG();
- x.direction="rtl";x.textAlign="center";x.fillStyle="#FFF9EF";x.fillRect(0,0,W,H);frame(x,$("ds").value);
+ x.direction="rtl";x.textAlign="center";x.fillStyle="#FFF9EF";x.fillRect(0,0,W,H);frame(x,$("ds").value);wm(x);
  var y=215;function line(t,px,f,col,gap,w){var s=px;x.font=font(s,f,w);while(x.measureText(t).width>W-360&&s>24){s-=4;x.font=font(s,f,w)}x.fillStyle=col;x.fillText(t,W/2,y);y+=gap}
  line($("sc").value,58,"'Aref Ruqaa'",NAVY,160,800);line($("ti").value||(mark?"عنوان الشهادة":""),124,F,$("ti").value?OR:"#c9b8a8",130);line($("pre").value,46,null,NAVY,125,800);
  var nm=list.filter(Boolean),px=g?(nm.length>8?48:64):104,rows;x.font=font(px,F);
