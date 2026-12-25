@@ -6,3 +6,4 @@
 - `objectives-conv.py`: تحويل صياغة الأهداف إلى صيغة «نتعرف على… نحدد…».
 - `book-decode.py`: فك نص كتاب لغتي المعكوس المستخرج من درايف.
 - بعد أي تعديل على العروض: `python3 ../manhaj/slides-web.gen.py` من مجلد `slides/` لتحديث نسخة الجوال.
+- `build_lesson.py` و`lessons_ar4.py`: بناء عرض درس من محتوى معرَّف في `lessons_ar4.py` (معلومة، حوار، فكّر وأجب)، وتشغيله: `python3 build_lesson.py 05-al-lam` مع تحديد OUTDIR وWORK. بعده تُشغَّل أدوات drive وweb.
