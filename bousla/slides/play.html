@@ -43,8 +43,15 @@ button.alt,a.x{background:#2a4170}
 #pg{white-space:nowrap}button,a.x{white-space:nowrap;padding-inline:16px}
 #nx.last{animation:h 1.4s ease-in-out infinite;outline:3px solid #2a4170;outline-offset:2px}
 @media(min-width:900px) and (min-height:600px){html{font-size:24px}.n{font-size:17px;zoom:1.3}#in{max-width:1100px}img{max-height:36vh}}
+#st{min-height:0}
+#fin{align-self:flex-end;margin:8px 10px 0;flex:none;justify-content:center;font-size:.9rem;min-height:40px;background:#2a4170;color:#FFF3E0}
+#ask{position:fixed;inset:0;z-index:5;background:#FFF3E0;color:#2a4170;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+#ask[hidden],#fin[hidden]{display:none}#ask h2{margin:0;font:400 1.9rem/1.5 Lalezar,Cairo,sans-serif}
+#ask button{justify-content:center;min-width:220px;background:#2a4170;color:#FFF3E0}#ask button.go{background:#b85a34;color:#fff}
 </style></head><body>
 <div id="br" aria-hidden="true"><b></b></div>
+<button id="fin" type="button" hidden>ختام الحصة</button>
+<div id="ask" hidden></div>
 <div id="st" aria-live="polite"><div id="in">جارٍ التحميل…</div></div>
 <footer><button class="alt" id="pv" type="button">السابق</button><span id="pg"></span><a class="x" href="../sijil/" id="bk">إغلاق</a><button id="nx" type="button">التالي</button></footer>
 <script>
@@ -56,20 +63,32 @@ if(s.t.every(function(t){return t[0].i})&&!s.n)return h;return h?(card?'<div cla
 function steps(){return D[i].filter(function(s){return s.k>0})}
 function teaser(){var n=steps()[k].n;return'<div id="hi">'+(n?'<small>الفكرة '+hd(n)+'</small>':"")+'<b>؟</b><small>المس لتكشفها</small></div>'}
 function first(){return D[i].some(function(s){return!s.k})?0:Math.min(1,steps().length)}
+/* مكان الوقوف يُحفظ لكل درس ولكل شعبة، على جهاز المعلم */
+var AR=d.indexOf("ar4/")==0,CL="",mid=false,ready=false;
+function places(){try{return JSON.parse(localStorage.getItem("bousla_pos_v1")||"{}")||{}}catch(e){return{}}}
+function keep(v){var p=places(),id=d+"|"+CL;if(v)p[id]=v;else delete p[id];try{localStorage.setItem("bousla_pos_v1",JSON.stringify(p))}catch(e){}}
+function ask(title,list){var a=el("ask");a.innerHTML="<h2>"+title+"</h2>";list.forEach(function(o){var b=document.createElement("button");b.type="button";b.className=o[2]||"";b.textContent=o[0];b.onclick=function(){a.hidden=true;o[1]()};a.appendChild(b)});a.hidden=false}
+function begin(){ready=true;el("fin").hidden=false;el("fin").textContent="ختام الحصة · "+hd(CL);k=first();draw()}
+function resume(c){CL=c;var v=places()[d+"|"+CL];if(v&&v.i<D.length-1)ask("وقفنا مع "+hd(esc(CL))+" في الشريحة "+hd(v.i+1),[["نكمل من حيث وقفنا",function(){i=v.i;begin();k=Math.min(v.k,steps().length);draw()},"go"],["من البداية",function(){i=0;begin()}]]);else begin()}
+function start(){var G=AR?"رابع":"ثالث",c=[];try{c=JSON.parse(localStorage.getItem(AR?"bousla_my_cls_ar4":"bousla_my_cls")||"[]")}catch(e){}
+if(!Array.isArray(c)||!c.length)c=[1,2,3,4,5].map(function(n){return G+" "+n});
+el("in").textContent="";if(c.length==1)resume(c[0]);else ask("لأي شعبة هذه الحصة؟",c.map(function(x){return[hd(x),function(){resume(x)}]}))}
+function finish(){if(!ready||mid||i>=D.length-1)return;mid=true;keep({i:i,k:k});el("in").innerHTML=ending();el("st").scrollTop=0;el("fin").hidden=true;el("nx").className="";el("nx").textContent="التالي"}
+function back(){mid=false;el("fin").hidden=false;draw()}
 /* شريحة الختام: تُضاف بعد آخر شريحة، واسم المعلم من بياناته المحفوظة */
 function ending(){var n="",g="";try{n=(localStorage.getItem("bousla_tname")||"").trim();g=localStorage.getItem("bousla_tgender")||""}catch(e){}
-return'<div id="end"><h1>انتهى درسنا لهذا اليوم</h1>'+(n?"<p>"+(g=="f"?"محبتكم معلمتكم":"محبكم معلمكم")+"</p><b>أ. "+esc(n)+"</b>":"")+"</div>"}
+return'<div id="end"><h1>'+(mid?"انتهت حصتنا لهذا اليوم":"انتهى درسنا لهذا اليوم")+"</h1>"+(n?"<p>"+(g=="f"?"محبتكم معلمتكم":"محبكم معلمكم")+"</p><b>أ. "+esc(n)+"</b>":"")+"</div>"}
 /* تذكير على آخر شريحة: «التالي» ينبض حتى لا تُنسى شريحة الختام */
 function remind(){var b=el("nx"),last=i==D.length-2&&k>=steps().length;b.className=last?"last":"";b.textContent=last?"التالي: الختام":"التالي";b.style.visibility=i==D.length-1?"hidden":""}
-function draw(add){if(i==D.length-1&&!add){remind();el("in").innerHTML=ending();el("br").firstChild.style.width="100%";el("pg").textContent=hd(D.length)+" / "+hd(D.length);el("st").scrollTop=0;return}if(add>0){el("in").insertAdjacentHTML("beforeend",step(steps()[k-1],"new"))}else{var st=D[i].filter(function(s){return!s.k}).map(function(s){return step(s)}).join(""),c=steps().slice(0,k).map(function(s){return step(s,"old")}).join("");
+function draw(add){el("fin").hidden=i==D.length-1;if(i==D.length-1&&!add){keep(null);remind();el("in").innerHTML=ending();el("br").firstChild.style.width="100%";el("pg").textContent=hd(D.length)+" / "+hd(D.length);el("st").scrollTop=0;return}if(add>0){el("in").insertAdjacentHTML("beforeend",step(steps()[k-1],"new"))}else{var st=D[i].filter(function(s){return!s.k}).map(function(s){return step(s)}).join(""),c=steps().slice(0,k).map(function(s){return step(s,"old")}).join("");
 el("in").innerHTML=st+c}
 var h=el("hi");if(h)h.remove();if(k<steps().length)el("in").insertAdjacentHTML("beforeend",teaser());
 el("br").firstChild.style.width=((i+(steps().length?k/steps().length:1))/D.length*100)+"%";el("pg").textContent=hd(i+1)+" / "+hd(D.length);if(add)el("st").scrollTo({top:el("st").scrollHeight,behavior:"smooth"});else el("st").scrollTop=0;remind()}
-function next(){if(!D)return;if(k<steps().length){k++;draw(1)}else if(i<D.length-1){i++;k=first();draw()}}
-function prev(){if(!D)return;if(k>first()){k--;draw()}else if(i>0){i--;k=steps().length;draw()}}
-el("nx").onclick=next;el("pv").onclick=prev;el("st").onclick=next;
+function next(){if(!ready)return;if(mid)return back();if(k<steps().length){k++;draw(1)}else if(i<D.length-1){i++;k=first();draw()}}
+function prev(){if(!ready)return;if(mid)return back();if(k>first()){k--;draw()}else if(i>0){i--;k=steps().length;draw()}}
+el("fin").onclick=finish;el("nx").onclick=next;el("pv").onclick=prev;el("st").onclick=next;
 el("bk").onclick=function(e){if(history.length>1){e.preventDefault();history.back()}else if(window.opener){e.preventDefault();window.close()}};
 if(d.indexOf("ar4/")==0)el("bk").href="../sijil/?s=ar4";
 addEventListener("keydown",function(e){if(e.target.tagName=="BUTTON")return;if(["Enter"," ","PageDown","ArrowLeft","ArrowDown"].indexOf(e.key)>-1){e.preventDefault();next()}else if(["PageUp","ArrowRight","ArrowUp","Backspace"].indexOf(e.key)>-1){e.preventDefault();prev()}});
-if(/^(ar4\/)?[a-z0-9-]+$/.test(d))fetch("web/"+d+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D=j.concat([[]]);k=first();draw()}).catch(function(){el("in").textContent="تعذّر فتح العرض، تأكد من الاتصال ثم أعد المحاولة."});else el("in").textContent="لم يُحدَّد عرض.";
+if(/^(ar4\/)?[a-z0-9-]+$/.test(d))fetch("web/"+d+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D=j.concat([[]]);start()}).catch(function(){el("in").textContent="تعذّر فتح العرض، تأكد من الاتصال ثم أعد المحاولة."});else el("in").textContent="لم يُحدَّد عرض.";
 </script></body></html>
