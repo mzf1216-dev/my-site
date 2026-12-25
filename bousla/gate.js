@@ -51,7 +51,7 @@
     var t = document.createElement("div"); t.className = "tgt";
     var rows = [["الاسم", get("bousla_tname").trim()], ["المدرسة", school("bousla_school") || school("bousla_school_ar4")]];
     ["tgst", "tgg", "tgm2"].forEach(function (id, i) { var e = box.querySelector("#" + id); rows.push([["المرحلة", "الصف", "المادة"][i], e.options[e.selectedIndex].text]); });
-    t.innerHTML = '<div class="tgc"><h2>تأكد من بياناتك</h2><dl></dl><p class="tgw">⚠️ ستظهر كما هي في كل أعمالك داخل المنصة.</p><button type="button" class="tgok">صحيحة، ادخل بقوقل</button><button type="button" class="tged">تعديل</button></div>';
+    t.innerHTML = '<div class="tgc"><h2>تأكد من بياناتك</h2><dl></dl><p class="tgw">⚠️ ستظهر كما هي في كل سجلاتك، ولن تستطيع تغييرها. ويعمل حسابك على جهازين فقط.</p><button type="button" class="tgok">صحيحة، ادخل بقوقل</button><button type="button" class="tged">تعديل</button></div>';
     var dl = t.querySelector("dl");
     rows.forEach(function (r) { var a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = r[0]; b.textContent = r[1]; dl.appendChild(a); dl.appendChild(b); });
     box.appendChild(t);
@@ -78,6 +78,17 @@
   /* المفتاح ينتهي بـ _ar4 حتى لا يفصله ar4.js بين المادتين */
   var ON = "bousla_gate_on_ar4", OK = "bousla_gate_ok_ar4";
   var box, k = 0;
+  /* المعتمد والمنتظر: الاسم والمدرسة كما سُجّلا، ولا يُعدَّلان */
+  var LOCK = "bousla_gate_lock_ar4";
+  function lock() {
+    var v = get(LOCK).split("|"); if (!v[0]) return false;
+    var changed = get("bousla_tname") !== v[0];
+    set("bousla_tname", v[0]); set("bousla_name", v[0]);
+    if (v[1]) ["bousla_school", "bousla_school_ar4"].forEach(function (k) { var o = {}; try { o = JSON.parse(get(k) || "{}") || {}; } catch (e) {} if (o.n !== v[1]) { o.n = v[1]; set(k, JSON.stringify(o)); changed = true; } });
+    [["wNm", v[0]], ["scn", v[1]]].forEach(function (p) { var e = document.getElementById(p[0]); if (e && p[1]) { e.value = p[1]; e.readOnly = true; e.title = "مقفل، لتعديله راجع المشرف"; } });
+    return changed;
+  }
+  lock();
   /* عبارات الشاشة الرئيسية، ويُضاف إليها القصير من «زادك» */
   var SAY = [["معلّم واثق، وطالب يحب الحصة"], ["كل مرحلة لها بوصلتها"], ["خطوة واضحة اليوم، وأثر باقٍ غدًا"], ["اتجاهك الواضح في تقويم منضبط وتعليم يترك أثرًا"]];
   function say() {
@@ -132,7 +143,7 @@
   Promise.all([import(new URL("firebase-config.js", me).href), import(F + "firebase-auth.js"), import(F + "firebase-firestore.js")]).then(function (m) {
     var cfg = m[0], A = m[1], D = m[2], db = cfg.db, auth = cfg.auth;
     function signBtn(text) {
-      var ks = HOME ? '<p class="tgw">⚠️ اكتب بياناتك بدقة، فهي تنتقل معك إلى كل أعمالك في المنصة.</p><label for="tgnm">اسمك الثلاثي</label><input id="tgnm" maxlength="40" autocomplete="name" placeholder="مثال: محمد أحمد الزهراني"><label for="tgsc">اسم مدرستك</label><input id="tgsc" maxlength="30" placeholder="مثال: الأمل"><select id="tgst" aria-label="مرحلتك"></select><select id="tgg" aria-label="صفك"></select><select id="tgm2" aria-label="مادتك"></select>' : "";
+      var ks = HOME ? '<p class="tgw">⚠️ اكتب بياناتك بدقة، فهي تنتقل معك إلى كل أعمالك في المنصة.</p><label for="tgnm">سجّل اسمك الثلاثي أو كاملًا</label><input id="tgnm" maxlength="40" autocomplete="name" placeholder="مثال: محمد أحمد الزهراني"><p class="tgw">سيظهر اسمك في كل سجلاتك وداخل المنصة، <b>ولن يتغير</b> بعد التسجيل.</p><label for="tgsc">اسم مدرستك</label><input id="tgsc" maxlength="30" placeholder="مثال: الأمل"><select id="tgst" aria-label="مرحلتك"></select><select id="tgg" aria-label="صفك"></select><select id="tgm2" aria-label="مادتك"></select>' : "";
       var away = !HOME && location.pathname.indexOf("/slides/") < 0 && !(three() && mySchool());
       show(text + ks + (away ? '<a class="tgp1" href="' + home + '#stages">فعّل حسابك</a>' : '<button type="button" id="tgin">دخول بحساب قوقل</button>') + '<button type="button" id="tgtour">جولة في بوصلة</button><p id="tger"></p><a href="' + home + '">رجوع</a>' + (HOME ? '<small><u data-adm>دخول المشرف</u></small>' : ""))
         ;
@@ -159,17 +170,30 @@
       if (busy) return; busy = true;
       try { await verify(u); } finally { busy = false; }
     }
+    /* جهازان لكل معلم. وإن لم تُنشر قاعدة الأجهزة بعد فلا نمنع أحدًا */
+    async function device(ref, list) {
+      var id = get("bousla_gate_dev_ar4");
+      if (!id) { id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); set("bousla_gate_dev_ar4", id); }
+      if (list.indexOf(id) > -1) return true;
+      if (list.length >= 2) return false;
+      try { await D.updateDoc(ref, {devices: list.concat(id)}); } catch (e) {}
+      return true;
+    }
     async function verify(u) {
       if (!u || u.isAnonymous) { set(OK, ""); return signBtn(HOME ? "<p>حتى تتابع إلى الأدوات، فعّل حسابك.</p>" : "<p>ادخل بحسابك ليفتح لك المشرف مادتك.</p>"); }
       try {
-        if ((await D.getDoc(D.doc(db, "admins", u.uid))).exists()) { set(OK, "g9,ar4"); return open(); }
+        if ((await D.getDoc(D.doc(db, "admins", u.uid))).exists()) { set(OK, "g9,ar4"); set(LOCK, ""); return open(); }
         var ref = D.doc(db, "teachers", u.uid), t = await D.getDoc(ref);
         if (!t.exists()) {
           if (!ready()) { set(OK, ""); return signBtn("<p>أكمل بياناتك، ثم اضغط الدخول.</p>"); }
-          await D.setDoc(ref, {name: HOME ? myName() + " · " + mySchool() + REQ[pick] : String(u.displayName || "").slice(0, 40) + (REQ[S] || ""), email: String(u.email || "").slice(0, 120), status: "pending", subjects: [], createdAt: D.serverTimestamp()});
+          var rec = {name: HOME ? myName() + " · " + mySchool() + REQ[pick] : String(u.displayName || "").slice(0, 40) + (REQ[S] || ""), email: String(u.email || "").slice(0, 120), status: "pending", subjects: [], createdAt: D.serverTimestamp()};
+          await D.setDoc(ref, rec);
+          if (HOME) set(LOCK, myName() + "|" + mySchool());
           set(OK, ""); return other("وصل طلبك إلى المشرف. أخبره أنك سجّلت، ثم اضغط «تحقّق».");
         }
         var x = t.data(), bits = String(x.name || "").split(" · ");
+        if (bits.length === 3) { set(LOCK, bits[0] + "|" + bits[1]); if (lock() && location.pathname.indexOf("/slides/") < 0) return location.reload(); }
+        if (x.status === "approved" && !(await device(ref, x.devices || []))) { set(OK, ""); return other("حسابك مفعّل على جهازين. للدخول من هذا الجهاز راجع المشرف."); }
         if (bits.length === 3) docSchool = bits[1];
         if (x.status === "approved" && docSchool && !mySchool()) { keepSchool(docSchool); if (!myName()) set("bousla_tname", bits[0]); }
         set(OK, x.status === "approved" ? (x.subjects || []).join(",") : "");

@@ -40,13 +40,14 @@ async function draw() {
     app.innerHTML = '<div class="c" style="text-align:center"><b>التحكم في الدخول: ' + (on ? "يعمل" : "متوقف") + '</b><br><button class="go" id="sw">' + (on ? "إيقافه" : "تشغيله") + '</button></div>'
       + (list.length ? list.map(t => '<div class="c" data-id="' + esc(t.id) + '"><b>' + esc(t.name || "بلا اسم") + '</b> <span class="tag">' + (ST[t.status] || "") + '</span><br>' + esc(t.email)
         + Object.entries(SUBS).map(([k, v]) => '<label><input type="checkbox" value="' + k + '"' + ((t.subjects || []).includes(k) || (t.status === "pending" && String(t.name || "").endsWith(k === "ar4" ? " · لغتي" : " · إسلامية")) ? " checked" : "") + '>' + v + '</label>').join("")
-        + '<button class="go" data-a="approved">قبول</button><button data-a="blocked">إيقاف</button><button data-a="del">حذف</button></div>').join("") : "<p>لا توجد طلبات بعد.</p>")
+        + '<div>الأجهزة: ' + (t.devices || []).length + ' من 2</div><button data-a="dev">تصفير الأجهزة</button><button class="go" data-a="approved">قبول</button><button data-a="blocked">إيقاف</button><button data-a="del">حذف</button></div>').join("") : "<p>لا توجد طلبات بعد.</p>")
       + '<button id="re">تحديث</button><button id="out">خروج</button>';
     document.getElementById("sw").onclick = () => setDoc(doc(db, "settings", "gate"), {on:!on}).then(draw, fail);
     document.getElementById("re").onclick = draw; document.getElementById("out").onclick = () => signOut(auth);
     app.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
       const c = b.closest("[data-id]"), ref = doc(db, "teachers", c.dataset.id), a = b.dataset.a;
       const subjects = [...c.querySelectorAll("input:checked")].map(i => i.value);
+      if (a === "dev") { if (confirm("تصفير أجهزة هذا المعلم؟")) updateDoc(ref, {devices:[]}).then(draw, fail); return; }
       if (a === "approved" && !subjects.length) return alert("أشّر على المادة أولًا.");
       if (a === "del") { if (confirm("حذف طلب هذا المعلم؟")) deleteDoc(ref).then(draw, fail); return; }
       updateDoc(ref, {status:a, subjects}).then(draw, fail);

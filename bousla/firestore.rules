@@ -36,11 +36,17 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() <= 60
         && request.resource.data.email == request.auth.token.email;
       allow update, delete: if isAdmin();
+      // المعلم يضيف جهازه فقط، وبحد أقصى جهازين
+      allow update: if isTeacher() && u == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['devices'])
+        && request.resource.data.devices.size() <= 2
+        && request.resource.data.devices.hasAll(resource.data.get('devices', []));
     }
 
     match /worksheets/{w} {
       // الطالب يقرأ الورقة (الأسئلة فقط، والمفتاح في مستند منفصل)
-      allow read: if true;
+      allow get: if true;
+      allow list: if isTeacher() && resource.data.owner == request.auth.uid;
       allow create: if isTeacher() && request.resource.data.owner == request.auth.uid
                     && request.resource.data.questions.size() <= 60;
       allow update, delete: if isTeacher() && resource.data.owner == request.auth.uid;
