@@ -5,7 +5,7 @@
   function full() {
     var o = {}; try { o = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (_) {}
     var n = clean(o.n).trim();
-    return !n || /مدرسة|ابتدائية|متوسطة|ثانوية|مجمع/.test(n) ? n : STAGE + " " + n;
+    return !n || /مدرسة|ابتدائية|متوسطة|ثانوية|مجمع/.test(n) ? n : (/\/thanawi\//.test(location.pathname) ? "ثانوية" : STAGE) + " " + n;
   }
   /* اسم المعلم كما سجّله في سجل المتابعة: يُذيَّل به كل ما يُطبع أو يُصدَّر */
   function teacher() {
