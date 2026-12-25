@@ -435,6 +435,7 @@ th{font-size:.82rem}td,th{padding:4px}
 #wel .wfb .r{display:flex;gap:8px;flex-wrap:wrap}#wel .wfb .r button{flex:1;min-width:120px;font:inherit;font-weight:700;padding:8px;border-radius:8px;border:1px solid var(--brand);background:var(--card);color:var(--brand);cursor:pointer}#wel .wfb .r button.p{background:var(--brand);color:var(--on-brand)}
 #wel .wfb small{color:var(--mut);display:block;min-height:1.2em}
 #wel .wcta{margin:4px auto 12px;max-width:34em;padding:14px;border-radius:var(--r-md);background:linear-gradient(135deg,var(--brand),var(--ac2));color:var(--on-brand);box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 30%,transparent)}
+#wel .wcta p.wnote{margin:8px 0 0;padding:6px 12px;border-radius:14px;background:#FFF3E0;color:#2a4170;font-size:.95rem}#wel .wcta p.wnote[hidden]{display:none}
 #wel .wcta p{margin:0 0 10px;font-weight:800;line-height:1.8;font-size:1.02rem}
 #wel .wcta .r{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #wel .wcta input{font:inherit;flex:1;min-width:150px;padding:9px 12px;border-radius:99px;border:0;background:rgba(255,255,255,.92);color:#2a4170;text-align:center}
@@ -767,7 +768,7 @@ html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
 <div class="wq" aria-live="off"><p id="wQ"></p></div>
 <div class="wd" id="wD" aria-label="العبارات"></div>
 <div class="wst" id="wS"></div>
-<div class="wcta"><p>سجّل اسمك لتستمتع بعملية تعليمية رائدة تقوم على تقويم منضبط</p><div class="wgx" role="group" aria-label="الصيغة"><button type="button" data-g="m">معلّم</button><button type="button" data-g="f">معلّمة</button></div><div class="r"><input id="wNm" type="text" maxlength="40" placeholder="اسمك (اختياري)" autocomplete="off" aria-label="اسمك"><button type="button" id="wSt">ابدأ من هنا ↑</button></div></div>
+<div class="wcta"><p>سجّل اسمك لتستمتع بعملية تعليمية رائدة تقوم على تقويم منضبط</p><div class="wgx" role="group" aria-label="الصيغة"><button type="button" data-g="m">معلّم</button><button type="button" data-g="f">معلّمة</button></div><div class="r"><input id="wNm" type="text" maxlength="40" placeholder="اكتب اسمك" autocomplete="off" aria-label="اسمك"><button type="button" id="wSt">ابدأ من هنا ↑</button></div><p class="wnote" id="wNote" role="status" hidden></p></div>
 <button class="wgo" id="wGo" type="button"></button>
 <details class="wfb"><summary>⭐ رضا المستفيد: شاركنا رأيك</summary>
 <form id="wF" onsubmit="return false"><fieldset><legend>سهّلت بوصلة عملي اليومي</legend><div class="fc"><label><input type="radio" name="wq0" value="راضٍ جدًا"><span><b aria-hidden="true">😊</b>راضٍ جدًا</span></label><label><input type="radio" name="wq0" value="راضٍ"><span><b aria-hidden="true">🙂</b>راضٍ</span></label><label><input type="radio" name="wq0" value="محايد"><span><b aria-hidden="true">😐</b>محايد</span></label><label><input type="radio" name="wq0" value="أطمح للأفضل"><span><b aria-hidden="true">🌱</b>أطمح للأفضل</span></label></div></fieldset><fieldset><legend>أصل إلى ما أريده بسرعة</legend><div class="fc"><label><input type="radio" name="wq1" value="راضٍ جدًا"><span><b aria-hidden="true">😊</b>راضٍ جدًا</span></label><label><input type="radio" name="wq1" value="راضٍ"><span><b aria-hidden="true">🙂</b>راضٍ</span></label><label><input type="radio" name="wq1" value="محايد"><span><b aria-hidden="true">😐</b>محايد</span></label><label><input type="radio" name="wq1" value="أطمح للأفضل"><span><b aria-hidden="true">🌱</b>أطمح للأفضل</span></label></div></fieldset><fieldset><legend>الشكل والخط مريحان لي</legend><div class="fc"><label><input type="radio" name="wq2" value="راضٍ جدًا"><span><b aria-hidden="true">😊</b>راضٍ جدًا</span></label><label><input type="radio" name="wq2" value="راضٍ"><span><b aria-hidden="true">🙂</b>راضٍ</span></label><label><input type="radio" name="wq2" value="محايد"><span><b aria-hidden="true">😐</b>محايد</span></label><label><input type="radio" name="wq2" value="أطمح للأفضل"><span><b aria-hidden="true">🌱</b>أطمح للأفضل</span></label></div></fieldset><fieldset><legend>المحتوى يخدم دروسي وأهدافها</legend><div class="fc"><label><input type="radio" name="wq3" value="راضٍ جدًا"><span><b aria-hidden="true">😊</b>راضٍ جدًا</span></label><label><input type="radio" name="wq3" value="راضٍ"><span><b aria-hidden="true">🙂</b>راضٍ</span></label><label><input type="radio" name="wq3" value="محايد"><span><b aria-hidden="true">😐</b>محايد</span></label><label><input type="radio" name="wq3" value="أطمح للأفضل"><span><b aria-hidden="true">🌱</b>أطمح للأفضل</span></label></div></fieldset><label class="sg" for="wFx">مقترحك</label><textarea id="wFx" placeholder="اكتب ما يسهّل عملك أكثر… (لا تكتب أسماء طلاب)"></textarea><div class="r"><button type="button" class="p" id="wFs">إرسال (واتساب وغيره)</button><button type="button" id="wFc">نسخ</button></div><small id="wFm" role="status"></small></form></details>
@@ -3070,6 +3071,15 @@ n.style.display="block";n.textContent=CONT?"مادة "+SN+" تُقوَّم با�
 </script>
 <script src="../contrast.js"></script>
 <script>/* فتح قسم مباشرة من صفحة «رحلتي»: #bl أو #plan */addEventListener("load",function(){var h=location.hash.slice(1);if(h==="bl"||h==="plan"){var b=document.querySelector('nav .btn[data-t="'+h+'"]');if(b)setTimeout(function(){b.click();b.scrollIntoView({block:"start"})},300)}})</script>
+<script>
+/* الاسم شرط لفتح السجلات، ويُعتمد فيها كلها */
+(function(){var nm=document.getElementById("wNm"),note=document.getElementById("wNote");if(!nm||!note)return;
+function say(t){note.textContent=t;note.hidden=false}
+nm.addEventListener("focus",function(){say("سيُعتمد اسمك في جميع سجلاتك: الدرجات والشهادات والمطبوعات.")});
+document.addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest("#nav [data-t],#wSt"))||(typeof ALLM!="undefined"&&ALLM))return;
+var v=nm.value.trim();try{if(v.length>1)localStorage.setItem("bousla_tname",v);if((localStorage.getItem("bousla_tname")||"").trim().length>1)return}catch(x){return}
+e.preventDefault();e.stopImmediatePropagation();nm.scrollIntoView({block:"center"});nm.focus();say("سجّل اسمك أولًا لتفتح سجلاتك، وسيُعتمد فيها جميعًا.")},true)})();
+</script>
 </body>
 </html>
 
