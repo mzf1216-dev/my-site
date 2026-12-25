@@ -397,10 +397,54 @@ const weeklyItems = list => list.map(x => {
 const examItems = list => [["الأولى", /p1(\.json)?$/], ["الثانية", /p2(\.json)?$/]].flatMap(([n, re]) => ['<div class="mut" style="padding:10px 8px 2px;font-weight:800">الفترة '+n+'</div>']
   .concat(weeklyItems(list.filter(x => re.test(x.file))), '<div class="dd-i dd-wk" data-f="own:'+n+'" data-t="اختبار الفترة '+n+'" style="--uc:var(--c-teal)"><span class="dd-t">نموذج من إعدادك</span></div>'));
 function ownExam(title, sid) {
+  ownPts = false;
   if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) return;
   bank = null; const t = $(sid+"t"); if (t) t.textContent = title+" · من إعدادك";
-  $("ob").innerHTML = ""; $("ti").value = title; $("ls").value = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs();
+  $("ti").value = title; $("ls").value = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs();
+  $("ob").innerHTML = '<div class="acts" style="margin-top:10px"><button type="button" class="btn btn-primary" id="pkp">اسحب أسئلة</button><button type="button" class="btn btn-primary" id="pka">اختر لي</button></div><div class="mut">أو اكتب أسئلتك بنفسك في الأسفل.</div>';
+  $("pkp").onclick = () => PICK.pull(pickSources(), addPicked);
+  $("pka").onclick = () => PICK.auto(pickSources()[0], addPicked);
 }
+/* سؤال البنك كما يدخل الاختبار: خيارات مخلوطة، ويُحفظ درسه ليمكن تبديله */
+function fromBank(q, from) {
+  const o = q.t === "mcq" ? (idx => ({t:"mcq", q:q.q, opts:idx.map(i=>q.opts[i]), a:idx.indexOf(q.a)}))(shuffle(q.opts.map((_,i)=>i))) : {t:q.t === "order" ? "order" : "text", q:q.q, m:q.m};
+  return {...o, obj:q.obj, bloom:q.bloom, sec:q.unit || q.sec, from};
+}
+const bankQs = async (dir, f) => ((await getBank(dir, f)).questions || []).filter(q => q.t !== "match").map(q => ({...q, _f:[dir, f]}));
+function pickSources() {
+  const idx = async (dir, keep) => (await getIdx("../manhaj/"+dir+"/index.json")).filter(keep || (() => true)).map(x => ({id:x.file, label:(x.unit ? x.unit+" · " : "")+x.title+(x.sub ? " · "+x.sub : "")}));
+  let mine = [];
+  return [
+    {id:"les", label:"الدروس", groups:() => idx(BK()), load:f => bankQs(BK(), f)},
+    {id:"wk", label:"الاختبارات الأسبوعية", groups:() => idx(WKD(), x => x.kind === "weekly"), load:f => bankQs(WKD(), f)},
+    {id:"my", label:"أوراقي", groups:async () => { mine = (await getDocs(query(collection(db, "worksheets"), where("owner", "==", uid)))).docs.map(d => ({id:d.id, ...d.data()})); return mine.map(w => ({id:w.id, label:w.title || "ورقة"})); },
+      load:async id => { const k = await getDoc(doc(db, "worksheets", id, "keys", "answer")), key = k.exists() ? k.data().key : {};
+        return (mine.find(w => w.id === id)?.questions || []).map((q, i) => ({...q, a:key["q"+i], q:q.t === "order" ? key["q"+i] || q.q : q.q})).filter(q => q.t !== "match" && (q.t !== "mcq" || q.a != null)); }}
+  ];
+}
+let ownPts = false; /* كتب المعلم درجة بيده: لا نعيد التوزيع فوقها */
+document.addEventListener("input", e => { if (e.target.matches?.('#qs [data-f="pts"]')) ownPts = true; });
+function spread() { /* يوزّع المجموع على كل الأسئلة دون أن ينقص أو يزيد بالكسور */
+  const tot = parseFloat(nd($("ptt") ? $("ptt").value : "")) || 10, c = Math.round(tot*100), each = Math.floor(c/qs.length), rest = c - each*qs.length;
+  qs.forEach((q, i) => q.pts = (each + (i < rest ? 1 : 0))/100);
+}
+function addPicked(list) {
+  sync(); qs = qs.filter(q => q.q.trim());
+  const have = new Set(qs.map(q => q.q.trim())), add = list.filter(q => !have.has(String(q.q).trim()) && have.add(String(q.q).trim()));
+  qs = qs.concat(add.map(q => fromBank(q, q._f)));
+  if (!qs.length) qs = [{t:"mcq", q:"", opts:["",""], a:0}]; else if (!ownPts) spread();
+  drawQs();
+}
+async function swapQ(i) {
+  sync(); const q = qs[i]; if (!q || !q.from) return;
+  const have = new Set(qs.map(x => x.q.trim()));
+  const pool = (await bankQs(...q.from)).filter(x => !have.has(String(x.q).trim()));
+  const same = pool.filter(x => (x.t === "mcq") === (q.t === "mcq")), list = same.length ? same : pool;
+  if (!list.length) return alert("لا يوجد سؤال آخر في هذا الدرس.");
+  const x = list[Math.floor(Math.random()*list.length)]; qs[i] = {...fromBank(x, x._f), pts:q.pts}; drawQs();
+}
+
+document.addEventListener("click", e => { const b = e.target.closest("#qs [data-sw]"); if (b) swapQ(+b.dataset.sw); });
 
 const IC = {
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
@@ -568,7 +612,7 @@ function mzEdit(q) {
 function drawQs() {
   const LT = ["أ","ب","ج","د","هـ","و"];
   $("qs").innerHTML = qs.map((q, i) => '<div class="q'+(q.t==="mcq"?"":" essay")+'" data-i="'+i+'"><div class="qh"><span class="qn">سؤال '+(i+1)+'</span>'
-    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":q.t==="order"?"تركيب جملة":q.t==="match"?"مزاوجة":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+'<label class="ptl">الدرجة <input type="text" inputmode="decimal" class="field" data-f="pts" aria-label="درجة السؤال '+(i+1)+'" value="'+esc(q.pts==null||q.pts===""?"1":q.pts)+'"></label><button class="btn btn-danger del" data-x="'+i+'" aria-label="حذف السؤال '+(i+1)+'"><i class="dot" aria-hidden="true"></i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>'
+    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":q.t==="order"?"تركيب جملة":q.t==="match"?"مزاوجة":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+(q.from?'<button type="button" class="btn" data-sw="'+i+'">بدّل</button>':"")+'<label class="ptl">الدرجة <input type="text" inputmode="decimal" class="field" data-f="pts" aria-label="درجة السؤال '+(i+1)+'" value="'+esc(q.pts==null||q.pts===""?"1":q.pts)+'"></label><button class="btn btn-danger del" data-x="'+i+'" aria-label="حذف السؤال '+(i+1)+'"><i class="dot" aria-hidden="true"></i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>'
     +'<textarea class="field" data-f="q" placeholder="'+(q.t==="order"?"اكتب الجملة صحيحة، وتُبعثر كلماتها للطالب":"نص السؤال")+'">'+esc(q.q)+'</textarea>'
     +(q.t==="match" ? mzEdit(q) : q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><span class="lt">'+LT[j]+'</span><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
       +'<input type="text" class="field" data-f="o" data-j="'+j+'" placeholder="الخيار '+LT[j]+'" value="'+esc(o)+'"></div>').join("")
@@ -776,6 +820,7 @@ async function results(w) {
 <script src="imla.js?v=1"></script>
 <script src="shakl.js?v=2"></script>
 <script src="match.js?v=2"></script>
+<script src="pick.js?v=1"></script>
 <script src="../shahada/gift.js?v=6"></script>
 </main>
 <script src="../contrast.js"></script>
