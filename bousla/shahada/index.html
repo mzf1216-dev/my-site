@@ -146,7 +146,7 @@ function draw(){var g=isG();$("gbox").hidden=!g;$("stL").style.display=g?"none":
 var sch=get(AR4?"bousla_school_ar4":"bousla_school",{});
 $("sc").value=(sch.n?(/مدرسة|ابتدائية|متوسطة/.test(sch.n)?sch.n:(AR4?"ابتدائية ":"متوسطة ")+sch.n):"");
 $("s1").value=META.s1&&!/^معلم[ةه]? المادة$/.test(META.s1)?META.s1:(localStorage.getItem("bousla_tgender")=="f"?"معلمة المادة":"معلم المادة");$("s2").value=META.s2||"مدير المدرسة";
-$("tn").value=localStorage.getItem("bousla_tname")||META.tn||"";$("tn").readOnly=!!localStorage.getItem("bousla_tname");$("mg").value=META.mg||"";
+$("tn").value=localStorage.getItem("bousla_tname")||META.tn||"";$("tn").addEventListener("input",function(){var v=$("tn").value.replace(/[<>"'&`\\]/g,"").trim();if(v)try{localStorage.setItem("bousla_tname",v)}catch(e){}});$("mg").value=META.mg||"";
 $("ds").value=META.ds||(AR4?"d3":"d1");$("fn").value=META.fn||"'Aref Ruqaa'";$("bg").value=META.bg||"c";
 $("cl").innerHTML=CL.map(function(c){return"<option>"+c+"</option>"}).join("");
 ["ti","bd","pre","dt"].forEach(function(i){$(i).oninput=draw});
