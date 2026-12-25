@@ -40,6 +40,8 @@ button.alt,a.x{background:#2a4170}
 @keyframes b{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#in *,#hi,#hi *,.c::after{animation:none!important}.c.new::after{display:none}}
 #end{display:flex;flex-direction:column;gap:18px;animation:r .7s ease both}#end h1{margin:0;font:400 2.6rem/1.5 Lalezar,Cairo,sans-serif;color:#2a4170}#end p{margin:0;font-size:1.3rem;color:#9c4826}#end b{font:700 2.6rem/1.7 'Aref Ruqaa',serif;color:#2a4170}
+#pg{white-space:nowrap}button,a.x{white-space:nowrap;padding-inline:16px}
+#nx.last{animation:h 1.4s ease-in-out infinite;outline:3px solid #2a4170;outline-offset:2px}
 </style></head><body>
 <div id="br" aria-hidden="true"><b></b></div>
 <div id="st" aria-live="polite"><div id="in">جارٍ التحميل…</div></div>
@@ -56,10 +58,12 @@ function first(){return D[i].some(function(s){return!s.k})?0:Math.min(1,steps().
 /* شريحة الختام: تُضاف بعد آخر شريحة، واسم المعلم من بياناته المحفوظة */
 function ending(){var n="",g="";try{n=(localStorage.getItem("bousla_tname")||"").trim();g=localStorage.getItem("bousla_tgender")||""}catch(e){}
 return'<div id="end"><h1>انتهى درسنا لهذا اليوم</h1>'+(n?"<p>"+(g=="f"?"محبتكم معلمتكم":"محبكم معلمكم")+"</p><b>أ. "+esc(n)+"</b>":"")+"</div>"}
-function draw(add){if(i==D.length-1&&!add){el("in").innerHTML=ending();el("br").firstChild.style.width="100%";el("pg").textContent=hd(D.length)+" / "+hd(D.length);el("st").scrollTop=0;return}if(add>0){el("in").insertAdjacentHTML("beforeend",step(steps()[k-1],"new"))}else{var st=D[i].filter(function(s){return!s.k}).map(function(s){return step(s)}).join(""),c=steps().slice(0,k).map(function(s){return step(s,"old")}).join("");
+/* تذكير على آخر شريحة: «التالي» ينبض حتى لا تُنسى شريحة الختام */
+function remind(){var b=el("nx"),last=i==D.length-2&&k>=steps().length;b.className=last?"last":"";b.textContent=last?"التالي: الختام":"التالي";b.style.visibility=i==D.length-1?"hidden":""}
+function draw(add){if(i==D.length-1&&!add){remind();el("in").innerHTML=ending();el("br").firstChild.style.width="100%";el("pg").textContent=hd(D.length)+" / "+hd(D.length);el("st").scrollTop=0;return}if(add>0){el("in").insertAdjacentHTML("beforeend",step(steps()[k-1],"new"))}else{var st=D[i].filter(function(s){return!s.k}).map(function(s){return step(s)}).join(""),c=steps().slice(0,k).map(function(s){return step(s,"old")}).join("");
 el("in").innerHTML=st+c}
 var h=el("hi");if(h)h.remove();if(k<steps().length)el("in").insertAdjacentHTML("beforeend",teaser());
-el("br").firstChild.style.width=((i+(steps().length?k/steps().length:1))/D.length*100)+"%";el("pg").textContent=hd(i+1)+" / "+hd(D.length);if(add)el("st").scrollTo({top:el("st").scrollHeight,behavior:"smooth"});else el("st").scrollTop=0}
+el("br").firstChild.style.width=((i+(steps().length?k/steps().length:1))/D.length*100)+"%";el("pg").textContent=hd(i+1)+" / "+hd(D.length);if(add)el("st").scrollTo({top:el("st").scrollHeight,behavior:"smooth"});else el("st").scrollTop=0;remind()}
 function next(){if(!D)return;if(k<steps().length){k++;draw(1)}else if(i<D.length-1){i++;k=first();draw()}}
 function prev(){if(!D)return;if(k>first()){k--;draw()}else if(i>0){i--;k=steps().length;draw()}}
 el("nx").onclick=next;el("pv").onclick=prev;el("st").onclick=next;
