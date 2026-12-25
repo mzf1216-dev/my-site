@@ -82,6 +82,19 @@ var S=[
  ["شهادة تميز في مشروعه.","شهادة تقدير على تقدمه هو، لا مقارنة بغيره.","شهادة «تحسن ملحوظ»."]]];
 var G2=AR4?["دليل معلم صعوبات التعلم في المرحلة الابتدائية","94/94e3eedb7f6d45323ebe0b0eecc08d0a34284e6bb5de57e9f8e4e12c82b96fca"]:["دليل معلم صعوبات التعلم للمرحلة المتوسطة والثانوية","2c/2c54ba8ebc30f4a056cd7b515c6cf35fc6df4f05363e82fec4a806ed4eb098a4"];
 var REF=[["دليل فصول الموهوبين","10/1086cfffc9ec9f3fa0db4e6797879e8a7ee7a459e4f956fc08399c81d9d3f8e2"],["دليل المعلم الشامل لبرامج التوحد","e0/e0deaf6bdb9e6275aeae0e50d35dd9166a0b956454bebaeec3740edc12c1ccef"],G2];
+var SUP=[
+{who:"طالب يُنهي مبكرًا، أو يسأل أسئلة أعمق من المعتاد، أو يملّ من التكرار. ولا تحكم عليه من يوم واحد.",
+ how:"لا تعطه مزيدًا من التمارين نفسها. أعطه مهمة مفتوحة، أو سؤال تحليل أو ابتكار، أو دور المساعد أو معدّ الأسئلة لزملائه.",
+ mats:[["أسئلة المستويات العليا","sijil/#bl"],["شهادة تميز","shahada/"]],
+ care:"التحدي يُعرض اختيارًا ولا يُفرض، ولا يُقارَن به بقية الطلاب."},
+{who:"طالب لديه تقرير أو خطة فردية عند المرشد الطلابي. المعلم لا يشخّص بنفسه، بل يسأل المرشد عمّا يحتاجه.",
+ how:"اشرح التعليمات شفهيًا ومكتوبة معًا، وأعطه وقتًا أطول، وقسّم المهمة إلى خطوات صغيرة، وهيّئ مقعدًا وحجم خط مناسبين.",
+ mats:[["الشرائح المتتابعة","sijil/"],["أوراق العمل","awraq/#sheets"]],
+ care:"الإرشاد عام، وخطة الطالب نفسها هي المرجع الأول، فاسأل المرشد الطلابي."},
+{who:"طالب أداؤه أقل من زملائه في مهارة بعينها بعد أن شُرح الدرس. ابدأ بالتأكد أن السبب ليس غيابًا أو ضعف نظر أو سمع.",
+ how:"ابدأ بما يتقنه، ثم خطوة صغيرة واحدة. راجع المهارة السابقة قبل الجديدة. اختر مهارة واحدة، ثم أعد القياس بعد أسبوعين.",
+ mats:[["ورقة تشخيصية","awraq/#sheets"],["التحليل والخطة العلاجية","sijil/#plan"]],
+ care:"لا تصف الطالب بالمتعثر أمام زملائه، فالتعثر في مهارة لا في الشخص."}];
 /* أدوات بوصلة المناسبة لكل محطة */
 var TOOLS=[[["جدولي","jadwal/"],["المنهج والتوزيع","sijil/"]],[["أسماء طلابي","sijil/"],["ورقة تشخيصية","awraq/#sheets"]],[["سجل المتابعة","sijil/"],["أوراق العمل","awraq/#sheets"]],[["التحليل والخطة العلاجية","sijil/#plan"]],[["شهادات الشكر","shahada/"],["النسخ الاحتياطي","sijil/"]]];
 function url(u){var a=u.split("#");return"../"+a[0]+Q4+(a[1]?"#"+a[1]:"")}
@@ -114,6 +127,8 @@ DAY.forEach(function(s,i){
 var rf=document.createElement("details");rf.className="box";rf.innerHTML='<summary>📚 مراجعنا</summary><ul>'+[["دليل برنامج تنمية الدافعية لرفع المستوى التحصيلي — وزارة التعليم",G],["قواعد السلوك والمواظبة ١٤٤٧ — صفحة الأنظمة بوزارة التعليم",QW],["مبادئ التدريس، باراك روزنشاين (٢٠١٢) — بالإنجليزية",RS],["تدخلات القراءة للصفوف ٤–٩ — معهد علوم التربية الأمريكي، بالإنجليزية",IES],["التصرف المهم في أوقات التوتر — منظمة الصحة العالمية",WHO]].map(function(r){return'<li><a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+'</a></li>'}).join("")+'</ul><p>الخطوات مختصرة بصياغتنا، فارجع إلى الأصل للتفصيل.</p>';$("day").appendChild(rf);
 
 /* ===== رحلتي مع العام ===== */
+var EV=["سهولة الموقع ومصادره","أثره في تيسير عملي","أثره في تحصيل طلابي"];
+var MODS=fetch("models.json").then(function(r){return r.ok?r.json():[]}).catch(function(){return[]});
 S.forEach(function(s,i){
  var T=$("trip"),b=document.createElement("button");b.type="button";b.className="st"+(i%2?" o":"");b.setAttribute("aria-expanded","false");b.innerHTML=badge(i+1)+'<span>'+s[1]+'<small>'+s[2]+'</small></span><em>'+s[0]+'</em>';
  var p=document.createElement("section");p.className="pan";
@@ -121,10 +136,27 @@ S.forEach(function(s,i){
  +'<div class="box"><h2>خطوة صغيرة (اختيارية)</h2><ul>'+s[4].map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><div class="row">'+TOOLS[i].map(function(t){return'<a class="btn alt" href="'+url(t[1])+'">'+t[0]+'</a>'}).join("")+'</div></div>'
  +'<div class="box"><h2>ولطلابك: من دليل الوزارة</h2>'+s[5].map(function(x){return'<p><b>'+x[0]+':</b> '+x[1]+' <a href="'+G+'#page='+x[2]+'" target="_blank" rel="noopener">ص '+nd(x[2])+'</a></p>'}).join("")+'</div>'
  +'<div class="box"><h2>المواد الداعمة (اختر الفئة)</h2><div class="row">'+CAT.map(function(c,k){return'<button type="button" class="chip" data-k="'+k+'">'+c+'</button>'}).join("")+'</div><div class="sup" hidden></div></div>';
+
+ p.insertAdjacentHTML("beforeend",'<div class="box ev" data-i="'+i+'"><h2>قيّم هذه المحطة</h2><p>ثلاثة أسئلة قصيرة. لا يصلنا شيء إلا إذا نسخته أنت وأرسلته.</p>'
+ +EV.map(function(q,j){return'<p><b>'+q+'</b></p><div class="row">'+[1,2,3,4,5].map(function(n){return'<button type="button" class="chip" data-r="'+j+'" data-n="'+n+'">'+AR[n]+'</button>'}).join("")+'</div>'}).join("")
+ +'<textarea class="evt" placeholder="تجربة نجحت معك وتحب أن يستفيد منها زملاؤك (اختياري)"></textarea>'
+ +'<label class="evp"><input type="checkbox" class="evc"> يجوز نشرها دون ذكر اسمي</label>'
+ +'<button type="button" class="btn" data-copy="1" style="width:100%;margin-top:8px">انسخ تقييمي لأرسله</button><p class="msg"></p></div>'
+ +'<div class="box mods" hidden></div>');
+ var EVD=get("bousla_eval_v1",{}),cur=EVD[i]||{r:[0,0,0],t:"",p:0},eb=p.querySelector(".ev");
+ function evShow(){[].forEach.call(eb.querySelectorAll("[data-r]"),function(c){c.classList.toggle("on",cur.r[+c.dataset.r]==+c.dataset.n)});eb.querySelector(".evt").value=cur.t;eb.querySelector(".evc").checked=!!cur.p}
+ function evSave(){EVD[i]=cur;put("bousla_eval_v1",EVD)}
+ evShow();
+ eb.onclick=function(e){var t=e.target.closest("button");if(!t)return;e.stopPropagation();
+  if(t.dataset.r!=null){cur.r[+t.dataset.r]=+t.dataset.n;evSave();evShow()}
+  else if(t.dataset.copy){var m=eb.querySelector(".msg"),x="تقييم محطة «"+s[1]+"»\n"+EV.map(function(q,j){return q+": "+(cur.r[j]?nd(cur.r[j])+"/٥":"—")}).join("\n")+(cur.t?"\nتجربتي: "+cur.t+"\n"+(cur.p?"يجوز نشرها دون اسمي":"لا أرغب بنشرها"):"");
+   navigator.clipboard?navigator.clipboard.writeText(x).then(function(){m.textContent="نُسخ ✓ أرسله إلى من يدير المنصة"},function(){m.textContent="تعذّر النسخ من هذا المتصفح."}):m.textContent="تعذّر النسخ من هذا المتصفح."}};
+ eb.oninput=function(e){if(e.target.className=="evt")cur.t=e.target.value;if(e.target.className=="evc")cur.p=e.target.checked?1:0;evSave()};
+ MODS.then(function(L){var mm=L.filter(function(x){return x.st===i});if(!mm.length)return;var b2=p.querySelector(".mods");b2.hidden=false;b2.innerHTML="<h2>من تجارب زملائك</h2>"+mm.map(function(x){return"<p>"+esc(x.t)+"</p>"}).join("")});
  b.onclick=function(){toggle(b,p,T)};
  p.onclick=function(e){var t=e.target.closest("button");if(!t||t.dataset.k==null)return;
   var d=p.querySelector(".sup"),on=!t.classList.contains("on"),k=+t.dataset.k;[].forEach.call(t.parentNode.children,function(x){x.classList.remove("on")});t.classList.toggle("on",on);d.hidden=!on;
-  d.innerHTML="<b>إرشاد (اقتراح)</b>"+s[6][k]+'<br><a href="https://www.moe.gov.sa/media/uploads/'+REF[k][1]+'.pdf" target="_blank" rel="noopener">للاستزادة: '+REF[k][0]+'</a>'};
+  var U=SUP[k];d.innerHTML="<b>في هذه المحطة</b>"+s[6][k]+"<b>لمن تُستعمل</b>"+U.who+"<b>كيف توجّه الطالب</b>"+U.how+'<div class="row">'+U.mats.map(function(m){return'<a class="btn alt" href="'+url(m[1])+'">'+m[0]+'</a>'}).join("")+'</div><p class="note">'+U.care+'</p><a href="https://www.moe.gov.sa/media/uploads/'+REF[k][1]+'.pdf" target="_blank" rel="noopener">للاستزادة: '+REF[k][0]+'</a>'};
  T.appendChild(b);T.appendChild(p)});
 var fn=document.createElement("p");fn.className="note";fn.textContent="«ولطلابك» مختصر من «دليل برنامج تنمية الدافعية لرفع المستوى التحصيلي للطلبة» بوزارة التعليم. ورسائل المعلم وخطواته وإرشادات الفئات صياغة مقترحة وليست من نصه.";$("trip").appendChild(fn);
 
