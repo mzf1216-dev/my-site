@@ -1582,7 +1582,7 @@ function sxGoals(l,x){return(l.obj||"").split("\n").filter(function(z){return z.
 function sxLines(l){return(l.str||"").split("\n").map(function(z){return z.trim()}).filter(Boolean)}
 function sxName(z){return z.replace(/^-\s*/,"").trim().split(" — ")[0]}
 function sxLine(x,l){return"- "+x.n+" — "+x.ap.replace("{L}",lsParts(l)[1]||"هذا الدرس")}
-function sxCur(l){var a=sxLines(l);return a.length?a:sxRank(l).list.filter(function(o){return!/قبل|حصص|حصة كاملة/.test(o.x.w)}).slice(0,2).map(function(o){return sxLine(o.x,l)})}
+function sxCur(l){var a=sxLines(l);return a.length?a:sxRank(l).list.filter(function(o){return!/قبل|حصص|حصة كاملة/.test(o.x.w)}).slice(0,3).map(function(o){return sxLine(o.x,l)})}
 function sxHas(l,n){return(l.str||"").split("\n").some(function(z){return z.replace(/^-\s*/,"").trim().split(" — ")[0]==n})}
 function stmHtml(l){var rk=sxRank(l),nm=lsParts(l)[1]||"هذا الدرس",own=!sxLines(l).length,cur=sxCur(l),names=cur.map(sxName),DC={"معرفي":"var(--c-navy)","وجداني":"var(--c-rose)","نفس حركي":"var(--c-green)"},ds=Object.keys(rk.dm);
 var others=rk.list.filter(function(o){return names.indexOf(o.x.n)<0});
@@ -1591,7 +1591,7 @@ var why='<div class="sxb"><b>'+(own?"جاهزة لدرسك":"استراتيجي�
 var cards=cur.map(function(z,n){var name=sxName(z),x=SL.filter(function(y){return y.n==name})[0],c=x&&DC[x.m[0]]||"var(--c-purple)";
 var g=x?sxGoals(l,x):[];var body=x?(g.length?'<p class="sxd"><b>تخدم هدفك:</b> '+g.map(function(t){return esc(t.replace(/^-\s*/,""))}).join("<br>")+'</p>':"")+'<div class="sxm"><i>⏱ '+esc(x.w)+"</i><i>👥 "+esc(x.g)+'</i></div><div class="sxa"><b>طبّقها هكذا:</b> '+esc(x.ap.replace("{L}",nm))+'</div><details class="sxs"><summary>خطوات التنفيذ</summary><ol>'+x.s.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+"</ol></details>":'<p class="sxd">'+esc(z.replace(/^-\s*/,""))+"</p>";
 return'<div class="sxc" style="--sc:'+c+'"><div class="sxh"><b>'+esc(x?name:"من إضافتك")+'</b></div>'+body+'<details class="sxs"><summary>⇄ بدّلها بغيرها</summary>'+pick('data-sw="'+n+'"')+'</details><button type="button" class="btn" data-sr="'+n+'">احذفها</button></div>'}).join("");
-return why+'<div class="sxg">'+cards+'</div>'+(cur.length<2?'<details class="sxs sxadd"><summary>＋ أضف استراتيجية ثانية</summary>'+pick('data-sa="1"')+'</details>':'<p class="sub">استراتيجيتان تكفيان للحصة. لتغيير إحداهما اضغط «بدّلها».</p>')+(own?"":'<div class="row"><button type="button" class="btn" data-sz="1">العودة إلى ما تقترحه المنصة</button></div>')}
+return why+'<div class="sxg">'+cards+'</div>'+(cur.length>2?'<p class="sub">هذه ثلاثة اقتراحات من المنصة، ويكفيك واحدة أو اثنتان: احذف ما لا يناسبك، أو بدّل أي واحدة بغيرها.</p>':cur.length<2?'<details class="sxs sxadd"><summary>＋ أضف استراتيجية ثانية</summary>'+pick('data-sa="1"')+'</details>':'<p class="sub">استراتيجيتان تكفيان للحصة. لتغيير إحداهما اضغط «بدّلها».</p>')+(own?"":'<div class="row"><button type="button" class="btn" data-sz="1">العودة إلى ما تقترحه المنصة</button></div>')}
 function lsExtra(l){
 var T=window.AR4?AR4DATA.order:["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
 var ty='<label class="ta">نوع الدرس<select class="field" data-f="type"><option value="">اختر</option>'+T.map(function(x){return'<option'+(l.type==x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></label>';
@@ -1601,18 +1601,18 @@ var sg='<div class="box"><b>الاستراتيجيات</b><div class="row"><butt
 return ty+ob+sg}
 function suggest(d,l){var m=d.querySelector(".stm");if(m){m.innerHTML=stmHtml(l);return}var o=l.obj||"",dm={};
 BL.forEach(function(g){g[1].split(",").forEach(function(v){if(o.indexOf(v)>-1)dm[g[0].split(" – ")[0]]=1})});
-var r=SL.map(function(s,i){var sc=0;var tt=l.type=="تفسير"?["تفسير","قرآن وتجويد","حديث"]:[l.type];if(l.type&&tt.some(function(x){return s.t.indexOf(x)>-1}))sc+=2;s.m.forEach(function(m){if(dm[m])sc+=1});return{s:s,i:i,sc:sc}}).sort(function(a,b){return b.sc-a.sc}).slice(0,4);
-d.querySelector(".sgb").innerHTML=(!l.type&&!o?'<p class="sub">اختر نوع الدرس وأضف أهدافًا لتحصل على اقتراحات أدق.</p>':"")+r.map(function(x){return'<div class="box"><b>'+esc(x.s.n)+'</b><div>'+esc(x.s.d)+'</div><div class="row"><button class="btn" data-sa="'+x.i+'">إضافة للدرس</button></div></div>'}).join("")}
+var r=SL.map(function(s,i){var sc=0;var tt=l.type=="تفسير"?["تفسير","قرآن وتجويد","حديث"]:[l.type];if(l.type&&tt.some(function(x){return s.t.indexOf(x)>-1}))sc+=2;s.m.forEach(function(m){if(dm[m])sc+=1});return{s:s,i:i,sc:sc}}).sort(function(a,b){return b.sc-a.sc}).slice(0,3);
+d.querySelector(".sgb").innerHTML=(!l.type&&!o?'<p class="sub">اختر نوع الدرس وأضف أهدافًا لتحصل على اقتراحات أدق.</p>':"")+r.map(function(x){return'<div class="box"><b>'+esc(x.s.n)+'</b><div>'+esc(x.s.d)+'</div><div class="sxa"><b>طبّقها هكذا:</b> '+esc(x.s.ap.replace("{L}",lsParts(l)[1]||"هذا الدرس"))+'</div><div class="row"><button class="btn" data-sa="'+x.i+'">إضافة للدرس</button></div></div>'}).join("")}
 document.getElementById("lsl").addEventListener("click",function(e){var t=e.target,d=t.closest("[data-lid]");if(!d)return;var l=lsById(d.getAttribute("data-lid")),oa=t.getAttribute("data-oa"),sg=t.getAttribute("data-sg"),sa=t.getAttribute("data-sa");
 if(oa){var v=d.querySelector('[data-ob="v"]').value,c=d.querySelector('[data-ob="c"]');if(!c.value.trim())return;l.obj=(l.obj?l.obj+"\n":"")+"أن "+v+" الطالب "+c.value.trim()+".";c.value="";d.querySelector('[data-f="obj"]').value=l.obj;save()}
 else if(sg){suggest(d,l)}
 else{var bt=t.closest("[data-sw],[data-sr],[data-sa],[data-sz]");if(!bt)return;var cur=sxCur(l),to=bt.getAttribute("data-to");
-if(bt.hasAttribute("data-sw"))cur[+bt.getAttribute("data-sw")]=sxLine(SL[+to],l);
+if(bt.hasAttribute("data-sw")){var ni=sxLine(SL[+to],l);cur.splice(+bt.getAttribute("data-sw"),1);cur.unshift(ni)}
 else if(bt.hasAttribute("data-sr"))cur.splice(+bt.getAttribute("data-sr"),1);
 else if(bt.hasAttribute("data-sz"))cur=[];
 else if(to!=null){if(cur.length<2)cur.push(sxLine(SL[+to],l))}
 else{var x=SL[+bt.getAttribute("data-sa")];if(!sxHas(l,x.n)&&cur.length<2)cur.push(sxLine(x,l))}
-l.str=cur.join("\n");d.querySelector('[data-f="str"]').value=l.str;save();suggest(d,l)}});
+cur=cur.slice(0,2);l.str=cur.join("\n");d.querySelector('[data-f="str"]').value=l.str;save();suggest(d,l)}});
 document.getElementById("wk").addEventListener("click",function(e){var id=e.target.getAttribute("data-go");if(!id)return;var d=openLc(id);if(!d)return;d.scrollIntoView({behavior:"smooth",block:"start"});d.classList.add("fl");setTimeout(function(){d.classList.remove("fl")},1800)});
 ["log","an","plan","ls"].forEach(function(id){var c=document.getElementById(id),r=document.createElement("div");r.className="row";r.innerHTML='<button class="btn btn-primary" data-save>حفظ</button><span class="okm" role="status"></span>';c.appendChild(r)});
 document.addEventListener("click",function(e){if(!e.target.hasAttribute||!e.target.hasAttribute("data-save"))return;var m=e.target.nextElementSibling,ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){ok=false}m.textContent=ok?"تم الحفظ على هذا الجهاز ✓":"تعذّر الحفظ: المتصفح يمنع التخزين.";m.style.color=ok?"var(--l5)":"var(--l1)";setTimeout(function(){m.textContent=""},3000)});
