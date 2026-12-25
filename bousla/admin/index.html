@@ -39,7 +39,7 @@ async function draw() {
     const list = (await getDocs(collection(db, "teachers"))).docs.map(d => ({id:d.id, ...d.data()})).sort((a, b) => (b.status === "pending") - (a.status === "pending"));
     app.innerHTML = '<div class="c" style="text-align:center"><b>التحكم في الدخول: ' + (on ? "يعمل" : "متوقف") + '</b><br><button class="go" id="sw">' + (on ? "إيقافه" : "تشغيله") + '</button></div>'
       + (list.length ? list.map(t => '<div class="c" data-id="' + esc(t.id) + '"><b>' + esc(t.name || "بلا اسم") + '</b> <span class="tag">' + (ST[t.status] || "") + '</span><br>' + esc(t.email)
-        + Object.entries(SUBS).map(([k, v]) => '<label><input type="checkbox" value="' + k + '"' + ((t.subjects || []).includes(k) || (t.status === "pending" && String(t.name || "").endsWith(k === "ar4" ? "طلب: لغتي" : "طلب: الإسلامية")) ? " checked" : "") + '>' + v + '</label>').join("")
+        + Object.entries(SUBS).map(([k, v]) => '<label><input type="checkbox" value="' + k + '"' + ((t.subjects || []).includes(k) || (t.status === "pending" && String(t.name || "").endsWith(k === "ar4" ? " · لغتي" : " · إسلامية")) ? " checked" : "") + '>' + v + '</label>').join("")
         + '<button class="go" data-a="approved">قبول</button><button data-a="blocked">إيقاف</button><button data-a="del">حذف</button></div>').join("") : "<p>لا توجد طلبات بعد.</p>")
       + '<button id="re">تحديث</button><button id="out">خروج</button>';
     document.getElementById("sw").onclick = () => setDoc(doc(db, "settings", "gate"), {on:!on}).then(draw, fail);
