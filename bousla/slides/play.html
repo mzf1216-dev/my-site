@@ -98,5 +98,5 @@ el("bk").onclick=function(e){if(history.length>1){e.preventDefault();history.bac
 if(d.indexOf("ar4/")==0)el("bk").href="../sijil/?s=ar4";if(BIO)el("bk").href="../thanawi/";
 addEventListener("keydown",function(e){if(e.target.tagName=="BUTTON")return;if(["Enter"," ","PageDown","ArrowLeft","ArrowDown"].indexOf(e.key)>-1){e.preventDefault();next()}else if(["PageUp","ArrowRight","ArrowUp","Backspace"].indexOf(e.key)>-1){e.preventDefault();prev()}});
 if(/^(ar4\/)?[a-z0-9-]+$/.test(d))fetch("web/"+d+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D=j.concat([[]]);start()}).catch(function(){el("in").textContent="تعذّر فتح العرض، تأكد من الاتصال ثم أعد المحاولة."});else el("in").textContent="لم يُحدَّد عرض.";
-</script><script src="../gate.js?v=4"></script>
+</script><script src="../gate.js?v=5"></script>
 </body></html>

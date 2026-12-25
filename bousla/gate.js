@@ -7,7 +7,18 @@
   var HOME = document.currentScript.hasAttribute("data-home");
   function want() { return !HOME || /^#(stages|elem|middle|g3|g4|cls4?|p[12])$/.test(location.hash); }
   function vis() { if (box) box.style.display = want() ? "flex" : "none"; }
-  if (HOME) addEventListener("hashchange", vis);
+  var PICK = {ar4: "الصف الرابع · لغتي", g9: "الثالث المتوسط · الدراسات الإسلامية"}, REQ = {g9: " · طلب: الإسلامية", ar4: " · طلب: لغتي"}, pick = "";
+  try { pick = localStorage.getItem("bousla_gate_pick_ar4") || ""; } catch (e) {}
+  /* المعتمد على مادة واحدة لا يُفتح له غير ملفها */
+  function fence() {
+    if (!HOME || !want() || get(ON) !== "1") return;
+    var o = get(OK), h = location.hash;
+    if (o !== "g9" && o !== "ar4") return;
+    if ((o === "g9" ? ["#p1", "#cls"] : ["#p2", "#cls4"]).indexOf(h) > -1) return;
+    var named = ["bousla_school", "bousla_school_ar4"].some(function (k) { try { return String(JSON.parse(get(k) || "{}").n || "").trim(); } catch (e) { return ""; } });
+    if (named) location.replace(o === "g9" ? "#p1" : "#p2");
+  }
+  if (HOME) addEventListener("hashchange", function () { vis(); fence(); });
   if (d.indexOf("bio2-") === 0) return; /* الأحياء خارج البوابة حتى تكتمل */
   var S = d.indexOf("ar4/") === 0 || /[?&]s=ar4(&|$)/.test(location.search) ? "ar4" : "g9";
   var NAMES = {g9: "الدراسات الإسلامية · ثالث متوسط", ar4: "لغتي · رابع ابتدائي"};
@@ -37,11 +48,12 @@
     if (!box) {
       box = document.createElement("div"); box.id = "tgate";
       box.setAttribute("style", "position:fixed;inset:0;z-index:2147483000;background:#FFF3E0;color:#2a4170;display:flex;padding:20px;text-align:center;font:700 1.05rem/1.9 Cairo,sans-serif;overflow:auto");
+      if (HOME) box.className = "tgm";
       (document.body || document.documentElement).appendChild(box);
       var fl = document.createElement("link"); fl.rel = "stylesheet";
       fl.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Lalezar&family=Amiri:wght@700&display=swap";
       var st = document.createElement("style");
-      st.textContent = "#tgate .tgc{margin:auto;width:min(420px,100%);background:#2a4170!important;border:2px solid #c9891a!important;border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(42,65,112,.14)}#tgate img{width:104px;height:104px;margin:0}#tgate h2{font:400 2rem/1.3 Lalezar,Cairo,sans-serif;letter-spacing:0}#tgate .tgq{min-height:5.4em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#f3c56b}#tgate .tgq span{animation:tgin .6s both}#tgate .tgq small{font-size:.75rem;color:#FFF3E0;opacity:.75}@keyframes tgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#tgate .tgs{background:#c9891a;height:3px;width:56px;border-radius:9px}#tgate button,#tgate a{font:800 1.05rem/1.8 Cairo,sans-serif;border:2px solid #2a4170;border-radius:99px;padding:8px 28px;background:#2a4170;color:#FFF3E0;cursor:pointer;text-decoration:none;box-shadow:none;width:100%;max-width:280px;margin:0;box-sizing:border-box}#tgate #tgin,#tgate #tgre{background:#a84f2b;border-color:#a84f2b}#tgate a{background:#FFF3E0;border-color:#FFF3E0;color:#2a4170}#tgate .tgc p,#tgate .tgc h2{margin:0;color:#FFF3E0!important;background:none;border:0;padding:0}#tgate p:empty{display:none}#tgate .tgt{position:absolute;inset:0;background:#FFF3E0;display:flex;padding:16px;overflow:auto}#tgate .tgt .tgc{gap:8px;padding:16px}#tgate img.tgs1{width:auto;height:min(54vh,520px);max-width:100%;border-radius:18px;border:3px solid #FFF3E0}#tgate .tgn{display:flex;gap:10px;width:100%;justify-content:center}#tgate .tgn button{width:auto;flex:1;max-width:160px}#tgate .tgn .tgx{background:#a84f2b;border-color:#a84f2b}#tgate .tgn .tgp,#tgate #tgtour{background:#FFF3E0;border-color:#FFF3E0;color:#2a4170}@media print{#tgate{display:none!important}}";
+      st.textContent = "#tgate .tgc{margin:auto;width:min(420px,100%);background:#2a4170!important;border:2px solid #c9891a!important;border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(42,65,112,.14)}#tgate img{width:104px;height:104px;margin:0}#tgate.tgm{background:rgba(27,42,74,.62)!important;backdrop-filter:blur(3px)}#tgate.tgm>.tgc{width:min(370px,100%);padding:18px 18px;gap:9px;animation:tgin .4s both}#tgate.tgm>.tgc>img{width:72px;height:72px}#tgate.tgm>.tgc>h2{font-size:1.6rem}#tgate .tgc button.tgk{background:transparent;color:#FFF3E0;border-color:#FFF3E0;font-size:.95rem;max-width:310px;padding:6px 10px}#tgate .tgc button.tgk[aria-pressed=true]{background:#f3c56b;border-color:#f3c56b;color:#2a4170}#tgate h2{font:400 2rem/1.3 Lalezar,Cairo,sans-serif;letter-spacing:0}#tgate .tgq{min-height:5.4em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#f3c56b}#tgate .tgq span{animation:tgin .6s both}#tgate .tgq small{font-size:.75rem;color:#FFF3E0;opacity:.75}@keyframes tgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#tgate .tgs{background:#c9891a;height:3px;width:56px;border-radius:9px}#tgate button,#tgate a{font:800 1.05rem/1.8 Cairo,sans-serif;border:2px solid #2a4170;border-radius:99px;padding:8px 28px;background:#2a4170;color:#FFF3E0;cursor:pointer;text-decoration:none;box-shadow:none;width:100%;max-width:280px;margin:0;box-sizing:border-box}#tgate #tgin,#tgate #tgre{background:#a84f2b;border-color:#a84f2b}#tgate a{background:#FFF3E0;border-color:#FFF3E0;color:#2a4170}#tgate .tgc p,#tgate .tgc h2{margin:0;color:#FFF3E0!important;background:none;border:0;padding:0}#tgate p:empty{display:none}#tgate .tgt{position:absolute;inset:0;background:#FFF3E0;display:flex;padding:16px;overflow:auto}#tgate .tgt .tgc{gap:8px;padding:16px}#tgate img.tgs1{width:auto;height:min(54vh,520px);max-width:100%;border-radius:18px;border:3px solid #FFF3E0}#tgate .tgn{display:flex;gap:10px;width:100%;justify-content:center}#tgate .tgn button{width:auto;flex:1;max-width:160px}#tgate .tgn .tgx{background:#a84f2b;border-color:#a84f2b}#tgate .tgn .tgp,#tgate #tgtour{background:#FFF3E0;border-color:#FFF3E0;color:#2a4170}@media print{#tgate{display:none!important}}";
       document.head.appendChild(fl); document.head.appendChild(st); words();
     }
     box.innerHTML = '<div class="tgc"><img src="' + new URL("logo-inv.svg", me).href + '" alt="شعار بوصلة"><h2>بوصلة</h2><p>' + (HOME ? "فعّل حسابك" : NAMES[S]) + '</p><span class="tgs"></span>' + html + '<div class="tgq"></div></div>';
@@ -69,9 +81,15 @@
   Promise.all([import(new URL("firebase-config.js", me).href), import(F + "firebase-auth.js"), import(F + "firebase-firestore.js")]).then(function (m) {
     var cfg = m[0], A = m[1], D = m[2], db = cfg.db, auth = cfg.auth;
     function signBtn(text) {
-      show(text + '<button type="button" id="tgin">دخول بحساب قوقل</button><button type="button" id="tgtour">جولة في بوصلة</button><p id="tger"></p><a href="' + home + '">رجوع</a>')
-        .querySelector("#tgin").onclick = function () { A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch(function (e) { var p = document.getElementById("tger"); if (p) p.textContent = "تعذّر الدخول، أعد المحاولة. (" + e.code + ")"; }); };
+      var ks = HOME ? "<p>اختر صفك ومادتك:</p>" + ["ar4", "g9"].map(function (k) { return '<button type="button" class="tgk" data-k="' + k + '" aria-pressed="' + (pick === k) + '">' + PICK[k] + "</button>"; }).join("") : "";
+      show(text + ks + '<button type="button" id="tgin">دخول بحساب قوقل</button><button type="button" id="tgtour">جولة في بوصلة</button><p id="tger"></p><a href="' + home + '">رجوع</a>')
+        .querySelector("#tgin").onclick = function () {
+          if (HOME && !pick) { document.getElementById("tger").textContent = "اختر صفك ومادتك أولًا."; return; }
+          A.signInWithPopup(auth, new A.GoogleAuthProvider()).then(function (r) { if (r && r.user) return check(r.user); }).catch(function (e) { var p = document.getElementById("tger"); if (p) p.textContent = "تعذّر الدخول، أعد المحاولة. (" + e.code + ")"; }); };
       tourBtn();
+      [].forEach.call(box.querySelectorAll(".tgk"), function (b) {
+        b.onclick = function () { pick = b.getAttribute("data-k"); set("bousla_gate_pick_ar4", pick); [].forEach.call(box.querySelectorAll(".tgk"), function (c) { c.setAttribute("aria-pressed", c === b); }); document.getElementById("tger").textContent = ""; };
+      });
     }
     function other(msg) {
       show("<p>" + msg + '</p><button type="button" id="tgre">تحقّق مرة أخرى</button><button type="button" id="tgout">دخول بحساب آخر</button><button type="button" id="tgtour">جولة في بوصلة</button><a href="' + home + '">رجوع</a>');
@@ -79,18 +97,24 @@
       document.getElementById("tgout").onclick = function () { A.signOut(auth); };
       tourBtn();
     }
+    var busy = false;
     async function check(u) {
-      if (!u || u.isAnonymous) { set(OK, ""); return signBtn(HOME ? "<p>حتى تتابع إلى الأدوات، فعّل حسابك بالدخول بحساب قوقل.</p>" : "<p>ادخل بحسابك ليفتح لك المشرف مادتك.</p>"); }
+      if (busy) return; busy = true;
+      try { await verify(u); } finally { busy = false; }
+    }
+    async function verify(u) {
+      if (!u || u.isAnonymous) { set(OK, ""); return signBtn(HOME ? "<p>حتى تتابع إلى الأدوات، فعّل حسابك.</p>" : "<p>ادخل بحسابك ليفتح لك المشرف مادتك.</p>"); }
       try {
         if ((await D.getDoc(D.doc(db, "admins", u.uid))).exists()) { set(OK, "g9,ar4"); return open(); }
         var ref = D.doc(db, "teachers", u.uid), t = await D.getDoc(ref);
         if (!t.exists()) {
-          await D.setDoc(ref, {name: String(u.displayName || "").slice(0, 60), email: String(u.email || "").slice(0, 120), status: "pending", subjects: [], createdAt: D.serverTimestamp()});
+          if (HOME && !pick) { set(OK, ""); return signBtn("<p>اختر صفك ومادتك، ثم اضغط الدخول.</p>"); }
+          await D.setDoc(ref, {name: String(u.displayName || "").slice(0, 40) + (REQ[HOME ? pick : S] || ""), email: String(u.email || "").slice(0, 120), status: "pending", subjects: [], createdAt: D.serverTimestamp()});
           set(OK, ""); return other("وصل طلبك إلى المشرف. أخبره أنك سجّلت، ثم اضغط «تحقّق».");
         }
         var x = t.data();
         set(OK, x.status === "approved" ? (x.subjects || []).join(",") : "");
-        if (x.status === "approved" && allowed()) return open();
+        if (x.status === "approved" && allowed()) { open(); return fence(); }
         if (x.status === "approved") return other("هذه ليست مادتك. ادخل على مادتك من الصفحة الرئيسية.");
         other(x.status === "blocked" ? "الدخول موقوف. راجع المشرف." : "طلبك عند المشرف، لم يُعتمد بعد.");
       } catch (e) { if (!allowed()) other("تعذّر التحقق، تأكد من الاتصال."); }
