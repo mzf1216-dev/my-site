@@ -59,7 +59,7 @@
      "title": "جهاز الدوران",
      "chapter": 3,
      "page": 62
-    }
+    , "slides": "bio2-06-circulation"}
    ]
   },
   {
@@ -72,13 +72,13 @@
      "title": "الجهاز التنفسي",
      "chapter": 3,
      "page": 72
-    },
+    , "slides": "bio2-07-respiration"},
     {
      "unit": "الدوران والتنفس والإخراج",
      "title": "الجهاز الإخراجي",
      "chapter": 3,
      "page": 77
-    }
+    , "slides": "bio2-08-excretion"}
    ]
   },
   {
