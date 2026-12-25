@@ -10,17 +10,37 @@
   function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
   /* المفتاح ينتهي بـ _ar4 حتى لا يفصله ar4.js بين المادتين */
   var ON = "bousla_gate_on_ar4", OK = "bousla_gate_ok_ar4";
-  var box;
+  var box, k = 0;
+  /* عبارات الشاشة الرئيسية، ويُضاف إليها القصير من «زادك» */
+  var SAY = [["معلّم واثق، وطالب يحب الحصة"], ["كل مرحلة لها بوصلتها"], ["خطوة واضحة اليوم، وأثر باقٍ غدًا"], ["اتجاهك الواضح في تقويم منضبط وتعليم يترك أثرًا"]];
+  function say() {
+    var e = box && box.querySelector(".tgq"); if (!e) return;
+    var x = SAY[k % SAY.length];
+    e.innerHTML = "<span></span><small></small>";
+    e.firstChild.textContent = x[0];
+    if (x[0].charAt(0) === "﴿") e.firstChild.style.cssText = "font-family:Amiri,serif;font-size:1.45rem;line-height:2"; e.lastChild.textContent = x[1] || "";
+  }
+  function words() {
+    var z = document.createElement("script"); z.src = new URL("rihla/zad.js?v=5", me).href;
+    z.onload = function () {
+      (window.ZADBANK || []).filter(function (i) { return i[1].length <= 90; }).forEach(function (i, n) { SAY.splice(n * 2 + 1, 0, [i[1], i[3]]); });
+    };
+    document.head.appendChild(z);
+    setInterval(function () { k++; say(); }, 5000);
+  }
   function show(html) {
     if (!box) {
       box = document.createElement("div"); box.id = "tgate";
-      box.setAttribute("style", "position:fixed;inset:0;z-index:2147483000;background:#FFF3E0;color:#2a4170;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:800 1.15rem/1.8 Cairo,sans-serif;overflow:auto");
+      box.setAttribute("style", "position:fixed;inset:0;z-index:2147483000;background:#FFF3E0;color:#2a4170;display:flex;padding:20px;text-align:center;font:700 1.05rem/1.9 Cairo,sans-serif;overflow:auto");
       (document.body || document.documentElement).appendChild(box);
+      var fl = document.createElement("link"); fl.rel = "stylesheet";
+      fl.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Lalezar&family=Amiri:wght@700&display=swap";
       var st = document.createElement("style");
-      st.textContent = "#tgate button,#tgate a{font:inherit;border:0;border-radius:99px;padding:8px 28px;background:#2a4170;color:#FFF3E0;cursor:pointer;text-decoration:none;box-shadow:none;width:auto;margin:0}#tgate p,#tgate h2{margin:0;color:#2a4170;background:none}@media print{#tgate{display:none!important}}";
-      document.head.appendChild(st);
+      st.textContent = "#tgate .tgc{margin:auto;width:min(420px,100%);background:#2a4170!important;border:2px solid #c9891a!important;border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(42,65,112,.14)}#tgate img{width:104px;height:104px;margin:0}#tgate h2{font:400 2rem/1.3 Lalezar,Cairo,sans-serif;letter-spacing:0}#tgate .tgq{min-height:5.4em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#f3c56b}#tgate .tgq span{animation:tgin .6s both}#tgate .tgq small{font-size:.75rem;color:#FFF3E0;opacity:.75}@keyframes tgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#tgate .tgs{background:#c9891a;height:3px;width:56px;border-radius:9px}#tgate button,#tgate a{font:800 1.05rem/1.8 Cairo,sans-serif;border:2px solid #2a4170;border-radius:99px;padding:8px 28px;background:#2a4170;color:#FFF3E0;cursor:pointer;text-decoration:none;box-shadow:none;width:100%;max-width:280px;margin:0;box-sizing:border-box}#tgate #tgin,#tgate #tgre{background:#a84f2b;border-color:#a84f2b}#tgate a{background:#FFF3E0;border-color:#FFF3E0;color:#2a4170}#tgate .tgc p,#tgate .tgc h2{margin:0;color:#FFF3E0!important;background:none;border:0;padding:0}#tgate p:empty{display:none}@media print{#tgate{display:none!important}}";
+      document.head.appendChild(fl); document.head.appendChild(st); words();
     }
-    box.innerHTML = "<h2>" + NAMES[S] + "</h2>" + html;
+    box.innerHTML = '<div class="tgc"><img src="' + new URL("logo-inv.svg", me).href + '" alt="شعار بوصلة"><h2>بوصلة</h2><p>' + NAMES[S] + '</p><span class="tgs"></span>' + html + '<div class="tgq"></div></div>';
+    say();
     return box;
   }
   function open() { if (box) { box.remove(); box = null; } }
