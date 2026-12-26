@@ -69,7 +69,7 @@ for it in SPEC[STEM]:
     if it[0]=='S':order.append(('N',statement(info(),it[1])))
     elif it[0]=='D':order.append(('N',dialogue(it[1],it[2])))
     elif it[0]=='C':order.append(('N',check(chk(),it[1],it[2])))
-order+=[('E',k) for k in range(4,22)]
+order+=[('E',k) for k in (map(int,os.environ['EKEEP'].split(',')) if os.environ.get('EKEEP') else range(4,22))]
 # اكتب الحزمة
 for d in ('slides','slides/_rels'):
     for f in os.listdir(os.path.join(W,'ppt',d)):

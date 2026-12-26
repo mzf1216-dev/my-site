@@ -10,6 +10,12 @@
       "start": "8/9",
       "lessons": [
         {
+          "file": "muraja3a.json",
+          "title": "مراجعة المكتسبات السابقة",
+          "unit": "التهيئة",
+          "page": 11
+        },
+        {
           "file": "madkhal.json",
           "title": "مدخل الوحدة: آداب وواجبات",
           "unit": "التهيئة",
