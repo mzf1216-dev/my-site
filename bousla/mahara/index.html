@@ -24,7 +24,8 @@ h1{font:700 2.4rem/1.7 "Aref Ruqaa",serif;color:#b85a34;text-align:center}.sub{t
 input.nt{width:100%;border:2px solid #e8d3ad;border-radius:12px;padding:4px 10px;font:inherit;color:#2a4170;background:#fffaf0}
 .tr{font-size:.9rem;color:#1f7a4a}.tr.dn{color:#b3402a}
 @media print{.back,.noprint{display:none!important}body{background:#fff;padding:0}.box{box-shadow:none}}
-</style></head><body><main>
+</style><script src="../jur.js"></script>
+</head><body><main>
 <a class="back" id="back" href="../rihla/">‹ رحلتي</a>
 <h1>مهارات طلابي</h1><p class="sub" id="sub"></p>
 <div class="box" id="empty" hidden></div>
@@ -58,7 +59,7 @@ var CL=[];
 function find(){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),a=k.indexOf("ar4:")===0,b=a?k.slice(4):k,m=b.match(/^is_g9_tracker_v1(?:_c(\d))?$/);if(!m||a!==AR4)continue;var R=get(k,null);if(!R||!Array.isArray(R.st))continue;var st=R.st.filter(function(x){return!x.ex&&x.name});if(st.length)CL.push({k:b,n:m[1]||"1",st:st})}
  CL.sort(function(x,y){return x.n-y.n})}
 function load(){D=get(PF+"bousla_mahara_"+TK.k,{})||{}}
-function save(){try{localStorage.setItem(PF+"bousla_mahara_"+TK.k,JSON.stringify(D))}catch(e){}}
+function save(){try{localStorage.setItem(PF+"bousla_mahara_"+TK.k,JSON.stringify(D));window.bLog&&bLog("تقويم المهارات","بطاقات مهارات طلابي")}catch(e){}}
 function last(sid,s){var a=((D[sid]||{}).a||{})[s]||[];return a.length?a[a.length-1].v:0}
 function first(sid,s){var a=((D[sid]||{}).a||{})[s]||[];return a.length?a[0].v:0}
 function rate(sid,s,v){var o=D[sid]=D[sid]||{a:{},n:{}};o.a=o.a||{};o.n=o.n||{};var a=o.a[s]=o.a[s]||[],d=new Date(),k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
