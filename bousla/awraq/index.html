@@ -89,7 +89,7 @@ html body:has(.dd-p:not(.hide)) :is(.homeback,.theme-toggle){visibility:hidden}
 .obd{flex:none;font-size:.78rem;font-weight:700;color:var(--dc);background:color-mix(in srgb,var(--dc) 12%,var(--card));border:1px solid var(--dc);border-radius:var(--r-pill);padding:0 9px}
 .obt{flex:1;min-width:200px}
 .obf{padding:6px 12px 10px}
-.oex{padding:6px 12px}.oep{margin-top:8px;display:flex;flex-direction:column;gap:8px}.oel{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.oex{padding:6px 12px}.oep{margin-top:8px;display:flex;flex-direction:column;gap:8px}.oep[hidden]{display:none}.oel{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .oed{flex-basis:100%;display:flex;flex-direction:column;gap:6px;padding:6px 0}.oed .field{width:100%}
 .oen{font-size:.85em;color:var(--mut);background:#f6f1e6;border-radius:10px;padding:6px 10px}
 .oes{display:flex;flex-direction:column;gap:6px}.oes button{text-align:right;border:1.5px solid var(--bd);background:var(--card);border-radius:12px;padding:6px 10px;font:inherit;cursor:pointer}.oes button:hover{border-color:var(--c-blue)}.oes small{display:block;color:var(--mut)}
@@ -614,12 +614,14 @@ function oeDraw(box, st) {
       '<div class="oel">المستوى: <button type="button" class="chip-b'+(st.lv ? "" : " on")+'" data-oe="lv" data-v="">الكل</button>' + levels.map(v => '<button type="button" class="chip-b'+(st.lv === v ? " on" : "")+'" data-oe="lv" data-v="'+esc(v)+'">'+esc(v)+'</button>').join("") + '</div>'
       + '<div class="oes">' + (list.length ? list.map((c, i) => '<button type="button" data-oe="pick" data-i="'+i+'">'+esc(c.o.text)+'<small>'+esc(c.k.title)+' · '+esc(c.o.level)+'</small></button>').join("") : '<div class="mut">لا أهداف بهذا المستوى.</div>') + '</div>'
       + (cur._ed ? '<button type="button" class="btn" data-oe="reset">ارجع للهدف الأصلي</button>' : "") : "")
-    + (st.msg ? '<div class="oen">'+st.msg+'</div>' : '');
+    + (st.msg ? '<div class="oen">'+st.msg+'</div>' : '')
+    + '<div class="acts"><button type="button" class="btn" data-oe="close">إغلاق</button></div>';
   box._list = list;
 }
 document.addEventListener("click", async e => {
   const t = e.target.closest("#ob [data-oe]"); if (!t || !curOb) return; const host = t.closest(".oex"), box = host.querySelector(".oep"), a = t.dataset.oe, b = curOb.b;
-  if (a === "open") { if (!box.hidden) { box.hidden = true; return; } box.hidden = false; box.innerHTML = '<div class="mut">أحمّل أهداف الدروس…</div>'; await oeAll(); box._st = { k:null, lv:"", msg:"" }; oeDraw(box, box._st); return; }
+  if (a === "close") { box.hidden = true; host.querySelector('[data-oe="open"]').textContent = "تغيير الهدف"; return; }
+  if (a === "open") { if (!box.hidden) { box.hidden = true; t.textContent = "تغيير الهدف"; return; } box.hidden = false; t.textContent = "إغلاق"; box.innerHTML = '<div class="mut">أحمّل أهداف الدروس…</div>'; await oeAll(); box._st = { k:null, lv:"", msg:"" }; oeDraw(box, box._st); return; }
   const st = box._st, m = oeGet(curOb.dir, curOb.file); if (!st) return;
   if (a === "k") { st.k = +t.dataset.i; st.lv = ""; st.msg = ""; oeDraw(box, st); return; }
   if (a === "lv") { st.lv = t.dataset.v; oeDraw(box, st); return; }
