@@ -1,110 +1,110 @@
 [
- {
-  "file": "w01.json",
-  "title": "الأسبوع 1",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w02.json",
-  "title": "الأسبوع 2",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w03.json",
-  "title": "الأسبوع 3",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w04.json",
-  "title": "الأسبوع 4",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w05.json",
-  "title": "الأسبوع 5",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w06.json",
-  "title": "الأسبوع 6",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w07.json",
-  "title": "الأسبوع 7",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w08.json",
-  "title": "الأسبوع 8",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w09.json",
-  "title": "الأسبوع 9",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w10.json",
-  "title": "الأسبوع 10",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w11.json",
-  "title": "الأسبوع 11",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w12.json",
-  "title": "الأسبوع 12",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w13.json",
-  "title": "الأسبوع 13",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w14.json",
-  "title": "الأسبوع 14",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w15.json",
-  "title": "الأسبوع 15",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "w16.json",
-  "title": "الأسبوع 16",
-  "kind": "weekly",
-  "questions": 8
- },
- {
-  "file": "p1.json",
-  "title": "اختبار الفترة الأولى",
-  "kind": "exam",
-  "questions": 30
- },
- {
-  "file": "p2.json",
-  "title": "اختبار الفترة الثانية",
-  "kind": "exam",
-  "questions": 30
- }
+  {
+    "file": "w01.json",
+    "title": "الأسبوع 1",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w02.json",
+    "title": "الأسبوع 2",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w03.json",
+    "title": "الأسبوع 3",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w04.json",
+    "title": "الأسبوع 4",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w05.json",
+    "title": "الأسبوع 5",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w06.json",
+    "title": "الأسبوع 6",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w07.json",
+    "title": "الأسبوع 7",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w08.json",
+    "title": "الأسبوع 8",
+    "kind": "weekly",
+    "questions": 7
+  },
+  {
+    "file": "w09.json",
+    "title": "الأسبوع 9",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w10.json",
+    "title": "الأسبوع 10",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w11.json",
+    "title": "الأسبوع 11",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w12.json",
+    "title": "الأسبوع 12",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w13.json",
+    "title": "الأسبوع 13",
+    "kind": "weekly",
+    "questions": 6
+  },
+  {
+    "file": "w14.json",
+    "title": "الأسبوع 14",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w15.json",
+    "title": "الأسبوع 15",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "w16.json",
+    "title": "الأسبوع 16",
+    "kind": "weekly",
+    "questions": 9
+  },
+  {
+    "file": "p1.json",
+    "title": "اختبار الفترة الأولى",
+    "kind": "exam",
+    "questions": 30
+  },
+  {
+    "file": "p2.json",
+    "title": "اختبار الفترة الثانية",
+    "kind": "exam",
+    "questions": 30
+  }
 ]
