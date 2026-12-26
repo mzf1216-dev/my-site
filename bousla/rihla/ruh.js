@@ -74,14 +74,20 @@ var li=day%LET.length;
 $("rpa").innerHTML='<button type="button" class="env" id="env" aria-label="افتح الرسالة"><svg viewBox="0 0 200 130"><rect x="4" y="4" width="192" height="122" rx="12" fill="#ffe6c2" stroke="#c9891a" stroke-width="4"/><path d="M6 10l94 68 94-68" fill="none" stroke="#c9891a" stroke-width="4"/><circle cx="100" cy="78" r="17" fill="#b85a34"/></svg><b>إليك أيها المعلم، اضغط لتفتحها</b></button><div class="paper" id="pap" hidden><p id="lt"></p><p class="sg">من زميل يعرف ما تحمله</p><button type="button" class="rbtn" id="ln2">رسالة أخرى</button></div>';
 function letter(){$("lt").textContent=LET[li];var p=$("pap");p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop")}
 $("env").onclick=function(){this.hidden=true;$("pap").hidden=false;letter()};
-$("ln2").onclick=function(){li=(li+1)%LET.length;letter()};
+/* الرسالة والشرارة تتبعان حال اليوم فعلًا: ثقيل → كلمات مطمئنة وشرارات خفيفة، جميل → ما يحتفي ويجرّب جديدًا */
+var MV=-1,LF=[[0,2,4,8,9],[1,3,6,7],[3,5,7],[5,1,9]],SF=[["البداية","الختام"],["البداية","وسط الحصة","الختام"],["البداية","وسط الحصة","الختام","يوم مختلف"],["يوم مختلف","وسط الحصة","البداية","الختام"]];
+function nextIn(list,cur){var i=list.indexOf(cur);return list[(i+1)%list.length]}
+function letSet(){var a=[];LET.forEach(function(_,i){a.push(i)});return MV<0?a:LF[MV]}
+function spSet(){var a=[];SP.forEach(function(x,i){if(MV<0||SF[MV].indexOf(x[0])>-1)a.push(i)});if(MV===3)a.sort(function(p,q){return SF[3].indexOf(SP[p][0])-SF[3].indexOf(SP[q][0])});return a.length?a:SP.map(function(_,i){return i})}
+$("ln2").onclick=function(){li=nextIn(letSet(),li);letter()};
 
 /* شرارة */
 var si=day%SP.length;
 $("rpb").innerHTML='<div class="spark" id="sk"><em id="skw"></em><p id="skt"></p><p id="skl"></p><p id="sks"></p></div><button type="button" class="rbtn alt" id="skd">جرّبتها، علّقها في شجرتي</button><button type="button" class="rbtn" id="skn">شرارة أخرى</button>';
 function spark(){var x=SP[si],ls=window.TODAY||[];$("skw").textContent=x[0];$("skt").textContent=x[1];$("skl").textContent=ls.length?"جرّبها اليوم في درس: "+ls[0]:"";$("sks").innerHTML=x[2]?'<a href="'+x[3]+'" target="_blank" rel="noopener">'+x[2]+'</a>':"";$("skd").textContent="جرّبتها، علّقها في شجرتي";var p=$("sk");p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop")}
 $("skd").onclick=function(){leaf("جرّبت: "+SP[si][1]);this.textContent="صارت ورقة في شجرتك ✓"};document.addEventListener("today",spark);
-$("skn").onclick=function(){si=(si+1)%SP.length;spark()};spark();
+$("skn").onclick=function(){si=nextIn(spSet(),si);spark()};spark();
+window.RUHMOOD=function(v){MV=v;var l=letSet(),s=spSet();li=l[day%l.length];si=s[day%s.length];if(!$("pap").hidden)letter();spark()};
 
 /* شجرة الأثر */
 $("rpc").innerHTML='<div id="tree"></div><p class="rc" id="tc"></p><div id="tfr"></div><textarea id="tw" maxlength="300" placeholder="طالب ابتسم، سؤال أدهشك، حصة مشت كما تحب…"></textarea><button type="button" class="rbtn" id="ts">علّقها في الشجرة</button><button type="button" class="rbtn alt" id="tg">ذكّرني بلحظة جميلة</button><p class="got" id="tm" role="status"></p><p class="rn">تبقى في هذا المتصفح وحده، ولا يراها غيرك.</p><button type="button" class="rz" id="tz">ابدأ شجرة جديدة</button>';

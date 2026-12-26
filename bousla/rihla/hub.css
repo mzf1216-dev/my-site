@@ -37,3 +37,7 @@ h1{font-size:2rem;line-height:1.5}.sub{margin:-8px 0 8px}#mood{margin-bottom:10p
 
 /* «زادك اليوم» صار دائرة في صفحة المرحلة */
 #zad .box.me.zad{display:none}
+
+.tl.sug{order:-1;border-color:#c9891a;box-shadow:0 4px 0 #c9891a,0 0 0 3px rgba(201,137,26,.25)}
+#tiles.one .tl.sug{order:0}
+#mood .fit{text-align:center;margin-top:8px;color:#8a3d1f;font-weight:700}
