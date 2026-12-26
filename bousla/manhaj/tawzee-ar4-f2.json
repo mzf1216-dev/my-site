@@ -1,315 +1,309 @@
 {
- "subject": "لغتي الجميلة",
- "grade": "الرابع الابتدائي",
- "semester": "الفترة الدراسية الثانية 1448",
- "unit": "آداب وواجبات",
- "dates_note": "التواريخ (شهر/يوم) هجرية",
- "weeks": [
-  {
-   "week": 1,
-   "start": "8/9",
-   "lessons": [
+  "subject": "لغتي الجميلة",
+  "grade": "الرابع الابتدائي",
+  "semester": "الفترة الدراسية الثانية 1448",
+  "unit": "آداب وواجبات",
+  "dates_note": "التواريخ (شهر/يوم) هجرية",
+  "weeks": [
     {
-     "file": "madkhal.json",
-     "title": "مدخل الوحدة: آداب وواجبات",
-     "unit": "التهيئة",
-     "page": 26
+      "week": 1,
+      "start": "8/9",
+      "lessons": [
+        {
+          "file": "muraja3a.json",
+          "title": "مراجعة المكتسبات السابقة",
+          "unit": "التهيئة",
+          "page": 11
+        },
+        {
+          "file": "madkhal.json",
+          "title": "مدخل الوحدة: آداب وواجبات",
+          "unit": "التهيئة",
+          "page": 26
+        },
+        {
+          "file": "adiyat-alrukub.json",
+          "title": "أدعية الركوب والسفر",
+          "unit": "التهيئة",
+          "page": 29
+        }
+      ]
     },
     {
-     "file": "adiyat-alrukub.json",
-     "title": "أدعية الركوب والسفر",
-     "unit": "التهيئة",
-     "page": 29
-    }
-   ]
-  },
-  {
-   "week": 2,
-   "start": "8/16",
-   "lessons": [
-    {
-     "file": "alhamama.json",
-     "title": "نص الاستماع: الحمامة المطوقة",
-     "unit": "الاستماع",
-     "page": 38
-    }
-   ]
-  },
-  {
-   "week": 3,
-   "start": "8/23",
-   "lessons": [
-    {
-     "file": "majalis-ilm.json",
-     "title": "نص الفهم القرائي: مجالس علم",
-     "unit": "الفهم القرائي",
-     "page": 41
-    }
-   ]
-  },
-  {
-   "week": 4,
-   "start": "8/30",
-   "lessons": [
-    {
-     "file": "al-lam.json",
-     "title": "دخول (ال) على الكلمات المبدوءة باللام",
-     "unit": "الإملاء",
-     "page": 54
+      "week": 2,
+      "start": "8/16",
+      "lessons": [
+        {
+          "file": "alhamama.json",
+          "title": "نص الاستماع: الحمامة المطوقة",
+          "unit": "الاستماع",
+          "page": 38
+        }
+      ]
     },
     {
-     "file": "al-lam-almaksura.json",
-     "title": "دخول اللام المكسورة على الكلمات المبدوءة بـ(ال)",
-     "unit": "الإملاء",
-     "page": 58
+      "week": 3,
+      "start": "8/23",
+      "lessons": [
+        {
+          "file": "majalis-ilm.json",
+          "title": "نص الفهم القرائي: مجالس علم",
+          "unit": "الفهم القرائي",
+          "page": 41
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "start": "8/30",
+      "lessons": [
+        {
+          "file": "al-lam.json",
+          "title": "دخول (ال) على الكلمات المبدوءة باللام",
+          "unit": "الإملاء",
+          "page": 54
+        },
+        {
+          "file": "al-lam-almaksura.json",
+          "title": "دخول اللام المكسورة على الكلمات المبدوءة بـ(ال)",
+          "unit": "الإملاء",
+          "page": 58
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "start": "9/7",
+      "lessons": [
+        {
+          "file": "alba-alfa-alkaf.json",
+          "title": "دخول الباء والفاء والكاف على الكلمات المبدوءة بـ(ال)",
+          "unit": "الإملاء",
+          "page": 61
+        },
+        {
+          "file": "alif-fil.json",
+          "title": "الألف اللينة في آخر الفعل",
+          "unit": "الإملاء",
+          "page": 67
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "start": "9/14",
+      "lessons": [
+        {
+          "file": "alif-ism.json",
+          "title": "الألف اللينة في آخر الاسم",
+          "unit": "الإملاء",
+          "page": 71
+        },
+        {
+          "file": "alif-harf.json",
+          "title": "الألف اللينة في آخر الحرف",
+          "unit": "الإملاء",
+          "page": 74
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "start": "10/6",
+      "lessons": [
+        {
+          "file": "aljumu.json",
+          "title": "أنواع الجموع",
+          "unit": "النحو",
+          "page": 76
+        },
+        {
+          "file": "almafool-almutlaq.json",
+          "title": "المفعول المطلق",
+          "unit": "النحو",
+          "page": 83
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "start": "10/13",
+      "lessons": [
+        {
+          "file": "almaarif-1.json",
+          "title": "أنواع المعارف: المعرف بأل والعَلَم",
+          "unit": "النحو",
+          "page": 87
+        },
+        {
+          "file": "almaarif-2.json",
+          "title": "أنواع المعارف: الضمائر وأسماء الإشارة والأسماء الموصولة",
+          "unit": "النحو",
+          "page": 92
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "start": "10/20",
+      "lessons": [
+        {
+          "file": "khat-meem.json",
+          "title": "رسم حرف (م) بخط النسخ",
+          "unit": "الرسم الكتابي",
+          "page": 102
+        },
+        {
+          "file": "khat-lam.json",
+          "title": "رسم الحرفين (ل، لا) بخط النسخ",
+          "unit": "الرسم الكتابي",
+          "page": 105
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "start": "10/27",
+      "lessons": [
+        {
+          "file": "khat-ra.json",
+          "title": "رسم الحروف (ر، ز، و) بخط النسخ",
+          "unit": "الرسم الكتابي",
+          "page": 107
+        },
+        {
+          "file": "khat-jeem.json",
+          "title": "رسم الحروف (ج، ح، خ، هـ) بخط النسخ",
+          "unit": "الرسم الكتابي",
+          "page": 109
+        },
+        {
+          "file": "khat-ain.json",
+          "title": "رسم الحرفين (ع، غ) بخط النسخ",
+          "unit": "الرسم الكتابي",
+          "page": 111
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "start": "11/4",
+      "lessons": [
+        {
+          "file": "khat-sad.json",
+          "title": "رسم الحروف (ص، ض، ن) بخط النسخ",
+          "unit": "الرسم الكتابي",
+          "page": 113
+        },
+        {
+          "file": "khat-seen.json",
+          "title": "رسم الحرفين (س، ش) بخط النسخ",
+          "unit": "الرسم الكتابي",
+          "page": 115
+        },
+        {
+          "file": "khat-qaf.json",
+          "title": "رسم الحرفين (ق، ي) بخط النسخ",
+          "unit": "الرسم الكتابي",
+          "page": 117
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "start": "11/11",
+      "lessons": [
+        {
+          "file": "tamahhal.json",
+          "title": "النص الشعري: تمهّل",
+          "unit": "النص الشعري",
+          "page": 119
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "start": "11/18",
+      "lessons": [
+        {
+          "file": "muhadatha-hatifiya.json",
+          "title": "إكمال المحادثة الهاتفية",
+          "unit": "التواصل الشفهي",
+          "page": 126
+        },
+        {
+          "file": "sard-qissa.json",
+          "title": "سرد قصة",
+          "unit": "التواصل الشفهي",
+          "page": 128
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "start": "11/25",
+      "lessons": [
+        {
+          "file": "fiqra.json",
+          "title": "كتابة فقرة من عدة أسطر",
+          "unit": "التواصل الكتابي",
+          "page": 132
+        },
+        {
+          "file": "fiqratayn.json",
+          "title": "بناء فقرتين",
+          "unit": "التواصل الكتابي",
+          "page": 133
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "start": "12/17",
+      "lessons": [
+        {
+          "file": "bitaqa.json",
+          "title": "كتابة بطاقة",
+          "unit": "التواصل الكتابي",
+          "page": 137
+        },
+        {
+          "file": "risala.json",
+          "title": "كتابة رسائل",
+          "unit": "التواصل الكتابي",
+          "page": 141
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "start": "12/24",
+      "lessons": [
+        {
+          "file": "istimara.json",
+          "title": "ملء استمارة تسجيل",
+          "unit": "التواصل الكتابي",
+          "page": 143
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "start": "1/1",
+      "lessons": [],
+      "title": "اختبار الوحدة الثانية وتقويم نهائي"
+    },
+    {
+      "week": 18,
+      "start": "1/8",
+      "lessons": [],
+      "title": "اختبارات شفهية وعملية"
+    },
+    {
+      "week": 19,
+      "start": "1/15",
+      "lessons": [],
+      "title": "اختبارات نهائية"
     }
-   ]
-  },
-  {
-   "week": 5,
-   "start": "9/7",
-   "lessons": [
-    {
-     "file": "alba-alfa-alkaf.json",
-     "title": "دخول الباء والفاء والكاف على الكلمات المبدوءة بـ(ال)",
-     "unit": "الإملاء",
-     "page": 61
-    },
-    {
-     "file": "alif-fil.json",
-     "title": "الألف اللينة في آخر الفعل",
-     "unit": "الإملاء",
-     "page": 67
-    }
-   ]
-  },
-  {
-   "week": 6,
-   "start": "9/14",
-   "lessons": [
-    {
-     "file": "alif-ism.json",
-     "title": "الألف اللينة في آخر الاسم",
-     "unit": "الإملاء",
-     "page": 71
-    },
-    {
-     "file": "alif-harf.json",
-     "title": "الألف اللينة في آخر الحرف",
-     "unit": "الإملاء",
-     "page": 74
-    }
-   ]
-  },
-  {
-   "week": 7,
-   "start": "10/6",
-   "lessons": [
-    {
-     "file": "aljumu.json",
-     "title": "أنواع الجموع",
-     "unit": "النحو",
-     "page": 76
-    },
-    {
-     "file": "almafool-almutlaq.json",
-     "title": "المفعول المطلق",
-     "unit": "النحو",
-     "page": 83
-    }
-   ]
-  },
-  {
-   "week": 8,
-   "start": "10/13",
-   "lessons": [
-    {
-     "file": "almaarif-1.json",
-     "title": "أنواع المعارف: المعرف بأل والعَلَم",
-     "unit": "النحو",
-     "page": 87
-    },
-    {
-     "file": "almaarif-2.json",
-     "title": "أنواع المعارف: الضمائر وأسماء الإشارة والأسماء الموصولة",
-     "unit": "النحو",
-     "page": 92
-    },
-    {
-     "file": "amr-nahy.json",
-     "title": "أسلوبا الأمر والنهي",
-     "unit": "النحو",
-     "page": 99
-    }
-   ]
-  },
-  {
-   "week": 9,
-   "start": "10/20",
-   "lessons": [
-    {
-     "file": "khat-meem.json",
-     "title": "رسم حرف (م) بخط النسخ",
-     "unit": "الرسم الكتابي",
-     "page": 102
-    },
-    {
-     "file": "khat-lam.json",
-     "title": "رسم الحرفين (ل، لا) بخط النسخ",
-     "unit": "الرسم الكتابي",
-     "page": 105
-    }
-   ]
-  },
-  {
-   "week": 10,
-   "start": "10/27",
-   "lessons": [
-    {
-     "file": "khat-ra.json",
-     "title": "رسم الحروف (ر، ز، و) بخط النسخ",
-     "unit": "الرسم الكتابي",
-     "page": 107
-    },
-    {
-     "file": "khat-jeem.json",
-     "title": "رسم الحروف (ج، ح، خ، هـ) بخط النسخ",
-     "unit": "الرسم الكتابي",
-     "page": 109
-    },
-    {
-     "file": "khat-ain.json",
-     "title": "رسم الحرفين (ع، غ) بخط النسخ",
-     "unit": "الرسم الكتابي",
-     "page": 111
-    }
-   ]
-  },
-  {
-   "week": 11,
-   "start": "11/4",
-   "lessons": [
-    {
-     "file": "khat-sad.json",
-     "title": "رسم الحروف (ص، ض، ن) بخط النسخ",
-     "unit": "الرسم الكتابي",
-     "page": 113
-    },
-    {
-     "file": "khat-seen.json",
-     "title": "رسم الحرفين (س، ش) بخط النسخ",
-     "unit": "الرسم الكتابي",
-     "page": 115
-    },
-    {
-     "file": "khat-qaf.json",
-     "title": "رسم الحرفين (ق، ي) بخط النسخ",
-     "unit": "الرسم الكتابي",
-     "page": 117
-    }
-   ]
-  },
-  {
-   "week": 12,
-   "start": "11/11",
-   "lessons": [
-    {
-     "file": "tamahhal.json",
-     "title": "النص الشعري: تمهّل",
-     "unit": "النص الشعري",
-     "page": 119
-    }
-   ]
-  },
-  {
-   "week": 13,
-   "start": "11/18",
-   "lessons": [
-    {
-     "file": "siyaghat-asila.json",
-     "title": "صياغة أسئلة",
-     "unit": "التواصل الشفهي",
-     "page": 124
-    },
-    {
-     "file": "muhadatha-hatifiya.json",
-     "title": "إكمال المحادثة الهاتفية",
-     "unit": "التواصل الشفهي",
-     "page": 126
-    },
-    {
-     "file": "sard-qissa.json",
-     "title": "سرد قصة",
-     "unit": "التواصل الشفهي",
-     "page": 128
-    }
-   ]
-  },
-  {
-   "week": 14,
-   "start": "11/25",
-   "lessons": [
-    {
-     "file": "fiqra.json",
-     "title": "كتابة فقرة من عدة أسطر",
-     "unit": "التواصل الكتابي",
-     "page": 132
-    },
-    {
-     "file": "fiqratayn.json",
-     "title": "بناء فقرتين",
-     "unit": "التواصل الكتابي",
-     "page": 133
-    }
-   ]
-  },
-  {
-   "week": 15,
-   "start": "12/17",
-   "lessons": [
-    {
-     "file": "bitaqa.json",
-     "title": "كتابة بطاقة",
-     "unit": "التواصل الكتابي",
-     "page": 137
-    },
-    {
-     "file": "risala.json",
-     "title": "كتابة رسائل",
-     "unit": "التواصل الكتابي",
-     "page": 141
-    }
-   ]
-  },
-  {
-   "week": 16,
-   "start": "12/24",
-   "lessons": [
-    {
-     "file": "istimara.json",
-     "title": "ملء استمارة تسجيل",
-     "unit": "التواصل الكتابي",
-     "page": 143
-    }
-   ]
-  },
-  {
-   "week": 17,
-   "start": "1/1",
-   "lessons": [],
-   "title": "اختبار الوحدة الثانية وتقويم نهائي"
-  },
-  {
-   "week": 18,
-   "start": "1/8",
-   "lessons": [],
-   "title": "اختبارات شفهية وعملية"
-  },
-  {
-   "week": 19,
-   "start": "1/15",
-   "lessons": [],
-   "title": "اختبارات نهائية"
-  }
- ]
+  ]
 }
