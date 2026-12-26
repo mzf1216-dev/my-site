@@ -54,11 +54,23 @@ grid.onclick=function(e){var b=e.target.closest("button");if(b)show(open===b.dat
 
 /* وجه اليوم ↔ صفّ من ثلاث بطاقات: أربعة وجوه × ثلاثة أعمدة = اثنتا عشرة بطاقة. الصف المناسب يتقدّم ويُميَّز، والبقية في مكانها */
 var FIT=[["a","bank","book"],["b","e","f"],["today","day","trip"],["c","d","grow"]];
-var WHY=["الأقرب لك الآن: ما يطمئنك قبل أي عمل.","الأقرب لك الآن: دفعة صغيرة تكفي.","الأقرب لك الآن: وقت مناسب للتخطيط.","الأقرب لك الآن: وثّق سبب يومك وشاركه."];
+var CAP=["ما يطمئنك قبل أي عمل: رسالة وكلمات هادئة وشرارات خفيفة.","دفعة صغيرة تكفي: شرارات قصيرة، بلا عبء.","وقت مناسب للتخطيط وللتجريب.","وثّق سبب يومك وشاركه: شرارات جديدة تناسب مزاجك."];
+/* ما حُفظ في أيامك السابقة يؤثر في الاقتراح: ثلاثة أيام ثقيلة من آخر خمسة، أو تحسّن بعد ثِقَل */
+function hist(){var d={};try{d=JSON.parse(localStorage.getItem("bousla_tawwer_v1"))||{}}catch(e){}var D=d.days||{},ks=Object.keys(D).filter(function(k){return D[k]&&D[k].r&&D[k].r.day!=null}).sort();return ks.map(function(k){return{k:k,v:D[k].r.day}})}
+function tdy(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 window.HUBMOOD=function(){
  var on=mo.querySelector(".faces .on"),v=on?+on.dataset.m:-1,old=mo.querySelector(".fit");if(old)old.remove();
- [].forEach.call(grid.children,function(b){var s=v>=0&&FIT[v].indexOf(b.dataset.k)>-1;b.classList.toggle("sug",s)});
- if(v>=0){var p=el("p","fit");p.textContent=WHY[v];mo.appendChild(p)}
+ var H=hist(),t=tdy(),prior=H.filter(function(x){return x.k<t}),carry=false;
+ if(v<0&&prior.length){v=prior[prior.length-1].v;carry=true}
+ var r5=H.slice(-5),heavy=r5.filter(function(x){return x.v===0}).length,streak=heavy>=3,
+  up=!carry&&v>=2&&prior.slice(-2).length===2&&prior.slice(-2).every(function(x){return x.v===0});
+ var set=v>=0?FIT[v].slice():[];if(streak)set=["a","bank","book"];if(up)set=["c","d","grow"];
+ [].forEach.call(grid.children,function(b){b.classList.toggle("sug",set.indexOf(b.dataset.k)>-1)});
+ var nd=function(n){return String(n).replace(/\d/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[c]})};
+ var msg=up?"يومك اليوم أخف من أيام مضت. ما الذي تغيّر؟ علّقه في شجرتك لتعود إليه.":streak?"ثقلت عليك أيامك مؤخرًا ("+nd(heavy)+" من آخر "+nd(r5.length)+"). ابدأ بما يطمئنك، وحدّث زميلًا تثق به أو الموجّه الطلابي إن استمر."
+  :carry?"آخر ما سجّلته: "+["ثقيل","عادي","طيب","جميل"][v]+". كيف هو يومك اليوم؟":v>=0?CAP[v]:"";
+ if(msg){var p=el("p","fit");p.textContent=msg;mo.appendChild(p)}
+ if(window.RUHMOOD)window.RUHMOOD(on?+on.dataset.m:(carry?v:-1));
 };
 window.HUBMOOD();
 window.RUH=function(k){show(k);if(k==="a"&&!$("env").hidden)$("env").click();if(k==="c")$("tg").click()};
