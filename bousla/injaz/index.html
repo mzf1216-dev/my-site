@@ -102,7 +102,7 @@ function render(){
   if(mh.length){$("mh").hidden=false;$("mh").innerHTML='<h2>مهارات طلابي</h2>'+mh.join("")+'<p class="mut"><a href="../mahara/?s=ar4">افتح بطاقتي التقويم</a></p>'}}
  /* الشجرة */
  var jar=get("bousla_jar_v1",[]);if(!Array.isArray(jar))jar=[];
- $("tr").innerHTML='<h2>شجرة أثرك</h2>'+(jar.length?jar.slice(-6).reverse().map(function(m){return'<div class="it">'+esc(m.t)+'<small>'+nd(new Date(m.id).getDate()+"/"+(new Date(m.id).getMonth()+1))+'</small></div>'}).join("")+'<p class="mut">'+nd(jar.length)+' في المجموع.</p>':'<p class="mut">تنبت أوراقها حين تجرّب شرارة أو ترسل كلمة طيبة.</p>');
+ $("tr").innerHTML='<h2>شجرة أثرك: لحظات أفتخر بها</h2>'+(jar.length?jar.slice().reverse().map(function(m){return'<div class="it">'+esc(m.t)+'<small>'+nd(new Date(m.id).getDate()+"/"+(new Date(m.id).getMonth()+1))+'</small></div>'}).join("")+'<p class="mut">'+nd(jar.length)+' في المجموع.</p>':'<p class="mut">تنبت أوراقها حين تجرّب شرارة أو ترسل كلمة طيبة.</p>');
  /* القصة */
  var p=[],D=["درس واحد","درسين","دروس","درسًا"],W=["أسبوع واحد","أسبوعين","أسابيع","أسبوعًا"],S=["خطوة واحدة","خطوتين","خطوات","خطوة"],O=["ورقة واحدة","ورقتين","أوراق","ورقة"];
  function cnt(n,w){return n===1?w[0]:n===2?w[1]:nd(n)+" "+(n<=10?w[2]:w[3])}
