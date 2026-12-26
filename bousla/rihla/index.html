@@ -29,6 +29,7 @@ a.homeback.bkx{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-
 a.homeback .bkc{display:flex;padding:8px;border-radius:50%;background:#fff;color:#a84e2b}
 @media (max-width:700px){a.homeback.bkx{padding:8px}a.homeback.bkx>span:last-child{display:none}}
 main{padding-bottom:100px!important}
+.wk{font-weight:800;color:#2a4170;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 </style><link rel="stylesheet" href="ruh.css?v=3"><link rel="stylesheet" href="hub.css?v=6"></head><body><main>
 <a class="homeback bkx" id="home" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة</span></a>
 <h1>رحلتي</h1><p class="sub">لك أنت أولًا، ثم لطلابك</p>
@@ -186,6 +187,15 @@ function isSaved(d,k){var e=d.days[k];return!!e&&(e.hard||Object.keys(e.r).some(
 function counted(d,k){return isSaved(d,k)||!!d.free[k]}
 function complete(d){return weekDates().every(function(k){return counted(d,k)})}
 function curDay(){var t=today(),w=weekDates();return selDay&&w.indexOf(selDay)>-1&&selDay<=t?selDay:(w.indexOf(t)>-1?t:w[4])}
+/* أسابيع التوزيع (من الفصل الدراسي نفسه): يُعرف أسبوعك ورقمه وتاريخه تلقائيًا، ولا يكتبه المعلم */
+var WKS=null,HM=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+function hj(k){try{var f=new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura",{month:"numeric",day:"numeric",year:"numeric"}).formatToParts(new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8),12)),o={};f.forEach(function(x){o[x.type]=+x.value});return o}catch(e){return null}}
+function hkey(m,d){return(m<7?m+12:m)*100+d}
+function baa(n){return'<span class="rb"><svg viewBox="0 0 42 42"><path d="M6 12c0 24 30 24 30 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="21" cy="37" r="3.2" fill="#c9891a"/></svg><i>'+nd(n)+'</i></span>'}
+function weekInfo(){var W=weekDates(),a=hj(W[0]),b=hj(W[4]);if(!a||!b)return null;
+ var num=0;if(WKS)WKS.forEach(function(x){var p=x.start.split("/");if(hkey(+p[0],+p[1])<=hkey(a.month,a.day))num=x.week});
+ var rng="من "+nd(a.day)+(a.month!==b.month?" "+HM[a.month-1]:"")+" إلى "+nd(b.day)+" "+HM[b.month-1]+" "+nd(b.year)+" هـ";
+ return{num:num,rng:rng}}
 function name(d,id){if(IND[id])return IND[id][0];var o=d.own.filter(function(x){return x.id===id})[0];return o?o.t:""}
 function ids(d){return Object.keys(IND).concat(d.own.map(function(x){return x.id})).filter(function(i){return d.off.indexOf(i)<0})}
 function last(d,before){return Object.keys(d.days).filter(function(k){return k<before}).sort().pop()}
@@ -221,17 +231,18 @@ function impact(){
  window.upLessons=function(){return up};
  return out.length?out.join(""):"<p>أرسل ورقتين للدرس نفسه من «أثري في طلابي»، فيظهر هنا ما تغيّر.</p>"}
 impact();document.dispatchEvent(new Event("jar"));
+fetch("../manhaj/"+(AR4?"tawzee-ar4-f2.json":"tawzee-f2-1448.json")).then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];grow()}).catch(function(){});
 var openD={};
 function grow(){
  var d=load(),day=curDay(),e=d.days[day]||{r:{},hard:false},prev=last(d,day),P=prev&&d.days[prev],h="";
  if(P&&P.f&&!P.did){var x=P.tip;if(x)h+='<div class="box"><h2>نويت في المرة السابقة</h2><p>'+esc(x)+'</p><div class="row"><button type="button" class="chip" data-did="y">جرّبتها</button><button type="button" class="chip" data-did="l">ليس بعد</button><button type="button" class="chip" data-did="n">لم تناسبني</button></div></div>'}
- var W=weekDates(),cd=day,left=W.filter(function(k){return!counted(d,k)}).length;
- h+='<div class="box"><h2>أسبوعك</h2><p>اختر اليوم الذي تدوّن عنه، وما حفظتَه فيه تظهر عليه علامة ✓. حصادك الأسبوعي يفتح حين تكتمل أيامه الخمسة.</p><div class="row">'+W.map(function(k,i){var sv=isSaved(d,k),fr=d.free[k];return'<button type="button" class="chip'+(k===cd?" on":"")+'" data-sel="'+k+'"'+(k>today()?" disabled":"")+'>'+(sv?"✓ ":fr?"◦ ":"")+DN[i]+" "+nd(+k.slice(8))+'</button>'}).join("")+'</div><button type="button" class="chip" data-free="'+cd+'">'+(d.free[cd]?"✓ ":"")+'ليس يوم دوام (إجازة أو غياب)</button><p>'+(left?"باقٍ "+nd(left)+(left>2?" أيام":left===2?" يومان":" يوم")+" على اكتمال أسبوعك.":"اكتمل أسبوعك، وحصادك مفتوح بالأسفل.")+'</p></div>';
+ var wi=weekInfo(),W=weekDates(),cd=day,left=W.filter(function(k){return!counted(d,k)}).length;
+ h+='<div class="box"><h2>أسبوعك</h2>'+(wi?'<p class="wk">'+(wi.num?"الأسبوع "+baa(wi.num)+" ":"قبل بدء الأسبوع الأول: ")+" "+wi.rng+'</p>':"")+'<p>اختر اليوم الذي تدوّن عنه، وما حفظتَه فيه تظهر عليه علامة ✓. حصادك الأسبوعي يفتح حين تكتمل أيامه الخمسة.</p><div class="row">'+W.map(function(k,i){var sv=isSaved(d,k),fr=d.free[k];return'<button type="button" class="chip'+(k===cd?" on":"")+'" data-sel="'+k+'"'+(k>today()?" disabled":"")+'>'+(sv?"✓ ":fr?"◦ ":"")+DN[i]+" "+nd(+k.slice(8))+'</button>'}).join("")+'</div><button type="button" class="chip" data-free="'+cd+'">'+(d.free[cd]?"✓ ":"")+'ليس يوم دوام (إجازة أو غياب)</button><p>'+(left?"باقٍ "+nd(left)+(left>2?" أيام":left===2?" يومان":" يوم")+" على اكتمال أسبوعك.":"اكتمل أسبوعك، وحصادك مفتوح بالأسفل.")+'</p></div>';
  h+='<div class="box"><h2>تفصيل يوم '+DN[W.indexOf(cd)]+' (لمن أراد)</h2><p>اختر ما يهمك فقط، واضغط الوجه مرة أخرى لإلغائه.</p><button type="button" class="chip" data-hard>'+(e.hard?"✓ ":"")+'كان يومًا صعبًا</button>';
  h+=ids(d).map(function(i){return'<div class="ind">'+esc(name(d,i))+'<div class="faces">'+FACE.map(function(f,v){return'<button type="button" data-i="'+i+'" data-v="'+v+'"'+(e.r[i]===v?' class="on"':'')+'><i>'+f[0]+'</i>'+f[1]+'</button>'}).join("")+'</div></div>'}).join("")+'</div>';
  h+=d.days[day]?card(d,day):"";
  var all=Object.keys(IND).map(function(i){return[i,IND[i][0]]}).concat(d.own.map(function(o){return[o.id,o.t]}));
- h+='<details class="box" data-d="w"><summary>📅 حصادي الأسبوعي'+(complete(d)?'':' 🔒')+'</summary>'+week(d)+'</details>'
+ h+='<details class="box" data-d="w"><summary>📅 حصادي الأسبوعي'+(wi&&wi.num?' · الأسبوع '+nd(wi.num):'')+(complete(d)?'':' 🔒')+'</summary>'+week(d)+'</details>'
   +'<details class="box" data-d="i"><summary>📊 أثري في أهداف طلابي</summary>'+impact()+'</details>'
   +'<details class="box" data-d="m"><summary>✏️ مؤشراتي (اختر واكتب)</summary><div class="row">'+all.map(function(a){return'<button type="button" class="chip'+(d.off.indexOf(a[0])<0?" on":"")+'" data-t="'+a[0]+'">'+esc(a[1])+'</button>'}).join("")+'</div><div class="row"><input class="txt" id="own" maxlength="80" placeholder="مؤشر بكلماتك"><button type="button" class="btn" data-add style="flex:0 0 90px">أضف</button></div></details>'
   +'<details class="box" data-d="s"><summary>🔒 خصوصيتي ونسختي</summary><p>ما تكتبه هنا يُحفظ في <b>هذا المتصفح فقط</b>، ولا يُرسل لأحد. ومن يستعمل جهازك قد يراه. احفظ نسخة حتى لا يضيع.</p><div class="row"><button type="button" class="btn" data-save>احفظ نسختي</button><label class="btn alt">استرجاع<input type="file" id="imp" accept=".json" hidden></label><button type="button" class="btn alt" data-wipe>امسح الكل</button></div><p class="msg" id="gm"></p></details>';
