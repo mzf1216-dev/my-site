@@ -56,10 +56,12 @@ details.tx2{margin:10px 0}details.tx2>summary{cursor:pointer;color:var(--clay);l
 .ed{border-bottom:2px dashed var(--gold);outline:0;padding:0 2px;border-radius:4px;cursor:text}.ed:focus{background:#fff3d6}.ed.ch{background:#e7f3ea}
 .edn{background:#fff3d6;border:2px solid var(--gold);border-radius:16px;padding:6px 14px;margin:8px 0;font-weight:600}
 .foot{text-align:center;color:var(--mut);font-weight:600;margin-top:18px}
+a.chip{text-decoration:none;display:inline-block}
 </style><script src="../jur.js"></script>
 </head><body><main>
 <a class="back" id="back" href="../rihla/">‹ رحلتي</a>
-<h1>ورشة الفهم القرائي</h1><p class="sub" id="sub">درس «مجالس علم» · الصف الرابع · لغتي</p>
+<h1>ورشة الفهم القرائي</h1><p class="sub" id="sub">الصف الرابع · لغتي</p>
+<div class="row" style="justify-content:center" id="lsw"></div>
 <div class="row" style="justify-content:center"><button class="chip" id="edb" type="button">لمستي على الدرس</button></div><div class="edn" id="edn" hidden>أنت شريكنا في هذا الدرس. غيّر أي سؤال أو خيار أو جواب تحته خط متقطع ليناسب صفك، ويُحفظ عندك وحدك، وأصل الكتاب باقٍ لا يُمس. أثناء لمستك لا تُصحَّح الإجابات. <button class="btn ghost" id="edr" type="button" style="padding:0 12px">أعد الأصل</button></div>
 <div class="rail" id="rail"></div>
 <div id="stage"></div>
@@ -68,7 +70,8 @@ details.tx2{margin:10px 0}details.tx2>summary{cursor:pointer;color:var(--clay);l
 <script>
 var AR4=/[?&]s=ar4(&|$)/.test(location.search),PF=AR4?"ar4:":"";
 document.getElementById("back").href="../rihla/"+(AR4?"?s=ar4":"");
-var KEY=PF+"bousla_fahm_majalis_v1",S={};
+var LID=(location.search.match(/[?&]l=([a-z0-9-]+)/)||[])[1]||"majalis-ilm",LS=[["majalis-ilm","مجالس علم"],["tamahhal","تمهّل"]];if(!LS.some(function(x){return x[0]===LID}))LID="majalis-ilm";
+var KEY=PF+(LID==="majalis-ilm"?"bousla_fahm_majalis_v1":"bousla_fahm_"+LID.replace(/-/g,"_")+"_v1"),S={};
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S.ed=S.ed||{};S.done=S.done||{};S.marks=S.marks||{};S.rad=S.rad||{};S.pred=S.pred||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -87,7 +90,7 @@ function run(steps,fin){var t=tok,i=0,wrap=el("",null);
  function go(){if(t!==tok)return;var s=steps[i],box=el("card",null,wrap),dn=false;
   s(box,function(){if(dn||t!==tok)return;dn=true;i++;var n=el("nx",null,wrap),b=document.createElement("button");b.className="btn";
    if(i<steps.length){b.textContent="التالي";b.onclick=function(){n.remove();go()}}
-   else{b.textContent=cur<ST.length-1?"إلى المرحلة التالية: "+ST[cur+1][1]:"أحسنت، أنهينا الورشة";b.onclick=function(){S.done[ST[cur][0]]=1;save();if(cur<ST.length-1)show(cur+1);else{rail();window.scrollTo({top:0,behavior:"smooth"})}};S.done[ST[cur][0]]=1;save();rail();window.bLog&&bLog("ورشة الفهم القرائي","مجالس علم: "+ST[cur][1])}
+   else{b.textContent=cur<ST.length-1?"إلى المرحلة التالية: "+ST[cur+1][1]:"أحسنت، أنهينا الورشة";b.onclick=function(){S.done[ST[cur][0]]=1;save();if(cur<ST.length-1)show(cur+1);else{rail();window.scrollTo({top:0,behavior:"smooth"})}};S.done[ST[cur][0]]=1;save();rail();window.bLog&&bLog("ورشة الفهم القرائي",D.title+": "+ST[cur][1])}
    n.appendChild(b);n.scrollIntoView({behavior:"smooth",block:"center"})});}
  go()}
 function rail(){$("rail").innerHTML="";ST.forEach(function(s,i){var b=document.createElement("button");b.textContent=hd(i+1)+" · "+s[1];b.className=(i===cur?"on ":"")+(S.done[s[0]]?"dn":"");b.onclick=function(){show(i)};$("rail").appendChild(b)})}
@@ -148,7 +151,7 @@ b:function(){var B=D.build;run([
   function one(){var s=B.slots[k],w=el("rd",'<h3>'+esc(s.h)+'</h3>',b),o=shuf([s.ok].concat(s.no),k+3);
    o.forEach(function(t){var x=document.createElement("button");x.className="opt";x.textContent=t;x.onclick=function(){if(w.dataset.k)return;if(t===s.ok){w.dataset.k=1;x.classList.add("ok");[].forEach.call(w.querySelectorAll(".opt"),function(y){y.disabled=true});st.insertAdjacentHTML("beforeend",'<div class="brick"><b>'+esc(s.h)+'</b>'+esc(s.ok)+'</div>');if(++k<B.slots.length)one();else done()}else{x.classList.add("bad");x.disabled=true}};w.appendChild(x)})}
   one()},
- function(b,done){b.innerHTML='<h2>أختصر القصة كلها</h2><p class="lead">'+E("build.compress.q",B.compress.q)+'</p><textarea placeholder="أكتب جملتي هنا"></textarea>';if(EDIT){b.insertAdjacentHTML("beforeend",'<div class="rv"><b>مثال:</b> '+E("build.compress.m",B.compress.m)+"</div>");done();return}var rv=reveal(b,"أرى مثالًا",B.compress.m,1);rv.addEventListener("rv",done)}]);
+ function(b,done){b.innerHTML='<h2>'+esc(B.compress.h||"أختصر القصة كلها")+'</h2><p class="lead">'+E("build.compress.q",B.compress.q)+'</p><textarea placeholder="أكتب جملتي هنا"></textarea>';if(EDIT){b.insertAdjacentHTML("beforeend",'<div class="rv"><b>مثال:</b> '+E("build.compress.m",B.compress.m)+"</div>");done();return}var rv=reveal(b,"أرى مثالًا",B.compress.m,1);rv.addEventListener("rv",done)}]);
  },
 
 i:function(){var I=D.build.idea;run([function(b,done){b.innerHTML='<h2>الفكرة الرئيسة والأفكار الفرعية</h2><p class="lead">'+esc(I.intro)+'</p><div class="brick">'+esc(I.model)+'</div><h3>أصنّف كل عبارة</h3>';var n=0;
@@ -161,12 +164,12 @@ d:function(){var steps=D.detect.cases.map(function(c,ci){return function(b,done)
 
 g:function(){var G=D.bridge;run([
  function(b,done){b.innerHTML='<h2>جسر من النص إلى النص</h2><p class="lead">'+esc(G.intro)+'</p><div class="q">'+esc(G.t2t.q)+'</div>';var n=0;
-  G.t2t.items.forEach(function(x,i){var w=el("rd",'<div>'+esc(x.t)+'</div><div class="row"><button class="chip" data-v="0">المجلس الأول</button><button class="chip" data-v="1">المجلس الثاني</button></div>',b),g=false;
+  G.t2t.items.forEach(function(x,i){var w=el("rd",'<div>'+esc(x.t)+'</div><div class="row"><button class="chip" data-v="0">'+esc((G.t2t.labels||["المجلس الأول","المجلس الثاني"])[0])+'</button><button class="chip" data-v="1">'+esc((G.t2t.labels||["المجلس الأول","المجلس الثاني"])[1])+'</button></div>',b),g=false;
    [].forEach.call(w.querySelectorAll(".chip"),function(c){c.onclick=function(){if(g)return;if(+c.dataset.v===x.a){g=true;c.classList.add("on");lock(w);if(++n===G.t2t.items.length){b.insertAdjacentHTML("beforeend",'<div class="brick">'+esc(G.t2t.both)+'</div>');done()}}else{c.disabled=true;c.style.opacity=.4}}})})},
  function(b,done){b.innerHTML='<h2>جسر من النص إلى نفسي</h2>';var n=0;if(EDIT)done();G.t2s.prompts.forEach(function(p,i){var w=el("rd",'<div>'+E("bridge.t2s.prompts."+i,p)+'</div><textarea placeholder="أحكي لزميلي أو أكتب هنا"></textarea>',b);w.querySelector("textarea").oninput=function(){if(!w.dataset.k&&this.value.trim().length>3){w.dataset.k=1;if(++n===G.t2s.prompts.length)done()}}})},
  function(b,done){b.innerHTML='<h2>جسر من النص إلى عالمي</h2><p class="lead">'+esc(G.t2w.verseHint)+'</p>';var n=0;G.t2w.verses.forEach(function(v,i){var w=el("rd",'<div class="brick">'+esc(v.v)+'</div><div class="row"></div>',b),r=w.querySelector(".row");
   shuf([v.ok,v.no],i+1).forEach(function(t){var x=document.createElement("button");x.className="opt";x.textContent=t;x.onclick=function(){if(w.dataset.k)return;if(t===v.ok){w.dataset.k=1;x.classList.add("ok");[].forEach.call(w.querySelectorAll(".opt"),function(y){y.disabled=true});w.insertAdjacentHTML("beforeend",'<div class="fb ok">أحسنت! 👏 '+esc(v.why)+'</div>');if(++n===G.t2w.verses.length){b.insertAdjacentHTML("beforeend",'<div class="rd">'+esc(G.t2w.prompts[0])+'</div>');done()}}else{x.classList.add("bad");x.disabled=true}};w.appendChild(x)})})},
- function(b,done){var C=G.conn;b.innerHTML='<h2>'+esc(C.h)+'</h2><p class="lead">'+esc(C.intro)+'</p>';var n=0;C.items.forEach(function(x){var w=el("rd",'<div class="q">«'+esc(x.line)+'»</div><div>ماذا تفعل «<b>'+esc(x.w)+'</b>»؟</div><div class="row">'+C.fns.map(function(f,i){return'<button class="chip" data-v="'+i+'">'+esc(f)+'</button>'}).join("")+'</div>',b),g=false;
+ function(b,done){if(!G.conn){done();return}var C=G.conn;b.innerHTML='<h2>'+esc(C.h)+'</h2><p class="lead">'+esc(C.intro)+'</p>';var n=0;C.items.forEach(function(x){var w=el("rd",'<div class="q">«'+esc(x.line)+'»</div><div>ماذا تفعل «<b>'+esc(x.w)+'</b>»؟</div><div class="row">'+C.fns.map(function(f,i){return'<button class="chip" data-v="'+i+'">'+esc(f)+'</button>'}).join("")+'</div>',b),g=false;
   [].forEach.call(w.querySelectorAll(".chip"),function(c){c.onclick=function(){if(g)return;if(+c.dataset.v===x.fn){g=true;c.classList.add("on");lock(w);if(++n===C.items.length)done()}else{c.disabled=true;c.style.opacity=.4}}})})}])},
 
 a:function(){var A=D.ask;run([function(b,done){b.innerHTML='<h2>'+esc(A.h)+'</h2><p class="lead">'+esc(A.intro)+'</p>';var seen={},n=0;
@@ -192,7 +195,7 @@ document.addEventListener("input",function(e){var t=e.target.closest&&e.target.c
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.closest&&e.target.closest(".ed"))e.preventDefault()});
 $("edb").onclick=function(){EDIT=!EDIT;this.classList.toggle("on",EDIT);this.textContent=EDIT?"انتهيت من لمستي":"لمستي على الدرس";$("edn").hidden=!EDIT;show(cur)};
 $("edr").onclick=function(){if(!Object.keys(S.ed).length||!confirm("ستعود كل لمساتك إلى نص الكتاب الأصلي. متأكد؟"))return;S.ed={};save();location.reload()};
-fetch("../manhaj/fahm-ar4-f2/majalis-ilm.json").then(function(r){return r.json()}).then(function(d){D=d;Object.keys(S.ed).forEach(function(p){try{sp(p,S.ed[p])}catch(e){}});
+fetch("../manhaj/fahm-ar4-f2/"+LID+".json").then(function(r){return r.json()}).then(function(d){D=d;$("sub").textContent="درس «"+D.title+"» · الصف الرابع · لغتي";$("lsw").innerHTML=LS.map(function(x){return'<a class="chip'+(x[0]===LID?" on":"")+'" href="?'+(AR4?"s=ar4&":"")+"l="+x[0]+'">'+x[1]+"</a>"}).join("");Object.keys(S.ed).forEach(function(p){try{sp(p,S.ed[p])}catch(e){}});
  var n=0;D.text.forEach(function(m){m.paras.forEach(function(p){p.forEach(function(t){SENT[m.id+"-"+(n++)]=t})})});
  var first=0;for(var i=0;i<ST.length;i++){if(!S.done[ST[i][0]]){first=i;break}}show(first)}).catch(function(){$("stage").innerHTML='<div class="card">تعذّر تحميل الدرس. أعد فتح الصفحة.</div>'});
 </script></body></html>

@@ -124,19 +124,20 @@ function render(){
   Object.keys(M).forEach(function(sid){var a=(M[sid]||{}).a||{},any=false;Object.keys(a).forEach(function(s){var x=a[s];if(!x.length)return;any=true;var l=x[x.length-1].v;if(l===1)wk++;if(x.length>1&&l>x[0].v)up++});if(any)ev++});
   if(ev)mh.push('<div class="it"><b>الفصل '+nd(m3[1]||"1")+'</b><small>قيّمتَ '+(ev===1?"طالبًا واحدًا":ev===2?"طالبين":nd(ev)+(ev<=10?" طلاب":" طالبًا"))+(wk?"، ويحتاج طلابك دعمًا في "+(wk===1?"مهارة واحدة":wk===2?"مهارتين":nd(wk)+(wk<=10?" مهارات":" مهارة")):"، ولا مهارة ضعيفة حتى الآن")+(up?"، وتحسّنت "+(up===1?"مهارة واحدة":up===2?"مهارتان":nd(up)+(up<=10?" مهارات":" مهارة")):"")+'</small></div>')}
   if(mh.length){$("mh").hidden=false;$("mh").innerHTML='<h2>مهارات طلابي</h2>'+mh.join("")+'<p class="mut"><a href="../mahara/?s=ar4">افتح بطاقتي التقويم</a></p>'}}
- /* فهم طلابي القرائي: ما جرى في ورشة «مجالس علم» */
- if(AR4){var F=get("ar4:bousla_fahm_majalis_v1",null);
-  if(F&&(Object.keys(F.done||{}).length||Object.keys(F.rad||{}).length||Object.keys(F.marks||{}).length)){
-   fetch("../manhaj/fahm-ar4-f2/majalis-ilm.json").then(function(r){return r.json()}).catch(function(){return null}).then(function(D){
-    var dn=Object.keys(F.done||{}).length,rd=F.rad||{},h='<h2>فهم طلابي القرائي</h2><div class="it"><b>ورشة «مجالس علم»</b><small>أنهيتَ '+(dn===1?"مرحلة واحدة":dn===2?"مرحلتين":nd(dn)+(dn<=10?" مراحل":" مرحلة"))+" من أصل "+nd(9)+"</small></div>",nm={};
-    if(D)D.radar.skills.forEach(function(x){nm[x[0]]=x[1]});
+ /* فهم طلابي القرائي: ما جرى في ورش الفهم القرائي (مجالس علم، تمهّل) */
+ if(AR4){var FL=[["majalis-ilm","ar4:bousla_fahm_majalis_v1","مجالس علم"],["tamahhal","ar4:bousla_fahm_tamahhal_v1","تمهّل"]];
+  Promise.all(FL.map(function(x){var F=get(x[1],null);
+   if(!(F&&(Object.keys(F.done||{}).length||Object.keys(F.rad||{}).length||Object.keys(F.marks||{}).length)))return null;
+   return fetch("../manhaj/fahm-ar4-f2/"+x[0]+".json").then(function(r){return r.json()}).catch(function(){return null}).then(function(D){
+    var dn=Object.keys(F.done||{}).length,rd=F.rad||{},h='<div class="it"><b>ورشة «'+esc(x[2])+'»</b><small>أنهيتَ '+(dn===1?"مرحلة واحدة":dn===2?"مرحلتين":nd(dn)+(dn<=10?" مراحل":" مرحلة"))+" من أصل "+nd(9)+"</small></div>",nm={};
+    if(D)D.radar.skills.forEach(function(y){nm[y[0]]=y[1]});
     var sk=function(c){return c===0?"لا مهارة":c===1?"مهارة واحدة":c===2?"مهارتان":nd(c)+(c<=10?" مهارات":" مهارة")},lv=function(n){return Object.keys(rd).filter(function(k){return rd[k]===n})},st=lv(3),wk=lv(1),md=lv(2),L=function(a){return a.map(function(k){return esc(nm[k]||"")}).filter(Boolean).join("، ")};
     if(Object.keys(rd).length){h+='<div class="mini"><div style="border-color:#1f7a4a">أتقنها صفك: <b>'+sk(st.length)+'</b></div><div style="border-color:#b3402a">تحتاج عودة: <b>'+sk(wk.length+md.length)+'</b></div></div>';
      if(D&&(wk.length||md.length))h+='<div class="it">تحتاج عودة<small>'+L(wk.concat(md))+"</small></div>"}
     var asks=Object.keys(F.marks||{}).filter(function(k){return F.marks[k]==="ask"});
     if(asks.length){var all={},n=0;if(D)D.text.forEach(function(m){m.paras.forEach(function(p){p.forEach(function(t){all[m.id+"-"+(n++)]=t})})});
      h+='<div class="it">جمل علّمتَها «لم أفهمها جيدًا»<small>'+(asks.length===1?"جملة واحدة":asks.length===2?"جملتان":nd(asks.length)+(asks.length<=10?" جمل":" جملة"))+(D?": "+asks.slice(0,3).map(function(k){return"«"+esc(all[k]||"")+"»"}).join(" "):"")+" · ابدأ بها حصتك القادمة</small></div>"}
-    h+='<p class="mut"><a href="../fahm/?s=ar4">افتح ورشة الفهم القرائي</a></p>';$("fh").hidden=false;$("fh").innerHTML=h})}}
+    return h+'<p class="mut"><a href="../fahm/?s=ar4&l='+x[0]+'">افتح الورشة</a></p>'})})).then(function(a){a=a.filter(Boolean);if(!a.length)return;$("fh").hidden=false;$("fh").innerHTML='<h2>فهم طلابي القرائي</h2>'+a.join("")})}
  /* الشجرة */
  var jar=get("bousla_jar_v1",[]);if(!Array.isArray(jar))jar=[];
  $("tr").innerHTML='<h2>شجرة أثرك: لحظات أفتخر بها</h2>'+(jar.length?jar.slice().reverse().map(function(m){return'<div class="it">'+esc(m.t)+'<small>'+nd(new Date(m.id).getDate()+"/"+(new Date(m.id).getMonth()+1))+'</small></div>'}).join("")+'<p class="mut">'+nd(jar.length)+' في المجموع.</p>':'<p class="mut">تنبت أوراقها حين تجرّب شرارة أو ترسل كلمة طيبة.</p>');
