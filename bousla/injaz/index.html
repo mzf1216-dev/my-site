@@ -20,6 +20,7 @@ details summary{cursor:pointer}.mut{color:#6b5a3a}
 <section class="box" id="story"></section>
 <section class="box" id="wk"></section>
 <section class="box" id="ws"></section>
+<section class="box" id="pr"></section>
 <section class="box" id="tr"></section>
 <p class="mut" style="text-align:center;margin-bottom:12px">كل ما هنا محفوظ في جهازك وحده، ولا يُرسل لأحد.</p>
 <p style="text-align:center"><button type="button" class="btn" onclick="window.print()">اطبع ملفي</button></p>
@@ -85,6 +86,14 @@ function render(){
   if(vf!=null&&vl>vf)better++;
   var fd=a2.length>1?feeds(f.t,l.t,l.n):[];imp.push('<div class="it"><b>'+esc(l.n||"درس من بنك الدروس")+(cls==="all"?"":" · "+esc(cls))+'</b><small>'+(vf==null?'أرسلتَ ورقة واحدة، وبانتظار ورقة ثانية للمقارنة':'من '+nd(vf)+'٪ إلى '+nd(vl)+'٪'+(vl>vf?' 🌟':''))+'</small>'+(vf==null?'':'<small>ما سجّلتَه بين الورقتين: '+(fd.length?fd.slice(0,3).map(esc).join('؛ '):'لا شرارة ولا خطوة بعد')+'</small>')+'</div>')}
  $("ws").innerHTML='<h2>أوراق العمل وأثرها</h2>'+(imp.length?imp.join(""):'<p class="mut">تظهر هنا دروسك حين ترسل ورقة عمل من «أوراق العمل».</p>');
+ /* أثري في الفترة الأولى: متوسط كل فصل في تقويمات الفترة نفسها، من سجل المتابعة المحفوظ في جهازك */
+ var LB=AR4?{t1:"الاختبار الأول",t2:"الاختبار الثاني",t3:"الاختبار الثالث"}:{t1:"التقويم التحريري ١",t2:"التقويم التحريري ٢",t3:"التقويم الشفهي"},pr=[];
+ for(var q=0;q<localStorage.length;q++){var kq=localStorage.key(q),aq=kq.indexOf("ar4:")===0,k2=aq?kq.slice(4):kq,mq=k2.match(/^is_g9_tracker_v1(?:_c(\d))?$/);if(!mq||aq!==AR4)continue;
+  var R=get(kq,null);if(!R||!Array.isArray(R.st)||!R.max)continue;
+  var se=["t1","t2","t3"].filter(function(c){return+R.max[c]>0}).map(function(c){var v=R.st.filter(function(x){return!x.ex}).map(function(x){return x.s&&x.s[c]}).filter(function(x){return x!==""&&x!=null&&!isNaN(x)}).map(Number);return v.length?{c:c,n:v.length,p:Math.round(mean(v)/R.max[c]*100)}:null}).filter(Boolean);
+  if(!se.length)continue;var f0=se[0],l0=se[se.length-1],no=mq[1]||"1";
+  pr.push('<div class="it"><b>الفصل '+nd(no)+'</b><small>'+(se.length>1?'من '+nd(f0.p)+'٪ في '+LB[f0.c]+' إلى '+nd(l0.p)+'٪ في '+LB[l0.c]+(l0.p>f0.p?' 🌟':''):'قياس واحد حتى الآن: '+nd(f0.p)+'٪ في '+LB[f0.c]+'، وبانتظار قياس ثانٍ للمقارنة')+'</small><small>متوسط الفصل من '+nd(l0.n)+' '+(l0.n===1?"طالب":l0.n===2?"طالبين":l0.n<=10?"طلاب":"طالبًا")+'</small></div>')}
+ $("pr").innerHTML='<h2>أثري في الفترة الأولى</h2>'+(pr.length?pr.join("")+'<p class="mut">هذا متوسط درجات الفصل في تقويمات الفترة، وليس حكمًا على سبب التغيّر.</p>':'<p class="mut">يظهر هنا حين ترصد درجات تقويمين على الأقل في «سجل المتابعة».</p>');
  /* الشجرة */
  var jar=get("bousla_jar_v1",[]);if(!Array.isArray(jar))jar=[];
  $("tr").innerHTML='<h2>شجرة أثرك</h2>'+(jar.length?jar.slice(-6).reverse().map(function(m){return'<div class="it">'+esc(m.t)+'<small>'+nd(new Date(m.id).getDate()+"/"+(new Date(m.id).getMonth()+1))+'</small></div>'}).join("")+'<p class="mut">'+nd(jar.length)+' في المجموع.</p>':'<p class="mut">تنبت أوراقها حين تجرّب شرارة أو ترسل كلمة طيبة.</p>');
