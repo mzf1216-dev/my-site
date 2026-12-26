@@ -21,6 +21,7 @@ details summary{cursor:pointer}.mut{color:#6b5a3a}
 <section class="box" id="wk"></section>
 <section class="box" id="ws"></section>
 <section class="box" id="pr"></section>
+<section class="box" id="mh" hidden></section>
 <section class="box" id="tr"></section>
 <p class="mut" style="text-align:center;margin-bottom:12px">كل ما هنا محفوظ في جهازك وحده، ولا يُرسل لأحد.</p>
 <p style="text-align:center"><button type="button" class="btn" onclick="window.print()">اطبع ملفي</button></p>
@@ -94,6 +95,11 @@ function render(){
   if(!se.length)continue;var f0=se[0],l0=se[se.length-1],no=mq[1]||"1";
   pr.push('<div class="it"><b>الفصل '+nd(no)+'</b><small>'+(se.length>1?'من '+nd(f0.p)+'٪ في '+LB[f0.c]+' إلى '+nd(l0.p)+'٪ في '+LB[l0.c]+(l0.p>f0.p?' 🌟':''):'قياس واحد حتى الآن: '+nd(f0.p)+'٪ في '+LB[f0.c]+'، وبانتظار قياس ثانٍ للمقارنة')+'</small><small>حُسب متوسط آخر قياس من '+(l0.n===1?"طالب واحد":l0.n===2?"طالبين":nd(l0.n)+(l0.n<=10?" طلاب":" طالبًا"))+'</small></div>')}
  $("pr").innerHTML='<h2>أثري في الفترة الأولى</h2>'+(pr.length?pr.join("")+'<p class="mut">هذا متوسط درجات الفصل في تقويمات الفترة، وليس حكمًا على سبب التغيّر.</p>':'<p class="mut">يظهر هنا حين ترصد درجات تقويمين على الأقل في «سجل المتابعة».</p>');
+ /* مهارات طلابي: ما قيّمتَه في بطاقتَي القراءة الجهرية والإملاء */
+ if(AR4){var mh=[];for(var q2=0;q2<localStorage.length;q2++){var k3=localStorage.key(q2),m3=k3.match(/^ar4:bousla_mahara_is_g9_tracker_v1(?:_c(\d))?$/);if(!m3)continue;var M=get(k3,{}),ev=0,wk=0,up=0;
+  Object.keys(M).forEach(function(sid){var a=(M[sid]||{}).a||{},any=false;Object.keys(a).forEach(function(s){var x=a[s];if(!x.length)return;any=true;var l=x[x.length-1].v;if(l===1)wk++;if(x.length>1&&l>x[0].v)up++});if(any)ev++});
+  if(ev)mh.push('<div class="it"><b>الفصل '+nd(m3[1]||"1")+'</b><small>قيّمتَ '+(ev===1?"طالبًا واحدًا":ev===2?"طالبين":nd(ev)+(ev<=10?" طلاب":" طالبًا"))+(wk?"، ويحتاج طلابك دعمًا في "+(wk===1?"مهارة واحدة":wk===2?"مهارتين":nd(wk)+(wk<=10?" مهارات":" مهارة")):"، ولا مهارة ضعيفة حتى الآن")+(up?"، وتحسّنت "+(up===1?"مهارة واحدة":up===2?"مهارتان":nd(up)+(up<=10?" مهارات":" مهارة")):"")+'</small></div>')}
+  if(mh.length){$("mh").hidden=false;$("mh").innerHTML='<h2>مهارات طلابي</h2>'+mh.join("")+'<p class="mut"><a href="../mahara/?s=ar4">افتح بطاقتي التقويم</a></p>'}}
  /* الشجرة */
  var jar=get("bousla_jar_v1",[]);if(!Array.isArray(jar))jar=[];
  $("tr").innerHTML='<h2>شجرة أثرك</h2>'+(jar.length?jar.slice(-6).reverse().map(function(m){return'<div class="it">'+esc(m.t)+'<small>'+nd(new Date(m.id).getDate()+"/"+(new Date(m.id).getMonth()+1))+'</small></div>'}).join("")+'<p class="mut">'+nd(jar.length)+' في المجموع.</p>':'<p class="mut">تنبت أوراقها حين تجرّب شرارة أو ترسل كلمة طيبة.</p>');

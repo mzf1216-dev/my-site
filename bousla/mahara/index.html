@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>مهارات طلابي — بوصلة</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#FFF3E0;color:#2a4170;font:700 16px/1.85 Cairo,sans-serif;padding:14px 14px 40px}main{max-width:700px;margin:auto}
+[hidden]{display:none!important}button{font:inherit;cursor:pointer}a{color:#2a4170}
+.back{display:inline-block;background:#2a4170;color:#fff;border-radius:14px;padding:5px 18px;text-decoration:none}
+h1{font:700 2.4rem/1.7 "Aref Ruqaa",serif;color:#b85a34;text-align:center}.sub{text-align:center;margin:-8px 0 14px}
+.box{background:#fff;border:2px solid #e8d3ad;border-radius:20px;padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 0 #e8d3ad}
+.box h2{font-size:1.2rem;color:#b85a34;margin-bottom:6px}.mut{color:#6b5a3a;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.pill{border:2px solid #2a4170;background:#fff;color:#2a4170;border-radius:14px;padding:3px 14px}.pill.on{background:#2a4170;color:#fff}
+.sk{border-top:1px dashed #e8d3ad;padding:8px 0}.sk:first-of-type{border-top:0}
+.sk b{display:block}.chips{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0}
+.ch{font-size:.82rem;border-radius:10px;padding:0 9px;background:#f4ead6;color:#6b5a3a}.ch.ok{background:#dff1e6;color:#1f7a4a}
+.cn{font-size:.92rem;display:flex;gap:12px;flex-wrap:wrap}.cn span{white-space:nowrap}
+.g3{color:#1f7a4a}.g2{color:#8a5d0e}.g1{color:#b3402a}
+.st{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:right;border:2px solid #e8d3ad;background:#fffaf0;color:#2a4170;border-radius:14px;padding:5px 12px;margin:5px 0}
+.st.on{border-color:#2a4170}.st small{font-weight:600;color:#6b5a3a}
+.lv{display:flex;gap:6px;margin:4px 0}.lv button{flex:1;border:2px solid;border-radius:12px;padding:2px 4px;background:#fff}
+.lv .l3{border-color:#1f7a4a;color:#1f7a4a}.lv .l3.on{background:#1f7a4a;color:#fff}
+.lv .l2{border-color:#c9891a;color:#8a5d0e}.lv .l2.on{background:#c9891a;color:#fff}
+.lv .l1{border-color:#b3402a;color:#b3402a}.lv .l1.on{background:#b3402a;color:#fff}
+input.nt{width:100%;border:2px solid #e8d3ad;border-radius:12px;padding:4px 10px;font:inherit;color:#2a4170;background:#fffaf0}
+.tr{font-size:.9rem;color:#1f7a4a}.tr.dn{color:#b3402a}
+@media print{.back,.noprint{display:none!important}body{background:#fff;padding:0}.box{box-shadow:none}}
+</style></head><body><main>
+<a class="back" id="back" href="../rihla/">‹ رحلتي</a>
+<h1>مهارات طلابي</h1><p class="sub" id="sub"></p>
+<div class="box" id="empty" hidden></div>
+<div id="app" hidden>
+<div class="box"><h2>اختر فصلك</h2><div class="row" id="cls"></div></div>
+<div class="box"><div class="row" id="card"></div><div id="sum"></div></div>
+<div class="box"><h2>طلاب الفصل</h2><p class="mut" id="stH"></p><div id="stl"></div><div id="one"></div></div>
+</div>
+<p class="mut" style="text-align:center">كل ما هنا محفوظ في جهازك وحده، ولا يُرسل لأحد.</p>
+</main>
+<script>
+var AR4=/[?&]s=ar4(&|$)/.test(location.search),Q4=AR4?"?s=ar4":"",PF=AR4?"ar4:":"";
+document.getElementById("back").href="../rihla/"+Q4;
+function $(i){return document.getElementById(i)}
+function nd(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cnt(n,f){return n===1?f[0]:n===2?f[1]:n<=10?nd(n)+" "+f[2]:nd(n)+" "+f[3]}
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function hj(x){try{var f=new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura",{month:"numeric",day:"numeric"}).formatToParts(x),o={};f.forEach(function(p){o[p.type]=+p.value});return o}catch(e){return null}}
+function hkey(m,d){return(m<7?m+12:m)*100+d}
+/* المهارات من بطاقتَي التقويم في مراجعة المكتسبات السابقة (ص ٢٢–٢٣). تُربط بدروس توزيع الفترة الثانية التي تبنيها */
+var L={mj:"نص الفهم القرائي: مجالس علم",tm:"النص الشعري: تمهّل",l1:"دخول (ال) على الكلمات المبدوءة باللام",l2:"دخول اللام المكسورة على الكلمات المبدوءة بـ(ال)",l3:"دخول الباء والفاء والكاف على الكلمات المبدوءة بـ(ال)",af:"الألف اللينة في آخر الفعل",ai:"الألف اللينة في آخر الاسم",ah:"الألف اللينة في آخر الحرف",gj:"أنواع الجموع",sq:"سرد قصة",fq:"كتابة فقرة من عدة أسطر",f2:"بناء فقرتين",bt:"كتابة بطاقة",rs:"كتابة رسائل"};
+var CARDS=[{id:"r",t:"القراءة الجهرية",s:[
+["r1","نطق الكلمات نطقًا سليمًا",["mj","tm"]],["r2","التمييز بين الحروف المتقاربة في النطق",["mj","tm"]],["r3","ضبط أحرف الكلمة ضبطًا صحيحًا",["gj","tm"]],["r4","التفريق في النطق بين همزتي الوصل والقطع",["l1","l2"]],["r5","الانطلاق في القراءة دون تردد",["mj","tm"]],["r6","التنويع في نبرات الصوت وفقًا لمعاني النص المقروء",["tm","sq"]],["r7","مراعاة علامات الترقيم المناسبة للوصل والوقف",["mj","fq"]]]},
+{id:"e",t:"الإملاء",s:[
+["e1","كتابة اللام الشمسية والقمرية كتابة صحيحة",["l1","l3"]],["e2","كتابة الشدة على الحرف المشدد",["l1"]],["e3","كتابة التنوين بأشكاله الثلاثة كتابة صحيحة",[]],["e4","تمييز التاء المفتوحة من التاء المربوطة عند الكتابة",["gj"]],["e5","التفريق بين الحركة القصيرة والطويلة للحرف",["af","ai","ah"]],["e6","كتابة علامات الترقيم في مواضعها الصحيحة",["fq","f2","bt","rs"]]]}];
+var LV={3:"عالية",2:"متوسطة",1:"ضعيفة"},WKS=[],WK=0,TK=null,D={},SEL=null,CD="r";
+function weekOf(t){var w=0;WKS.forEach(function(x){(x.lessons||[]).forEach(function(l){if(l.title===t)w=x.week})});return w}
+function curWeek(){var h=hj(new Date());if(!h)return 0;var k=hkey(h.month,h.day),w=0;WKS.forEach(function(x){var p=(x.start||"").split("/");if(p.length==2&&hkey(+p[0],+p[1])<=k)w=x.week});return w}
+var CL=[];
+function find(){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),a=k.indexOf("ar4:")===0,b=a?k.slice(4):k,m=b.match(/^is_g9_tracker_v1(?:_c(\d))?$/);if(!m||a!==AR4)continue;var R=get(k,null);if(!R||!Array.isArray(R.st))continue;var st=R.st.filter(function(x){return!x.ex&&x.name});if(st.length)CL.push({k:b,n:m[1]||"1",st:st})}
+ CL.sort(function(x,y){return x.n-y.n})}
+function load(){D=get(PF+"bousla_mahara_"+TK.k,{})||{}}
+function save(){try{localStorage.setItem(PF+"bousla_mahara_"+TK.k,JSON.stringify(D))}catch(e){}}
+function last(sid,s){var a=((D[sid]||{}).a||{})[s]||[];return a.length?a[a.length-1].v:0}
+function first(sid,s){var a=((D[sid]||{}).a||{})[s]||[];return a.length?a[0].v:0}
+function rate(sid,s,v){var o=D[sid]=D[sid]||{a:{},n:{}};o.a=o.a||{};o.n=o.n||{};var a=o.a[s]=o.a[s]||[],d=new Date(),k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+ if(a.length&&a[a.length-1].d===k)a[a.length-1].v=v;else a.push({d:k,w:WK,v:v});save()}
+function trend(sid,s){var a=((D[sid]||{}).a||{})[s]||[];if(a.length<2)return"";var f=a[0].v,l=a[a.length-1].v;if(l>f)return'<span class="tr">تحسّنت من '+LV[f]+" إلى "+LV[l]+"</span>";if(l<f)return'<span class="tr dn">تراجعت من '+LV[f]+" إلى "+LV[l]+"</span>";return""}
+function chips(ids){if(!ids.length)return'<span class="ch">من مراجعة المكتسبات السابقة، لا يبنيها درس في هذه الفترة</span>';
+ return ids.map(function(i){var w=weekOf(L[i]),ok=w&&w<=WK;return'<span class="ch'+(ok?" ok":"")+'">'+esc(L[i])+(w?" · الأسبوع "+nd(w):"")+(ok?" ✓":"")+"</span>"}).join("")}
+function round(){return WK&&WK>8?"الجولة الأخيرة (آخر الوحدة)":"الجولة الأولى (منتصف الوحدة)"}
+function cardOf(){return CARDS.filter(function(c){return c.id===CD})[0]}
+function sumView(){var c=cardOf(),h="";
+ c.s.forEach(function(s){var n={3:[],2:[],1:[],0:[]};TK.st.forEach(function(x){n[last(x.id,s[0])].push(x.name)});
+  h+='<div class="sk"><b>'+esc(s[1])+'</b><div class="chips">'+chips(s[2])+'</div><div class="cn"><span class="g3">عالية: '+nd(n[3].length)+'</span><span class="g2">متوسطة: '+nd(n[2].length)+'</span><span class="g1">ضعيفة: '+nd(n[1].length)+'</span><span class="mut">لم يُقيَّم: '+nd(n[0].length)+"</span></div>"+(n[1].length?'<div class="mut">تحتاج دعمًا: '+n[1].map(esc).join("، ")+"</div>":"")+"</div>"});
+ $("sum").innerHTML='<h2 style="margin-top:8px">'+esc(c.t)+"</h2>"+h}
+function weak(sid){var o=[];CARDS.forEach(function(c){c.s.forEach(function(s){if(last(sid,s[0])===1)o.push(s[1])})});return o}
+function stList(){$("stH").textContent="اضغط على الطالب لتقيّم مهاراته. هذه "+round()+".";
+ $("stl").innerHTML=TK.st.map(function(x){var w=weak(x.id).length,t=0;CARDS.forEach(function(c){c.s.forEach(function(s){if(last(x.id,s[0]))t++})});
+  return'<button type="button" class="st'+(SEL===x.id?" on":"")+'" data-s="'+esc(x.id)+'"><span>'+esc(x.name)+"</span><small>"+(t?(w?"ضعيف في "+cnt(w,["مهارة واحدة","مهارتين","مهارات","مهارة"]):"لا مهارة ضعيفة"):"لم يُقيَّم بعد")+"</small></button>"}).join("")}
+function one(){var o=$("one");if(!SEL){o.innerHTML="";return}var st=TK.st.filter(function(x){return x.id===SEL})[0],h='<div class="box" style="box-shadow:none;margin-top:8px"><h2>'+esc(st.name)+"</h2>";
+ CARDS.forEach(function(c){h+="<b>"+esc(c.t)+"</b>";c.s.forEach(function(s){var v=last(SEL,s[0]),nt=(((D[SEL]||{}).n)||{})[s[0]]||"";
+  h+='<div class="sk"><div>'+esc(s[1])+'</div><div class="lv">'+[3,2,1].map(function(i){return'<button type="button" class="l'+i+(v===i?" on":"")+'" data-v="'+i+'" data-k="'+s[0]+'">'+LV[i]+"</button>"}).join("")+"</div>"+trend(SEL,s[0])+'<input class="nt" data-n="'+s[0]+'" placeholder="ملحوظة (اختياري)" value="'+esc(nt)+'"></div>'})});
+ o.innerHTML=h+"</div>"}
+function all(){sumView();stList();one()}
+function pickCard(){$("card").innerHTML=CARDS.map(function(c){return'<button type="button" class="pill'+(c.id===CD?" on":"")+'" data-c="'+c.id+'">'+esc(c.t)+"</button>"}).join("")}
+function pickCls(){$("cls").innerHTML=CL.map(function(c,i){return'<button type="button" class="pill'+(c===TK?" on":"")+'" data-i="'+i+'">الفصل '+nd(c.n)+"</button>"}).join("")}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.c){CD=b.dataset.c;pickCard();sumView()}
+ else if(b.dataset.i!=null){TK=CL[+b.dataset.i];load();SEL=null;pickCls();all()}
+ else if(b.dataset.s){SEL=SEL===b.dataset.s?null:b.dataset.s;stList();one();if(SEL)$("one").scrollIntoView({behavior:"smooth",block:"nearest"})}
+ else if(b.dataset.v&&SEL){rate(SEL,b.dataset.k,+b.dataset.v);all()}});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.n&&SEL){var o=D[SEL]=D[SEL]||{a:{},n:{}};o.n=o.n||{};o.n[t.dataset.n]=t.value.trim();save()}});
+function start(){find();$("sub").textContent="بطاقتا تقويم القراءة الجهرية والإملاء، مبنيتان على دروس توزيعك";
+ if(!CL.length){$("empty").hidden=false;$("empty").innerHTML="<h2>أضف طلاب فصلك أولًا</h2><p>تظهر هنا أسماء طلابك من «سجل المتابعة». أضفهم هناك ثم عد إلى هنا.</p>";return}
+ $("app").hidden=false;TK=CL[0];load();pickCls();pickCard();all()}
+fetch("../manhaj/tawzee-ar4-f2.json").then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];WK=curWeek()}).catch(function(){}).then(start);
+</script></body></html>
