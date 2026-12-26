@@ -89,6 +89,12 @@ html body:has(.dd-p:not(.hide)) :is(.homeback,.theme-toggle){visibility:hidden}
 .obd{flex:none;font-size:.78rem;font-weight:700;color:var(--dc);background:color-mix(in srgb,var(--dc) 12%,var(--card));border:1px solid var(--dc);border-radius:var(--r-pill);padding:0 9px}
 .obt{flex:1;min-width:200px}
 .obf{padding:6px 12px 10px}
+.oeb{border:0;background:none;color:var(--c-blue);font:inherit;font-size:.85em;cursor:pointer;padding:0 4px;text-decoration:underline}
+.oed{flex-basis:100%;display:flex;flex-direction:column;gap:6px;padding:6px 0}.oed .field{width:100%}
+.oen{font-size:.85em;color:var(--mut);background:#f6f1e6;border-radius:10px;padding:6px 10px}
+.oes{display:flex;flex-direction:column;gap:6px}.oes button{text-align:right;border:1.5px solid var(--bd);background:var(--card);border-radius:12px;padding:6px 10px;font:inherit;cursor:pointer}.oes button:hover{border-color:var(--c-blue)}.oes small{display:block;color:var(--mut)}
+.oem{font-size:.75em;border-radius:8px;padding:0 8px;background:var(--l3);color:#fff}
+
 /* ترتيب أعلى الصفحة: الترحيب، وأنواع الورقة، وأوراقي، والدرس الجاهز */
 #pWork>.help{margin:0 0 14px;background:var(--card);color:var(--tx);border-width:1px;border-color:var(--bd);box-shadow:none}
 #auth,#mine{padding:10px 16px;margin-bottom:10px}
@@ -539,6 +545,7 @@ async function pickBank(file, dir, label, sid) {
   if (!file) { bank = null; const t = $(sid+"t"); if (t) t.textContent = "— اختر الورقة —"; $("ob").innerHTML = ""; qs = [{t:"mcq", q:"", opts:["",""], a:0}]; drawQs(); return; }
   if (qs.some(q => q.q.trim()) && !confirm("سيُستبدل ما كتبته من أسئلة. متابعة؟")) return;
   const b = await getBank(dir, file); bank = b;
+  curOb = {b, dir, file}; await oeAll();
   const t = $(sid+"t"); if (t) t.textContent = label || b.title;
   if (b.kind) { $("ti").value = b.kind === "exam" ? b.title : "اختبار "+b.title; $("ls").value = b.kind === "exam" ? (AR4 ? b.questions.length+" سؤالًا من دروس المادة" : "30 سؤالًا من الأقسام الأربعة") : (secsOf(b)||[]).map(s => s.unit+": "+s.lessons.join("، ")).join(" - ").slice(0,100); }
   else { $("ti").value = b.title+": تقويم الدرس"; $("ls").value = b.title+" (ص "+b.book.pages[0]+")"; }
@@ -547,20 +554,68 @@ async function pickBank(file, dir, label, sid) {
     if (q.t === "mcq") { const idx = shuffle(q.opts.map((_,i)=>i)); return {t:"mcq", q:q.q, opts:idx.map(i=>q.opts[i]), a:idx.indexOf(q.a), obj:q.obj, bloom:q.bloom, sec:q.unit}; }
     return {t:"text", q:q.q, obj:q.obj, bloom:q.bloom, m:q.m, sec:q.unit};
   }));
+  oeApply(b, dir, file);
   const DC = {"معرفي":"var(--c-blue)","وجداني":"var(--c-purple)","مهاري":"var(--c-green)"};
   if (b.kind) {
     $("ob").innerHTML = '<div class="obx" style="--uc:var(--c-teal)"><div class="obh"><span>🎯 أهداف '+esc(b.title)+'</span><span class="obm"><span class="obu">'+(b.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="obpg">'+b.questions.length+' سؤالًا</span></span></div><ol class="obl">'
-      + b.objectives.map((o,i) => '<li><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(o.unit||"")+' · '+esc(o.level)+'</span><span class="obt">'+esc(o.text)+'</span></li>').join("") + '</ol><div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
+      + b.objectives.map((o,i) => '<li data-o="'+esc(o.id)+'"><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(o.unit||"")+' · '+esc(o.level)+'</span>'+obT(o)+'</li>').join("") + '</ol><div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
   } else {
     const uc = UC[b.unit] || (b.unit && !(b.unit in UC) ? UC["الحديث"] : "var(--c-blue)");
     $("ob").innerHTML = '<div class="obx" style="--uc:'+uc+'"><div class="obh"><span>🎯 أهداف الدرس</span><span class="obm"><span class="obu">'+esc(UC[b.unit]?b.unit:"الحديث")+'</span><span class="obpg">ص '+b.book.pages[0]+(b.book.pages[1]!==b.book.pages[0]?"–"+b.book.pages[1]:"")+'</span></span></div><ol class="obl">'
-      + b.objectives.map((o,i) => '<li><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(o.domain)+' · '+esc(o.level)+'</span><span class="obt">'+esc(o.text)+'</span></li>').join("") + '</ol>'
+      + b.objectives.map((o,i) => '<li data-o="'+esc(o.id)+'"><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(o.domain)+' · '+esc(o.level)+'</span>'+obT(o)+'</li>').join("") + '</ol>'
       + '<div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
   }
   drawQs();
 }
 
 /* تعديلات المعلم على التحدي تُحفظ على جهازه */
+
+/* تغيير الهدف: يختار المعلم هدفًا من قاعدة البيانات، فتأتي أسئلته المرتبطة به من بنك درسه */
+let curOb = null, OEALL = null;
+const OEK = (d, f) => "bousla_objedit_"+(AR4 ? "ar4_" : "")+d+"_"+f;
+const oeGet = (d, f) => { try { return JSON.parse(localStorage.getItem(OEK(d, f))) || {}; } catch (e) { return {}; } };
+const oePut = (d, f, m) => { try { localStorage.setItem(OEK(d, f), JSON.stringify(m)); } catch (e) {} };
+const obT = o => '<span class="obt">'+esc(o.text)+'</span>'+(o._ed ? '<span class="oem">من درس آخر</span>' : '')+'<button type="button" class="oeb" data-oe="edit">تغيير</button>';
+async function oeAll() {
+  if (OEALL) return OEALL; const dir = BK(), idx = (await getIdx("../manhaj/"+dir+"/index.json")).filter(x => x.file !== "index.json"), out = [];
+  for (const x of idx) { try { const b = await getBank(dir, x.file); out.push({ file:x.file, title:b.title || x.title, objectives:b.objectives || [], questions:(b.questions || []).filter(q => q.t !== "match") }); } catch (e) {} }
+  return (OEALL = out);
+}
+function oeSwap(b, oid, sel, bank) { /* يبدّل الهدف في موضعه ويحمّل أسئلة الهدف الجديد */
+  const k = b.objectives.findIndex(x => x.id === oid); if (k < 0) return null;
+  const nid = "x_"+bank.file.replace(/\.json$/, "")+"_"+sel.id, keep = b.objectives[k]._o || b.objectives[k];
+  b.objectives[k] = { ...sel, id:nid, unit:bank.title, _ed:true, _o:keep, _oid:(b.objectives[k]._oid || oid) };
+  return nid;
+}
+function oeQs(nid, sel, bank, n) {
+  sync(); const used = new Set(qs.map(x => String(x.q).trim())), own = bank.questions.filter(q => q.obj === sel.id && !used.has(String(q.q).trim())).slice(0, n);
+  return own.map(q => ({ ...fromBank(q, [BK(), bank.file]), obj:nid, sec:bank.title }));
+}
+function oeApply(b, d, f) { /* يعيد اختيارات المعلم المحفوظة عند فتح الورقة */
+  const m = oeGet(d, f); Object.keys(m).forEach(oid => { const c = m[oid]; if (!c || !c.f) return; const bank = (OEALL || []).find(x => x.file === c.f), sel = bank && bank.objectives.find(x => x.id === c.o); if (bank && sel) { const nid = oeSwap(b, oid, sel, bank); if (nid) { const add = oeQs(nid, sel, bank, c.n || 1); if (add.length) { const rm = new Set(); let left = add.length; qs.forEach((x, ix) => { if (x.obj === oid && x.t !== "match" && left-- > 0) rm.add(ix); }); qs = qs.filter((_, ix) => !rm.has(ix)).concat(add); } } } });
+}
+document.addEventListener("click", async e => {
+  const t = e.target.closest("#ob [data-oe]"); if (!t || !curOb) return; const li = t.closest("li"), oid = li.dataset.o, b = curOb.b, o = b.objectives.find(x => x.id === oid), a = t.dataset.oe;
+  if (a === "edit") {
+    if (li.querySelector(".oed")) return;
+    li.insertAdjacentHTML("beforeend", '<div class="oed"><div class="mut">أحمّل أهداف الدروس…</div></div>');
+    const all = await oeAll(), box = li.querySelector(".oed"), have = new Set(b.objectives.map(x => x.text));
+    box.innerHTML = '<div class="oen">إن رغبتَ في التغيير فاختر هدفًا من أهداف الدروس. تأتي معه أسئلته المرتبطة به من بنك درسه، وتبقى بقية الورقة كما هي.</div>'
+      + '<select class="field" aria-label="اختر هدفًا"><option value="">— اختر هدفًا —</option>' + all.map(k => '<optgroup label="'+esc(k.title)+'">' + k.objectives.filter(x => k.questions.some(q => q.obj === x.id) && !have.has(x.text)).map(x => '<option value="'+esc(k.file)+'|'+esc(x.id)+'">'+esc(x.text)+'</option>').join("") + '</optgroup>').join("") + '</select>'
+      + '<div class="acts"><button type="button" class="btn btn-primary" data-oe="save">اعتمد الهدف</button><button type="button" class="btn" data-oe="cancel">إلغاء</button>' + (o._ed ? '<button type="button" class="btn" data-oe="reset">ارجع للهدف الأصلي</button>' : '') + '</div>';
+    return;
+  }
+  const box = li.querySelector(".oed"); if (a === "cancel") { box.remove(); return; }
+  const m = oeGet(curOb.dir, curOb.file);
+  if (a === "reset") { const key = o._oid || oid; delete m[key]; oePut(curOb.dir, curOb.file, m); box.remove(); pickBank(curOb.file, curOb.dir, null, "bk"); return; }
+  if (a === "save") {
+    const v = box.querySelector("select").value; if (!v) return; const [f, sid] = v.split("|"), all = await oeAll(), bank = all.find(x => x.file === f), sel = bank.objectives.find(x => x.id === sid);
+    const key = o._oid || oid, n = Math.max(1, qs.filter(x => x.obj === oid && x.t !== "match").length), nid = oeSwap(b, oid, sel, bank), add = oeQs(nid, sel, bank, n);
+    let left = add.length; const rm = new Set(); qs.forEach((x, ix) => { if (x.obj === oid && x.t !== "match" && left-- > 0) rm.add(ix); }); qs = qs.filter((_, ix) => !rm.has(ix)).concat(add);
+    if (!ownPts) spread(); m[key] = { f, o:sid, n }; oePut(curOb.dir, curOb.file, m); drawQs();
+    li.dataset.o = nid; li.querySelector(".obt").textContent = sel.text; box.remove(); if (!li.querySelector(".oem")) li.querySelector(".obt").insertAdjacentHTML("afterend", '<span class="oem">من درس آخر</span>');
+  }
+});
 const rkKey = () => AR4 ? "bousla_rakib_ar4" : "bousla_rakib";
 function rkMine() { try { return JSON.parse(localStorage.getItem(rkKey())) || {}; } catch (e) { return {}; } }
 function rkSave() {
