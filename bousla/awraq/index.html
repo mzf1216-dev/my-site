@@ -242,6 +242,7 @@ summary.stg-h{cursor:pointer;list-style:none}summary.stg-h::-webkit-details-mark
 summary.stg-h::after{content:"▾";margin-inline-start:auto;font-size:1.4rem}.stg[open]>summary.stg-h::after{content:"▴"}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<script src="../jur.js"></script>
 </head>
 <body>
 <main>
@@ -761,6 +762,7 @@ async function publish() {
     await setDoc(doc(db, "worksheets", ref.id, "keys", "answer"), {key});
     const bk = bank ? bank.id : "", objs = bank ? bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain, level:o.level||""})) : [], lsn = $("ls").value.trim();
     await loadList();
+    window.bLog && bLog(mode === "exam" ? "اختبار فترة" : mode === "weekly" ? "اختبار أسبوعي" : "ورقة عمل", title + (lsn ? " — " + lsn : ""));
     /* تُطوى الورقة بعد النشر، فتظهر النتائج والرابط أمام المعلم مباشرة */
     $("edit").classList.add("hide"); $("edit").classList.remove("rkmode","rkwait"); $("types").classList.remove("rkoff"); shown = null; markType();
     results({id:ref.id, title, lesson:lsn, questions, open:true, objs, ...(bk ? {bank:bk} : {}), ...settings});

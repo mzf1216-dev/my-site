@@ -8,6 +8,8 @@
 h1{font:700 2.5rem/1.7 "Aref Ruqaa",serif;color:#b85a34;text-align:center}.sub{text-align:center;margin:-8px 0 16px}
 .box{background:#fff;border:2px solid #e8d3ad;border-radius:20px;padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 0 #e8d3ad}
 .box h2{font-size:1.25rem;color:#b85a34;margin-bottom:6px}.story{font-size:1.15rem;line-height:2}
+.lgd{font-weight:800;color:#b85a34;margin-top:10px}.lgi{display:flex;gap:8px;align-items:baseline;padding:2px 0}.lgk{font-size:.8rem;border-radius:9px;padding:0 9px;background:#f4ead6;color:#6b5a3a;white-space:nowrap}
+.lgc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}.lgc select,.lgc input{border:2px solid #e8d3ad;border-radius:12px;padding:0 10px;font:inherit;background:#fffaf0;color:#2a4170}.lgc button{border:2px solid #2a4170;background:#fff;color:#2a4170;border-radius:12px;padding:0 12px;font:inherit;cursor:pointer}.lgc button.on{background:#2a4170;color:#fff}
 .it{border-top:1px dashed #e8d3ad;padding:8px 0}.it:first-of-type{border-top:0}.it small{display:block;color:#6b5a3a;font-weight:700}
 .rb{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}.rb svg{width:30px;height:30px;color:#2a4170}.rb i{font-style:normal;font-size:1.05rem}
 .btn{border:0;border-radius:14px;background:#b85a34;color:#fff;padding:8px 18px;box-shadow:0 4px 0 #843d20}
@@ -18,6 +20,7 @@ details summary{cursor:pointer}.mut{color:#6b5a3a}
 <a class="back" id="back" href="../rihla/">‹ رحلتي</a>
 <h1>ملف إنجازي</h1><p class="sub">يتجمّع وحده من عملك في المنصة</p>
 <section class="box" id="story"></section>
+<section class="box" id="lg"></section>
 <section class="box" id="wk"></section>
 <section class="box" id="ws"></section>
 <section class="box" id="pr"></section>
@@ -46,7 +49,27 @@ var T=get("bousla_tawwer_v1",{})||{};T.days=T.days||{};T.own=T.own||[];T.off=T.o
 function nameOf(i){return NM[i]||(T.own.filter(function(x){return x.id===i})[0]||{}).t||""}
 function isSaved(k){var e=T.days[k];return!!e&&(e.hard||Object.keys(e.r||{}).some(function(x){return x!=="day"}))}
 function sunday(k){var d=dt(k);return ds(new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay()))}
-var WKS=[];
+var WKS=[],LF={w:"",d:"",k:"",n:30};
+function allLog(){var o=[],ar=function(k){var a=get(k,[]);return Array.isArray(a)?a:[]};
+ ar((AR4?"ar4:":"")+"bousla_log_v1").forEach(function(x){if(x&&x.t&&x.k&&x.l)o.push(x)});
+ (ar("bousla_act_v1").concat(AR4?ar("ar4:bousla_act_v1"):[])).forEach(function(x){if(x&&x.t&&x.l)o.push({t:x.t,k:x.k==="عرض"?"عرض درس":"علاج وإثراء",l:x.l})});
+ ar("bousla_jar_v1").forEach(function(m){if(!m||!m.id||!m.t)return;var sp=/^جرّبت:/.test(m.t);o.push({t:m.id,k:sp?"شرارة":"لحظة أفتخر بها",l:m.t.replace(/^جرّبت:\s*/,"")})});
+ o.sort(function(a,b){return b.t-a.t});return o}
+function wkText(s){var a=hj(dt(s)),e=new Date(dt(s).getTime()+4*864e5),b=hj(e),num=0;if(a)WKS.forEach(function(x){var p=x.start.split("/");if(hkey(+p[0],+p[1])<=hkey(a.month,a.day))num=x.week});
+ return(num?"الأسبوع "+nd(num)+" · ":"")+(a&&b?"من "+nd(a.day)+(a.month!==b.month?" "+HM[a.month-1]:"")+" إلى "+nd(b.day)+" "+HM[b.month-1]:s)}
+var DN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function renderLog(){var all=allLog(),box=$("lg");
+ if(!all.length){box.innerHTML='<h2>سجل عملي</h2><p class="mut">كل ورقة عمل أو اختبار أو عرض درس تعدّه يُسجَّل هنا وحده بتاريخه. يبدأ حين تعمل أول شيء.</p>';return}
+ var wks={},kinds={};all.forEach(function(x){var d=new Date(x.t);wks[sunday(ds(d))]=1;kinds[x.k]=(kinds[x.k]||0)+1});
+ var f=all.filter(function(x){var d=new Date(x.t);return(!LF.w||sunday(ds(d))===LF.w)&&(!LF.d||ds(d)===LF.d)&&(!LF.k||x.k===LF.k)});
+ var h='<h2>سجل عملي</h2><p class="mut">يُدوَّن وحده بتاريخه: '+(all.length===1?"عمل واحد":all.length===2?"عملان":nd(all.length)+(all.length<=10?" أعمال":" عملًا"))+' حتى الآن. ابحث بالأسبوع أو باليوم.</p><div class="lgc"><select id="lgw"><option value="">كل الأسابيع</option>'+Object.keys(wks).sort().reverse().map(function(s){return'<option value="'+s+'"'+(LF.w===s?" selected":"")+'>'+esc(wkText(s))+'</option>'}).join("")+'</select><input type="date" id="lgd" value="'+LF.d+'"><button type="button" id="lgx">الكل</button></div><div class="lgc">'+Object.keys(kinds).map(function(k){return'<button type="button" data-k="'+esc(k)+'" class="'+(LF.k===k?"on":"")+'">'+esc(k)+" "+nd(kinds[k])+"</button>"}).join("")+"</div>";
+ if(!f.length)h+='<p class="mut">لا شيء في هذا الاختيار.</p>';
+ else{var cur="",days=0,shown=0;for(var i=0;i<f.length;i++){var d=new Date(f[i].t),k=ds(d);if(k!==cur){if(days>=LF.n)break;cur=k;days++;var hd=hj(d);h+='<div class="lgd">'+DN[d.getDay()]+" · "+(hd?nd(hd.day)+" "+HM[hd.month-1]+" "+nd(hd.year)+" هـ":"")+" · "+nd(d.getDate()+"/"+(d.getMonth()+1))+"</div>"}
+  h+='<div class="lgi"><span class="lgk">'+esc(f[i].k)+"</span><span>"+esc(f[i].l)+"</span></div>";shown++}
+  if(shown<f.length)h+='<p style="text-align:center"><button type="button" class="btn" id="lgm">اعرض أيامًا أقدم</button></p>'}
+ box.innerHTML=h;
+ $("lgw").onchange=function(){LF.w=this.value;LF.d="";renderLog()};$("lgd").onchange=function(){LF.d=this.value;LF.w="";renderLog()};$("lgx").onclick=function(){LF.w=LF.d=LF.k="";LF.n=30;renderLog()};
+ [].forEach.call(box.querySelectorAll("[data-k]"),function(b){b.onclick=function(){LF.k=LF.k===b.dataset.k?"":b.dataset.k;renderLog()}});var m=$("lgm");if(m)m.onclick=function(){LF.n+=30;renderLog()}}
 function feeds(t1,t2,lesson){var o=[],jr=get("bousla_jar_v1",[]);if(!Array.isArray(jr))jr=[];
  jr.forEach(function(m){if(m.id>=t1*1000&&m.id<=t2*1000&&/^جرّبت:/.test(m.t)&&(!m.l||!lesson||m.l===lesson))o.push("شرارة: "+m.t.replace(/^جرّبت:\s*/,""))});
  var ac=get("bousla_act_v1",[]);if(!Array.isArray(ac))ac=[];
@@ -127,6 +150,6 @@ function render(){
  if(jar.length)p.push("أنبتَّ "+cnt(jar.length,O)+" في شجرتك");
  var story=p.map(function(x,i){return i?"و"+x:x}).join("، ");
  $("story").innerHTML='<h2>ما صنعتَه حتى الآن</h2><p class="story">'+(p.length?esc(story)+".":"ملفك يبدأ بأول يوم تدوّنه في «طوِّر نفسك»، أو أول ورقة عمل ترسلها لطلابك. لا تكتب فيه شيئًا، فهو يتجمّع من عملك.")+'</p>'}
-render();
-fetch("../manhaj/"+(AR4?"tawzee-ar4-f2.json":"tawzee-f2-1448.json")).then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];render()}).catch(function(){});
+render();renderLog();
+fetch("../manhaj/"+(AR4?"tawzee-ar4-f2.json":"tawzee-f2-1448.json")).then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];render();renderLog()}).catch(function(){});
 </script></body></html>
