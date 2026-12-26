@@ -29,7 +29,7 @@ a.homeback.bkx{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-
 a.homeback .bkc{display:flex;padding:8px;border-radius:50%;background:#fff;color:#a84e2b}
 @media (max-width:700px){a.homeback.bkx{padding:8px}a.homeback.bkx>span:last-child{display:none}}
 main{padding-bottom:100px!important}
-</style><link rel="stylesheet" href="ruh.css?v=3"><link rel="stylesheet" href="hub.css?v=5"></head><body><main>
+</style><link rel="stylesheet" href="ruh.css?v=3"><link rel="stylesheet" href="hub.css?v=6"></head><body><main>
 <a class="homeback bkx" id="home" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة</span></a>
 <h1>رحلتي</h1><p class="sub">لك أنت أولًا، ثم لطلابك</p>
 <section id="zad"></section>
@@ -264,9 +264,9 @@ var SAY=["يوم ثقيل، ووقوفك فيه وحده كثير. استرح ا
 function mood(){var d=load(),e=d.days[today()],v=e&&e.r.day;
  $("mood").innerHTML='<h2>كيف كان يومك؟</h2><div class="faces">'+[["😔","ثقيل"],["😐","عادي"],["🙂","طيب"],["😊","جميل"]].map(function(f,i){return'<button type="button" data-m="'+i+'"'+(v===i?' class="on"':'')+'><i>'+f[0]+'</i>'+f[1]+'</button>'}).join("")+'</div>'+(v!=null?'<p style="text-align:center;margin-top:8px">'+SAY[v]+'</p>':"")+(v===0?'<div class="row"><button type="button" class="btn" data-go2="a">رسالة لك</button><button type="button" class="btn alt" data-go2="c">لحظة من شجرتك</button></div>':v===3?'<div class="row"><button type="button" class="btn alt" data-go2="c">علّق سببه في شجرتك</button></div>':"")}
 $("mood").onclick=function(ev){var t=ev.target.closest("button");if(!t)return;if(t.dataset.go2){window.RUH(t.dataset.go2);return}var d=load(),k=today(),e=d.days[k]=d.days[k]||{r:{},hard:false},v=+t.dataset.m;
- if(e.r.day===v)delete e.r.day;else e.r.day=v;e.hard=e.r.day===0;if(!e.hard&&e.r.day==null&&!Object.keys(e.r).length)delete d.days[k];if(!put(K,d))alert("تعذّر الحفظ في هذا المتصفح.");mood();if($("grow").classList.contains("on"))grow()};
+ if(e.r.day===v)delete e.r.day;else e.r.day=v;e.hard=e.r.day===0;if(!e.hard&&e.r.day==null&&!Object.keys(e.r).length)delete d.days[k];if(!put(K,d))alert("تعذّر الحفظ في هذا المتصفح.");mood();if(window.HUBMOOD)HUBMOOD();if($("grow").classList.contains("on"))grow()};
 mood();
 $("more").onclick=function(){var o=$("top").hidden;$("top").hidden=!o;this.setAttribute("aria-expanded",o);this.textContent=o?"✕ أخفِ المزيد":"المزيد متى أردت"};
 window.grow_=grow;
 </script>
-<script src="hub.js?v=3"></script></body></html>
+<script src="hub.js?v=4"></script></body></html>

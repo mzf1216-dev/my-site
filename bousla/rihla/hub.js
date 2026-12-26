@@ -51,5 +51,15 @@ function show(k){
  if(k&&grid.getBoundingClientRect().top<0)grid.scrollIntoView(); /* بلا تمرير متحرك: قد يبتلع أول ضغطة */
 }
 grid.onclick=function(e){var b=e.target.closest("button");if(b)show(open===b.dataset.k?null:b.dataset.k)};
+
+/* وجه اليوم ↔ صفّ من ثلاث بطاقات: أربعة وجوه × ثلاثة أعمدة = اثنتا عشرة بطاقة. الصف المناسب يتقدّم ويُميَّز، والبقية في مكانها */
+var FIT=[["a","bank","book"],["b","e","f"],["today","day","trip"],["c","d","grow"]];
+var WHY=["الأقرب لك الآن: ما يطمئنك قبل أي عمل.","الأقرب لك الآن: دفعة صغيرة تكفي.","الأقرب لك الآن: وقت مناسب للتخطيط.","الأقرب لك الآن: وثّق سبب يومك وشاركه."];
+window.HUBMOOD=function(){
+ var on=mo.querySelector(".faces .on"),v=on?+on.dataset.m:-1,old=mo.querySelector(".fit");if(old)old.remove();
+ [].forEach.call(grid.children,function(b){var s=v>=0&&FIT[v].indexOf(b.dataset.k)>-1;b.classList.toggle("sug",s)});
+ if(v>=0){var p=el("p","fit");p.textContent=WHY[v];mo.appendChild(p)}
+};
+window.HUBMOOD();
 window.RUH=function(k){show(k);if(k==="a"&&!$("env").hidden)$("env").click();if(k==="c")$("tg").click()};
 })();
