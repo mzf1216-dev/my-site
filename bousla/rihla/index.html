@@ -267,6 +267,8 @@ function week(d){
 /* ما فعله المعلم بين الورقتين مما يصلح أن يغذّي الأثر: شرارة جرّبها (وإن عُرف درسها فلذلك الدرس فقط)، وخطوة نواها ونفّذها. كلمات الشكر وغيرها لا تدخل. */
 function feeds(t1,t2,lesson){var o=[],d=load(),jr=get("bousla_jar_v1",[]);if(!Array.isArray(jr))jr=[];
  jr.forEach(function(m){if(m.id>=t1*1000&&m.id<=t2*1000&&/^جرّبت:/.test(m.t)&&(!m.l||!lesson||m.l===lesson))o.push("شرارة: "+m.t.replace(/^جرّبت:\s*/,""))});
+ var ac=get("bousla_act_v1",[]);if(!Array.isArray(ac))ac=[];
+ ac.forEach(function(x){if(x.t>=t1*1000&&x.t<=t2*1000&&lesson&&(x.l===lesson||x.l.indexOf(lesson)>-1||lesson.indexOf(x.l)>-1))o.push(x.k==="عرض"?"عرض الدرس":"فتح العلاج والإثراء")});
  function at(k){return new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8),12).getTime()/1000}
  Object.keys(d.days).forEach(function(k){var e=d.days[k];if(e.did==="y"&&e.tip&&at(k)>=t1-86400&&at(k)<=t2)o.push("خطوة: "+e.tip)});
  Object.keys(d.swot).forEach(function(k){var s=d.swot[k];if(s.did==="y"&&s.step&&at(k)>=t1-86400&&at(k)<=t2)o.push("خطوة الأسبوع: "+s.step)});
