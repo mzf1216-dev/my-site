@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>ملف إنجازي — بوصلة</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#FFF3E0;color:#2a4170;font:700 17px/1.85 Cairo,sans-serif;padding:14px 14px 40px}main{max-width:680px;margin:auto}
+[hidden]{display:none!important}button{font:inherit;cursor:pointer}a{color:#2a4170}
+.back{display:inline-block;background:#2a4170;color:#fff;border-radius:14px;padding:5px 18px;text-decoration:none}
+h1{font:700 2.5rem/1.7 "Aref Ruqaa",serif;color:#b85a34;text-align:center}.sub{text-align:center;margin:-8px 0 16px}
+.box{background:#fff;border:2px solid #e8d3ad;border-radius:20px;padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 0 #e8d3ad}
+.box h2{font-size:1.25rem;color:#b85a34;margin-bottom:6px}.story{font-size:1.15rem;line-height:2}
+.it{border-top:1px dashed #e8d3ad;padding:8px 0}.it:first-of-type{border-top:0}.it small{display:block;color:#6b5a3a;font-weight:700}
+.rb{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}.rb svg{width:30px;height:30px;color:#2a4170}.rb i{font-style:normal;font-size:1.05rem}
+.btn{border:0;border-radius:14px;background:#b85a34;color:#fff;padding:8px 18px;box-shadow:0 4px 0 #843d20}
+details summary{cursor:pointer}.mut{color:#6b5a3a}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.mini div{border:2px solid;border-radius:10px;padding:4px 8px;background:#fffaf0;font-size:.92rem}
+@media print{.back,.btn,.noprint{display:none!important}body{background:#fff;padding:0}.box{box-shadow:none;break-inside:avoid}}
+</style></head><body><main>
+<a class="back" id="back" href="../rihla/">‹ رحلتي</a>
+<h1>ملف إنجازي</h1><p class="sub">يتجمّع وحده من عملك في المنصة</p>
+<section class="box" id="story"></section>
+<section class="box" id="wk"></section>
+<section class="box" id="ws"></section>
+<section class="box" id="pr"></section>
+<section class="box" id="tr"></section>
+<p class="mut" style="text-align:center;margin-bottom:12px">كل ما هنا محفوظ في جهازك وحده، ولا يُرسل لأحد.</p>
+<p style="text-align:center"><button type="button" class="btn" onclick="window.print()">اطبع ملفي</button></p>
+</main>
+<script>
+var AR4=/[?&]s=ar4(&|$)/.test(location.search),Q4=AR4?"?s=ar4":"";
+document.getElementById("back").href="../rihla/"+Q4;
+function $(i){return document.getElementById(i)}
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function nd(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function baa(n){return'<span class="rb"><svg viewBox="0 0 42 42"><path d="M6 12c0 24 30 24 30 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="21" cy="37" r="3.2" fill="#c9891a"/></svg><i>'+nd(n)+'</i></span>'}
+var HM=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+var NM={safe:"شعور طلابك بالأمان والاحترام",model:"كونك قدوة لهم في قولك وفعلك",praise:"تشجيع السلوك الإيجابي",goal:"التأكد من وصول هدف الدرس",see:"الانتباه لطالب يحتاج إليك",self:"الرفق بنفسك كما ترفق بطلابك"};
+function hj(x){try{var f=new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura",{month:"numeric",day:"numeric",year:"numeric"}).formatToParts(x),o={};f.forEach(function(p){o[p.type]=+p.value});return o}catch(e){return null}}
+function hkey(m,d){return(m<7?m+12:m)*100+d}
+function ds(x){return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
+function dt(k){return new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8),12)}
+function lines(t){return String(t||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+var T=get("bousla_tawwer_v1",{})||{};T.days=T.days||{};T.own=T.own||[];T.off=T.off||[];T.free=T.free||{};T.swot=T.swot||{};
+function nameOf(i){return NM[i]||(T.own.filter(function(x){return x.id===i})[0]||{}).t||""}
+function isSaved(k){var e=T.days[k];return!!e&&(e.hard||Object.keys(e.r||{}).some(function(x){return x!=="day"}))}
+function sunday(k){var d=dt(k);return ds(new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay()))}
+var WKS=[];
+function feeds(t1,t2,lesson){var o=[],jr=get("bousla_jar_v1",[]);if(!Array.isArray(jr))jr=[];
+ jr.forEach(function(m){if(m.id>=t1*1000&&m.id<=t2*1000&&/^جرّبت:/.test(m.t)&&(!m.l||!lesson||m.l===lesson))o.push("شرارة: "+m.t.replace(/^جرّبت:\s*/,""))});
+ var ac=get("bousla_act_v1",[]);if(!Array.isArray(ac))ac=[];
+ ac.forEach(function(x){if(x.t>=t1*1000&&x.t<=t2*1000&&lesson&&(x.l===lesson||x.l.indexOf(lesson)>-1||lesson.indexOf(x.l)>-1))o.push(x.k==="عرض"?"عرض الدرس":"فتح العلاج والإثراء")});
+ function at(k){return dt(k).getTime()/1000}
+ Object.keys(T.days).forEach(function(k){var e=T.days[k];if(e.did==="y"&&e.tip&&at(k)>=t1-86400&&at(k)<=t2)o.push("خطوة: "+e.tip)});
+ Object.keys(T.swot).forEach(function(k){var s=T.swot[k];if(s.did==="y"&&s.step&&at(k)>=t1-86400&&at(k)<=t2)o.push("خطوة الأسبوع: "+s.step)});
+ return o}
+function render(){
+ /* الأسابيع */
+ var by={};Object.keys(T.days).forEach(function(k){if(isSaved(k)){var s=sunday(k);(by[s]=by[s]||[]).push(k)}});
+ Object.keys(T.swot).forEach(function(s){if(!by[s]&&["s","w","o","t"].some(function(x){return lines(T.swot[s][x]).length}))by[s]=[]});
+ var ks=Object.keys(by).sort().reverse(),tried=0,complete=0,swn=0;
+ var rows=ks.map(function(s){
+  var days=by[s],sw=T.swot[s]||{},d5=0;for(var i=0;i<5;i++){var k=ds(new Date(dt(s).getFullYear(),dt(s).getMonth(),dt(s).getDate()+i));if(isSaved(k)||T.free[k])d5++}
+  if(d5===5)complete++;
+  tried+=days.filter(function(k){return T.days[k].did==="y"}).length+(sw.did==="y"?1:0);
+  var a=hj(dt(s)),e=new Date(dt(s).getTime()+4*864e5),b=hj(e),num=0;
+  if(a)WKS.forEach(function(x){var p=x.start.split("/");if(hkey(+p[0],+p[1])<=hkey(a.month,a.day))num=x.week});
+  var rng=a&&b?"من "+nd(a.day)+(a.month!==b.month?" "+HM[a.month-1]:"")+" إلى "+nd(b.day)+" "+HM[b.month-1]+" "+nd(b.year)+" هـ":s;
+  var av={};days.forEach(function(k){Object.keys(T.days[k].r).forEach(function(i){if(i!=="day"&&nameOf(i))(av[i]=av[i]||[]).push(T.days[k].r[i])})});
+  var best=Object.keys(av).sort(function(x,y){return mean(av[y])-mean(av[x])})[0],up=Object.keys(av).filter(function(i){return av[i].length>1&&av[i][av[i].length-1]>av[i][0]});
+  var h='<div class="it"><b>'+(num?"الأسبوع "+baa(num)+" ":"")+rng+'</b><small>دوّنتَ '+nd(days.length)+' من أيامه'+(d5===5?"، وأسبوعك مكتمل":"")+'</small>';
+  if(best&&mean(av[best])>=1.5)h+='<small>أقوى ما ظهر: '+esc(nameOf(best))+'</small>';
+  if(up.length)h+='<small>تحسّنتَ في: '+up.map(function(i){return esc(nameOf(i))}).join("، ")+'</small>';
+  var any=["s","w","o","t"].some(function(x){return lines(sw[x]).length});
+  if(any){swn++;var C={s:["القوة","#1f7a4a"],w:["الضعف","#b85a34"],o:["الفرص","#2a4170"],t:["التهديدات","#c98a1b"]};
+   h+='<details><summary>تحليلي SWOT لهذا الأسبوع</summary><div class="mini">'+["s","w","o","t"].map(function(x){var L=lines(sw[x]);return'<div style="border-color:'+C[x][1]+'"><b style="color:'+C[x][1]+'">'+C[x][0]+'</b><br>'+(L.length?L.map(esc).join("<br>"):"—")+'</div>'}).join("")+'</div>'
+   +(sw.step?'<small>خطوته: '+esc(sw.step)+(sw.did==="y"?" — جرّبها ✓":sw.did==="n"?" — لم تناسبه":sw.did==="l"?" — ليس بعد":"")+'</small>':"")+'</details>'}
+  return h+'</div>'});
+ function mean(a){return a.reduce(function(p,q){return p+q},0)/a.length}
+ $("wk").innerHTML='<h2>تطوّري عبر الأسابيع</h2>'+(rows.length?rows.join(""):'<p class="mut">يبدأ هنا حين تدوّن أول يوم في «طوِّر نفسك».</p>');
+ /* أوراق العمل */
+ var imp=[],better=0;
+ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),ar=k.indexOf("ar4:")===0,kk=ar?k.slice(4):k;if(kk.indexOf("bousla_impact_")!==0||ar!==AR4)continue;
+  var h2=get(k,{}),a2=Object.keys(h2).map(function(x){return h2[x]}).sort(function(x,y){return x.t-y.t});if(!a2.length)continue;
+  var f=a2[0],l=a2[a2.length-1],ks2=Object.keys(l.o),av2=function(z){var q=Object.keys(z.o).filter(function(o){return o in f.o&&o in l.o});return q.length?Math.round(q.reduce(function(s,o){return s+z.o[o]},0)/q.length):null},cls=k.slice(k.lastIndexOf("_")+1);
+  var vf=a2.length>1?av2(f):null,vl=a2.length>1?av2(l):null;
+  if(vf!=null&&vl>vf)better++;
+  var fd=a2.length>1?feeds(f.t,l.t,l.n):[];imp.push('<div class="it"><b>'+esc(l.n||"درس من بنك الدروس")+(cls==="all"?"":" · "+esc(cls))+'</b><small>'+(vf==null?'أرسلتَ ورقة واحدة، وبانتظار ورقة ثانية للمقارنة':'من '+nd(vf)+'٪ إلى '+nd(vl)+'٪'+(vl>vf?' 🌟':''))+'</small>'+(vf==null?'':'<small>ما سجّلتَه بين الورقتين: '+(fd.length?fd.slice(0,3).map(esc).join('؛ '):'لا شرارة ولا خطوة بعد')+'</small>')+'</div>')}
+ $("ws").innerHTML='<h2>أوراق العمل وأثرها</h2>'+(imp.length?imp.join(""):'<p class="mut">تظهر هنا دروسك حين ترسل ورقة عمل من «أوراق العمل».</p>');
+ /* أثري في الفترة الأولى: متوسط كل فصل في تقويمات الفترة نفسها، من سجل المتابعة المحفوظ في جهازك */
+ var LB=AR4?{t1:"الاختبار الأول",t2:"الاختبار الثاني",t3:"الاختبار الثالث"}:{t1:"التقويم التحريري ١",t2:"التقويم التحريري ٢",t3:"التقويم الشفهي"},pr=[];
+ for(var q=0;q<localStorage.length;q++){var kq=localStorage.key(q),aq=kq.indexOf("ar4:")===0,k2=aq?kq.slice(4):kq,mq=k2.match(/^is_g9_tracker_v1(?:_c(\d))?$/);if(!mq||aq!==AR4)continue;
+  var R=get(kq,null);if(!R||!Array.isArray(R.st)||!R.max)continue;
+  var se=["t1","t2","t3"].filter(function(c){return+R.max[c]>0}).map(function(c){var v=R.st.filter(function(x){return!x.ex}).map(function(x){return x.s&&x.s[c]}).filter(function(x){return x!==""&&x!=null&&!isNaN(x)}).map(Number);return v.length?{c:c,n:v.length,p:Math.round(mean(v)/R.max[c]*100)}:null}).filter(Boolean);
+  if(!se.length)continue;var f0=se[0],l0=se[se.length-1],no=mq[1]||"1";
+  pr.push('<div class="it"><b>الفصل '+nd(no)+'</b><small>'+(se.length>1?'من '+nd(f0.p)+'٪ في '+LB[f0.c]+' إلى '+nd(l0.p)+'٪ في '+LB[l0.c]+(l0.p>f0.p?' 🌟':''):'قياس واحد حتى الآن: '+nd(f0.p)+'٪ في '+LB[f0.c]+'، وبانتظار قياس ثانٍ للمقارنة')+'</small><small>حُسب متوسط آخر قياس من '+(l0.n===1?"طالب واحد":l0.n===2?"طالبين":nd(l0.n)+(l0.n<=10?" طلاب":" طالبًا"))+'</small></div>')}
+ $("pr").innerHTML='<h2>أثري في الفترة الأولى</h2>'+(pr.length?pr.join("")+'<p class="mut">هذا متوسط درجات الفصل في تقويمات الفترة، وليس حكمًا على سبب التغيّر.</p>':'<p class="mut">يظهر هنا حين ترصد درجات تقويمين على الأقل في «سجل المتابعة».</p>');
+ /* الشجرة */
+ var jar=get("bousla_jar_v1",[]);if(!Array.isArray(jar))jar=[];
+ $("tr").innerHTML='<h2>شجرة أثرك</h2>'+(jar.length?jar.slice(-6).reverse().map(function(m){return'<div class="it">'+esc(m.t)+'<small>'+nd(new Date(m.id).getDate()+"/"+(new Date(m.id).getMonth()+1))+'</small></div>'}).join("")+'<p class="mut">'+nd(jar.length)+' في المجموع.</p>':'<p class="mut">تنبت أوراقها حين تجرّب شرارة أو ترسل كلمة طيبة.</p>');
+ /* القصة */
+ var p=[],D=["درس واحد","درسين","دروس","درسًا"],W=["أسبوع واحد","أسبوعين","أسابيع","أسبوعًا"],S=["خطوة واحدة","خطوتين","خطوات","خطوة"],O=["ورقة واحدة","ورقتين","أوراق","ورقة"];
+ function cnt(n,w){return n===1?w[0]:n===2?w[1]:nd(n)+" "+(n<=10?w[2]:w[3])}
+ if(imp.length)p.push("تابعتَ أثرك في "+cnt(imp.length,D)+(better?"، وتحسّنت نتائج طلابك في "+cnt(better,D):""));
+ if(ks.length)p.push("دوّنتَ تطوّرك في "+cnt(ks.length,W)+(complete?"، اكتمل منها "+cnt(complete,W):""));
+ if(tried)p.push("جرّبتَ "+cnt(tried,S)+" نويتها");
+ if(swn)p.push("حلّلتَ "+cnt(swn,W)+" بتحليل SWOT");
+ if(jar.length)p.push("أنبتَّ "+cnt(jar.length,O)+" في شجرتك");
+ var story=p.map(function(x,i){return i?"و"+x:x}).join("، ");
+ $("story").innerHTML='<h2>ما صنعتَه حتى الآن</h2><p class="story">'+(p.length?esc(story)+".":"ملفك يبدأ بأول يوم تدوّنه في «طوِّر نفسك»، أو أول ورقة عمل ترسلها لطلابك. لا تكتب فيه شيئًا، فهو يتجمّع من عملك.")+'</p>'}
+render();
+fetch("../manhaj/"+(AR4?"tawzee-ar4-f2.json":"tawzee-f2-1448.json")).then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];render()}).catch(function(){});
+</script></body></html>

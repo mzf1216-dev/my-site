@@ -699,6 +699,7 @@ async function publish() {
 const HELP = AR4 ? {"madkhal:o2":["لوحتان على السبورة: «أدب» و«واجب». يضع كل طالب مثالًا في إحداهما ويبيّن السبب.","يأتي بمثالين من بيته، ويسأل زميله أن يصنّفهما."],"madkhal:o3":["مواقف قصيرة يعمل عليها الطلاب في أزواج: ما الأدب هنا؟ وما دليله أو سببه؟","يؤلف موقفًا جديدًا ويطلب من زملائه تحديد أدبه."]} : {};
 const HELPL = {"تذكر":["بطاقات سؤال وجواب قصيرة في أزواج، ثم إعادة السؤال بعد يومين.","يصمم ثلاثة أسئلة لزملائه."],"فهم":["يعيد الفكرة بكلماته، ويعطي مثالًا ومثالًا مخالفًا.","يشرحها لزميل بمثال من عنده."],"تطبيق":["حل مثال محلول معًا، ثم مثال مشابه وحده.","يطبقها في موقف جديد من حياته."],"تحليل":["جدول من عمودين: الموقف وما يدل عليه، يملؤه مع زميل.","يؤلف موقفًا ويطلب من زملائه تحليله."]};
 /* أثر المعلم: أول نتيجة لكل درس وفصل تُحفظ في هذا الجهاز (نسب فقط بلا أسماء) وتُقارن بها الأوراق اللاحقة */
+function act(k,l){try{if(!l)return;var a=JSON.parse(localStorage.getItem("bousla_act_v1")||"[]");if(!Array.isArray(a))a=[];var d=new Date().toDateString();if(a.some(function(x){return x.k===k&&x.l===l&&new Date(x.t).toDateString()===d}))return;a.push({k:k,l:l,t:Date.now()});localStorage.setItem("bousla_act_v1",JSON.stringify(a.slice(-300)))}catch(e){}}
 function impact(w, fc, now) {
   if (!w.bank || !Object.keys(now).length) return "";
   const k = "bousla_impact_" + (AR4 ? "ar4_" : "") + w.bank + "_" + (fc || "all"), t = w.createdAt?.seconds || Math.floor(Date.now()/1000);
@@ -706,7 +707,7 @@ function impact(w, fc, now) {
   h[w.id] = { t: h[w.id]?.t || t, o: now, n: w.lesson || "" }; try { localStorage.setItem(k, JSON.stringify(h)); } catch {}
   const prev = Object.entries(h).filter(([id, v]) => id !== w.id && v.t < h[w.id].t).sort((a, b) => a[1].t - b[1].t)[0];
   const lines = prev ? (w.objs || []).map((o, n) => o.id in now && o.id in prev[1].o ? "الهدف "+(n+1)+": من "+prev[1].o[o.id]+"% إلى "+now[o.id]+"%"+(now[o.id] > prev[1].o[o.id] ? " 🌟" : "") : "").filter(Boolean) : [];
-  return '<div class="impc"><b>أثرك في هذا الدرس</b>' + (lines.length ? lines.join("<br>") : "طبّق العلاج، ثم أرسل ورقة ثانية للدرس نفسه، فتظهر المقارنة هنا.") + '</div>';
+  return '<div class="impc"><b>أثرك في هذا الدرس</b>' + (lines.length ? lines.join("<br>") : "طبّق العلاج، ثم أرسل ورقة ثانية للدرس نفسه، فتظهر المقارنة هنا.") + '<br><small>✓ في <a href="../injaz/' + (AR4 ? "?s=ar4" : "") + '">ملف إنجازك</a></small></div>';
 }
 function objPanel(w, key, done, fc) {
   const objs = w.objs || [], now = {};
@@ -733,6 +734,8 @@ function objPanel(w, key, done, fc) {
   });
   h.push('</table><div class="mut" style="font-size:.85rem;margin-top:4px">يُعدّ الهدف متقنًا للطالب إذا أجاب عن 70% فأكثر من أسئلته، ويتحقق للشعبة إذا أتقنه 80% من الطلاب فأكثر.</div>');
   $("obp").innerHTML = h.join("") + impact(w, fc, now);
+  /* أداة العلاج المناسبة للأثر: يُسجَّل أنك فتحتَ علاج هذا الدرس، فيظهر في «أثري في طلابي» */
+  $("obp").querySelectorAll("details[data-o]").forEach(x => x.addEventListener("toggle", () => { if (x.open) act("علاج", w.lesson || ""); }));
 }
 
 // يمسح محاولة الطالب وحجز اسمه ليبدأ الاختبار من جديد

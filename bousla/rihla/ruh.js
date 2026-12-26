@@ -9,7 +9,7 @@ function jar(){try{var a=JSON.parse(localStorage.getItem(JK));return Array.isArr
 function keep(a){try{localStorage.setItem(JK,JSON.stringify(a));return true}catch(e){return false}}
 var AR4=/[?&]s=ar4(&|$)/.test(location.search);
 function link(u){var a=u.split("#");return"../"+a[0]+(AR4?"?s=ar4":"")+(a[1]?"#"+a[1]:"")}
-function leaf(t){var a=jar(),d=new Date().toDateString();if(a.some(function(m){return m.t===t&&new Date(m.id).toDateString()===d}))return;a.push({id:Date.now(),t:t});if(keep(a))document.dispatchEvent(new Event("jar"))}
+function leaf(t,l){var a=jar(),d=new Date().toDateString();if(a.some(function(m){return m.t===t&&new Date(m.id).toDateString()===d}))return;a.push(l?{id:Date.now(),t:t,l:l}:{id:Date.now(),t:t});if(keep(a))document.dispatchEvent(new Event("jar"))}
 function ups(){return window.upLessons?window.upLessons():[]}
 var day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 function baa(n){return'<span class="rb"><svg viewBox="0 0 42 42"><path d="M6 12c0 24 30 24 30 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="21" cy="37" r="3.2" fill="#c9891a"/></svg><i>'+nd(n)+'</i></span>'}
@@ -32,7 +32,7 @@ var SP=[
 ["البداية","ضع صندوقًا مغلقًا على الطاولة، وقل: فيه شيء يخص درس اليوم. ثلاثة تخمينات قبل أن تفتحه."],
 ["البداية","ابدأ بجملة فيها خطأ مقصود، ودعهم يصطادونه."],
 ["وسط الحصة","«الخبير الصغير»: طالب يشرح الفكرة لزميله في دقيقة، ثم يتبادلان."],
-["وسط الحصة","اطلب منهم أن يرسموا الفكرة دون كلمة واحدة، ثم يخمّن الزميل معناها."],
+["وسط الحصة","اطلب منهم أن يرسموا الفكرة دون كلمة واحدة، ثم يطلب كل منهم من زميله أن يخمّن معناها."],
 ["وسط الحصة","اجعل أحدهم «المعلم» لثلاث دقائق، واجلس أنت في مقعده واسأل."],
 ["وسط الحصة","قسّم السبورة قسمين: «أعرف» و«أتساءل»، ودعهم يملؤونها."],
 ["وسط الحصة","لغز السطر الناقص: امحُ كلمة من القاعدة، ومن يعيدها يختار اللغز التالي."],
@@ -85,7 +85,7 @@ $("ln2").onclick=function(){li=nextIn(letSet(),li);letter()};
 var si=day%SP.length;
 $("rpb").innerHTML='<div class="spark" id="sk"><em id="skw"></em><p id="skt"></p><p id="skl"></p><p id="sks"></p></div><button type="button" class="rbtn alt" id="skd">جرّبتها، علّقها في شجرتي</button><button type="button" class="rbtn" id="skn">شرارة أخرى</button>';
 function spark(){var x=SP[si],ls=window.TODAY||[];$("skw").textContent=x[0];$("skt").textContent=x[1];$("skl").textContent=ls.length?"جرّبها اليوم في درس: "+ls[0]:"";$("sks").innerHTML=x[2]?'<a href="'+x[3]+'" target="_blank" rel="noopener">'+x[2]+'</a>':"";$("skd").textContent="جرّبتها، علّقها في شجرتي";var p=$("sk");p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop")}
-$("skd").onclick=function(){leaf("جرّبت: "+SP[si][1]);this.textContent="صارت ورقة في شجرتك ✓"};document.addEventListener("today",spark);
+$("skd").onclick=function(){leaf("جرّبت: "+SP[si][1],(window.TODAY||[])[0]);this.textContent="صارت ورقة في شجرتك ✓"};document.addEventListener("today",spark);
 $("skn").onclick=function(){si=nextIn(spSet(),si);spark()};spark();
 window.RUHMOOD=function(v){MV=v;var l=letSet(),s=spSet();li=l[day%l.length];si=s[day%s.length];if(!$("pap").hidden)letter();spark()};
 
