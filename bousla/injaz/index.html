@@ -125,7 +125,7 @@ function render(){
   if(ev)mh.push('<div class="it"><b>الفصل '+nd(m3[1]||"1")+'</b><small>قيّمتَ '+(ev===1?"طالبًا واحدًا":ev===2?"طالبين":nd(ev)+(ev<=10?" طلاب":" طالبًا"))+(wk?"، ويحتاج طلابك دعمًا في "+(wk===1?"مهارة واحدة":wk===2?"مهارتين":nd(wk)+(wk<=10?" مهارات":" مهارة")):"، ولا مهارة ضعيفة حتى الآن")+(up?"، وتحسّنت "+(up===1?"مهارة واحدة":up===2?"مهارتان":nd(up)+(up<=10?" مهارات":" مهارة")):"")+'</small></div>')}
   if(mh.length){$("mh").hidden=false;$("mh").innerHTML='<h2>مهارات طلابي</h2>'+mh.join("")+'<p class="mut"><a href="../mahara/?s=ar4">افتح بطاقتي التقويم</a></p>'}}
  /* فهم طلابي القرائي: ما جرى في ورش الفهم القرائي (مجالس علم، تمهّل) */
- if(AR4){var FL=[["majalis-ilm","ar4:bousla_fahm_majalis_v1","مجالس علم"],["tamahhal","ar4:bousla_fahm_tamahhal_v1","تمهّل"]];
+ if(AR4){var FL=[["majalis-ilm","ar4:bousla_fahm_majalis_v1","مجالس علم"],["alhamama","ar4:bousla_fahm_alhamama_v1","الحمامة المطوقة"],["tamahhal","ar4:bousla_fahm_tamahhal_v1","تمهّل"]];
   Promise.all(FL.map(function(x){var F=get(x[1],null);
    if(!(F&&(Object.keys(F.done||{}).length||Object.keys(F.rad||{}).length||Object.keys(F.marks||{}).length)))return null;
    return fetch("../manhaj/fahm-ar4-f2/"+x[0]+".json").then(function(r){return r.json()}).catch(function(){return null}).then(function(D){
