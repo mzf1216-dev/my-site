@@ -706,7 +706,7 @@ function impact(w, fc, now) {
   h[w.id] = { t: h[w.id]?.t || t, o: now, n: w.lesson || "" }; try { localStorage.setItem(k, JSON.stringify(h)); } catch {}
   const prev = Object.entries(h).filter(([id, v]) => id !== w.id && v.t < h[w.id].t).sort((a, b) => a[1].t - b[1].t)[0];
   const lines = prev ? (w.objs || []).map((o, n) => o.id in now && o.id in prev[1].o ? "الهدف "+(n+1)+": من "+prev[1].o[o.id]+"% إلى "+now[o.id]+"%"+(now[o.id] > prev[1].o[o.id] ? " 🌟" : "") : "").filter(Boolean) : [];
-  return '<div class="impc"><b>أثرك في هذا الدرس</b>' + (lines.length ? lines.join("<br>") : "طبّق العلاج، ثم أرسل ورقة ثانية للدرس نفسه، فتظهر المقارنة هنا.") + '</div>';
+  return '<div class="impc"><b>أثرك في هذا الدرس</b>' + (lines.length ? lines.join("<br>") : "طبّق العلاج، ثم أرسل ورقة ثانية للدرس نفسه، فتظهر المقارنة هنا.") + '<br><small>✓ في <a href="../injaz/' + (AR4 ? "?s=ar4" : "") + '">ملف إنجازك</a></small></div>';
 }
 function objPanel(w, key, done, fc) {
   const objs = w.objs || [], now = {};

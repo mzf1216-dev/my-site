@@ -43,6 +43,7 @@ main{padding-bottom:100px!important}
 <section class="pan" id="day"></section>
 <button type="button" class="door o" data-p="trip" aria-expanded="false"><em>🧭</em><span>رحلتي مع العام<small>خمس محطات، في كل محطة ما يطمئنك ثم ما ينفع طلابك</small></span></button>
 <section class="pan" id="trip"></section>
+<a class="door o" id="injaz" href="../injaz/"><em>🗂️</em><span>ملف إنجازي<small>يتجمّع وحده من عملك في المنصة</small></span></a>
 <button type="button" class="door" data-p="grow" aria-expanded="false"><em>🌱</em><span>طوِّر نفسك<small>دقيقة في آخر يومك، تكتبها لنفسك وحدك</small></span></button>
 <section class="pan" id="grow"></section>
 <a class="door o" data-go="sijil/#bl"><em>🎯</em><span>أهدافي السلوكية<small>أفعال بلوم ومولّد الأهداف في سجل المتابعة</small></span></a>
@@ -107,6 +108,7 @@ function nd(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦�
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function badge(n){return'<div class="bn"><svg viewBox="0 0 42 42"><path d="M6 14c0 22 30 22 30 0" fill="none" stroke="#ffe6c2" stroke-width="4" stroke-linecap="round"/><circle cx="21" cy="38" r="3" fill="#ffd27a"/></svg><i>'+AR[n]+'</i></div>'}
 function toggle(btn,pan,wrap){var o=!pan.classList.contains("on");[].forEach.call(wrap.children,function(x){x.classList.remove("on");if(x.hasAttribute("aria-expanded"))x.setAttribute("aria-expanded","false")});btn.classList.toggle("on",o);pan.classList.toggle("on",o);wrap.classList.toggle("open",o);btn.setAttribute("aria-expanded",o)}
+$("injaz").href="../injaz/"+Q4;
 $("home").href="../"+(AR4?"#p2":"#p1");
 [].forEach.call(document.querySelectorAll("[data-go]"),function(a){a.href=url(a.dataset.go)});
 [].forEach.call(document.querySelectorAll("[data-p]"),function(b){b.onclick=function(){if(b.dataset.p==="grow")grow();toggle(b,$(b.dataset.p),$("top"))}});
@@ -252,14 +254,14 @@ function card(d,day){
  if(e.r[x.best]>=2)h+="<p><b>أحسنت في:</b> "+esc(name(d,x.best))+"</p>";
  if(x.up.length)h+="<p><b>تقدمت عن المرة السابقة في:</b> "+x.up.map(function(i){return esc(name(d,i))}).join("، ")+"</p>";
  h+=x.tip?"<p><b>خطوة واحدة لغدك:</b> "+esc(x.tip)+"</p>":"<p><b>يومك مُرضٍ في كل ما قسته.</b> حافظ على ما صنعته، ولا تزد على نفسك.</p>";
- return h+"</div>"}
+ return h+'<p><small>✓ حُفظ في <a href="../injaz/'+Q4+'">ملف إنجازك</a></small></p></div>'}
 function week(d){
  var W=weekDates(),days=W.filter(function(k){return d.days[k]&&isSaved(d,k)});
  if(!complete(d)){var left=W.filter(function(k){return!counted(d,k)}).length;return'<p>🔒 يفتح حصادك حين تكتمل أيام أسبوعك الخمسة. باقٍ '+nd(left)+' من أيامه، فاحفظ ما فيها من تدوين، أو أشر على اليوم الذي لم تداوم فيه.</p>'}
  var h='<p><b>اكتمل أسبوعك.</b> هذا ما تدلّ عليه أيامه:</p>';
  ids(d).forEach(function(i){var v=days.map(function(k){return d.days[k].r[i]}).filter(function(x){return x!=null});if(!v.length)return;
   var p=Math.round(v.reduce(function(a,b){return a+b},0)/v.length/3*100),t=v.length>1&&v[v.length-1]>v[0]?" ↑":"";h+='<div class="ind">'+esc(name(d,i))+t+'<div class="bar"><i style="width:'+Math.max(p,6)+'%"></i></div></div>'});
- var tr=days.filter(function(k){return d.days[k].did==="y"}).length;if(tr)h+="<p><b>خطوات نويتها وجرّبتها: "+nd(tr)+"</b></p>";return h+swotResult(d)}
+ var tr=days.filter(function(k){return d.days[k].did==="y"}).length;if(tr)h+="<p><b>خطوات نويتها وجرّبتها: "+nd(tr)+"</b></p>";return h+swotResult(d)+'<p><small>✓ هذا الأسبوع في <a href="../injaz/'+Q4+'">ملف إنجازك</a></small></p>'}
 /* أثر الأهداف: من نتائج أوراق العمل المحفوظة في هذا الجهاز (نسب بلا أسماء) */
 function impact(){
  var out=[],up=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),ar=k.indexOf("ar4:")===0;if((ar?k.slice(4):k).indexOf("bousla_impact_")!==0||ar!==AR4)continue;
