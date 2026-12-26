@@ -70,7 +70,7 @@ a.chip{text-decoration:none;display:inline-block}
 <script>
 var AR4=/[?&]s=ar4(&|$)/.test(location.search),PF=AR4?"ar4:":"";
 document.getElementById("back").href="../rihla/"+(AR4?"?s=ar4":"");
-var LID=(location.search.match(/[?&]l=([a-z0-9-]+)/)||[])[1]||"majalis-ilm",LS=[["majalis-ilm","مجالس علم"],["tamahhal","تمهّل"]];if(!LS.some(function(x){return x[0]===LID}))LID="majalis-ilm";
+var LID=(location.search.match(/[?&]l=([a-z0-9-]+)/)||[])[1]||"majalis-ilm",LS=[["majalis-ilm","مجالس علم"],["alhamama","الحمامة المطوقة"],["tamahhal","تمهّل"]];if(!LS.some(function(x){return x[0]===LID}))LID="majalis-ilm";
 var KEY=PF+(LID==="majalis-ilm"?"bousla_fahm_majalis_v1":"bousla_fahm_"+LID.replace(/-/g,"_")+"_v1"),S={};
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S.ed=S.ed||{};S.done=S.done||{};S.marks=S.marks||{};S.rad=S.rad||{};S.pred=S.pred||{};
