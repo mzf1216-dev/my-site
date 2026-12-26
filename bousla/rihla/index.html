@@ -29,6 +29,7 @@ a.homeback.bkx{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-
 a.homeback .bkc{display:flex;padding:8px;border-radius:50%;background:#fff;color:#a84e2b}
 @media (max-width:700px){a.homeback.bkx{padding:8px}a.homeback.bkx>span:last-child{display:none}}
 main{padding-bottom:100px!important}
+.swg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.swc{border:2px solid;border-radius:14px;padding:8px;background:#fffaf0;color:#1f2e52;display:flex;flex-direction:column;gap:4px}.swc small{color:#6b5a3a}.swc em{color:#8a7a5a;font-size:.85rem}.swi{background:#fff;border-radius:8px;padding:5px 8px;display:flex;justify-content:space-between;gap:6px;font-size:.92rem}.swx{border:0;background:none;color:#b85a34;font-weight:800;font-size:1.1rem}
 .wk{font-weight:800;color:#2a4170;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 </style><link rel="stylesheet" href="ruh.css?v=3"><link rel="stylesheet" href="hub.css?v=6"></head><body><main>
 <a class="homeback bkx" id="home" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة</span></a>
@@ -178,7 +179,7 @@ var IND={
  self:["رفقت بنفسي كما أرفق بطلابي",["خذ خمس دقائق هادئة بين حصتين.","أجّل عملًا واحدًا غير عاجل بلا لوم.","حدّث زميلًا تثق به عمّا أتعبك."]]};
 var FACE=[["🌱","أطمح للأفضل"],["😐","محايد"],["🙂","راضٍ"],["😊","راضٍ جدًا"]];
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
-function load(){var d=get(K,null)||{};d.days=d.days||{};d.own=d.own||[];d.off=d.off||[];d.free=d.free||{};return d}
+function load(){var d=get(K,null)||{};d.days=d.days||{};d.own=d.own||[];d.off=d.off||[];d.free=d.free||{};d.swot=d.swot||{};return d}
 /* أسبوع الدوام: الأحد إلى الخميس. وفي الجمعة والسبت يبقى الأسبوع المنتهي، لتكمل ما فاتك منه. */
 var selDay=null,jump=false,DN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"];
 function ds(x){return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
@@ -196,6 +197,45 @@ function weekInfo(){var W=weekDates(),a=hj(W[0]),b=hj(W[4]);if(!a||!b)return nul
  var num=0;if(WKS)WKS.forEach(function(x){var p=x.start.split("/");if(hkey(+p[0],+p[1])<=hkey(a.month,a.day))num=x.week});
  var rng="من "+nd(a.day)+(a.month!==b.month?" "+HM[a.month-1]:"")+" إلى "+nd(b.day)+" "+HM[b.month-1]+" "+nd(b.year)+" هـ";
  return{num:num,rng:rng}}
+/* ===== SWOT الأسبوع: أداة يملؤها المعلم، ونتيجتها وتغذيتها الراجعة تظهر في الحصاد ===== */
+var SW=[["s","القوة","ما الذي نجح معي هذا الأسبوع؟"],["w","الضعف","ما الذي أتعبني أو أضعف نتائجي؟"],["o","الفرص","ما المتاح لي لأتحسن؟"],["t","التهديدات","ما الذي قد يعيقني الأسبوع القادم؟"]];
+function lines(t){return String(t||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+function wkKey(){return weekDates()[0]}
+function avgs(d){var W=weekDates().filter(function(k){return isSaved(d,k)}),o=[];ids(d).forEach(function(i){var v=W.map(function(k){return d.days[k].r[i]}).filter(function(x){return x!=null});if(v.length)o.push({id:i,a:v.reduce(function(p,q){return p+q},0)/v.length,up:v.length>1&&v[v.length-1]>v[0]})});return o}
+function nextWeek(){var wi=weekInfo();if(!WKS||!wi||!wi.num)return null;return WKS.filter(function(x){return x.week===wi.num+1})[0]||null}
+function nm(d,i){return name(d,i).replace(/ اليوم/g,"")}
+function sugg(d){
+ var A=avgs(d).sort(function(x,y){return y.a-x.a}),W=weekDates(),heavy=W.filter(function(k){return d.days[k]&&d.days[k].hard}).length,free=W.filter(function(k){return d.free[k]}).length,n=nextWeek(),r={s:[],w:[],o:[],t:[]};
+ if(A.length&&A[0].a>=1.5)r.s.push(nm(d,A[0].id));
+ A.filter(function(x){return x.up}).slice(0,2).forEach(function(x){r.s.push("تحسّنت في: "+nm(d,x.id))});
+ var lo=A.length>1?A[A.length-1]:null;
+ if(lo&&lo.a<2.5){r.w.push("أحتاج عناية في: "+nm(d,lo.id));if(IND[lo.id])r.o.push("خطوة جاهزة: "+IND[lo.id][1][0])}
+ if(heavy)r.w.push("مرّ بي "+nd(heavy)+(heavy>2?" أيام ثقيلة":heavy===2?" يومان ثقيلان":" يوم ثقيل"));
+ if(n){var ts=(n.lessons||n.days||[]).map(function(x){return x.title}).filter(Boolean);
+  if(n.title)r.t.push("اقتراب: "+n.title);else if(ts.length)r.o.push("دروس الأسبوع القادم: "+ts.slice(0,2).join("، "))}
+ if(heavy>=2)r.t.push("تتابع الأيام الثقيلة قد يستنزفني");
+ if(free)r.t.push("غبتُ "+nd(free)+" من أيام الأسبوع، فقد يتراكم عليّ ما فاتني");
+ return r}
+function swfb(sw){var S=lines(sw.s),Wk=lines(sw.w),O=lines(sw.o),T=lines(sw.t),o=[];
+ o.push(S.length>=Wk.length?"قوتك هذا الأسبوع تعادل ضعفك أو تزيد عليه. ثبّت ما نجح حتى يصير عادة.":"ضعفك هذا الأسبوع أكثر من قوتك. لا تعالجه كله، اختر نقطة واحدة فقط.");
+ var step=S[0]&&O[0]?"استثمر «"+S[0]+"» في «"+O[0]+"».":O[0]?"جرّب: «"+O[0]+"».":Wk[0]?"اختر من ضعفك نقطة واحدة تعمل عليها، وابدأ بأول ما كتبته.":"";
+ if(T[0])o.push("وللتهديد «"+T[0]+"»: جهّز له بديلًا قبل أن يأتي.");
+ return{lines:o,step:step}}
+/* التصنيف: داخلي أم خارجي، ويفيدني أم يعيقني. داخلي+يفيد = قوة، داخلي+يعيق = ضعف، خارجي+يفيد = فرصة، خارجي+يعيق = تهديد */
+function quad(o,e){return o==="in"?(e==="pos"?"s":"w"):(e==="pos"?"o":"t")}
+function swotBox(d){var k=wkKey(),sw=d.swot[k]||{},sg=sugg(d),CL={s:"#1f7a4a",w:"#b85a34",o:"#2a4170",t:"#c98a1b"};
+ var h='<p>أكتب كل نقطة مرة واحدة، وأحدّد: هل هي مني أنا أم من خارجي؟ وهل تفيدني أم تعيقني؟ فتنتقل وحدها إلى خانتها. ونتيجتها وتغذيتها الراجعة تظهر في حصادك الأسبوعي.</p>'
+ +'<div class="ind"><input class="txt" id="swt" maxlength="120" placeholder="نقطة من أسبوعك"><div class="row"><select class="txt" id="swo"><option value="in">مني أنا</option><option value="out">من خارجي</option></select><select class="txt" id="swe"><option value="pos">تفيدني</option><option value="neg">تعيقني</option></select></div><p id="swp">ستُحفظ في: القوة</p><button type="button" class="btn" data-swadd>ضعها في مكانها</button></div>'
+ +'<div class="swg">'+SW.map(function(x){var L=lines(sw[x[0]]);return'<div class="swc" style="border-color:'+CL[x[0]]+'"><b style="color:'+CL[x[0]]+'">'+x[1]+'</b><small>'+x[2]+'</small>'+(L.length?L.map(function(t,i){return'<div class="swi">'+esc(t)+'<button type="button" class="swx" data-swdel="'+x[0]+'|'+i+'" aria-label="احذف">×</button></div>'}).join(""):'<em>لا شيء بعد</em>')+'</div>'}).join("")+'</div>'
+ +SW.map(function(x){var have=lines(sw[x[0]]),c=sg[x[0]].filter(function(t){return have.indexOf(t)<0});return c.length?'<div class="ind"><small>اقتراح لـ'+x[1]+' من أيامك:</small><div class="row">'+c.map(function(t){return'<button type="button" class="chip" data-sug="'+x[0]+'|'+esc(t)+'">＋ '+esc(t)+'</button>'}).join("")+'</div></div>':""}).join("");
+ return h}
+function swotResult(d){var sw=d.swot[wkKey()]||{};
+ if(!SW.some(function(x){return lines(sw[x[0]]).length}))return'<p><b>تحليل SWOT:</b> لم تملأه لهذا الأسبوع. <button type="button" class="chip" data-opx>افتح «تحليلي الأسبوعي»</button></p>';
+ var f=swfb(sw),h='<div class="box me"><h2>نتيجة تحليلي الأسبوعي (SWOT)</h2>';
+ SW.forEach(function(x){var L=lines(sw[x[0]]);if(L.length)h+='<p><b>'+x[1]+':</b> '+L.map(esc).join("، ")+'</p>'});
+ h+=f.lines.map(function(l){return'<p>'+esc(l)+'</p>'}).join("");
+ if(f.step)h+='<p><b>خطوتك للأسبوع القادم:</b> '+esc(f.step)+'</p>';
+ return h+'</div>'}
 function name(d,id){if(IND[id])return IND[id][0];var o=d.own.filter(function(x){return x.id===id})[0];return o?o.t:""}
 function ids(d){return Object.keys(IND).concat(d.own.map(function(x){return x.id})).filter(function(i){return d.off.indexOf(i)<0})}
 function last(d,before){return Object.keys(d.days).filter(function(k){return k<before}).sort().pop()}
@@ -219,7 +259,7 @@ function week(d){
  var h='<p><b>اكتمل أسبوعك.</b> هذا ما تدلّ عليه أيامه:</p>';
  ids(d).forEach(function(i){var v=days.map(function(k){return d.days[k].r[i]}).filter(function(x){return x!=null});if(!v.length)return;
   var p=Math.round(v.reduce(function(a,b){return a+b},0)/v.length/3*100),t=v.length>1&&v[v.length-1]>v[0]?" ↑":"";h+='<div class="ind">'+esc(name(d,i))+t+'<div class="bar"><i style="width:'+Math.max(p,6)+'%"></i></div></div>'});
- var tr=days.filter(function(k){return d.days[k].did==="y"}).length;if(tr)h+="<p><b>خطوات نويتها وجرّبتها: "+nd(tr)+"</b></p>";return h}
+ var tr=days.filter(function(k){return d.days[k].did==="y"}).length;if(tr)h+="<p><b>خطوات نويتها وجرّبتها: "+nd(tr)+"</b></p>";return h+swotResult(d)}
 /* أثر الأهداف: من نتائج أوراق العمل المحفوظة في هذا الجهاز (نسب بلا أسماء) */
 function impact(){
  var out=[],up=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),ar=k.indexOf("ar4:")===0;if((ar?k.slice(4):k).indexOf("bousla_impact_")!==0||ar!==AR4)continue;
@@ -242,6 +282,9 @@ function grow(){
  h+=ids(d).map(function(i){return'<div class="ind">'+esc(name(d,i))+'<div class="faces">'+FACE.map(function(f,v){return'<button type="button" data-i="'+i+'" data-v="'+v+'"'+(e.r[i]===v?' class="on"':'')+'><i>'+f[0]+'</i>'+f[1]+'</button>'}).join("")+'</div></div>'}).join("")+'</div>';
  h+=d.days[day]?card(d,day):"";
  var all=Object.keys(IND).map(function(i){return[i,IND[i][0]]}).concat(d.own.map(function(o){return[o.id,o.t]}));
+ var pk=ds(new Date(+W[0].slice(0,4),+W[0].slice(5,7)-1,+W[0].slice(8)-7)),pv=d.swot[pk];
+ if(pv&&pv.step&&!pv.did)h+='<div class="box"><h2>نويتَ في أسبوعك الماضي</h2><p>'+esc(pv.step)+'</p><div class="row"><button type="button" class="chip" data-swdid="y">جرّبتها</button><button type="button" class="chip" data-swdid="l">ليس بعد</button><button type="button" class="chip" data-swdid="n">لم تناسبني</button></div></div>';
+ h+='<details class="box" data-d="x"><summary>🧭 تحليلي الأسبوعي (SWOT)</summary>'+swotBox(d)+'</details>';
  h+='<details class="box" data-d="w"><summary>📅 حصادي الأسبوعي'+(wi&&wi.num?' · الأسبوع '+nd(wi.num):'')+(complete(d)?'':' 🔒')+'</summary>'+week(d)+'</details>'
   +'<details class="box" data-d="i"><summary>📊 أثري في أهداف طلابي</summary>'+impact()+'</details>'
   +'<details class="box" data-d="m"><summary>✏️ مؤشراتي (اختر واكتب)</summary><div class="row">'+all.map(function(a){return'<button type="button" class="chip'+(d.off.indexOf(a[0])<0?" on":"")+'" data-t="'+a[0]+'">'+esc(a[1])+'</button>'}).join("")+'</div><div class="row"><input class="txt" id="own" maxlength="80" placeholder="مؤشر بكلماتك"><button type="button" class="btn" data-add style="flex:0 0 90px">أضف</button></div></details>'
@@ -255,6 +298,11 @@ $("grow").onclick=function(ev){
  function entry(){return d.days[day]=d.days[day]||{r:{},hard:false}}
  function finish(){var e=d.days[day];if(e){var x=analyse(d,day);if(x){e.f=x.low;e.tip=x.tip}else{delete e.f;delete e.tip;if(!e.hard&&e.r.day==null)delete d.days[day]}}if(!put(K,d))alert("تعذّر الحفظ في هذا المتصفح.");if(!was&&complete(d)){openD.w=true;jump=true}grow()}
  if(q.sel){selDay=q.sel;grow()}
+ else if(q.sug){var p=q.sug.split("|"),k=wkKey(),sw=d.swot[k]=d.swot[k]||{};sw[p[0]]=(sw[p[0]]?sw[p[0]].replace(/\s+$/,"")+"\n":"")+p.slice(1).join("|");sw.step=swfb(sw).step;put(K,d);openD.x=true;grow()}
+ else if("swadd"in q){var tx=$("swt").value.trim();if(tx){var kk=wkKey(),sw2=d.swot[kk]=d.swot[kk]||{},qq=quad($("swo").value,$("swe").value);sw2[qq]=(sw2[qq]?sw2[qq].replace(/\s+$/,"")+"\n":"")+tx;sw2.step=swfb(sw2).step;put(K,d);openD.x=true;grow()}}
+ else if(q.swdel){var pr=q.swdel.split("|"),kd=wkKey(),sd=d.swot[kd];if(sd){var ar=lines(sd[pr[0]]);ar.splice(+pr[1],1);sd[pr[0]]=ar.join("\n");sd.step=swfb(sd).step;put(K,d);openD.x=true;grow()}}
+ else if("opx"in q){openD.x=true;grow();var xd=$("grow").querySelector('[data-d="x"]');if(xd)xd.scrollIntoView()}
+ else if(q.swdid){var pw=d.swot[ds(new Date(+wkKey().slice(0,4),+wkKey().slice(5,7)-1,+wkKey().slice(8)-7))];if(pw){pw.did=q.swdid;put(K,d);grow()}}
  else if(q.free){if(d.free[q.free])delete d.free[q.free];else d.free[q.free]=1;finish()}
  else if(q.v!=null){var e=entry();if(e.r[q.i]===+q.v)delete e.r[q.i];else e.r[q.i]=+q.v;finish()}
  else if("hard"in q){var f=entry();f.hard=!f.hard;finish()}
@@ -264,6 +312,7 @@ $("grow").onclick=function(ev){
  else if("save"in q){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},d,{notes:get("bousla_daftar_v1",[]),jar:get("bousla_jar_v1",[])}))],{type:"application/json"}));a.download="طور-نفسك.json";a.click();$("gm").textContent="حُفظ الملف في التنزيلات."}
  else if("wipe"in q){if(confirm("سيُمسح كل ما سجلته في «طوِّر نفسك» من هذا الجهاز، ويبقى دفترك. متابعة؟")){try{localStorage.removeItem(K)}catch(x){}grow()}}};
 
+$("grow").onchange=function(ev){if(ev.target.id!=="swo"&&ev.target.id!=="swe")return;var z=quad($("swo").value,$("swe").value);$("swp").textContent="ستُحفظ في: "+SW.filter(function(x){return x[0]===z})[0][1]};
 /* ===== يومك: المنصة تجهّز ===== */
 function later(){$("today").innerHTML='<h2>يومك</h2><p>ضع جدولك مرة واحدة، ثم أجهّز لك درس كل يوم.</p><div class="row"><a class="btn" href="'+url("jadwal/")+'">جدولي</a></div>'}
 function show(list,bank){
