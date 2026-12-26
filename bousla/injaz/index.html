@@ -92,7 +92,7 @@ function render(){
   var R=get(kq,null);if(!R||!Array.isArray(R.st)||!R.max)continue;
   var se=["t1","t2","t3"].filter(function(c){return+R.max[c]>0}).map(function(c){var v=R.st.filter(function(x){return!x.ex}).map(function(x){return x.s&&x.s[c]}).filter(function(x){return x!==""&&x!=null&&!isNaN(x)}).map(Number);return v.length?{c:c,n:v.length,p:Math.round(mean(v)/R.max[c]*100)}:null}).filter(Boolean);
   if(!se.length)continue;var f0=se[0],l0=se[se.length-1],no=mq[1]||"1";
-  pr.push('<div class="it"><b>الفصل '+nd(no)+'</b><small>'+(se.length>1?'من '+nd(f0.p)+'٪ في '+LB[f0.c]+' إلى '+nd(l0.p)+'٪ في '+LB[l0.c]+(l0.p>f0.p?' 🌟':''):'قياس واحد حتى الآن: '+nd(f0.p)+'٪ في '+LB[f0.c]+'، وبانتظار قياس ثانٍ للمقارنة')+'</small><small>متوسط الفصل من '+nd(l0.n)+' '+(l0.n===1?"طالب":l0.n===2?"طالبين":l0.n<=10?"طلاب":"طالبًا")+'</small></div>')}
+  pr.push('<div class="it"><b>الفصل '+nd(no)+'</b><small>'+(se.length>1?'من '+nd(f0.p)+'٪ في '+LB[f0.c]+' إلى '+nd(l0.p)+'٪ في '+LB[l0.c]+(l0.p>f0.p?' 🌟':''):'قياس واحد حتى الآن: '+nd(f0.p)+'٪ في '+LB[f0.c]+'، وبانتظار قياس ثانٍ للمقارنة')+'</small><small>حُسب متوسط آخر قياس من '+(l0.n===1?"طالب واحد":l0.n===2?"طالبين":nd(l0.n)+(l0.n<=10?" طلاب":" طالبًا"))+'</small></div>')}
  $("pr").innerHTML='<h2>أثري في الفترة الأولى</h2>'+(pr.length?pr.join("")+'<p class="mut">هذا متوسط درجات الفصل في تقويمات الفترة، وليس حكمًا على سبب التغيّر.</p>':'<p class="mut">يظهر هنا حين ترصد درجات تقويمين على الأقل في «سجل المتابعة».</p>');
  /* الشجرة */
  var jar=get("bousla_jar_v1",[]);if(!Array.isArray(jar))jar=[];
