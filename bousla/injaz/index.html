@@ -33,7 +33,7 @@ function nd(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦�
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function baa(n){return'<span class="rb"><svg viewBox="0 0 42 42"><path d="M6 12c0 24 30 24 30 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="21" cy="37" r="3.2" fill="#c9891a"/></svg><i>'+nd(n)+'</i></span>'}
 var HM=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
-var NM={safe:"شعور طلابي بالأمان والاحترام",model:"أنني قدوة لهم في قولي وفعلي",praise:"تشجيع السلوك الإيجابي",goal:"التأكد من وصول هدف الدرس",see:"الانتباه لطالب يحتاج إليّ",self:"الرفق بنفسي كما أرفق بطلابي"};
+var NM={safe:"شعور طلابك بالأمان والاحترام",model:"كونك قدوة لهم في قولك وفعلك",praise:"تشجيع السلوك الإيجابي",goal:"التأكد من وصول هدف الدرس",see:"الانتباه لطالب يحتاج إليك",self:"الرفق بنفسك كما ترفق بطلابك"};
 function hj(x){try{var f=new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura",{month:"numeric",day:"numeric",year:"numeric"}).formatToParts(x),o={};f.forEach(function(p){o[p.type]=+p.value});return o}catch(e){return null}}
 function hkey(m,d){return(m<7?m+12:m)*100+d}
 function ds(x){return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
@@ -85,10 +85,11 @@ function render(){
  function cnt(n,w){return n===1?w[0]:n===2?w[1]:nd(n)+" "+(n<=10?w[2]:w[3])}
  if(imp.length)p.push("تابعتَ أثرك في "+cnt(imp.length,D)+(better?"، وتحسّنت نتائج طلابك في "+cnt(better,D):""));
  if(ks.length)p.push("دوّنتَ تطوّرك في "+cnt(ks.length,W)+(complete?"، اكتمل منها "+cnt(complete,W):""));
- if(tried)p.push("وجرّبتَ "+cnt(tried,S)+" نويتها");
- if(swn)p.push("وحلّلتَ "+cnt(swn,W)+" بتحليل SWOT");
- if(jar.length)p.push("وأنبتَّ "+cnt(jar.length,O)+" في شجرتك");
- $("story").innerHTML='<h2>ما صنعتَه حتى الآن</h2><p class="story">'+(p.length?esc(p.join("، "))+".":"ملفك يبدأ بأول يوم تدوّنه في «طوِّر نفسك»، أو أول ورقة عمل ترسلها لطلابك. لا تكتب فيه شيئًا، فهو يتجمّع من عملك.")+'</p>'}
+ if(tried)p.push("جرّبتَ "+cnt(tried,S)+" نويتها");
+ if(swn)p.push("حلّلتَ "+cnt(swn,W)+" بتحليل SWOT");
+ if(jar.length)p.push("أنبتَّ "+cnt(jar.length,O)+" في شجرتك");
+ var story=p.map(function(x,i){return i?"و"+x:x}).join("، ");
+ $("story").innerHTML='<h2>ما صنعتَه حتى الآن</h2><p class="story">'+(p.length?esc(story)+".":"ملفك يبدأ بأول يوم تدوّنه في «طوِّر نفسك»، أو أول ورقة عمل ترسلها لطلابك. لا تكتب فيه شيئًا، فهو يتجمّع من عملك.")+'</p>'}
 render();
 fetch("../manhaj/"+(AR4?"tawzee-ar4-f2.json":"tawzee-f2-1448.json")).then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];render()}).catch(function(){});
 </script></body></html>
