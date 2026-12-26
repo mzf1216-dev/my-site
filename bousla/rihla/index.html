@@ -195,8 +195,9 @@ function analyse(d,day){
  var tips=IND[low]?IND[low][1]:["اختر غدًا موقفًا واحدًا صغيرًا تطبّق فيه: «"+name(d,low)+"»."],n=Object.keys(d.days).filter(function(k){return k<day&&d.days[k].f===low}).length;
  return{best:best,low:low,up:up,tip:e.r[low]===3?"":tips[n%tips.length]}}
 function card(d,day){
- var x=analyse(d,day),e=d.days[day];if(!x)return"";
- var h='<div class="box me"><h2>تغذيتك الراجعة</h2>';
+ var x=analyse(d,day),e=d.days[day],W=weekDates(),ti=W.indexOf(day);if(!e)return"";
+ var h='<div class="box me"><h2>تغذيتك الراجعة'+(ti>-1?" · "+DN[ti]+" "+nd(+day.slice(8)):"")+'</h2>';
+ if(!x){var sy=typeof SAY!="undefined"&&e.r.day!=null?SAY[e.r.day]:"";if(!e.hard&&!sy)return"";if(e.hard)h+="<p>كان يومًا صعبًا، ومع ذلك وقفت مع طلابك. هذا يُحسب لك.</p>";else h+="<p>"+sy+"</p>";return h+"<p>إن أردت تغذية أدق فقيّم ما يهمك من «تفصيل يومك».</p></div>"}
  if(e.hard)h+="<p>كان يومًا صعبًا، ومع ذلك وقفت مع طلابك. هذا يُحسب لك.</p>";
  if(e.r[x.best]>=2)h+="<p><b>أحسنت في:</b> "+esc(name(d,x.best))+"</p>";
  if(x.up.length)h+="<p><b>تقدمت عن المرة السابقة في:</b> "+x.up.map(function(i){return esc(name(d,i))}).join("، ")+"</p>";
@@ -236,7 +237,7 @@ function grow(){
   +'<details class="box" data-d="s"><summary>🔒 خصوصيتي ونسختي</summary><p>ما تكتبه هنا يُحفظ في <b>هذا المتصفح فقط</b>، ولا يُرسل لأحد. ومن يستعمل جهازك قد يراه. احفظ نسخة حتى لا يضيع.</p><div class="row"><button type="button" class="btn" data-save>احفظ نسختي</button><label class="btn alt">استرجاع<input type="file" id="imp" accept=".json" hidden></label><button type="button" class="btn alt" data-wipe>امسح الكل</button></div><p class="msg" id="gm"></p></details>';
  var G3=$("grow");G3.innerHTML=h;
  [].forEach.call(G3.querySelectorAll("details"),function(x){x.open=!!openD[x.dataset.d];x.ontoggle=function(){openD[x.dataset.d]=x.open}});
- if(jump){jump=false;var wd=G3.querySelector('[data-d="w"]');if(wd){wd.open=true;openD.w=true;wd.scrollIntoView()}}
+ if(jump){jump=false;var wd=G3.querySelector('[data-d="w"]'),cm=G3.querySelector(".me");if(wd){wd.open=true;openD.w=true;(cm||wd).scrollIntoView()}}
  $("imp").onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){try{var o=JSON.parse(t);if(!o||typeof o.days!=="object")throw 0;var c=load();Object.keys(o.days).forEach(function(k){var v=o.days[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v.r==="object")c.days[k]=v});(o.own||[]).forEach(function(w){if(w&&/^u\d+$/.test(w.id)&&typeof w.t==="string"&&!c.own.some(function(z){return z.id===w.id}))c.own.push({id:w.id,t:w.t})});put(K,c);var nn=get("bousla_daftar_v1",[]);(Array.isArray(o.notes)?o.notes:[]).forEach(function(m){if(m&&typeof m.id==="number"&&typeof m.t==="string"&&!nn.some(function(z){return z.id===m.id}))nn.push({id:m.id,t:m.t})});put("bousla_daftar_v1",nn);var jj=get("bousla_jar_v1",[]);(Array.isArray(o.jar)?o.jar:[]).forEach(function(m){if(m&&typeof m.id==="number"&&typeof m.t==="string"&&!jj.some(function(z){return z.id===m.id}))jj.push({id:m.id,t:m.t})});put("bousla_jar_v1",jj);document.dispatchEvent(new Event("jar"));document.dispatchEvent(new Event("daftar"));grow();$("gm").textContent="استُرجعت ✓"}catch(x){$("gm").textContent="الملف ليس نسخة صالحة."}})}}
 $("grow").onclick=function(ev){
  var t=ev.target.closest("button");if(!t)return;var d=load(),day=curDay(),q=t.dataset,was=complete(d);
