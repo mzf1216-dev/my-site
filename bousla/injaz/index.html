@@ -44,6 +44,12 @@ function nameOf(i){return NM[i]||(T.own.filter(function(x){return x.id===i})[0]|
 function isSaved(k){var e=T.days[k];return!!e&&(e.hard||Object.keys(e.r||{}).some(function(x){return x!=="day"}))}
 function sunday(k){var d=dt(k);return ds(new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay()))}
 var WKS=[];
+function feeds(t1,t2,lesson){var o=[],jr=get("bousla_jar_v1",[]);if(!Array.isArray(jr))jr=[];
+ jr.forEach(function(m){if(m.id>=t1*1000&&m.id<=t2*1000&&/^جرّبت:/.test(m.t)&&(!m.l||!lesson||m.l===lesson))o.push("شرارة: "+m.t.replace(/^جرّبت:\s*/,""))});
+ function at(k){return dt(k).getTime()/1000}
+ Object.keys(T.days).forEach(function(k){var e=T.days[k];if(e.did==="y"&&e.tip&&at(k)>=t1-86400&&at(k)<=t2)o.push("خطوة: "+e.tip)});
+ Object.keys(T.swot).forEach(function(k){var s=T.swot[k];if(s.did==="y"&&s.step&&at(k)>=t1-86400&&at(k)<=t2)o.push("خطوة الأسبوع: "+s.step)});
+ return o}
 function render(){
  /* الأسابيع */
  var by={};Object.keys(T.days).forEach(function(k){if(isSaved(k)){var s=sunday(k);(by[s]=by[s]||[]).push(k)}});
@@ -75,7 +81,7 @@ function render(){
   var f=a2[0],l=a2[a2.length-1],ks2=Object.keys(l.o),av2=function(z){var q=Object.keys(z.o).filter(function(o){return o in f.o&&o in l.o});return q.length?Math.round(q.reduce(function(s,o){return s+z.o[o]},0)/q.length):null},cls=k.slice(k.lastIndexOf("_")+1);
   var vf=a2.length>1?av2(f):null,vl=a2.length>1?av2(l):null;
   if(vf!=null&&vl>vf)better++;
-  imp.push('<div class="it"><b>'+esc(l.n||"درس من بنك الدروس")+(cls==="all"?"":" · "+esc(cls))+'</b><small>'+(vf==null?'أرسلتَ ورقة واحدة، وبانتظار ورقة ثانية للمقارنة':'من '+nd(vf)+'٪ إلى '+nd(vl)+'٪'+(vl>vf?' 🌟':''))+'</small></div>')}
+  var fd=a2.length>1?feeds(f.t,l.t,l.n):[];imp.push('<div class="it"><b>'+esc(l.n||"درس من بنك الدروس")+(cls==="all"?"":" · "+esc(cls))+'</b><small>'+(vf==null?'أرسلتَ ورقة واحدة، وبانتظار ورقة ثانية للمقارنة':'من '+nd(vf)+'٪ إلى '+nd(vl)+'٪'+(vl>vf?' 🌟':''))+'</small>'+(vf==null?'':'<small>ما سجّلتَه بين الورقتين: '+(fd.length?fd.slice(0,3).map(esc).join('؛ '):'لا شرارة ولا خطوة بعد')+'</small>')+'</div>')}
  $("ws").innerHTML='<h2>أوراق العمل وأثرها</h2>'+(imp.length?imp.join(""):'<p class="mut">تظهر هنا دروسك حين ترسل ورقة عمل من «أوراق العمل».</p>');
  /* الشجرة */
  var jar=get("bousla_jar_v1",[]);if(!Array.isArray(jar))jar=[];
