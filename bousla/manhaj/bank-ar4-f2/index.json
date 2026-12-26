@@ -1,226 +1,212 @@
 [
- {
-  "file": "madkhal.json",
-  "title": "مدخل الوحدة: آداب وواجبات",
-  "unit": "التهيئة",
-  "page": 26,
-  "end": 31
- },
- {
-  "file": "adiyat-alrukub.json",
-  "title": "أدعية الركوب والسفر",
-  "unit": "التهيئة",
-  "page": 29,
-  "end": 30
- },
- {
-  "file": "alhamama.json",
-  "title": "نص الاستماع: الحمامة المطوقة",
-  "unit": "الاستماع",
-  "page": 38,
-  "end": 40
- },
- {
-  "file": "majalis-ilm.json",
-  "title": "نص الفهم القرائي: مجالس علم",
-  "unit": "الفهم القرائي",
-  "page": 41,
-  "end": 53
- },
- {
-  "file": "al-lam.json",
-  "title": "دخول (ال) على الكلمات المبدوءة باللام",
-  "unit": "الإملاء",
-  "page": 54,
-  "end": 57
- },
- {
-  "file": "al-lam-almaksura.json",
-  "title": "دخول اللام المكسورة على الكلمات المبدوءة بـ(ال)",
-  "unit": "الإملاء",
-  "page": 58,
-  "end": 61
- },
- {
-  "file": "alba-alfa-alkaf.json",
-  "title": "دخول الباء والفاء والكاف على الكلمات المبدوءة بـ(ال)",
-  "unit": "الإملاء",
-  "page": 61,
-  "end": 66
- },
- {
-  "file": "alif-fil.json",
-  "title": "الألف اللينة في آخر الفعل",
-  "unit": "الإملاء",
-  "page": 67,
-  "end": 70
- },
- {
-  "file": "alif-ism.json",
-  "title": "الألف اللينة في آخر الاسم",
-  "unit": "الإملاء",
-  "page": 71,
-  "end": 73
- },
- {
-  "file": "alif-harf.json",
-  "title": "الألف اللينة في آخر الحرف",
-  "unit": "الإملاء",
-  "page": 74,
-  "end": 75
- },
- {
-  "file": "aljumu.json",
-  "title": "أنواع الجموع",
-  "unit": "النحو",
-  "page": 76,
-  "end": 82
- },
- {
-  "file": "almafool-almutlaq.json",
-  "title": "المفعول المطلق",
-  "unit": "النحو",
-  "page": 83,
-  "end": 86
- },
- {
-  "file": "almaarif-1.json",
-  "title": "أنواع المعارف: المعرف بأل والعَلَم",
-  "unit": "النحو",
-  "page": 87,
-  "end": 91
- },
- {
-  "file": "almaarif-2.json",
-  "title": "أنواع المعارف: الضمائر وأسماء الإشارة والأسماء الموصولة",
-  "unit": "النحو",
-  "page": 92,
-  "end": 98
- },
- {
-  "file": "amr-nahy.json",
-  "title": "أسلوبا الأمر والنهي",
-  "unit": "النحو",
-  "page": 99,
-  "end": 100
- },
- {
-  "file": "khat-meem.json",
-  "title": "رسم حرف (م) بخط النسخ",
-  "unit": "الرسم الكتابي",
-  "page": 102,
-  "end": 104
- },
- {
-  "file": "khat-lam.json",
-  "title": "رسم الحرفين (ل، لا) بخط النسخ",
-  "unit": "الرسم الكتابي",
-  "page": 105,
-  "end": 106
- },
- {
-  "file": "khat-ra.json",
-  "title": "رسم الحروف (ر، ز، و) بخط النسخ",
-  "unit": "الرسم الكتابي",
-  "page": 107,
-  "end": 108
- },
- {
-  "file": "khat-jeem.json",
-  "title": "رسم الحروف (ج، ح، خ، هـ) بخط النسخ",
-  "unit": "الرسم الكتابي",
-  "page": 109,
-  "end": 110
- },
- {
-  "file": "khat-ain.json",
-  "title": "رسم الحرفين (ع، غ) بخط النسخ",
-  "unit": "الرسم الكتابي",
-  "page": 111,
-  "end": 112
- },
- {
-  "file": "khat-sad.json",
-  "title": "رسم الحروف (ص، ض، ن) بخط النسخ",
-  "unit": "الرسم الكتابي",
-  "page": 113,
-  "end": 114
- },
- {
-  "file": "khat-seen.json",
-  "title": "رسم الحرفين (س، ش) بخط النسخ",
-  "unit": "الرسم الكتابي",
-  "page": 115,
-  "end": 116
- },
- {
-  "file": "khat-qaf.json",
-  "title": "رسم الحرفين (ق، ي) بخط النسخ",
-  "unit": "الرسم الكتابي",
-  "page": 117,
-  "end": 118
- },
- {
-  "file": "tamahhal.json",
-  "title": "النص الشعري: تمهّل",
-  "unit": "النص الشعري",
-  "page": 119,
-  "end": 123
- },
- {
-  "file": "siyaghat-asila.json",
-  "title": "صياغة أسئلة",
-  "unit": "التواصل الشفهي",
-  "page": 124,
-  "end": 125
- },
- {
-  "file": "muhadatha-hatifiya.json",
-  "title": "إكمال المحادثة الهاتفية",
-  "unit": "التواصل الشفهي",
-  "page": 126,
-  "end": 127
- },
- {
-  "file": "sard-qissa.json",
-  "title": "سرد قصة",
-  "unit": "التواصل الشفهي",
-  "page": 128,
-  "end": 131
- },
- {
-  "file": "fiqra.json",
-  "title": "كتابة فقرة من عدة أسطر",
-  "unit": "التواصل الكتابي",
-  "page": 132,
-  "end": 133
- },
- {
-  "file": "fiqratayn.json",
-  "title": "بناء فقرتين",
-  "unit": "التواصل الكتابي",
-  "page": 133,
-  "end": 136
- },
- {
-  "file": "bitaqa.json",
-  "title": "كتابة بطاقة",
-  "unit": "التواصل الكتابي",
-  "page": 137,
-  "end": 140
- },
- {
-  "file": "risala.json",
-  "title": "كتابة رسائل",
-  "unit": "التواصل الكتابي",
-  "page": 141,
-  "end": 142
- },
- {
-  "file": "istimara.json",
-  "title": "ملء استمارة تسجيل",
-  "unit": "التواصل الكتابي",
-  "page": 143,
-  "end": 145
- }
+  {
+    "file": "madkhal.json",
+    "title": "مدخل الوحدة: آداب وواجبات",
+    "unit": "التهيئة",
+    "page": 26,
+    "end": 31
+  },
+  {
+    "file": "adiyat-alrukub.json",
+    "title": "أدعية الركوب والسفر",
+    "unit": "التهيئة",
+    "page": 29,
+    "end": 30
+  },
+  {
+    "file": "alhamama.json",
+    "title": "نص الاستماع: الحمامة المطوقة",
+    "unit": "الاستماع",
+    "page": 38,
+    "end": 40
+  },
+  {
+    "file": "majalis-ilm.json",
+    "title": "نص الفهم القرائي: مجالس علم",
+    "unit": "الفهم القرائي",
+    "page": 41,
+    "end": 53
+  },
+  {
+    "file": "al-lam.json",
+    "title": "دخول (ال) على الكلمات المبدوءة باللام",
+    "unit": "الإملاء",
+    "page": 54,
+    "end": 57
+  },
+  {
+    "file": "al-lam-almaksura.json",
+    "title": "دخول اللام المكسورة على الكلمات المبدوءة بـ(ال)",
+    "unit": "الإملاء",
+    "page": 58,
+    "end": 61
+  },
+  {
+    "file": "alba-alfa-alkaf.json",
+    "title": "دخول الباء والفاء والكاف على الكلمات المبدوءة بـ(ال)",
+    "unit": "الإملاء",
+    "page": 61,
+    "end": 66
+  },
+  {
+    "file": "alif-fil.json",
+    "title": "الألف اللينة في آخر الفعل",
+    "unit": "الإملاء",
+    "page": 67,
+    "end": 70
+  },
+  {
+    "file": "alif-ism.json",
+    "title": "الألف اللينة في آخر الاسم",
+    "unit": "الإملاء",
+    "page": 71,
+    "end": 73
+  },
+  {
+    "file": "alif-harf.json",
+    "title": "الألف اللينة في آخر الحرف",
+    "unit": "الإملاء",
+    "page": 74,
+    "end": 75
+  },
+  {
+    "file": "aljumu.json",
+    "title": "أنواع الجموع",
+    "unit": "النحو",
+    "page": 76,
+    "end": 82
+  },
+  {
+    "file": "almafool-almutlaq.json",
+    "title": "المفعول المطلق",
+    "unit": "النحو",
+    "page": 83,
+    "end": 86
+  },
+  {
+    "file": "almaarif-1.json",
+    "title": "أنواع المعارف: المعرف بأل والعَلَم",
+    "unit": "النحو",
+    "page": 87,
+    "end": 91
+  },
+  {
+    "file": "almaarif-2.json",
+    "title": "أنواع المعارف: الضمائر وأسماء الإشارة والأسماء الموصولة",
+    "unit": "النحو",
+    "page": 92,
+    "end": 98
+  },
+  {
+    "file": "khat-meem.json",
+    "title": "رسم حرف (م) بخط النسخ",
+    "unit": "الرسم الكتابي",
+    "page": 102,
+    "end": 104
+  },
+  {
+    "file": "khat-lam.json",
+    "title": "رسم الحرفين (ل، لا) بخط النسخ",
+    "unit": "الرسم الكتابي",
+    "page": 105,
+    "end": 106
+  },
+  {
+    "file": "khat-ra.json",
+    "title": "رسم الحروف (ر، ز، و) بخط النسخ",
+    "unit": "الرسم الكتابي",
+    "page": 107,
+    "end": 108
+  },
+  {
+    "file": "khat-jeem.json",
+    "title": "رسم الحروف (ج، ح، خ، هـ) بخط النسخ",
+    "unit": "الرسم الكتابي",
+    "page": 109,
+    "end": 110
+  },
+  {
+    "file": "khat-ain.json",
+    "title": "رسم الحرفين (ع، غ) بخط النسخ",
+    "unit": "الرسم الكتابي",
+    "page": 111,
+    "end": 112
+  },
+  {
+    "file": "khat-sad.json",
+    "title": "رسم الحروف (ص، ض، ن) بخط النسخ",
+    "unit": "الرسم الكتابي",
+    "page": 113,
+    "end": 114
+  },
+  {
+    "file": "khat-seen.json",
+    "title": "رسم الحرفين (س، ش) بخط النسخ",
+    "unit": "الرسم الكتابي",
+    "page": 115,
+    "end": 116
+  },
+  {
+    "file": "khat-qaf.json",
+    "title": "رسم الحرفين (ق، ي) بخط النسخ",
+    "unit": "الرسم الكتابي",
+    "page": 117,
+    "end": 118
+  },
+  {
+    "file": "tamahhal.json",
+    "title": "النص الشعري: تمهّل",
+    "unit": "النص الشعري",
+    "page": 119,
+    "end": 123
+  },
+  {
+    "file": "muhadatha-hatifiya.json",
+    "title": "إكمال المحادثة الهاتفية",
+    "unit": "التواصل الشفهي",
+    "page": 126,
+    "end": 127
+  },
+  {
+    "file": "sard-qissa.json",
+    "title": "سرد قصة",
+    "unit": "التواصل الشفهي",
+    "page": 128,
+    "end": 131
+  },
+  {
+    "file": "fiqra.json",
+    "title": "كتابة فقرة من عدة أسطر",
+    "unit": "التواصل الكتابي",
+    "page": 132,
+    "end": 133
+  },
+  {
+    "file": "fiqratayn.json",
+    "title": "بناء فقرتين",
+    "unit": "التواصل الكتابي",
+    "page": 133,
+    "end": 136
+  },
+  {
+    "file": "bitaqa.json",
+    "title": "كتابة بطاقة",
+    "unit": "التواصل الكتابي",
+    "page": 137,
+    "end": 140
+  },
+  {
+    "file": "risala.json",
+    "title": "كتابة رسائل",
+    "unit": "التواصل الكتابي",
+    "page": 141,
+    "end": 142
+  },
+  {
+    "file": "istimara.json",
+    "title": "ملء استمارة تسجيل",
+    "unit": "التواصل الكتابي",
+    "page": 143,
+    "end": 145
+  }
 ]
