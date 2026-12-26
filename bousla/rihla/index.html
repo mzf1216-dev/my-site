@@ -177,7 +177,15 @@ var IND={
  self:["رفقت بنفسي كما أرفق بطلابي",["خذ خمس دقائق هادئة بين حصتين.","أجّل عملًا واحدًا غير عاجل بلا لوم.","حدّث زميلًا تثق به عمّا أتعبك."]]};
 var FACE=[["🌱","أطمح للأفضل"],["😐","محايد"],["🙂","راضٍ"],["😊","راضٍ جدًا"]];
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
-function load(){var d=get(K,null)||{};d.days=d.days||{};d.own=d.own||[];d.off=d.off||[];return d}
+function load(){var d=get(K,null)||{};d.days=d.days||{};d.own=d.own||[];d.off=d.off||[];d.free=d.free||{};return d}
+/* أسبوع الدوام: الأحد إلى الخميس. وفي الجمعة والسبت يبقى الأسبوع المنتهي، لتكمل ما فاتك منه. */
+var selDay=null,jump=false,DN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"];
+function ds(x){return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
+function weekDates(){var n=new Date(),g=n.getDay(),a=[];for(var i=0;i<5;i++){var x=new Date(n.getFullYear(),n.getMonth(),n.getDate()-g+i);a.push(ds(x))}return a}
+function isSaved(d,k){var e=d.days[k];return!!e&&(e.hard||Object.keys(e.r).some(function(x){return x!=="day"}))}
+function counted(d,k){return isSaved(d,k)||!!d.free[k]}
+function complete(d){return weekDates().every(function(k){return counted(d,k)})}
+function curDay(){var t=today(),w=weekDates();return selDay&&w.indexOf(selDay)>-1&&selDay<=t?selDay:(w.indexOf(t)>-1?t:w[4])}
 function name(d,id){if(IND[id])return IND[id][0];var o=d.own.filter(function(x){return x.id===id})[0];return o?o.t:""}
 function ids(d){return Object.keys(IND).concat(d.own.map(function(x){return x.id})).filter(function(i){return d.off.indexOf(i)<0})}
 function last(d,before){return Object.keys(d.days).filter(function(k){return k<before}).sort().pop()}
@@ -195,8 +203,9 @@ function card(d,day){
  h+=x.tip?"<p><b>خطوة واحدة لغدك:</b> "+esc(x.tip)+"</p>":"<p><b>يومك مُرضٍ في كل ما قسته.</b> حافظ على ما صنعته، ولا تزد على نفسك.</p>";
  return h+"</div>"}
 function week(d){
- var days=Object.keys(d.days).sort().slice(-7);if(days.length<2)return'<p>يظهر حصادك بعد يومين من التسجيل.</p>';
- var h="<p>من آخر "+nd(days.length)+" أيام سجّلتها:</p>";
+ var W=weekDates(),days=W.filter(function(k){return d.days[k]&&isSaved(d,k)});
+ if(!complete(d)){var left=W.filter(function(k){return!counted(d,k)}).length;return'<p>🔒 يفتح حصادك حين تكتمل أيام أسبوعك الخمسة. باقٍ '+nd(left)+' من أيامه، فاحفظ ما فيها من تدوين، أو أشر على اليوم الذي لم تداوم فيه.</p>'}
+ var h='<p><b>اكتمل أسبوعك.</b> هذا ما تدلّ عليه أيامه:</p>';
  ids(d).forEach(function(i){var v=days.map(function(k){return d.days[k].r[i]}).filter(function(x){return x!=null});if(!v.length)return;
   var p=Math.round(v.reduce(function(a,b){return a+b},0)/v.length/3*100),t=v.length>1&&v[v.length-1]>v[0]?" ↑":"";h+='<div class="ind">'+esc(name(d,i))+t+'<div class="bar"><i style="width:'+Math.max(p,6)+'%"></i></div></div>'});
  var tr=days.filter(function(k){return d.days[k].did==="y"}).length;if(tr)h+="<p><b>خطوات نويتها وجرّبتها: "+nd(tr)+"</b></p>";return h}
@@ -213,24 +222,29 @@ function impact(){
 impact();document.dispatchEvent(new Event("jar"));
 var openD={};
 function grow(){
- var d=load(),day=today(),e=d.days[day]||{r:{},hard:false},prev=last(d,day),P=prev&&d.days[prev],h="";
+ var d=load(),day=curDay(),e=d.days[day]||{r:{},hard:false},prev=last(d,day),P=prev&&d.days[prev],h="";
  if(P&&P.f&&!P.did){var x=P.tip;if(x)h+='<div class="box"><h2>نويت في المرة السابقة</h2><p>'+esc(x)+'</p><div class="row"><button type="button" class="chip" data-did="y">جرّبتها</button><button type="button" class="chip" data-did="l">ليس بعد</button><button type="button" class="chip" data-did="n">لم تناسبني</button></div></div>'}
- h+='<div class="box"><h2>تفصيل يومك (لمن أراد)</h2><p>اختر ما يهمك فقط، واضغط الوجه مرة أخرى لإلغائه.</p><button type="button" class="chip" data-hard>'+(e.hard?"✓ ":"")+'كان يومًا صعبًا</button>';
+ var W=weekDates(),cd=day,left=W.filter(function(k){return!counted(d,k)}).length;
+ h+='<div class="box"><h2>أسبوعك</h2><p>اختر اليوم الذي تدوّن عنه، وما حفظتَه فيه تظهر عليه علامة ✓. حصادك الأسبوعي يفتح حين تكتمل أيامه الخمسة.</p><div class="row">'+W.map(function(k,i){var sv=isSaved(d,k),fr=d.free[k];return'<button type="button" class="chip'+(k===cd?" on":"")+'" data-sel="'+k+'"'+(k>today()?" disabled":"")+'>'+(sv?"✓ ":fr?"◦ ":"")+DN[i]+" "+nd(+k.slice(8))+'</button>'}).join("")+'</div><button type="button" class="chip" data-free="'+cd+'">'+(d.free[cd]?"✓ ":"")+'ليس يوم دوام (إجازة أو غياب)</button><p>'+(left?"باقٍ "+nd(left)+(left>2?" أيام":left===2?" يومان":" يوم")+" على اكتمال أسبوعك.":"اكتمل أسبوعك، وحصادك مفتوح بالأسفل.")+'</p></div>';
+ h+='<div class="box"><h2>تفصيل يوم '+DN[W.indexOf(cd)]+' (لمن أراد)</h2><p>اختر ما يهمك فقط، واضغط الوجه مرة أخرى لإلغائه.</p><button type="button" class="chip" data-hard>'+(e.hard?"✓ ":"")+'كان يومًا صعبًا</button>';
  h+=ids(d).map(function(i){return'<div class="ind">'+esc(name(d,i))+'<div class="faces">'+FACE.map(function(f,v){return'<button type="button" data-i="'+i+'" data-v="'+v+'"'+(e.r[i]===v?' class="on"':'')+'><i>'+f[0]+'</i>'+f[1]+'</button>'}).join("")+'</div></div>'}).join("")+'</div>';
  h+=d.days[day]?card(d,day):"";
  var all=Object.keys(IND).map(function(i){return[i,IND[i][0]]}).concat(d.own.map(function(o){return[o.id,o.t]}));
- h+='<details class="box" data-d="w"><summary>📅 حصادي الأسبوعي</summary>'+week(d)+'</details>'
+ h+='<details class="box" data-d="w"><summary>📅 حصادي الأسبوعي'+(complete(d)?'':' 🔒')+'</summary>'+week(d)+'</details>'
   +'<details class="box" data-d="i"><summary>📊 أثري في أهداف طلابي</summary>'+impact()+'</details>'
   +'<details class="box" data-d="m"><summary>✏️ مؤشراتي (اختر واكتب)</summary><div class="row">'+all.map(function(a){return'<button type="button" class="chip'+(d.off.indexOf(a[0])<0?" on":"")+'" data-t="'+a[0]+'">'+esc(a[1])+'</button>'}).join("")+'</div><div class="row"><input class="txt" id="own" maxlength="80" placeholder="مؤشر بكلماتك"><button type="button" class="btn" data-add style="flex:0 0 90px">أضف</button></div></details>'
   +'<details class="box" data-d="s"><summary>🔒 خصوصيتي ونسختي</summary><p>ما تكتبه هنا يُحفظ في <b>هذا المتصفح فقط</b>، ولا يُرسل لأحد. ومن يستعمل جهازك قد يراه. احفظ نسخة حتى لا يضيع.</p><div class="row"><button type="button" class="btn" data-save>احفظ نسختي</button><label class="btn alt">استرجاع<input type="file" id="imp" accept=".json" hidden></label><button type="button" class="btn alt" data-wipe>امسح الكل</button></div><p class="msg" id="gm"></p></details>';
  var G3=$("grow");G3.innerHTML=h;
  [].forEach.call(G3.querySelectorAll("details"),function(x){x.open=!!openD[x.dataset.d];x.ontoggle=function(){openD[x.dataset.d]=x.open}});
+ if(jump){jump=false;var wd=G3.querySelector('[data-d="w"]');if(wd){wd.open=true;openD.w=true;wd.scrollIntoView()}}
  $("imp").onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){try{var o=JSON.parse(t);if(!o||typeof o.days!=="object")throw 0;var c=load();Object.keys(o.days).forEach(function(k){var v=o.days[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v.r==="object")c.days[k]=v});(o.own||[]).forEach(function(w){if(w&&/^u\d+$/.test(w.id)&&typeof w.t==="string"&&!c.own.some(function(z){return z.id===w.id}))c.own.push({id:w.id,t:w.t})});put(K,c);var nn=get("bousla_daftar_v1",[]);(Array.isArray(o.notes)?o.notes:[]).forEach(function(m){if(m&&typeof m.id==="number"&&typeof m.t==="string"&&!nn.some(function(z){return z.id===m.id}))nn.push({id:m.id,t:m.t})});put("bousla_daftar_v1",nn);var jj=get("bousla_jar_v1",[]);(Array.isArray(o.jar)?o.jar:[]).forEach(function(m){if(m&&typeof m.id==="number"&&typeof m.t==="string"&&!jj.some(function(z){return z.id===m.id}))jj.push({id:m.id,t:m.t})});put("bousla_jar_v1",jj);document.dispatchEvent(new Event("jar"));document.dispatchEvent(new Event("daftar"));grow();$("gm").textContent="استُرجعت ✓"}catch(x){$("gm").textContent="الملف ليس نسخة صالحة."}})}}
 $("grow").onclick=function(ev){
- var t=ev.target.closest("button");if(!t)return;var d=load(),day=today(),q=t.dataset;
+ var t=ev.target.closest("button");if(!t)return;var d=load(),day=curDay(),q=t.dataset,was=complete(d);
  function entry(){return d.days[day]=d.days[day]||{r:{},hard:false}}
- function finish(){var e=d.days[day];if(e){var x=analyse(d,day);if(x){e.f=x.low;e.tip=x.tip}else{delete e.f;delete e.tip;if(!e.hard&&e.r.day==null)delete d.days[day]}}if(!put(K,d))alert("تعذّر الحفظ في هذا المتصفح.");grow()}
- if(q.v!=null){var e=entry();if(e.r[q.i]===+q.v)delete e.r[q.i];else e.r[q.i]=+q.v;finish()}
+ function finish(){var e=d.days[day];if(e){var x=analyse(d,day);if(x){e.f=x.low;e.tip=x.tip}else{delete e.f;delete e.tip;if(!e.hard&&e.r.day==null)delete d.days[day]}}if(!put(K,d))alert("تعذّر الحفظ في هذا المتصفح.");if(!was&&complete(d)){openD.w=true;jump=true}grow()}
+ if(q.sel){selDay=q.sel;grow()}
+ else if(q.free){if(d.free[q.free])delete d.free[q.free];else d.free[q.free]=1;finish()}
+ else if(q.v!=null){var e=entry();if(e.r[q.i]===+q.v)delete e.r[q.i];else e.r[q.i]=+q.v;finish()}
  else if("hard"in q){var f=entry();f.hard=!f.hard;finish()}
  else if(q.did){var p=last(d,day);if(p){d.days[p].did=q.did;put(K,d);grow()}}
  else if(q.t){var n=d.off.indexOf(q.t);n<0?d.off.push(q.t):d.off.splice(n,1);put(K,d);grow()}
