@@ -93,7 +93,7 @@ html body:has(.dd-p:not(.hide)) :is(.homeback,.theme-toggle){visibility:hidden}
 .oed{flex-basis:100%;display:flex;flex-direction:column;gap:6px;padding:6px 0}.oed .field{width:100%}
 .oen{font-size:.85em;color:var(--mut);background:#f6f1e6;border-radius:10px;padding:6px 10px}
 .oes{display:flex;flex-direction:column;gap:6px}.oes button{text-align:right;border:1.5px solid var(--bd);background:var(--card);border-radius:12px;padding:6px 10px;font:inherit;cursor:pointer}.oes button:hover{border-color:var(--c-blue)}.oes small{display:block;color:var(--mut)}
-.oem{font-size:.75em;border-radius:8px;padding:0 8px;background:var(--l3);color:#fff}
+.oep .chip-b:disabled{opacity:.32;border-style:dashed;cursor:not-allowed}.oem{font-size:.75em;border-radius:8px;padding:0 8px;background:var(--l3);color:#fff}
 
 /* ترتيب أعلى الصفحة: الترحيب، وأنواع الورقة، وأوراقي، والدرس الجاهز */
 #pWork>.help{margin:0 0 14px;background:var(--card);color:var(--tx);border-width:1px;border-color:var(--bd);box-shadow:none}
@@ -576,7 +576,14 @@ let curOb = null, OEALL = null;
 const OEK = (d, f) => "bousla_objedit_"+(AR4 ? "ar4_" : "")+d+"_"+f;
 const oeGet = (d, f) => { try { return JSON.parse(localStorage.getItem(OEK(d, f))) || {}; } catch (e) { return {}; } };
 const oePut = (d, f, m) => { try { localStorage.setItem(OEK(d, f), JSON.stringify(m)); } catch (e) {} };
-const obT = o => '<span class="obt">'+esc(o.text)+'</span>'+(o._ed ? '<span class="oem">من درس آخر</span>' : '');
+const obT = o => '<span class="obt">'+esc(o.text)+'</span>'+(o._ed ? '<span class="oem">من درس آخر</span>' : '')+(o._lv ? '<span class="oem">حُوِّر من «'+esc(o._lv)+'»</span>' : '');
+const OELV_MAX = 2; /* أعلى عدد أهداف في مستوى التذكر في الورقة الواحدة */
+function oeLv(b, oid, lv) { /* يحوّر صياغة الهدف إلى مستوى آخر من صيغه المحفوظة في قاعدة البيانات، ويبقي أسئلته */
+  const k = b.objectives.findIndex(x => (x._oid || x.id) === oid); if (k < 0) return false;
+  const cur = b.objectives[k], alt = cur.alts && cur.alts[lv]; if (!alt) return false;
+  b.objectives[k] = { ...cur, text:alt, level:lv, _lv:cur._lv || cur.level, _ot:cur._ot || cur.text };
+  return true;
+}
 const oeBox = () => '<div class="oex"><button type="button" class="btn" data-oe="open">تغيير الهدف</button><div class="oep" hidden></div></div>';
 const hdg = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 async function oeAll() {
@@ -595,7 +602,7 @@ function oeQs(nid, sel, bank, n) {
   return own.map(q => ({ ...fromBank(q, [BK(), bank.file]), obj:nid, sec:bank.title }));
 }
 function oeApply(b, d, f) { /* يعيد اختيارات المعلم المحفوظة عند فتح الورقة */
-  const m = oeGet(d, f); Object.keys(m).forEach(oid => { const c = m[oid]; if (!c || !c.f) return; const bank = (OEALL || []).find(x => x.file === c.f), sel = bank && bank.objectives.find(x => x.id === c.o); if (bank && sel) { const nid = oeSwap(b, oid, sel, bank); if (nid) { const add = oeQs(nid, sel, bank, c.n || 1); if (add.length) { const rm = new Set(); let left = add.length; qs.forEach((x, ix) => { if (x.obj === oid && x.t !== "match" && left-- > 0) rm.add(ix); }); qs = qs.filter((_, ix) => !rm.has(ix)).concat(add); } } } });
+  const m = oeGet(d, f); Object.keys(m).forEach(oid => { const c = m[oid]; if (!c) return; if (c.f) { const bank = (OEALL || []).find(x => x.file === c.f), sel = bank && bank.objectives.find(x => x.id === c.o); if (bank && sel) { const nid = oeSwap(b, oid, sel, bank); if (nid) { const add = oeQs(nid, sel, bank, c.n || 1); if (add.length) { const rm = new Set(); let left = add.length; qs.forEach((x, ix) => { if (x.obj === oid && x.t !== "match" && left-- > 0) rm.add(ix); }); qs = qs.filter((_, ix) => !rm.has(ix)).concat(add); } } } } if (c.a) oeLv(b, oid, c.a); });
 }
 const AN = s => String(s || "").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
 const STOPW = new Set("في من على الى عن ما هو هي هذا هذه التي الذي ان او ثم كل مع ذلك يا قد لا كما بين عند اذا".split(" "));
@@ -606,13 +613,21 @@ function oeCands(cur) { /* كل أهداف قاعدة البيانات التي 
   (OEALL || []).forEach(k => k.objectives.forEach(x => { if (!have.has(x.text) && k.questions.some(q => q.obj === x.id)) out.push({ k, o:x }); }));
   return out.map(c => ({ ...c, s:oeRank(cur, c) })).sort((x, y) => y.s - x.s);
 }
+function oeLvBox(b, cur) { /* تحوير الهدف نفسه إلى مستوى آخر */
+  const nT = b.objectives.filter(x => x.level === "تذكر").length, al = cur.alts || {}, lvs = Object.keys(al).filter(v => v !== cur.level);
+  if (!lvs.length && !cur._lv) return '<div class="oen">لا صيغ محفوظة لهذا الهدف بمستوى آخر. يمكنك اختيار هدف من درس آخر أدناه.</div>';
+  const chip = v => { const full = v === "تذكر" && nT >= OELV_MAX; return '<button type="button" class="chip-b" data-oe="lvpick" data-v="'+esc(v)+'" title="'+esc(al[v])+'"'+(full ? ' disabled' : '')+'>'+esc(v)+'</button>'; };
+  return '<div class="oel">حوّر الهدف إلى مستوى: ' + lvs.map(chip).join("") + (cur._lv ? '<button type="button" class="chip-b" data-oe="lvback">رجوع إلى «'+esc(cur._lv)+'»</button>' : "") + '</div>'
+    + '<div class="oen">يبقى الهدف في موضعه بأسئلته، وتتغير صياغته ومستواه. ننصح بتقليل مستوى التذكر إلى هدف أو هدفين، والتركيز على الفهم والتطبيق والتحليل.</div>';
+}
 function oeDraw(box, st) {
   const b = curOb.b, cur = st.k == null ? null : b.objectives[st.k], cands = cur ? oeCands(cur) : [], levels = [...new Set(cands.map(c => c.o.level))];
   const list = cands.filter(c => !st.lv || c.o.level === st.lv).slice(0, 8);
   box.innerHTML = '<div class="oen">اختر الهدف الذي تريد تغييره، ثم اختر بديلًا. تأتي معه أسئلته من بنك درسه، والأقرب إلى هدفك الحالي يظهر أولًا.</div>'
     + '<div class="oel">الهدف: ' + b.objectives.map((x, i) => '<button type="button" class="chip-b'+(st.k === i ? " on" : "")+'" data-oe="k" data-i="'+i+'">'+hdg(i+1)+'</button>').join("") + '</div>'
+    + (cur ? oeLvBox(b, cur) : "")
     + (cur ?
-      '<div class="oel">المستوى: <button type="button" class="chip-b'+(st.lv ? "" : " on")+'" data-oe="lv" data-v="">الكل</button>' + levels.map(v => '<button type="button" class="chip-b'+(st.lv === v ? " on" : "")+'" data-oe="lv" data-v="'+esc(v)+'">'+esc(v)+'</button>').join("") + '</div>'
+      '<div class="oel">مستوى أهداف الدروس الأخرى: <button type="button" class="chip-b'+(st.lv ? "" : " on")+'" data-oe="lv" data-v="">الكل</button>' + levels.map(v => '<button type="button" class="chip-b'+(st.lv === v ? " on" : "")+'" data-oe="lv" data-v="'+esc(v)+'">'+esc(v)+'</button>').join("") + '</div>'
       + '<div class="oes">' + (list.length ? list.map((c, i) => '<button type="button" data-oe="pick" data-i="'+i+'">'+esc(c.o.text)+'<small>'+esc(c.k.title)+' · '+esc(c.o.level)+'</small></button>').join("") : '<div class="mut">لا أهداف بهذا المستوى.</div>') + '</div>'
       + (cur._ed ? '<button type="button" class="btn" data-oe="reset">ارجع للهدف الأصلي</button>' : "") : "")
     + (st.msg ? '<div class="oen">'+st.msg+'</div>' : '')
@@ -626,6 +641,8 @@ document.addEventListener("click", async e => {
   const st = box._st, m = oeGet(curOb.dir, curOb.file); if (!st) return;
   if (a === "k") { st.k = +t.dataset.i; st.lv = ""; st.msg = ""; oeDraw(box, st); return; }
   if (a === "lv") { st.lv = t.dataset.v; oeDraw(box, st); return; }
+  if (a === "lvpick") { const o = b.objectives[st.k], key = o._oid || o.id, lv = t.dataset.v; if (lv === "تذكر" && b.objectives.filter(x => x.level === "تذكر").length >= OELV_MAX) { st.msg = "في الورقة هدفان في مستوى التذكر. اختر مستوى أعلى."; oeDraw(box, st); return; } if (oeLv(b, key, lv)) { m[key] = { ...(m[key] || {}), a:lv }; oePut(curOb.dir, curOb.file, m); const li = host.parentElement.querySelector('li[data-o="'+o.id+'"]'), no = b.objectives[st.k]; if (li) { li.querySelector(".obt").textContent = no.text; const d = li.querySelector(".obd"); if (d) d.textContent = d.textContent.replace(/[^·]*$/, " "+no.level); if (!li.querySelector(".oem")) li.querySelector(".obt").insertAdjacentHTML("afterend", '<span class="oem">حُوِّر من «'+esc(no._lv)+'»</span>'); } st.msg = "حُوِّر الهدف "+hdg(st.k+1)+" إلى مستوى «"+lv+"»."; } oeDraw(box, st); return; }
+  if (a === "lvback") { const o = b.objectives[st.k], key = o._oid || o.id; if (m[key]) { delete m[key].a; if (!m[key].f) delete m[key]; } oePut(curOb.dir, curOb.file, m); box.hidden = true; box._st = null; pickBank(curOb.file, curOb.dir, null, "bk"); return; }
   if (a === "reset") { const o = b.objectives[st.k], key = o._oid || o.id; delete m[key]; oePut(curOb.dir, curOb.file, m); box.hidden = true; box._st = null; pickBank(curOb.file, curOb.dir, null, "bk"); return; }
   if (a === "pick") {
     const c = box._list[+t.dataset.i], o = b.objectives[st.k], oid = o.id, key = o._oid || oid, n = Math.max(1, qs.filter(x => x.obj === oid && x.t !== "match").length), nid = oeSwap(b, oid, c.o, c.k), add = oeQs(nid, c.o, c.k, n);
