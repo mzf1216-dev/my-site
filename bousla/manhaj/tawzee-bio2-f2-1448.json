@@ -90,13 +90,13 @@
      "unit": "الهضم والغدد الصم",
      "title": "الجهاز الهضمي",
      "chapter": 4,
-     "page": 94
+     "page": 94, "slides": "bio2-09-digestive"
     },
     {
      "unit": "الهضم والغدد الصم",
      "title": "التغذية",
      "chapter": 4,
-     "page": 101
+     "page": 101, "slides": "bio2-10-nutrition"
     }
    ]
   },
