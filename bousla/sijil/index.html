@@ -864,6 +864,7 @@ html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
 
 <script src="mm-bank.js"></script>
 <script src="rc-bank.js"></script>
+<script src="rc-f2.js"></script>
 <script>if(window.AR4)ar4Text()</script>
 <script>
 (function(){
@@ -2878,6 +2879,7 @@ RC["فقه|الحنث في اليمين"]={src:S1+"ص 211 إلى 215",sum:[
 {lv:"تقويمي",k:"تطبيق",t:"حلف طالب ألا يكلم زميله بعد خلاف بينهما، ثم رأى أن الصلح خير. ماذا يفعل في ضوء الدرس؟",a:"إجابة مقترحة من الدرس: يكفر عن يمينه ويكلم زميله، لقوله ﷺ: «وإذا حلفت على يمين فرأيت غيرها خيرًا منها فكفر عن يمينك، وأت الذي هو خير» (ص 213)."}]};
 })();
 function rcOf(l){var r=RC[(l.type||"")+"|"+lsParts(l)[1]]||null;if(!r&&window.AR4&&window.RCB&&RCB.ar4)r=RCB.ar4[lsParts(l)[1]]||null;
+if(!r&&!window.AR4&&window.RCF2)r=RCF2[(l.type||"")+"|"+lsParts(l)[1]]||null;
 if(r&&l.sum&&String(l.sum).trim()){var u=String(l.sum).split("\n").map(function(x){return x.trim()}).filter(Boolean);if(u.length)r=Object.assign({},r,{sum:u,mine:1})}return r}
 function rcHtml(l,own){var r=rcOf(l);if(!r)return own;var L=[["حرفي","var(--c-blue)","يستخرج المعلومة كما وردت في النص"],["استنتاجي","var(--c-purple)","يربط بين المعلومات ويستنتج منها"],["تقويمي","var(--c-orange)","يحكم على العبارة ويصححها في ضوء النص"]],n=0;
 var words=r.sum.join(" ").split(/\s+/).length,mins=Math.max(1,Math.round(words/110)),IC={"حرفي":"🔎","استنتاجي":"🧩","تقويمي":"⚖️"};
