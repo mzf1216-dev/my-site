@@ -145,7 +145,7 @@
     function signBtn(text) {
       var ks = HOME ? '<p class="tgw">⚠️ اكتب بياناتك بدقة، فهي تنتقل معك إلى كل أعمالك في المنصة.</p><label for="tgnm">سجّل اسمك الثلاثي أو كاملًا</label><input id="tgnm" maxlength="40" autocomplete="name" placeholder="مثال: محمد أحمد الزهراني"><p class="tgw">سيظهر اسمك في كل سجلاتك وداخل المنصة، <b>ولن يتغير</b> بعد التسجيل.</p><label for="tgsc">اسم مدرستك</label><input id="tgsc" maxlength="30" placeholder="مثال: الأمل"><select id="tgst" aria-label="مرحلتك"></select><select id="tgg" aria-label="صفك"></select><select id="tgm2" aria-label="مادتك"></select>' : "";
       var away = !HOME && location.pathname.indexOf("/slides/") < 0 && !(three() && mySchool());
-      show(text + ks + (away ? '<a class="tgp1" href="' + home + '#stages">فعّل حسابك</a>' : '<button type="button" id="tgin">دخول بحساب قوقل</button>') + '<button type="button" id="tgtour">جولة في بوصلة</button><p id="tger"></p><a href="' + home + '">رجوع</a>' + (HOME ? '<small><u data-adm>دخول المشرف</u></small>' : ""))
+      show(text + ks + (away ? '<a class="tgp1" href="' + home + '#stages">فعّل حسابك</a>' : '<button type="button" id="tgin">دخول بحساب قوقل</button>') + '<button type="button" id="tgold">سبق أن سجّلت وأُعتمد؟ دخول مباشر</button><button type="button" id="tgtour">جولة في بوصلة</button><p id="tger"></p><a href="' + home + '">رجوع</a>' + (HOME ? '<small><u data-adm>دخول المشرف</u></small>' : ""))
         ;
       var signIn = function () {
           A.signInWithPopup(auth, new A.GoogleAuthProvider()).then(function (r) { if (r && r.user) return check(r.user); }).catch(function (e) { var p = document.getElementById("tger"); if (p) p.textContent = "تعذّر الدخول، أعد المحاولة. (" + e.code + ")"; }); };
@@ -155,6 +155,7 @@
         if (!ready()) { document.getElementById("tger").textContent = missing(); return; }
         review(signIn);
       };
+      var old = box.querySelector("#tgold"); if (old) old.onclick = signIn; /* المعتمد سابقًا لا يحتاج إعادة كتابة بياناته */
       tourBtn();
       var adm = box.querySelector("[data-adm]"); if (adm) adm.onclick = function () { location.href = home + "admin/"; };
       if (HOME) { fields(); lists(); }
