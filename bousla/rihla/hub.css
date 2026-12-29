@@ -33,7 +33,8 @@ h1{font-size:2rem;line-height:1.5}.sub{margin:-8px 0 8px}#mood{margin-bottom:10p
 *{-webkit-tap-highlight-color:rgba(42,65,112,.25)}
 #grow .box.me{background:linear-gradient(180deg,#fff6e8,#ffe6c2);color:#16223c;border:6px double #2a4170;border-radius:22px;text-align:center;font-size:1.12rem}
 #grow .box.me h2{color:#2a4170;font:700 1.9rem "Aref Ruqaa",serif;margin:0 0 8px}#grow .box.me p{margin:6px 0}#grow .box.me b{display:block;color:#2a4170}
-.faces button.on,.chip.on,.chips button.on,#mood .faces button.on,.tl.on{background:linear-gradient(135deg,#ffd28a,#2a4170)!important;border-color:#2a4170!important;color:#0d1322!important}
+.faces button.on,.chip.on,.chips button.on,#mood .faces button.on,.tl.on{background:#2a4170!important;border-color:#2a4170!important;color:#FFF3E0!important}
+.tl.on .ti{background:#FFF3E0}.tl.on .ti svg{stroke:#2a4170}
 
 /* «زادك اليوم» صار دائرة في صفحة المرحلة */
 #zad .box.me.zad{display:none}
@@ -41,3 +42,14 @@ h1{font-size:2rem;line-height:1.5}.sub{margin:-8px 0 8px}#mood{margin-bottom:10p
 .tl.sug{order:-1;border-color:#2a4170;box-shadow:0 4px 0 #2a4170,0 0 0 3px rgba(42,65,112,.25)}
 #tiles.one .tl.sug{order:0}
 #mood .fit{text-align:center;margin-top:8px;color:#2a4170;font-weight:700}
+
+/* العنوان شريط كحلي بحرف سكري، وتفصيله تحته كحلي على فاتح */
+#trip .box,#day .box,#today{padding:0 14px 13px;background:#fff;color:#2a4170;border:2px solid #2a4170;overflow:hidden}
+#trip .box>h2,#day .box>h2,#today>h2{background:#2a4170;color:#ffe6c2;margin:0 -14px 10px;padding:7px 14px}
+#day .box>ul{margin-top:10px}
+#trip .box.me{background:#ffe6c2}#trip .box.me b{color:#2a4170}
+/* التقييم: خمسة في صف واحد، وتحت كل رقم معناه */
+.r5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:4px 0 12px}
+.r5 .chip{padding:4px 0;line-height:1.4;font-size:1.1rem;background:#fff}.r5 .chip small{display:block;font-size:.78rem}
+#grow div.box:not(.me){padding:0 10px 10px;overflow:hidden}
+#grow div.box:not(.me)>h2:first-child{background:#2a4170;color:#ffe6c2;margin:0 -10px 8px;padding:6px 10px}
