@@ -61,10 +61,21 @@ button.alt,a.x{background:#2a4170}
 /* الأحياء: تتسع الشريحة دون تمرير */
 @media(max-width:600px){#in.bio{gap:6px}#in.bio .c{padding:4px 10px;gap:8px}#in.bio .c>.s{font-size:.88rem;line-height:1.6}#in.bio>img{max-height:18vh!important}#in.bio .c>.s{line-height:1.5}#in.bio>.s.big{font-size:1.45rem}#in.bio .c>.n{zoom:.8}}
 @media(min-width:900px) and (min-height:600px){#in.bio>.s.big{font-size:1.6rem}#in.bio{gap:7px}#in.bio .c{padding-block:6px}body.editing #in.fig>img{top:24vh;height:61vh}#in.bio.fig{gap:6px}#in.bio.fig .c{padding:3px 12px}#in.bio.fig .c>.s{font-size:1rem;line-height:1.6}#in.bio.fig>.s.big{font-size:1.6rem}}
+.c.addc .n{color:#1F7A4A}
+#rvb{margin:8px 10px 0;order:1;font-size:.9rem;min-height:40px;background:#2a4170;color:#FFF3E0}
+#in.review{max-width:900px;gap:22px}#in.review *{animation:none!important}
+.rv{border:2px solid #c9891a;border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.rvh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:.85rem;color:#9c4826}
+.rv button{font-size:.8rem;min-height:36px;padding:2px 14px}.rv .add{align-self:center;background:#fff;color:#2a4170;border:2px dashed #c9891a}
+#in.review .rv>.s.big{font-size:1.6rem}#in.review .rv img{max-height:30vh}
+#in.review .c>.lb{flex:none;background:#ffe6c2;color:#8a3d1f}#in.review .c.ans>.lb{background:#FFF3E0}
+#in.review .c.off{opacity:.55;border-style:dashed}
+body.reviewing #st{cursor:auto}body.reviewing #br,body.reviewing #pv,body.reviewing #pg,body.reviewing #nx,body.reviewing #edb,body.reviewing #fin{display:none}
+body.reviewing #edn{display:block}
 </style></head><body>
 <div id="br" aria-hidden="true"><b></b></div>
-<div id="top"><button id="edb" type="button" hidden>لمستي على الدرس</button><button id="fin" type="button" hidden>ختام الحصة</button></div>
-<div id="edn" hidden>أنت شريكنا في هذا الدرس. غيّر أي نص تحته خط متقطع ليناسب صفك، ويُحفظ على جهازك وحدك، وأصل الدرس باقٍ لا يُمس. <button id="edr" type="button">أعد الأصل</button></div>
+<div id="top"><button id="rvb" type="button" hidden>راجع الدرس كله</button><button id="edb" type="button" hidden>لمستي على الدرس</button><button id="fin" type="button" hidden>ختام الحصة</button></div>
+<div id="edn" hidden>أنت شريكنا في هذا الدرس. المس أي نص تحته خط متقطع وغيّره ليناسب صفك، ويُحفظ على جهازك وحدك، وأصل الدرس باقٍ لا يُمس. <span id="sv" role="status"></span> <button id="edr" type="button">أعد الأصل</button></div>
 <div id="ask" hidden></div>
 <div id="st" aria-live="polite"><div id="in">جارٍ التحميل…</div></div>
 <footer><button class="alt" id="pv" type="button">السابق</button><span id="pg"></span><a class="x" href="../sijil/" id="bk">إغلاق</a><button id="nx" type="button">التالي</button></footer>
@@ -72,7 +83,7 @@ button.alt,a.x{background:#2a4170}
 var q=new URLSearchParams(location.search),d=q.get("d")||"",D,i=0,k=0,el=function(x){return document.getElementById(x)};
 function hd(n){return String(n).replace(/[0-9]/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[c]})}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function step(s,card){var h=(s.n?'<span class="n"><svg viewBox="0 0 62 58" width="46" height="42"><path d="M7 22 C5 46 57 46 55 22" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="31" cy="52" r="5" fill="currentColor"/></svg><i>'+hd(s.n)+'</i></span>':"")+s.t.filter(function(t){return s.k||typeof t[0]!="string"||!/^[٠-٩]{1,2}$/.test(t[0])}).map(function(t){var m=t[0];if(m.i)return'<img class="'+(m.l?"lt":"")+'" style="width:'+Math.round(Math.min(1,m.w*1.5)*100)+'%'+(m.h?";max-height:52vh;background:#fff;border-radius:14px;padding:6px":"")+'" src="web/img/'+m.i+'" alt="">';var ed=EDIT&&t[0].indexOf("﴿")<0;return'<div '+(ed?'contenteditable="true" data-p="'+i+"."+D[i].indexOf(s)+"."+s.t.indexOf(t)+'" ':"")+'class="'+(ed?"ed ":"")+'s'+(t[1]>=32&&(t[0].length<60||BIO)?" big":"")+(t[0].charAt(0)=="﴿"?" aya":"")+'">'+esc(t[0])+"</div>"}).join("");
+function step(s,card){var h=(s.n?'<span class="n"><svg viewBox="0 0 62 58" width="46" height="42"><path d="M7 22 C5 46 57 46 55 22" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="31" cy="52" r="5" fill="currentColor"/></svg><i>'+hd(s.n)+'</i></span>':"")+s.t.filter(function(t){return s.k||typeof t[0]!="string"||!/^[٠-٩]{1,2}$/.test(t[0])}).map(function(t){var m=t[0];if(m.i)return'<img class="'+(m.l?"lt":"")+'" style="width:'+Math.round(Math.min(1,m.w*1.5)*100)+'%'+(m.h?";max-height:52vh;background:#fff;border-radius:14px;padding:6px":"")+'" src="web/img/'+m.i+'" alt="">';var ed=(EDIT||RV)&&t[0].indexOf("﴿")<0;return'<div '+(ed?'contenteditable="true" data-p="'+s.p+"."+s.t.indexOf(t)+'" ':"")+'class="'+(ed?"ed ":"")+'s'+(t[1]>=32&&(t[0].length<60||BIO)?" big":"")+(t[0].charAt(0)=="﴿"?" aya":"")+'">'+esc(t[0])+"</div>"}).join("");
 if(s.t.every(function(t){return t[0].i})&&!s.n)return h;return h?(card?'<div class="c '+card+(s.a?" ans":"")+'">'+h+"</div>":h):""}
 function steps(){return D[i].filter(function(s){return s.k>0})}
 function teaser(){var n=steps()[k].n;return'<div id="hi">'+(n?'<small>الفكرة '+hd(n)+'</small>':"")+'<b>؟</b><small>المس لتكشفها</small></div>'}
@@ -106,17 +117,46 @@ var EDIT=false,EK="bousla_bio_ed_v1";
 function edits(){try{return JSON.parse(localStorage.getItem(EK)||"{}")||{}}catch(e){return{}}}
 /* الزر للمعلم الذي اختار مادته على هذا الجهاز: فصوله محفوظة أو اعتمده المشرف. الأحياء بلا اختيار مادة بعد */
 function mine(){if(BIO)return true;try{if((localStorage.getItem("bousla_gate_ok_ar4")||"").split(",").indexOf(AR?"ar4":"g9")>-1)return true;var c=JSON.parse(localStorage.getItem(AR?"bousla_my_cls_ar4":"bousla_my_cls")||"[]");return Array.isArray(c)&&c.length>0}catch(e){return false}}
-function applyEdits(){var m=mine()&&edits()[d];for(var p in m||{}){var a=p.split("."),t=D[a[0]]&&D[a[0]][a[1]]&&D[a[0]][a[1]].t[a[2]];if(t)t[0]=m[p]}}
+/* مفاتيح التعديل: "ش.ك.س" نص سطر، "h.ش.ك" سطر مخفي، "a.ش" أسطر أضافها المعلم؛ كلها بترتيب الأصل */
+var RAW,RV=false,PH="اكتب إضافتك هنا";
+function compose(all){var m=(mine()&&edits()[d])||{};
+return RAW.map(function(sl,x){var out=sl.map(function(b,j){var c=JSON.parse(JSON.stringify(b));c.p=x+"."+j;c.t.forEach(function(t,n){var v=m[c.p+"."+n];if(typeof v=="string"&&typeof t[0]=="string")t[0]=v});if(m["h."+c.p])c.x=1;return c});
+var add=(m["a."+x]||[]).map(function(v,n){return{k:1,n:"+",add:n,p:"+."+x+"."+n,t:[[v,26]]}});
+if(add.length){var at=out.length;for(var j=0;j<out.length;j++)if(out[j].a){at=j;break}[].splice.apply(out,[at,0].concat(add))}
+var num=0;out.forEach(function(b){if(b.n)b.n=b.x?"–":String(++num).replace(/[0-9]/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[c]})});
+return all?out:out.filter(function(b){return!b.x&&!(b.add!=null&&(!b.t[0][0]||b.t[0][0]==PH))})}).concat([[]])}
+function store(f){var a=edits(),m=a[d]||(a[d]={});f(m);if(!Object.keys(m).length)delete a[d];try{localStorage.setItem(EK,JSON.stringify(a));el("sv").textContent="حُفظ."}catch(e){el("sv").textContent="تعذّر الحفظ على هذا الجهاز."}}
 function setEdit(v){EDIT=v;document.body.classList.toggle("editing",v);el("edb").textContent=v?"انتهيت من لمستي":"لمستي على الدرس";draw()}
 el("edb").onclick=function(){if(ready&&!mid)setEdit(!EDIT)};
-el("edr").onclick=function(){var a=edits();delete a[d];try{localStorage.setItem(EK,JSON.stringify(a))}catch(e){}fetch("web/"+d+".json").then(function(r){return r.json()}).then(function(j){D=j.concat([[]]);draw()})};
-el("in").addEventListener("input",function(e){var p=e.target.getAttribute("data-p");if(!p)return;var v=e.target.innerText.trim(),a=edits(),m=a[d]||(a[d]={}),q=p.split(".");if(v){m[p]=v;D[q[0]][q[1]].t[q[2]][0]=v}else delete m[p];try{localStorage.setItem(EK,JSON.stringify(a))}catch(x){}});
-function next(){if(!ready)return;if(mid)return back();if(k<steps().length){k++;draw(1)}else if(i<D.length-1){i++;k=first();draw()}}
-function prev(){if(!ready)return;if(mid)return back();if(EDIT){if(i>0){i--;draw()}return}if(k>first()){k--;draw()}else if(i>0){i--;k=steps().length;draw()}}
-el("fin").onclick=finish;el("nx").onclick=next;el("pv").onclick=prev;el("st").onclick=function(){if(!EDIT)next()};
+el("edr").onclick=function(){ask("أعيد أصل الدرس كله، وتُحذف تعديلاتك فيه؟",[["أعد الأصل",function(){store(function(m){Object.keys(m).forEach(function(k){delete m[k]})});D=compose();RV?review():draw()},"go"],["إلغاء",function(){}]])};
+el("in").addEventListener("input",function(e){var p=e.target.getAttribute("data-p");if(!p)return;var v=e.target.innerText.trim(),q=p.split(".");
+store(function(m){if(q[0]=="+"){var l=m["a."+q[1]];if(l&&q[2]<l.length)l[q[2]]=v}else if(v)m[p]=v;else delete m[p]});if(!RV)D=compose()});
+/* صفحة المراجعة: كل الشرائح بترتيبها، بالشكل نفسه، وكل سطر قابل للتعديل */
+function review(){var all=compose(true),h="";all.slice(0,-1).forEach(function(sl,x){i=x;D=all;
+h+='<section class="rv" data-i="'+x+'"><div class="rvh"><span>الشريحة '+hd(x+1)+" من "+hd(all.length-1)+'</span><span><button type="button" data-go="'+x+'">اعرض من هنا</button> <button type="button" class="alt" data-un="'+x+'">أصل هذه الشريحة</button></span></div>';
+sl.forEach(function(b){var c=step(b,b.k?"old":"");if(b.n){var lab=b.add!=null?["del","احذف"]:b.x?["show","أظهر"]:["hide","أخفِ"];
+c=c.replace(/^<div class="c old/,'<div class="c old'+(b.x?" off":"")+(b.add!=null?" addc":""));
+c=c.replace(/<\/div>$/,'<button type="button" class="lb" data-'+lab[0]+'="'+(b.add!=null?x+"."+b.add:b.p)+'">'+lab[1]+"</button></div>")}h+=c});
+h+='<button type="button" class="add" data-add="'+x+'">أضف سطرًا</button></section>'});
+el("in").className="review"+(BIO?" bio":"");el("in").innerHTML=h}
+function setReview(v,at){var st=el("st"),y=st.scrollTop;if(v&&EDIT)setEdit(false);var from=i;RV=v;document.body.classList.toggle("reviewing",v);el("rvb").textContent=v?"انتهيت من المراجعة":"راجع الدرس كله";el("sv").textContent="";
+if(v){ready=true;mid=false;review();var t=el("in").querySelector('[data-i="'+from+'"]');st.scrollTop=0;if(t&&from)t.scrollIntoView()}
+else{D=compose();i=Math.min(at==null?0:at,D.length-2);k=first();el("fin").textContent=CL?"ختام الحصة · "+hd(CL):"ختام الحصة";if(at==null&&!CL){ready=false;start()}else{if(!CL)CL="";draw()}}}
+function redraw(){var y=el("st").scrollTop;review();el("st").scrollTop=y}
+el("rvb").onclick=function(e){if(!RV){setReview(true)}else setReview(false,CL?i:null)};
+el("in").addEventListener("click",function(e){if(!RV)return;e.stopPropagation();var b=e.target.closest("button");if(!b)return;var v;
+if((v=b.getAttribute("data-go"))!=null){ready=true;setReview(false,+v)}
+else if((v=b.getAttribute("data-hide"))!=null){store(function(m){m["h."+v]=1});redraw()}
+else if((v=b.getAttribute("data-show"))!=null){store(function(m){delete m["h."+v]});redraw()}
+else if((v=b.getAttribute("data-add"))!=null){store(function(m){(m["a."+v]||(m["a."+v]=[])).push(PH)});redraw();var n=el("in").querySelectorAll('[data-i="'+v+'"] .addc .s'),z=n[n.length-1];if(z){z.focus();getSelection().selectAllChildren(z)}}
+else if((v=b.getAttribute("data-del"))!=null){var q=v.split(".");store(function(m){var l=m["a."+q[0]];l.splice(+q[1],1);if(!l.length)delete m["a."+q[0]]});redraw()}
+else if((v=b.getAttribute("data-un"))!=null)ask("أعيد أصل الشريحة "+hd(+v+1)+"، وتُحذف تعديلاتك فيها؟",[["أعد الأصل",function(){store(function(m){Object.keys(m).forEach(function(k){var a=k.split(".");if(a[0]==v||((a[0]=="h"||a[0]=="a")&&a[1]==v))delete m[k]})});redraw()},"go"],["إلغاء",function(){}]])});
+function next(){if(!ready||RV)return;if(mid)return back();if(k<steps().length){k++;draw(1)}else if(i<D.length-1){i++;k=first();draw()}}
+function prev(){if(!ready||RV)return;if(mid)return back();if(EDIT){if(i>0){i--;draw()}return}if(k>first()){k--;draw()}else if(i>0){i--;k=steps().length;draw()}}
+el("fin").onclick=finish;el("nx").onclick=next;el("pv").onclick=prev;el("st").onclick=function(){if(!EDIT&&!RV)next()};
 el("bk").onclick=function(e){if(history.length>1){e.preventDefault();history.back()}else if(window.opener){e.preventDefault();window.close()}};
 if(d.indexOf("ar4/")==0)el("bk").href="../sijil/?s=ar4";if(BIO)el("bk").href="../thanawi/";
-addEventListener("keydown",function(e){if(e.target.tagName=="BUTTON"||e.target.isContentEditable)return;if(["Enter"," ","PageDown","ArrowLeft","ArrowDown"].indexOf(e.key)>-1){e.preventDefault();next()}else if(["PageUp","ArrowRight","ArrowUp","Backspace"].indexOf(e.key)>-1){e.preventDefault();prev()}});
-if(/^(ar4\/)?[a-z0-9-]+$/.test(d))fetch("web/"+d+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D=j.concat([[]]);applyEdits();start()}).catch(function(){el("in").textContent="تعذّر فتح العرض، تأكد من الاتصال ثم أعد المحاولة."});else el("in").textContent="لم يُحدَّد عرض.";
+addEventListener("keydown",function(e){if(RV||e.target.tagName=="BUTTON"||e.target.isContentEditable)return;if(["Enter"," ","PageDown","ArrowLeft","ArrowDown"].indexOf(e.key)>-1){e.preventDefault();next()}else if(["PageUp","ArrowRight","ArrowUp","Backspace"].indexOf(e.key)>-1){e.preventDefault();prev()}});
+if(/^(ar4\/)?[a-z0-9-]+$/.test(d))fetch("web/"+d+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){RAW=j;D=compose();el("rvb").hidden=!mine();if(q.get("review")&&mine())setReview(true);else start()}).catch(function(){el("in").textContent="تعذّر فتح العرض، تأكد من الاتصال ثم أعد المحاولة."});else el("in").textContent="لم يُحدَّد عرض.";
 </script><script src="../gate.js?v=10"></script>
 </body></html>
