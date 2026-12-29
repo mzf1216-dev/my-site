@@ -1,8 +1,8 @@
 /* قاعدة تعاكس الألوان: كل خانة أو زر أو شكل لونه من لون ما تحته (كحلي فوق كحلي أو فاتح فوق فاتح)
    ينقلب تلقائيًا إلى اللون المعاكس. للشاشة فقط. */
 (function(){
-var NAVY="--bg:#2a3f6f;--card:#2a3f6f;--tx:#fff0d9;--mut:#ffecce;--bd:#2a3f6f;--bd2:#6381c5;--ac:#ffe8c2;--soft:#2a3f6f;--ac-ink:#2a3f6f;--c-blue:#ffd898;--c-navy:#ffd898;--c-teal:#ffe8c2;--c-orange:#6381c5;--c-purple:#ffd898;--c-green:#ffd898;--c-red:#ef8b72;--ok:#4cc08a;--bad:#ec6f62;--bad-soft:#3a201e;--on-ac:#1c2b4b;--th-bg:#2a3f6f;--field:#2a3f6f;--field-bd:#6381c5;color-scheme:dark;";
-var CREAM="--bg:#fff6e8;--card:#fff6e8;--tx:#2a3f6f;--mut:#2a3f6f;--bd:#ffdba1;--bd2:#6381c5;--ac:#2a3f6f;--soft:#ffeac8;--ac-ink:#fff;--c-blue:#2a3f6f;--c-navy:#2a3f6f;--c-teal:#2a3f6f;--c-orange:#2a3f6f;--c-purple:#2a3f6f;--c-green:#2a3f6f;--c-red:#b5482f;--ok:#1a6a43;--bad:#a8231b;--bad-soft:#fbe9e6;--on-ac:#fff;--th-bg:#ffe4b8;--field:#fffefb;--field-bd:#6381c5;color-scheme:light;";
+var NAVY="--bg:#2a3f6f;--card:#2a3f6f;--tx:#fff0d9;--mut:#ffecce;--bd:#2a3f6f;--bd2:#6381c5;--ac:#ffe8c2;--soft:#2a3f6f;--ac-ink:#2a3f6f;--c-blue:#ffd898;--c-navy:#ffd898;--c-teal:#ffe8c2;--c-orange:#6381c5;--c-purple:#ffd898;--c-green:#ffd898;--c-red:#e7a0a8;--ok:#8fc7b2;--bad:#e7a0a8;--bad-soft:#4a2a3c;--on-ac:#1c2b4b;--th-bg:#2a3f6f;--field:#2a3f6f;--field-bd:#6381c5;color-scheme:dark;";
+var CREAM="--bg:#fff6e8;--card:#fff6e8;--tx:#2a3f6f;--mut:#2a3f6f;--bd:#ffdba1;--bd2:#6381c5;--ac:#2a3f6f;--soft:#ffeac8;--ac-ink:#fff;--c-blue:#2a3f6f;--c-navy:#2a3f6f;--c-teal:#2a3f6f;--c-orange:#2a3f6f;--c-purple:#2a3f6f;--c-green:#2a3f6f;--c-red:#9a3b4a;--ok:#2e6a5a;--bad:#9a3b4a;--bad-soft:#f6e7e4;--on-ac:#fff;--th-bg:#ffe4b8;--field:#fffefb;--field-bd:#6381c5;color-scheme:light;";
 var F='html body [data-flip][data-flip]',css="@media screen{"+
 F+'[data-flip="navy"]{'+NAVY+'background:#2a3f6f!important;color:#fff0d9!important;border-color:#6381c5!important}'+
 F+'[data-flip="cream"]{'+CREAM+'background:#fff4e2!important;color:#2a3f6f!important;border-color:#6381c5!important}'+

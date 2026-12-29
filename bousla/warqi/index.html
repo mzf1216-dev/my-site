@@ -70,7 +70,7 @@ function read(cv){
 }
 function mark(cv,r){var c=cv.getContext("2d");c.lineWidth=Math.max(3,cv.width/250);
   r.ans.forEach(function(a,q){var ok=S.key&&a===S.key[q],j=a>=0?a:(S.key?S.key[q]:-1);if(j<0)return;var p=r.map(pos(q,j)[0],pos(q,j)[1]),e=r.map(pos(q,j)[0]+28,pos(q,j)[1]);
-    c.strokeStyle=ok?"#1a8f3c":(S.key?"#c62828":"#2a3f6f");c.beginPath();c.arc(p[0],p[1],Math.hypot(e[0]-p[0],e[1]-p[1]),0,7);c.stroke()})}
+    c.strokeStyle=ok?"#2e6a5a":(S.key?"#9a3b4a":"#2a3f6f");c.beginPath();c.arc(p[0],p[1],Math.hypot(e[0]-p[0],e[1]-p[1]),0,7);c.stroke()})}
 function load(file,isKey){
   if(!file)return;$("msg").textContent="جارٍ القراءة…";var img=new Image();
   img.onload=function(){setTimeout(function(){

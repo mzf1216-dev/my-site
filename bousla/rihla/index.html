@@ -22,7 +22,7 @@ textarea,.txt{width:100%;border:2px solid #2a3f6f;border-radius:12px;padding:8px
 .faces{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.faces button{border:2px solid #ffd591;border-radius:14px;background:#fff;padding:5px 2px;font-size:.92rem;line-height:1.5}.faces button i{display:block;font-style:normal;font-size:1.6rem}.faces button.on{border-color:#2a3f6f;background:#2a3f6f;color:#fff}
 .ind{border-bottom:1px dashed #2a3f6f;padding:8px 0}.ind:last-child{border:0}
 .bar{height:16px;border-radius:9px;background:#ffe8c2;overflow:hidden}.bar i{display:block;height:100%;background:#2a3f6f}
-details summary{cursor:pointer;color:#2a3f6f}.msg{text-align:center;color:#1f7a4a;min-height:1.4em}.note{font-size:.9rem;text-align:center;margin-top:8px}
+details summary{cursor:pointer;color:#2a3f6f}.msg{text-align:center;color:#2e6a5a;min-height:1.4em}.note{font-size:.9rem;text-align:center;margin-top:8px}
 @media (prefers-reduced-motion:reduce){.pan.on{animation:none}}
 .zad .zt{font-size:1.3rem;line-height:2}.zad a,.zad .zs{color:#ffcc7a}.zs{font-size:.9rem}.zad .btn{margin-top:6px}
 a.homeback.bkx{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 26px;border-radius:999px;background:linear-gradient(135deg,#2a3f6f,#2a3f6f);color:#fff;border:2px solid #ffe8c2;box-shadow:0 8px 22px rgba(0,0,0,.28);text-decoration:none;font-size:20px;font-weight:800}
@@ -230,7 +230,7 @@ function swfb(sw){var S=lines(sw.s),Wk=lines(sw.w),O=lines(sw.o),T=lines(sw.t),o
  return{lines:o,step:step}}
 /* التصنيف: داخلي أم خارجي، ويفيدني أم يعيقني. داخلي+يفيد = قوة، داخلي+يعيق = ضعف، خارجي+يفيد = فرصة، خارجي+يعيق = تهديد */
 function quad(o,e){return o==="in"?(e==="pos"?"s":"w"):(e==="pos"?"o":"t")}
-function swotBox(d){var k=wkKey(),sw=d.swot[k]||{},sg=sugg(d),CL={s:"#1f7a4a",w:"#2a3f6f",o:"#2a3f6f",t:"#2a3f6f"};
+function swotBox(d){var k=wkKey(),sw=d.swot[k]||{},sg=sugg(d),CL={s:"#2e6a5a",w:"#2a3f6f",o:"#2a3f6f",t:"#2a3f6f"};
  var h='<p>اكتب كل نقطة مرة واحدة، ثم حدّد: هل هي منك أنت أم من خارجك؟ وهل تفيدك أم تعيقك؟ فتنتقل وحدها إلى خانتها. ونتيجتها وتغذيتها الراجعة تظهر في حصادك الأسبوعي.</p>'
  +'<div class="ind"><input class="txt" id="swt" maxlength="120" placeholder="نقطة من أسبوعك"><div class="row"><select class="txt" id="swo"><option value="in">منك أنت</option><option value="out">من خارجك</option></select><select class="txt" id="swe"><option value="pos">تفيدك</option><option value="neg">تعيقك</option></select></div><p id="swp">ستُحفظ في: القوة</p><button type="button" class="btn" data-swadd>ضعها في مكانها</button></div>'
  +'<div class="swg">'+SW.map(function(x){var L=lines(sw[x[0]]);return'<div class="swc" style="border-color:'+CL[x[0]]+'"><b style="color:'+CL[x[0]]+'">'+x[1]+'</b><small>'+x[2]+'</small>'+(L.length?L.map(function(t,i){return'<div class="swi">'+esc(t)+'<button type="button" class="swx" data-swdel="'+x[0]+'|'+i+'" aria-label="احذف">×</button></div>'}).join(""):'<em>لا شيء بعد</em>')+'</div>'}).join("")+'</div>'

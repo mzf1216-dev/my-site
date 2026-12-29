@@ -5,19 +5,19 @@
   --bg:#fff6e8; --card:#fff; --tx:#2a3f6f; --mut:#5d6579;
   --bd:#ffe2b3; --bd2:#6381c5;
   --ac:#2a3f6f; --ac2:#2a3f6f; --soft:#fff1da; --field:#fffefb; --field-bd:#6381c5;
-  --ok:#1f7a4d; --bad:#b3382c; --bad-soft:#fbe9e6;
+  --ok:#2e6a5a; --bad:#9a3b4a; --bad-soft:#f6e7e4;
   /* مستويات الطالب (من الأضعف 1 إلى الأقوى 5) */
-  --l5:#1f7a4d; --l4:#3b8f9c; --l3:#b7791f; --l2:#c4622d; --l1:#b3382c;
+  --l5:#2e6a5a; --l4:#4a6a92; --l3:#8a6a24; --l2:#96563f; --l1:#9a3b4a;
   /* ثابتة غير متأثرة بالوضع الداكن */
   --brand:#2a3f6f; --on-ac:#fff; --on-brand:#fff; --th-bg:#2a3f6f;
   /* نص فوق لون التمييز: أبيض في الفاتح، وتعيد الصفحات الداكنة تعريفه */
   --ac-ink:#fff;
   /* ألوان التصنيفات في الرسوم والبطاقات */
   --c-blue:#2a3f6f; --c-teal:#2a3f6f; --c-orange:#2a3f6f; --c-purple:#2a3f6f;
-  --c-red:#b5482f; --c-cyan:#2a3f6f; --c-gold:#2a3f6f; --c-navy:#2a3f6f;
+  --c-red:#9a3b4a; --c-cyan:#2a3f6f; --c-gold:#2a3f6f; --c-navy:#2a3f6f;
   --c-rose:#2a3f6f; --c-violet:#2a3f6f; --c-leaf:#2a3f6f; --c-green:#2a3f6f; --c-sky:#2a3f6f;
   /* واتساب */
-  --wa:#25d366; --wa-dark:#128c7e;
+  --wa:#2e6a5a; --wa-dark:#2e6a5a;
   /* خط */
   --font:Tajawal,"Segoe UI",Tahoma,system-ui,sans-serif;
   /* زوايا */
@@ -28,17 +28,17 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
   --bg:#2a3f6f; --card:#2a3f6f; --tx:#fff0d9; --mut:#ffecce;
-  --bd:#2a3f6f; --bd2:#6381c5; --ac:#ffe8c2; --soft:#2a3f6f; --ac-ink:#2a3f6f; --c-blue:#ffd898; --c-navy:#ffd898; --c-teal:#ffe8c2; --c-orange:#6381c5; --c-purple:#ffd898; --c-green:#ffd898; --c-red:#ef8b72;
-  --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e;
-  --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
+  --bd:#2a3f6f; --bd2:#6381c5; --ac:#ffe8c2; --soft:#2a3f6f; --ac-ink:#2a3f6f; --c-blue:#ffd898; --c-navy:#ffd898; --c-teal:#ffe8c2; --c-orange:#6381c5; --c-purple:#ffd898; --c-green:#ffd898; --c-red:#e7a0a8;
+  --ok:#8fc7b2; --bad:#e7a0a8; --bad-soft:#4a2a3c;
+  --l5:#8fc7b2; --l4:#a9c4e6; --l3:#e3c98a; --l2:#e0ab92; --l1:#e7a0a8;
   color-scheme:dark; --on-ac:#1c2b4b; --th-bg:#2a3f6f; --field:#2a3f6f; --field-bd:#6381c5;
   }
 }
 :root[data-theme="dark"]{
   --bg:#2a3f6f; --card:#2a3f6f; --tx:#fff0d9; --mut:#ffecce;
-  --bd:#2a3f6f; --bd2:#6381c5; --ac:#ffe8c2; --soft:#2a3f6f; --ac-ink:#2a3f6f; --c-blue:#ffd898; --c-navy:#ffd898; --c-teal:#ffe8c2; --c-orange:#6381c5; --c-purple:#ffd898; --c-green:#ffd898; --c-red:#ef8b72;
-  --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e;
-  --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
+  --bd:#2a3f6f; --bd2:#6381c5; --ac:#ffe8c2; --soft:#2a3f6f; --ac-ink:#2a3f6f; --c-blue:#ffd898; --c-navy:#ffd898; --c-teal:#ffe8c2; --c-orange:#6381c5; --c-purple:#ffd898; --c-green:#ffd898; --c-red:#e7a0a8;
+  --ok:#8fc7b2; --bad:#e7a0a8; --bad-soft:#4a2a3c;
+  --l5:#8fc7b2; --l4:#a9c4e6; --l3:#e3c98a; --l2:#e0ab92; --l1:#e7a0a8;
   color-scheme:dark; --on-ac:#1c2b4b; --th-bg:#2a3f6f; --field:#2a3f6f; --field-bd:#6381c5;
 }
 
@@ -67,16 +67,16 @@ main section,main .card{background:color-mix(in srgb,var(--card) var(--cardA),tr
   :root[data-theme="light"] main .card,
   :root[data-theme="light"] .tile{
     --bg:#2a3f6f; --card:#2a3f6f; --tx:#fff0d9; --mut:#ffecce; --bd:#2a3f6f; --bd2:#6381c5; --ac:#ffe8c2; --soft:#2a3f6f; --ac-ink:#2a3f6f;
-    --c-blue:#ffd898; --c-navy:#ffd898; --c-teal:#ffe8c2; --c-orange:#6381c5; --c-purple:#ffd898; --c-green:#ffd898; --c-red:#ef8b72;
-    --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e; --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
+    --c-blue:#ffd898; --c-navy:#ffd898; --c-teal:#ffe8c2; --c-orange:#6381c5; --c-purple:#ffd898; --c-green:#ffd898; --c-red:#e7a0a8;
+    --ok:#8fc7b2; --bad:#e7a0a8; --bad-soft:#4a2a3c; --l5:#8fc7b2; --l4:#a9c4e6; --l3:#e3c98a; --l2:#e0ab92; --l1:#e7a0a8;
     color-scheme:dark; --on-ac:#1c2b4b; --th-bg:#2a3f6f; --field:#2a3f6f; --field-bd:#6381c5;
   }
   :root[data-theme="dark"] main section,
   :root[data-theme="dark"] main .card,
   :root[data-theme="dark"] .tile{
     --bg:#fff6e8; --card:#fff6e8; --tx:#2a3f6f; --mut:#5d6579; --bd:#ffdba1; --bd2:#6381c5; --ac:#2a3f6f; --soft:#fff1da; --ac-ink:#fff;
-    --c-blue:#2a3f6f; --c-navy:#2a3f6f; --c-teal:#2a3f6f; --c-orange:#2a3f6f; --c-purple:#2a3f6f; --c-green:#2a3f6f; --c-red:#b5482f;
-    --ok:#1f7a4d; --bad:#b3382c; --bad-soft:#fbe9e6; --l5:#1f7a4d; --l4:#3b8f9c; --l3:#b7791f; --l2:#c4622d; --l1:#b3382c;
+    --c-blue:#2a3f6f; --c-navy:#2a3f6f; --c-teal:#2a3f6f; --c-orange:#2a3f6f; --c-purple:#2a3f6f; --c-green:#2a3f6f; --c-red:#9a3b4a;
+    --ok:#2e6a5a; --bad:#9a3b4a; --bad-soft:#f6e7e4; --l5:#2e6a5a; --l4:#4a6a92; --l3:#8a6a24; --l2:#96563f; --l1:#9a3b4a;
     color-scheme:light; --on-ac:#fff; --th-bg:#2a3f6f; --field:#fffefb; --field-bd:#6381c5;
   }
 }
@@ -85,8 +85,8 @@ main section,main .card{background:color-mix(in srgb,var(--card) var(--cardA),tr
   :root:not([data-theme]) main .card,
   :root:not([data-theme]) .tile{
     --bg:#2a3f6f; --card:#2a3f6f; --tx:#fff0d9; --mut:#ffecce; --bd:#2a3f6f; --bd2:#6381c5; --ac:#ffe8c2; --soft:#2a3f6f; --ac-ink:#2a3f6f;
-    --c-blue:#ffd898; --c-navy:#ffd898; --c-teal:#ffe8c2; --c-orange:#6381c5; --c-purple:#ffd898; --c-green:#ffd898; --c-red:#ef8b72;
-    --ok:#4cc08a; --bad:#ec6f62; --bad-soft:#3a201e; --l5:#4cc08a; --l4:#63b8c6; --l3:#e0a94a; --l2:#e48a57; --l1:#ec6f62;
+    --c-blue:#ffd898; --c-navy:#ffd898; --c-teal:#ffe8c2; --c-orange:#6381c5; --c-purple:#ffd898; --c-green:#ffd898; --c-red:#e7a0a8;
+    --ok:#8fc7b2; --bad:#e7a0a8; --bad-soft:#4a2a3c; --l5:#8fc7b2; --l4:#a9c4e6; --l3:#e3c98a; --l2:#e0ab92; --l1:#e7a0a8;
     color-scheme:dark; --on-ac:#1c2b4b; --th-bg:#2a3f6f; --field:#2a3f6f; --field-bd:#6381c5;
   }
 }
@@ -95,8 +95,8 @@ main section,main .card{background:color-mix(in srgb,var(--card) var(--cardA),tr
   :root:not([data-theme]) main .card,
   :root:not([data-theme]) .tile{
     --bg:#fff6e8; --card:#fff6e8; --tx:#2a3f6f; --mut:#5d6579; --bd:#ffdba1; --bd2:#6381c5; --ac:#2a3f6f; --soft:#fff1da; --ac-ink:#fff;
-    --c-blue:#2a3f6f; --c-navy:#2a3f6f; --c-teal:#2a3f6f; --c-orange:#2a3f6f; --c-purple:#2a3f6f; --c-green:#2a3f6f; --c-red:#b5482f;
-    --ok:#1f7a4d; --bad:#b3382c; --bad-soft:#fbe9e6; --l5:#1f7a4d; --l4:#3b8f9c; --l3:#b7791f; --l2:#c4622d; --l1:#b3382c;
+    --c-blue:#2a3f6f; --c-navy:#2a3f6f; --c-teal:#2a3f6f; --c-orange:#2a3f6f; --c-purple:#2a3f6f; --c-green:#2a3f6f; --c-red:#9a3b4a;
+    --ok:#2e6a5a; --bad:#9a3b4a; --bad-soft:#f6e7e4; --l5:#2e6a5a; --l4:#4a6a92; --l3:#8a6a24; --l2:#96563f; --l1:#9a3b4a;
     color-scheme:light; --on-ac:#fff; --th-bg:#2a3f6f; --field:#fffefb; --field-bd:#6381c5;
   }
 }

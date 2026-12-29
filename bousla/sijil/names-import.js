@@ -24,7 +24,7 @@ var mv=document.createElement("section");mv.id="mvst";
 mv.innerHTML='<details><summary><b>نقل طلاب الشعبة المفتوحة إلى شعبة أخرى</b></summary><div style="margin-top:10px">'
 +'<p class="sub" style="text-align:right">للتصحيح عند إدخال طلاب في شعبة خاطئة. تُنقل أسماؤهم ودرجاتهم، ويُتجاهل من كان اسمه موجودًا في الشعبة الهدف. ثم تُفرَّغ الشعبة الحالية من الطلاب. نزّل نسخة احتياطية قبل النقل.</p>'
 +'<label>انقل إلى <select id="mvt"></select></label>'
-+'<div class="row"><button class="pri" id="mvb">نقل جميع طلاب هذه الشعبة</button> <button id="mvd" style="border-color:#c0392b;color:#c0392b">حذف جميع طلاب هذه الشعبة</button> <button id="mvu">تراجع عن آخر نقل أو حذف</button></div><div id="mvm"></div></div></details>';
++'<div class="row"><button class="pri" id="mvb">نقل جميع طلاب هذه الشعبة</button> <button id="mvd" style="border-color:#9a3b4a;color:#9a3b4a">حذف جميع طلاب هذه الشعبة</button> <button id="mvu">تراجع عن آخر نقل أو حذف</button></div><div id="mvm"></div></div></details>';
 host.appendChild(mv);
 var sel=document.getElementById("mvt");
 CLS.filter(function(c){return c!=window.BOUSLA_SIJIL.cls()}).forEach(function(c){var o=document.createElement("option");o.textContent=c;sel.appendChild(o)});

@@ -3,7 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-:root{--ink:#2a3f6f;--clay:#2a3f6f;--line:#ffd796;--paper:#fff6e8;--mut:#2a3f6f;--ok:#1f7a4a;--no:#b3402a;--gold:#2a3f6f}
+:root{--ink:#2a3f6f;--clay:#2a3f6f;--line:#ffd796;--paper:#fff6e8;--mut:#2a3f6f;--ok:#2e6a5a;--no:#9a3b4a;--gold:#2a3f6f}
 body{background:#fff3e0;color:var(--ink);font:700 17px/1.9 Cairo,sans-serif;padding:14px 14px 70px}
 main{max-width:760px;margin:auto}[hidden]{display:none!important}button,textarea{font:inherit}button{cursor:pointer}a{color:var(--ink)}
 .back{display:inline-block;background:var(--ink);color:#fff;border-radius:14px;padding:4px 18px;text-decoration:none}
@@ -23,7 +23,7 @@ h1{font:400 2.7rem/1.5 Lalezar,sans-serif;color:var(--clay);text-align:center;ma
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
 .chip{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:14px;padding:0 14px}.chip.on{background:var(--ink);color:#fff}
 .opt{display:block;width:100%;text-align:right;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:2px 14px;margin:6px 0}
-.opt.ok{border-color:var(--ok);background:#dff1e6;color:#14532f}.opt.bad{border-color:var(--no);background:#fff1da;color:#7d2514}
+.opt.ok{border-color:var(--ok);background:#e4efe9;color:#24534a}.opt.bad{border-color:var(--no);background:#fff1da;color:#6e2a36}
 .fb{margin:6px 0;font-weight:700}.fb.ok{color:var(--ok)}.fb.bad{color:var(--no)}
 .mut{color:var(--mut);font-weight:600}.mth{border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
 textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:14px;padding:6px 12px;background:var(--paper);color:var(--ink);resize:vertical}
@@ -32,18 +32,18 @@ textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:1
 .tx{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px 16px;font-family:Cairo;font-weight:600;line-height:2.25}
 .tx h4{font:400 1.25rem/1.6 Lalezar,sans-serif;color:var(--clay);margin:4px 0}.tx p{margin-bottom:8px}
 .sn{border-radius:8px;padding:0 2px;cursor:pointer;transition:background .2s;color:var(--ink)}
-.sn.key{background:#ffdda6}.sn.proof{background:#cfe9d9}.sn.ask{background:#ffe7c1}
+.sn.key{background:#ffdda6}.sn.proof{background:#e4efe9}.sn.ask{background:#ffe7c1}
 .leg{display:flex;gap:8px;flex-wrap:wrap}.leg button{border:2px solid;border-radius:12px;padding:0 12px;background:#fff}
 .leg .key{border-color:var(--gold);color:#2a3f6f}.leg .key.on{background:#ffdda6}
-.leg .proof{border-color:var(--ok);color:var(--ok)}.leg .proof.on{background:#cfe9d9}
+.leg .proof{border-color:var(--ok);color:var(--ok)}.leg .proof.on{background:#e4efe9}
 .leg .ask{border-color:var(--no);color:var(--no)}.leg .ask.on{background:#ffe7c1}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.cols{grid-template-columns:1fr}}
 .pr{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:0 12px;margin:4px 0;width:100%;text-align:right}
-.pr.sel{border-color:var(--ink);background:#fff3df}.pr.fx{border-color:var(--ok);background:#dff1e6;color:#14532f}.pr.sh{animation:sh .35s}
+.pr.sel{border-color:var(--ink);background:#fff3df}.pr.fx{border-color:var(--ok);background:#e4efe9;color:#24534a}.pr.sh{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
 .brick{background:#ffefd6;border:2px solid var(--gold);border-radius:12px;padding:2px 14px;margin:5px 0;animation:up .4s both}.brick b{color:var(--clay);margin-left:6px}
 .ev{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:2px 12px;margin:5px 0;width:100%;text-align:right}
-.ev.hit{border-color:var(--ok);background:#dff1e6}.ev.miss{border-color:var(--no);background:#fff1da}
+.ev.hit{border-color:var(--ok);background:#e4efe9}.ev.miss{border-color:var(--no);background:#fff1da}
 .eq{display:grid;gap:6px;margin-top:8px}.eq div{background:#ffefd6;border-radius:12px;padding:2px 14px;animation:up .4s both}.eq b{color:var(--clay)}
 .step{display:flex;gap:2px;margin:6px 0 12px}.step i{flex:1;height:10px;border-radius:6px;background:var(--line)}.step i.on{background:var(--ok)}.step i.cur{background:var(--gold)}
 .rd{border-top:1px dashed var(--line);padding:8px 0}.lv{display:flex;gap:6px;margin:4px 0}
@@ -53,7 +53,7 @@ textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:1
 .lv .l1{border-color:var(--no);color:var(--no)}.lv .l1.on{background:var(--no);color:#fff}
 .tabs{display:flex;gap:6px;margin:4px 0}.tabs button{flex:1}
 details.tx2{margin:10px 0}details.tx2>summary{cursor:pointer;color:var(--clay);list-style:none;text-align:center;border:2px dashed var(--line);border-radius:14px}
-.ed{border-bottom:2px dashed var(--gold);outline:0;padding:0 2px;border-radius:4px;cursor:text}.ed:focus{background:#ffefd6}.ed.ch{background:#e7f3ea}
+.ed{border-bottom:2px dashed var(--gold);outline:0;padding:0 2px;border-radius:4px;cursor:text}.ed:focus{background:#ffefd6}.ed.ch{background:#e4efe9}
 .edn{background:#ffefd6;border:2px solid var(--gold);border-radius:16px;padding:6px 14px;margin:8px 0;font-weight:600}
 .foot{text-align:center;color:var(--mut);font-weight:600;margin-top:18px}
 a.chip{text-decoration:none;display:inline-block}
@@ -133,7 +133,7 @@ r:function(){var R=D.read,tool="key";run([
   one()},
  function(b,done){b.innerHTML='<h2>ضدّ الكلمة، ومفردها</h2><p class="lead">أربط كل كلمة بضدّها، ثم كل جمع بمفرده.</p>';var n=0;function f(){if(++n===2)done()}pairs(b,R.vocab.opp,f,2);b.insertAdjacentHTML("beforeend",'<div class="mth"></div>');pairs(b,R.vocab.sing,f,4)}])},
 
-l:function(){var steps=[];D.ladder.forEach(function(L,li){var col=["#1f7a4a","#2a3f6f","#b3402a"][li];
+l:function(){var steps=[];D.ladder.forEach(function(L,li){var col=["#2e6a5a","#2a3f6f","#9a3b4a"][li];
  steps.push(function(b,done){tick(b,D.ladder.length,li);b.insertAdjacentHTML("beforeend",'<h2><span class="lvtag" style="background:'+col+'">'+hd(li+1)+'</span>المستوى ال'+esc(L.lv)+'</h2><p class="lead">'+esc(L.tag)+'</p>');
   if(EDIT){L.items.forEach(function(x,k){edItem(b,x,"ladder."+li+".items."+k)});done();return}
   var k=0,score=0,tot=0;L.items.forEach(function(x){if(x.k!=="say")tot++});

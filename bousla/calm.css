@@ -22,3 +22,7 @@ html body .mxb>summary,html body .mxb>summary b,html body .mxb>summary em,html b
 :root[data-theme="dark"]{--c-blue:#ffe6c2;--c-navy:#ffe6c2;--c-teal:#ffe6c2;--c-orange:#ffe6c2;--c-purple:#ffe6c2;--c-cyan:#ffe6c2;--c-gold:#ffe6c2;--c-rose:#ffe6c2;--c-violet:#ffe6c2;--c-leaf:#ffe6c2;--c-green:#ffe6c2;--c-sky:#ffe6c2}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-blue:#ffe6c2;--c-navy:#ffe6c2;--c-teal:#ffe6c2;--c-orange:#ffe6c2;--c-purple:#ffe6c2;--c-cyan:#ffe6c2;--c-gold:#ffe6c2;--c-rose:#ffe6c2;--c-violet:#ffe6c2;--c-leaf:#ffe6c2;--c-green:#ffe6c2;--c-sky:#ffe6c2}}
 :root:root:root:root body main .mxb>summary{background:#2a4170!important}
+/* وجوه الرضا بدرجة هادئة، فلا يشذّ لون عن الهوية */
+.faces button i,.wfb b[aria-hidden]{filter:grayscale(1) opacity(.8)}
+/* التنبيه بالذهبي العتيق */
+html body main .warn,html body .warn{border-color:#c9a44c}

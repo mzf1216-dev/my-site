@@ -49,7 +49,7 @@ table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid var(--b
 th{font-weight:500;color:var(--mut);font-size:.88rem}
 code{direction:ltr;display:inline-block;word-break:break-all;background:var(--bg);padding:4px 8px;border-radius:var(--r-sm)}
 .hide{display:none} .scroll{overflow-x:auto}
-@keyframes rej{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}.rg input.rej{animation:rej .35s;border-color:#d93025!important;background:#fff4e3!important;color:#b3261e!important}.rg input{width:62px;text-align:center;padding:5px 4px;border:1px solid var(--bd2);border-radius:var(--r-sm);background:var(--card);color:var(--tx);font:inherit}.rg input.ab{background:var(--soft);font-weight:700}.rg input.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}.rg th{text-align:center;white-space:nowrap}.rg td{text-align:center}.rg td:first-child{text-align:right;white-space:nowrap}.rg .gt,.rg .gp{background:var(--soft)}
+@keyframes rej{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}.rg input.rej{animation:rej .35s;border-color:#9a3b4a!important;background:#fff4e3!important;color:#9a3b4a!important}.rg input{width:62px;text-align:center;padding:5px 4px;border:1px solid var(--bd2);border-radius:var(--r-sm);background:var(--card);color:var(--tx);font:inherit}.rg input.ab{background:var(--soft);font-weight:700}.rg input.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}.rg th{text-align:center;white-space:nowrap}.rg td{text-align:center}.rg td:first-child{text-align:right;white-space:nowrap}.rg .gt,.rg .gp{background:var(--soft)}
 
 /* تبويبات */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -127,7 +127,7 @@ html body:has(.dd-p:not(.hide)) :is(.homeback,.theme-toggle){visibility:hidden}
 #qs .opt::after{opacity:.35;animation-duration:6s}
 #qs .opt:hover{transform:translateY(-2px);border-color:var(--qc)}
 #qs .opt:has(input[type=radio]:checked){background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 24%,var(--card)),color-mix(in srgb,var(--ok) 8%,var(--card)));border:2px solid var(--ok)}
-#qs .q .del{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:7px 18px;color:#fff;background:linear-gradient(180deg,#e5574a,#b3261e);font:700 1.05rem "El Messiri",var(--font);box-shadow:0 4px 12px rgba(179,38,30,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+#qs .q .del{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:7px 18px;color:#fff;background:linear-gradient(180deg,#9a3b4a,#9a3b4a);font:700 1.05rem "El Messiri",var(--font);box-shadow:0 4px 12px rgba(154,59,74,.35),inset 0 1px 0 rgba(255,255,255,.35)}
 .del .dot{width:9px;height:9px;border-radius:50%;background:#ffe8c2;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(99,129,197,.45),0 0 10px #ffe8c2}50%{opacity:.2;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){#ptd::after,#qs .qn::after,#qs .qt::after,#qs .opt::after{display:none}.del .dot{animation:none}}
@@ -139,7 +139,7 @@ html body:has(.dd-p:not(.hide)) :is(.homeback,.theme-toggle){visibility:hidden}
 .wsi-t{flex:1;min-width:200px}.wsi-t b{display:block;font:700 1.15rem/1.6 "El Messiri",var(--font);color:var(--tx)}.wsi-t span{display:block}
 .wsi .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:9px 20px;font:700 1.05rem "El Messiri",var(--font);color:#fff}
 .wsi .res-b{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on-ac);box-shadow:0 5px 14px color-mix(in srgb,var(--ac) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
-.wsi .del{background:linear-gradient(180deg,#e5574a,#b3261e);box-shadow:0 5px 14px rgba(179,38,30,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.wsi .del{background:linear-gradient(180deg,#9a3b4a,#9a3b4a);box-shadow:0 5px 14px rgba(154,59,74,.35),inset 0 1px 0 rgba(255,255,255,.35)}
 .wsi .btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(120%);animation:shine 4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.wsi .btn::after{display:none}}
 .ost{margin:0 0 10px;padding:10px 16px;border-radius:14px;font-weight:800;border:2px solid}
