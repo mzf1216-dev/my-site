@@ -113,12 +113,12 @@ function frame(x,d){
  else if(d==="d4"){rr(50,30,16,"#1f7a4a");rr(82,20,6,GOLD);x.font="150px sans-serif";[[190,230],[W-190,230],[190,H-110],[W-190,H-110]].forEach(function(p){x.fillText("🌴",p[0],p[1])})}
  else if(d==="d5"){x.fillStyle=NAVY;x.fillRect(0,0,W,46);x.fillRect(0,H-46,W,46);x.fillStyle=OR;x.fillRect(0,46,W,22);x.fillRect(0,H-68,W,22);rr(110,24,4,GOLD)}
  else{rr(50,100,20,GOLD);x.font="140px sans-serif";[[OR,W-140,190],[GOLD,140,190],[NAVY,W-140,H-90],["#1f7a4a",140,H-90]].forEach(function(a){x.fillStyle=a[0];x.fillText("★",a[1],a[2])})}}
-/* علامة بوصلة خفيفة: حلقات كخلفية المنصة، وفي مركزها حوض الباء ونقطتها */
+/* علامة بوصلة خفيفة: حلقات كخلفية المنصة، وفي مركزها الباء بلسانين ونقطتها */
 function wm(x,dk){var cx=W/2,cy=H/2,m=Math.min(W,H);x.save();x.beginPath();x.rect(100,100,W-200,H-200);x.clip();x.lineCap="round";
  x.strokeStyle=dk?"#FFF3E0":"#2a4170";x.lineWidth=3;x.globalAlpha=dk?.1:.09;for(var i=2;i<=9;i++){x.beginPath();x.arc(cx,cy,m*.085*i,0,7);x.stroke()}
  x.setLineDash([4,26]);x.lineWidth=16;x.beginPath();x.arc(cx,cy,m*.3825,0,7);x.stroke();x.setLineDash([]);
  var k=m*.0062;x.translate(cx-60*k,cy-62*k);x.scale(k,k);x.globalAlpha=dk?.13:.05;x.strokeStyle=x.fillStyle=dk?"#FFE6C2":"#cb6e47";x.lineWidth=8;
- x.beginPath();x.moveTo(20,44);x.bezierCurveTo(20,86,100,86,100,44);x.stroke();x.beginPath();x.arc(60,100,6.5,0,7);x.fill();x.restore()}
+ x.translate(60-81.5*.34,62+47*.34);x.scale(.34,.34);x.fill(new Path2D("M-8,-26 L-2,-26 C9,-26 12,-33 12,-46 L12,-160 C12,-171 7,-176 -7,-179 L-7,-185 L72,-185 C128,-185 154,-167 154,-141 C154,-119 137,-105 108,-99.5 C145,-95 170,-77 170,-49 C170,-15 135,4 82,4 L-8,4 Z M46,-170 L46,-105 L64,-105 C96,-105 111,-118 111,-139 C111,-158 97,-170 68,-170 Z M46,-93 L46,-11 L72,-11 C105,-11 123,-24 123,-50 C123,-76 104,-93 68,-93 Z"),"evenodd");x.fill(new Path2D("M80,29 C89,40 98,47 108,54 C98,61 89,68 80,79 C71,68 62,61 52,54 C62,47 71,40 80,29 Z"));x.restore()}
 var stk=[],sel=-1,drag=null;
 function render(list,mark){
  var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),F=$("fn").value,g=isG();

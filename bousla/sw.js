@@ -1,5 +1,5 @@
 /* بوصلة: عمل دون إنترنت. الشبكة أولًا (لتبقى النسخة حديثة)، ثم المحفوظ عند انقطاع الاتصال. */
-var CACHE = "bousla-v1";
+var CACHE = "bousla-v2";
 var CORE = ["./", "sijil/", "jadwal/", "awraq/", "waraqa/", "tokens.css", "components.css", "theme.js", "school.js","contrast.js","term2.js","sijil/students.js", "logo.svg", "manifest.webmanifest", "icons/icon-192.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
