@@ -290,6 +290,12 @@ html body #lsl .lpn[open]>summary.lph::after{content:"↩ اضغط للعودة"
 .rcs[hidden]{display:none!important}
 .rcnav{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:3;background:var(--card);padding:6px 0;margin-bottom:6px}
 .rcnav span{font-weight:800}.rcnav button:disabled{opacity:.4}
+/* الحقول لا تخرج عن خانتها: العرض يشمل الحشو والإطار */
+html body .field{box-sizing:border-box;max-width:100%;min-width:0}
+html body #lsl .lpb{box-sizing:border-box;padding:8px 12px 12px}
+html body #lsl .lpb .csg{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+html body #lsl .lpb .csg>label,html body #lsl .lpb .ta{min-width:0}
+html body #lsl .lpb select.field{text-overflow:ellipsis}
 .bvs{padding:10px 14px}
 .bvs h3{margin:4px 0 8px;color:var(--bc);font-size:1.08rem}
 .dtb{display:grid;gap:6px}
