@@ -1,6 +1,8 @@
 /* مرفقاتي: تصوير من الملف مباشرة، تحسين، وفهرس بالعناوين. كل شيء في جهاز المعلم (IndexedDB) ولا يُرسل لأحد. */
-(function(){
-var box=document.getElementById("att");if(!box||!window.indexedDB)return;
+/* لا يظهر إلا حين تستدعيه التجربة (cloud.js) */
+var readyDone;window.filesReady=new Promise(function(r){readyDone=r});
+window.startFiles=function(){
+var box=document.getElementById("att");if(!box||!window.indexedDB||box.dataset.on)return;box.dataset.on="1";
 var KINDS=["شكر وتقدير","دورة أو لقاء","حصص انتظار","نشاط مدرسي","مبادرة","أخرى"],MAX=10*1024*1024,db,url=null,kind="",pend=null;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function btn(c,x,f){var b=el("button",c,x);b.type="button";b.onclick=f;return b}
@@ -17,7 +19,7 @@ function close(v){v.remove();if(url){URL.revokeObjectURL(url);url=null}}
 function view(x){var v=el("div","av");url=URL.createObjectURL(x.blob);v.appendChild(el("b",null,x.title+" · "+hijri(x.date)));
  if(x.blob.type.indexOf("image/")===0){var i=el("img");i.src=url;i.alt=x.title;v.appendChild(i)}else{var a=el("a","abtn","افتح ملف PDF");a.href=url;a.target="_blank";a.rel="noopener";a.download=x.title+".pdf";v.appendChild(a)}
  var r=el("div","ar");r.appendChild(btn("abtn","إغلاق",function(){close(v)}));
- r.appendChild(btn("abtn alt","احذف",function(){if(!confirm("أحذف «"+x.title+"» من ملفك؟"))return;var q=store("readwrite").delete(x.id);q.onsuccess=function(){close(v);draw()}}));v.appendChild(r);document.body.appendChild(v)}
+ r.appendChild(btn("abtn alt","احذف",function(){if(!confirm("أحذف «"+x.title+"» من ملفك؟"))return;var q=store("readwrite").delete(x.id);q.onsuccess=function(){close(v);draw();if(x.cid){var g=JSON.parse(localStorage.getItem("bousla_trial_del")||"[]");g.push(x.cid);localStorage.setItem("bousla_trial_del",JSON.stringify(g));if(window.cloudSync)window.cloudSync()}}}));v.appendChild(r);document.body.appendChild(v)}
 /* الفهرس: العناوين وحدها مجموعة بنوعها، والصورة تظهر بالضغط. وتظهر الصور في الطباعة. */
 var prints=[];
 function draw(){all(function(list){var L=$("att-l");L.innerHTML="";prints.forEach(URL.revokeObjectURL);prints=[];
@@ -41,8 +43,8 @@ function editor(src){var turn=0,mode=1,out,v=el("div","av ed"),img=el("img"),nam
  ["كما هي","أوضح","أبيض وأسود"].forEach(function(t,i){modes.appendChild(btn("amd",t,function(){mode=i;paint()}))});
  v.appendChild(img);v.appendChild(modes);v.appendChild(btn("amd","أدِر الصورة",function(){turn=(turn+1)%4;paint()}));v.appendChild(name);
  var r=el("div","ar");r.appendChild(btn("abtn","احفظ في ملفي",function(){out.toBlob(function(b){add(b,name.value.trim()||kind,function(){v.remove()})},"image/jpeg",.85)}));r.appendChild(btn("abtn alt","إلغاء",function(){v.remove()}));v.appendChild(r);document.body.appendChild(v);paint()}
-function add(blob,title,done){var r=store("readwrite").add({title:title,kind:kind,date:today(),blob:blob});
- r.onsuccess=function(){say("حُفظ في فهرسك.");if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();done&&done();draw()};r.onerror=function(){say("تعذّر الحفظ على هذا الجهاز.")}}
+function add(blob,title,done){var r=store("readwrite").add({cid:newId(),title:title,kind:kind,date:today(),blob:blob});
+ r.onsuccess=function(){say("حُفظ في فهرسك.");if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();done&&done();draw();if(window.cloudSync)window.cloudSync()};r.onerror=function(){say("تعذّر الحفظ على هذا الجهاز.")}}
 function picked(){var f=this.files[0];this.value="";if(!f)return;
  if(f.type==="application/pdf"){if(f.size>MAX){say("الملف أكبر من ١٠ ميغابايت.");return}kind=kind||"أخرى";add(f,f.name.replace(/\.pdf$/i,"").slice(0,90));return}
  if(f.type.indexOf("image/")!==0){say("اختر صورة أو ملف PDF.");return}
@@ -50,5 +52,8 @@ function picked(){var f=this.files[0];this.value="";if(!f)return;
 $("att-c").onchange=picked;$("att-g").onchange=function(){kind="";picked.call(this)};
 var o=indexedDB.open("bousla_files",1);
 o.onupgradeneeded=function(){o.result.createObjectStore("files",{keyPath:"id",autoIncrement:true})};
-o.onsuccess=function(){db=o.result;box.hidden=false;draw()};
-})();
+o.onsuccess=function(){db=o.result;box.hidden=false;draw();readyDone()};
+function done(q){return new Promise(function(ok,no){q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}})}
+function newId(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+window.filesAPI={newId:newId,all:function(){return done(store("readonly").getAll())},put:function(x){return done(store("readwrite").put(x))},remove:function(id){return done(store("readwrite").delete(id))},redraw:draw};
+};

@@ -43,6 +43,11 @@ service cloud.firestore {
         && request.resource.data.devices.hasAll(resource.data.get('devices', []));
     }
 
+    // تجربة السحابة: مرفقات المشرف وسجل عمله، لا يقرؤها ولا يكتبها غيره
+    match /cloud/{u}/{rest=**} {
+      allow read, write: if isAdmin() && u == request.auth.uid;
+    }
+
     match /worksheets/{w} {
       // الطالب يقرأ الورقة (الأسئلة فقط، والمفتاح في مستند منفصل)
       allow get: if true;
