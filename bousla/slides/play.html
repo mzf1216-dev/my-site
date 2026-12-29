@@ -25,7 +25,7 @@ img.lt{background:#b85a34;border-radius:16px;padding:8px 14px}
 #hi b{display:block;font:400 2.3rem/1.2 Lalezar,Cairo,sans-serif;color:#b85a34;animation:w 1.9s ease-in-out infinite}
 #hi small{display:block;font-size:.9rem;color:#9c4826}
 .c .s+.s{margin-top:4px;color:#8a3d1f}
-.n{display:inline-block;position:relative;width:46px;height:42px;color:#b85a34}.n svg{position:absolute;inset:0}.n i{position:absolute;left:0;right:0;top:0;font-style:normal;font-weight:800}
+.n{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#ffe6c2;border:2px solid #c9891a;color:#2a4170;margin-inline:auto}.n i{font-style:normal;font-weight:800;line-height:1}
 footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 button,a.x{font:800 1.05rem Cairo,sans-serif;border:0;border-radius:999px;min-height:46px;padding:4px 22px;background:#b85a34;color:#fff;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
 button.alt,a.x{background:#2a4170}
@@ -42,11 +42,11 @@ button.alt,a.x{background:#2a4170}
 #end{display:flex;flex-direction:column;gap:18px;animation:r .7s ease both}#end h1{margin:0;font:400 2.6rem/1.5 Lalezar,Cairo,sans-serif;color:#2a4170}#end p{margin:0;font-size:1.3rem;color:#9c4826}#end b{font:700 2.6rem/1.7 'Aref Ruqaa',serif;color:#2a4170}
 #pg{white-space:nowrap}button,a.x{white-space:nowrap;padding-inline:16px}
 #nx.last{animation:h 1.4s ease-in-out infinite;outline:3px solid #2a4170;outline-offset:2px}
-@media(min-width:900px) and (min-height:600px){html{font-size:24px}.n{font-size:17px;zoom:1.3}#in{max-width:1100px}img{max-height:36vh}}
+@media(min-width:900px) and (min-height:600px){html{font-size:24px}.n{font-size:17px;zoom:1.2}#in{max-width:1100px}img{max-height:36vh}}
 #st{min-height:0}
 #top{display:flex;direction:ltr;justify-content:space-between;flex:none}#top button{direction:rtl}#edb{margin:8px 10px 0;margin-left:auto;order:2;font-size:.9rem;min-height:40px}#fin{margin:8px 10px 0;flex:none;justify-content:center;font-size:.9rem;min-height:40px;background:#2a4170;color:#FFF3E0}
 #ask{position:fixed;inset:0;z-index:5;background:#FFF3E0;color:#2a4170;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
-#ask[hidden],#fin[hidden],#edb[hidden],#edn[hidden]{display:none}
+#ask[hidden],#fin[hidden],#edb[hidden],#edn[hidden],#rvb[hidden]{display:none}
 #edn{background:#fff3d6;border:2px solid #c9891a;border-radius:16px;margin:6px 10px 0;padding:4px 12px;font-size:.85rem;text-align:center;flex:none}#edn button{font-size:.85rem;min-height:32px;padding:2px 14px;background:#2a4170}
 .ed{outline:2px dashed #c9891a;outline-offset:3px;border-radius:8px;cursor:text}#ask h2{margin:0;font:400 1.9rem/1.5 Lalezar,Cairo,sans-serif}
 #ask button{justify-content:center;min-width:220px;background:#2a4170;color:#FFF3E0}#ask button.go{background:#b85a34;color:#fff}
@@ -61,7 +61,7 @@ button.alt,a.x{background:#2a4170}
 /* الأحياء: تتسع الشريحة دون تمرير */
 @media(max-width:600px){#in.bio{gap:6px}#in.bio .c{padding:4px 10px;gap:8px}#in.bio .c>.s{font-size:.88rem;line-height:1.6}#in.bio>img{max-height:18vh!important}#in.bio .c>.s{line-height:1.5}#in.bio>.s.big{font-size:1.45rem}#in.bio .c>.n{zoom:.8}}
 @media(min-width:900px) and (min-height:600px){#in.bio>.s.big{font-size:1.6rem}#in.bio{gap:7px}#in.bio .c{padding-block:6px}body.editing #in.fig>img{top:24vh;height:61vh}#in.bio.fig{gap:6px}#in.bio.fig .c{padding:3px 12px}#in.bio.fig .c>.s{font-size:1rem;line-height:1.6}#in.bio.fig>.s.big{font-size:1.6rem}}
-.c.addc .n{color:#1F7A4A}
+.c.addc .n{color:#1F7A4A;background:#e3f3e9;border-color:#1F7A4A}
 #rvb{margin:8px 10px 0;order:1;font-size:.9rem;min-height:40px;background:#2a4170;color:#FFF3E0}
 #in.review{max-width:900px;gap:22px}#in.review *{animation:none!important}
 .rv{border:2px solid #c9891a;border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:8px}
@@ -84,7 +84,7 @@ body.reviewing #edn{display:block}
 var q=new URLSearchParams(location.search),d=q.get("d")||"",D,i=0,k=0,el=function(x){return document.getElementById(x)};
 function hd(n){return String(n).replace(/[0-9]/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[c]})}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function step(s,card){var h=(s.n?'<span class="n"><svg viewBox="0 0 62 58" width="46" height="42"><path d="M7 22 C5 46 57 46 55 22" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="31" cy="52" r="5" fill="currentColor"/></svg><i>'+hd(s.n)+'</i></span>':"")+s.t.filter(function(t){return s.k||typeof t[0]!="string"||!/^[٠-٩]{1,2}$/.test(t[0])}).map(function(t){var m=t[0];if(m.i)return'<img class="'+(m.l?"lt":"")+'" style="width:'+Math.round(Math.min(1,m.w*1.5)*100)+'%'+(m.h?";max-height:52vh;background:#fff;border-radius:14px;padding:6px":"")+'" src="web/img/'+m.i+'" alt="">';var ed=(EDIT||RV)&&t[0].indexOf("﴿")<0;return'<div '+(ed?'contenteditable="true" data-p="'+s.p+"."+s.t.indexOf(t)+'" ':"")+'class="'+(ed?"ed ":"")+'s'+(t[1]>=32&&(t[0].length<60||BIO)?" big":"")+(t[0].charAt(0)=="﴿"?" aya":"")+'">'+esc(t[0])+"</div>"}).join("");
+function step(s,card){var h=(s.n?'<span class="n"><i>'+hd(s.n)+'</i></span>':"")+s.t.filter(function(t){return s.k||typeof t[0]!="string"||!/^[٠-٩]{1,2}$/.test(t[0])}).map(function(t){var m=t[0];if(m.i)return'<img class="'+(m.l?"lt":"")+'" style="width:'+Math.round(Math.min(1,m.w*1.5)*100)+'%'+(m.h?";max-height:52vh;background:#fff;border-radius:14px;padding:6px":"")+'" src="web/img/'+m.i+'" alt="">';var ed=(EDIT||RV)&&t[0].indexOf("﴿")<0;return'<div '+(ed?'contenteditable="true" data-p="'+s.p+"."+s.t.indexOf(t)+'" ':"")+'class="'+(ed?"ed ":"")+'s'+(t[1]>=32&&(t[0].length<60||BIO)?" big":"")+(t[0].charAt(0)=="﴿"?" aya":"")+'">'+esc(t[0])+"</div>"}).join("");
 if(s.t.every(function(t){return t[0].i})&&!s.n)return h;return h?(card?'<div class="c '+card+(s.a?" ans":"")+'">'+h+"</div>":h):""}
 function steps(){return D[i].filter(function(s){return s.k>0})}
 function teaser(){var n=steps()[k].n;return'<div id="hi">'+(n?'<small>الفكرة '+hd(n)+'</small>':"")+'<b>؟</b><small>المس لتكشفها</small></div>'}
@@ -102,14 +102,15 @@ function resume(c){CL=c;var v=places()[d+"|"+CL];if(v&&v.i<D.length-1)ask("وق�
 function start(){var G=BIO?"ثاني ثانوي":AR?"رابع":"ثالث",c=[];try{c=JSON.parse(localStorage.getItem(BIO?"bousla_my_cls_bio":AR?"bousla_my_cls_ar4":"bousla_my_cls")||"[]")}catch(e){}
 if(!Array.isArray(c)||!c.length)c=[1,2,3,4,5].map(function(n){return G+" "+n});
 el("in").textContent="";if(c.length==1)resume(c[0]);else ask("لأي شعبة هذه الحصة؟",c.map(function(x){return[hd(x),function(){resume(x)}]}))}
-function finish(){if(!ready||mid||i>=D.length-1)return;if(EDIT)setEdit(false);mid=true;keep({i:i,k:k});el("in").className="";el("in").innerHTML=ending();el("st").scrollTop=0;el("fin").hidden=true;el("nx").className="";el("nx").textContent="التالي"}
+function finish(){if(!ready||mid||i>=D.length-1)return;if(EDIT)setEdit(false);mid=true;keep({i:i,k:k});el("in").className="";el("in").innerHTML=ending();el("st").scrollTop=0;el("fin").hidden=true;el("edb").hidden=el("rvb").hidden=true;el("nx").className="";el("nx").textContent="التالي"}
 function back(){mid=false;el("fin").hidden=false;draw()}
 /* شريحة الختام: تُضاف بعد آخر شريحة، واسم المعلم من بياناته المحفوظة */
 function ending(){var n="",g="";try{n=(localStorage.getItem("bousla_tname")||"").trim();g=localStorage.getItem("bousla_tgender")||""}catch(e){}
 return'<div id="end"><h1>'+(mid?"انتهت حصتنا لهذا اليوم":"انتهى درسنا لهذا اليوم")+"</h1>"+(n?"<p>"+(g=="f"?"محبتكم معلمتكم":"محبكم معلمكم")+"</p><b>أ. "+esc(n)+"</b>":"")+"</div>"}
 /* تذكير على آخر شريحة: «التالي» ينبض حتى لا تُنسى شريحة الختام */
 function remind(){var b=el("nx"),last=i==D.length-2&&k>=steps().length;b.className=last?"last":"";b.textContent=last?"التالي: الختام":"التالي";b.style.visibility=i==D.length-1?"hidden":""}
-function draw(add){if(EDIT&&!add)k=steps().length;el("edb").hidden=!mine()||i==D.length-1;el("edn").hidden=!EDIT;el("in").className=BIO?"bio"+(D[i].some(function(s){return s.t.some(function(t){return t[0].h})})?" fig":""):"";el("fin").hidden=i==D.length-1;if(i==D.length-1&&!add){keep(null);actDone();remind();el("in").innerHTML=ending();el("br").firstChild.style.width="100%";el("pg").textContent=hd(D.length)+" / "+hd(D.length);el("st").scrollTop=0;return}if(add>0){var pp=D[i].some(function(x){return!x.k&&x.t.some(function(t){return typeof t[0]=="string"&&t[0].length>1})});el("in").insertAdjacentHTML("beforeend",step(steps()[k-1],pp?"new pop":"new"))}else{var st=D[i].filter(function(s){return!s.k}).map(function(s){return step(s)}).join(""),c=steps().slice(0,k).map(function(s){return step(s,"old")}).join("");
+function draw(add){if(EDIT&&!add)k=steps().length;/* زرّا التعديل في الشريحة الأولى فقط حتى لا يشغلا الطلاب؛ ويبقى «انتهيت من لمستي» ما دام التعديل مفتوحًا */
+el("edb").hidden=!mine()||i==D.length-1||(i>0&&!EDIT);el("rvb").hidden=!mine()||i>0;el("edn").hidden=!EDIT;el("in").className=BIO?"bio"+(D[i].some(function(s){return s.t.some(function(t){return t[0].h})})?" fig":""):"";el("fin").hidden=i==D.length-1;if(i==D.length-1&&!add){keep(null);actDone();remind();el("in").innerHTML=ending();el("br").firstChild.style.width="100%";el("pg").textContent=hd(D.length)+" / "+hd(D.length);el("st").scrollTop=0;return}if(add>0){var pp=D[i].some(function(x){return!x.k&&x.t.some(function(t){return typeof t[0]=="string"&&t[0].length>1})});el("in").insertAdjacentHTML("beforeend",step(steps()[k-1],pp?"new pop":"new"))}else{var st=D[i].filter(function(s){return!s.k}).map(function(s){return step(s)}).join(""),c=steps().slice(0,k).map(function(s){return step(s,"old")}).join("");
 el("in").innerHTML=st+c}
 var h=el("hi");if(h)h.remove();if(k<steps().length)el("in").insertAdjacentHTML("beforeend",teaser());
 el("br").firstChild.style.width=((i+(steps().length?k/steps().length:1))/D.length*100)+"%";el("pg").textContent=hd(i+1)+" / "+hd(D.length);if(add)el("st").scrollTo({top:el("st").scrollHeight,behavior:"smooth"});else el("st").scrollTop=0;remind()}
