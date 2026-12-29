@@ -18,21 +18,25 @@ details summary{cursor:pointer}.mut{color:#2a4170}
 @media print{.back,.btn,.noprint{display:none!important}body{background:#fff;padding:0}.box{box-shadow:none;break-inside:avoid}}
 /* مرفقات من عملي */
 #att{padding:0 16px 14px;overflow:hidden;border-color:#2a4170}#att h2{background:#2a4170;color:#ffe6c2;margin:0 -16px 10px;padding:7px 16px}
-.af{display:grid;gap:8px;margin:10px 0}.af label{display:grid;gap:2px;font-weight:800}.af input,.af select{font:inherit;color:#2a4170;border:2px solid #2a4170;border-radius:12px;padding:8px 10px;background:#fff;width:100%}.af select{background:#ffe6c2}
-.af label.abtn,.abtn{display:block;text-align:center;cursor:pointer;border:0;border-radius:14px;background:#2a4170;color:#fff;font-weight:800;padding:10px}
+#att h3{background:#ffe6c2;border-radius:8px;padding:2px 10px;font-size:1rem;margin:10px 0 4px}
+.aq{font-weight:800;margin-top:14px;border-top:2px solid #ffe6c2;padding-top:10px}
+.ak{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0}.akb,.amd{font:800 .95rem Cairo,sans-serif;background:#ffe6c2;color:#2a4170;border:2px solid #2a4170;border-radius:14px;padding:10px 4px;cursor:pointer}
+.amd[aria-pressed=true]{background:#2a4170;color:#ffe6c2}
+.af2{display:block;text-align:center;border:5px double #2a4170;border-radius:14px;padding:6px;cursor:pointer;font-weight:800}
 #att-m{color:#2e6a5a;min-height:1.4em;text-align:center}.an{font-size:.86rem;background:#ffe6c2;border-radius:10px;padding:5px 10px}
-.ac{font-weight:800;margin-bottom:4px}.ai{display:flex;gap:10px;align-items:center;border-top:2px solid #ffe6c2;padding:8px 0}
-.am{flex:none;width:86px;height:86px;border:2px solid #2a4170;border-radius:12px;background:#fff;padding:0;overflow:hidden;cursor:pointer;display:grid;place-items:center;font:800 .8rem Cairo,sans-serif;color:#2a4170;text-decoration:none;text-align:center}
-.am img{width:100%;height:100%;object-fit:cover}.ax{flex:1;display:grid;gap:2px;justify-items:start}.ax span{font-size:.86rem}
-.ad{border:2px solid #2a4170;background:#fff;color:#2a4170;border-radius:10px;padding:0 14px;font:inherit;font-size:.86rem;cursor:pointer}
-.av{position:fixed;inset:0;z-index:90;background:#16223cee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}.av img{max-width:100%;max-height:82vh;border-radius:10px}.av button{width:160px}
-@media print{.am{width:45%;height:auto}.am img{height:auto;object-fit:contain}.av{display:none}}
+.ai{display:flex;gap:10px;align-items:center;width:100%;text-align:start;background:#fff;border:0;border-bottom:1px solid #ffe6c2;padding:7px 2px;font:inherit;color:#2a4170;cursor:pointer}
+.ai i{flex:none;font-style:normal;width:30px;height:30px;border-radius:50%;background:#2a4170;color:#ffe6c2;display:grid;place-items:center}.ai span{display:grid}.ai small{font-size:.82rem}
+.abtn{display:block;text-align:center;cursor:pointer;border:2px solid #2a4170;border-radius:14px;background:#2a4170;color:#fff;font:800 1rem Cairo,sans-serif;padding:8px 18px;text-decoration:none}.abtn.alt{background:#ffe6c2;color:#2a4170}
+.ap{display:none}
+.av{position:fixed;inset:0;z-index:90;background:#fff3e0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;overflow:auto;text-align:center}.av img{max-width:100%;max-height:60vh;border:2px solid #2a4170;border-radius:10px}
+.av .ar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.av input{width:100%;max-width:520px;font:inherit;color:#2a4170;border:2px solid #2a4170;border-radius:12px;padding:8px 10px;background:#fff;text-align:center}
+@media print{.ap{display:block;max-width:70%;margin:6px auto 12px}.av{display:none}.ai{break-after:avoid}}
 </style><link rel="stylesheet" href="../calm.css"></head><body><main>
 <a class="back" id="back" href="../rihla/">‹ رحلتي</a>
 <h1>ملف إنجازي</h1><p class="sub">يتجمّع وحده من عملك في المنصة</p>
+<section class="box" id="att" hidden></section>
 <section class="box" id="story"></section>
 <section class="box" id="lg"></section>
-<section class="box" id="att" hidden></section>
 <section class="box" id="wk"></section>
 <section class="box" id="ws"></section>
 <section class="box" id="pr"></section>
@@ -165,5 +169,5 @@ function render(){
  $("story").innerHTML='<h2>ما صنعتَه حتى الآن</h2><p class="story">'+(p.length?esc(story)+".":"ملفك يبدأ بأول يوم تدوّنه في «طوِّر نفسك»، أو أول ورقة عمل ترسلها لطلابك. لا تكتب فيه شيئًا، فهو يتجمّع من عملك.")+'</p>'}
 render();renderLog();
 fetch("../manhaj/"+(AR4?"tawzee-ar4-f2.json":"tawzee-f2-1448.json")).then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];render();renderLog()}).catch(function(){});
-</script><script src="files.js?v=1"></script>
+</script><script src="files.js?v=2"></script>
 </body></html>
