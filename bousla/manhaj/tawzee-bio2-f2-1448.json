@@ -160,13 +160,13 @@
      "unit": "التكاثر الخلوي",
      "title": "النمو الخلوي",
      "chapter": 7,
-     "page": 172
+     "page": 172, "slides": "bio2-18-cell-growth"
     },
     {
      "unit": "التكاثر الخلوي",
      "title": "الانقسام المتساوي وانقسام السيتوبلازم",
      "chapter": 7,
-     "page": 177
+     "page": 177, "slides": "bio2-19-mitosis"
     }
    ]
   },
@@ -179,7 +179,7 @@
      "unit": "التكاثر الخلوي",
      "title": "تنظيم دورة الخلية",
      "chapter": 7,
-     "page": 183
+     "page": 183, "slides": "bio2-20-regulation"
     },
     {
      "unit": "التكاثر الجنسي والوراثة",
