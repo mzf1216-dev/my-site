@@ -46,6 +46,11 @@ h1{font:400 2rem/1.4 Lalezar,Cairo,sans-serif;margin:0}
 #bulk{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#2a4170;color:#FFF3E0;border-radius:99px;padding:6px 8px 6px 18px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px #0004;white-space:nowrap}
 #bulk button{background:#FFF3E0;color:#2a4170;border-radius:99px}
 #bulk[hidden],.more[hidden]{display:none}
+/* التحديث: لفة واحدة ثم سطر بالنتيجة */
+#re.turn svg{animation:turn .7s ease-in-out}@keyframes turn{to{transform:rotate(360deg)}}
+#note{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#2a4170;color:#FFF3E0;border-radius:99px;padding:6px 20px;box-shadow:0 8px 24px #0004;white-space:nowrap;z-index:5}
+#note:empty{display:none}
+@media(prefers-reduced-motion:reduce){#re.turn svg{animation:none}}
 .hist{flex-basis:100%;margin:0;padding:0;list-style:none;font-size:.8rem;opacity:.85}
 /* السجل */
 .sheet{overflow-x:auto;border:1.5px solid #2a417033;border-radius:14px;background:#fff}
@@ -62,7 +67,7 @@ main{padding:12px 8px 90px}h1{font-size:1.6rem}
 .row{grid-template-columns:26px minmax(0,1fr) 36px;gap:6px 8px}
 .row>input{grid-column:1;grid-row:1}.who{grid-column:2;grid-row:1}.star{grid-column:3;grid-row:1;width:36px}
 .row>.em,.row>.date,.row>.acts{grid-column:2/4}.date small{display:inline;margin-inline-start:8px}.acts{justify-content:flex-start}}
-</style><link rel="stylesheet" href="../calm.css"></head><body><div id="app"><div class="msg">جارٍ التحميل…</div></div>
+</style><link rel="stylesheet" href="../calm.css"></head><body><div id="app"><div class="msg">جارٍ التحميل…</div></div><div id="note" role="status"></div>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -87,7 +92,7 @@ onAuthStateChanged(auth, u => {
   plain('<p>ادخل بحسابك.</p><button id="in">دخول بحساب قوقل</button><p id="er"></p>');
   document.getElementById("in").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => document.getElementById("er").textContent = "تعذّر الدخول (" + e.code + ")");
 });
-async function load() {
+async function load(quiet) {
   let admin = false;
   try { admin = (await getDoc(doc(db, "admins", user.uid))).exists(); } catch {}
   // التسجيل الأول: لا ينجح إلا للحساب المحدد في قواعد الحماية
@@ -100,7 +105,8 @@ async function load() {
     const g = await getDoc(doc(db, "settings", "gate")); gateOn = !!(g.exists() && g.data().on);
     list = (await getDocs(collection(db, "teachers"))).docs.map(d => ({id:d.id, ...d.data()}));
     list.forEach(t => { t.ms = t.createdAt && t.createdAt.toMillis ? t.createdAt.toMillis() : 0; });
-    draw();
+    if (!quiet) draw();
+    return true;
   } catch (e) { fail(e); }
 }
 // الاسم يصل هكذا: «الاسم · المدرسة · المادة»
@@ -218,7 +224,7 @@ app.addEventListener("click", async e => {
     if (b.dataset.tab) { tab = b.dataset.tab; onlyMarked = false; state = ""; return draw(); }
     if (b.dataset.state) { state = state === b.dataset.state ? "" : b.dataset.state; return draw(); }
     if (b.id === "csv") return csv();
-    if (b.id === "re") return load();
+    if (b.id === "re") return refresh(b);
     if (b.id === "out") return signOut(auth);
     if (b.id === "mk") { onlyMarked = !onlyMarked; return draw(); }
     if (b.id === "sw") { await setDoc(doc(db, "settings", "gate"), {on:!gateOn}); gateOn = !gateOn; return draw(); }
@@ -247,5 +253,18 @@ app.addEventListener("click", async e => {
     await save(t, patch); draw();
   } catch (x) { fail(x); }
 });
+let noteTimer;
+function note(text) { const n = document.getElementById("note"); n.textContent = text; clearTimeout(noteTimer); noteTimer = setTimeout(() => { n.textContent = ""; }, 3000); }
+const arrived = n => n === 1 ? "وصل طلب جديد." : n === 2 ? "وصل طلبان جديدان." : n <= 10 ? "وصلت " + num(n) + " طلبات جديدة." : "وصل " + num(n) + " طلبًا جديدًا.";
+async function refresh(b) {
+  const before = new Set(list.map(t => t.id));
+  b.disabled = true; b.classList.add("turn"); note("جارٍ التحديث…");
+  // لا يُعاد رسم العمود إلا بعد أن تتم اللفة
+  const [ok] = await Promise.all([load(true), new Promise(r => setTimeout(r, 700))]);
+  b.disabled = false; b.classList.remove("turn"); if (ok) draw();
+  if (!ok) return note("تعذّر التحديث.");
+  const n = list.filter(t => t.status === "pending" && !before.has(t.id)).length;
+  note(n ? arrived(n) : "لا طلبات جديدة.");
+}
 function fail(e) { alert("تعذّر التنفيذ (" + (e.code || e.message) + ")"); }
 </script></body></html>
