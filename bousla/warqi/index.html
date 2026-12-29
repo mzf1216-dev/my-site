@@ -12,7 +12,7 @@ canvas{max-width:100%;border-radius:10px;margin-top:8px}table{width:100%;border-
 input[type=file]{display:none}#sheet{background:#fff}#sheet svg{display:block;width:100%;height:auto}
 .msg{color:#a84f2b;font-weight:700}
 @media print{@page{size:A4;margin:8mm}body{background:#fff}main{max-width:none;padding:0}#sheet{margin:0;padding:0;border:0;border-radius:0}main>:not(#sheet){display:none}#sheet svg{width:auto;height:270mm;margin:auto}}
-</style></head><body><main>
+</style><link rel="stylesheet" href="../calm.css"></head><body><main>
 <h1>التصحيح الورقي <small>(تجريبي)</small></h1>
 <div class="c"><b>١. اطبع ورقة الإجابة</b><br>عدد الأسئلة: <select id="n"></select> <button class="b" onclick="print()">طباعة</button></div>
 <div class="c"><b>٢. النموذج:</b> ظلّل الإجابات الصحيحة في ورقة، وصوّرها.<br><label class="b">صوّر النموذج<input type="file" accept="image/*" capture="environment" id="fk"></label> <span id="ks"></span></div>
@@ -88,7 +88,7 @@ function load(file,isKey){
   img.src=URL.createObjectURL(file);
 }
 function show(){
-  $("ks").textContent=S.key?"✅ حُفظ النموذج":"";
+  $("ks").textContent=S.key?"حُفظ النموذج":"";
   if(!S.st.length){$("res").innerHTML="";return}
   var h='<div class="c"><b>الدرجات ('+ar(S.st.length)+')</b><table><tr><th>رقم الطالب</th><th>الدرجة</th></tr>'+S.st.map(function(s){return"<tr><td>"+s.who+"</td><td>"+ar(s.score)+" / "+ar(S.n)+"</td></tr>"}).join("")+'</table><b>الإتقان لكل سؤال</b><table><tr><th>السؤال</th><th>نسبة الصواب</th></tr>';
   for(var q=0;q<S.n;q++){var p=Math.round(100*S.st.filter(function(s){return s.ans[q]===S.key[q]}).length/S.st.length);h+="<tr><td>"+ar(q+1)+"</td><td"+(p<70?' class="msg"':"")+">"+ar(p)+"٪</td></tr>"}

@@ -32,7 +32,7 @@ main{padding-bottom:100px!important}
 .swg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.swc{border:2px solid;border-radius:14px;padding:8px;background:#fffaf0;color:#1f2e52;display:flex;flex-direction:column;gap:4px}.swc small{color:#6b5a3a}.swc em{color:#8a7a5a;font-size:.85rem}.swi{background:#fff;border-radius:8px;padding:5px 8px;display:flex;justify-content:space-between;gap:6px;font-size:.92rem}.swx{border:0;background:none;color:#b85a34;font-weight:800;font-size:1.1rem}
 .wk{font-weight:800;color:#2a4170;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 </style><link rel="stylesheet" href="ruh.css?v=3"><link rel="stylesheet" href="hub.css?v=6"><script src="../jur.js"></script>
-</head><body><main>
+<link rel="stylesheet" href="../calm.css"></head><body><main>
 <a class="homeback bkx" id="home" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة</span></a>
 <h1>رحلتي</h1><p class="sub">لك أنت أولًا، ثم لطلابك</p>
 <section id="zad"></section>
@@ -42,22 +42,22 @@ main{padding-bottom:100px!important}
 <div id="top" hidden>
 <button type="button" class="door" data-p="day" aria-expanded="false"><em>☀️</em><span>نصائح للحصة<small>لمن أرادها، وليست قائمة أعمال</small></span></button>
 <section class="pan" id="day"></section>
-<button type="button" class="door o" data-p="trip" aria-expanded="false"><em>🧭</em><span>رحلتي مع العام<small>خمس محطات، في كل محطة ما يطمئنك ثم ما ينفع طلابك</small></span></button>
+<button type="button" class="door o" data-p="trip" aria-expanded="false"><em></em><span>رحلتي مع العام<small>خمس محطات، في كل محطة ما يطمئنك ثم ما ينفع طلابك</small></span></button>
 <section class="pan" id="trip"></section>
 <a class="door o" id="injaz" href="../injaz/"><em>🗂️</em><span>ملف إنجازي<small>يتجمّع وحده من عملك في المنصة</small></span></a>
 <button type="button" class="door" data-p="grow" aria-expanded="false"><em>🌱</em><span>طوِّر نفسك<small>دقيقة في آخر يومك، تكتبها لنفسك وحدك</small></span></button>
 <section class="pan" id="grow"></section>
 <a class="door o" data-go="sijil/#bl"><em>🎯</em><span>أهدافي السلوكية<small>أفعال بلوم ومولّد الأهداف في سجل المتابعة</small></span></a>
 <a class="door" id="fhm" hidden data-go="fahm/"><em>📖</em><span>ورشة الفهم القرائي<small>مجالس علم وتمهّل والحمامة المطوقة: أتوقع، ألخّص، أستنتج، أربط، وأقيّم نفسي</small></span></a>
-<a class="door" id="mhr" hidden data-go="mahara/"><em>🧭</em><span>مهارات طلابي<small>بطاقتا القراءة الجهرية والإملاء، على دروس توزيعك</small></span></a>
-<a class="door" data-go="awraq/#sheets"><em>📊</em><span>أثري في طلابي<small>ورقة من بنك الدروس، ثم نتائج كل هدف وعلاجه</small></span></a>
+<a class="door" id="mhr" hidden data-go="mahara/"><em></em><span>مهارات طلابي<small>بطاقتا القراءة الجهرية والإملاء، على دروس توزيعك</small></span></a>
+<a class="door" data-go="awraq/#sheets"><em></em><span>أثري في طلابي<small>ورقة من بنك الدروس، ثم نتائج كل هدف وعلاجه</small></span></a>
 </div>
 </main>
 <script src="zad.js?v=6"></script>
 <script src="ruh.js?v=6"></script>
 <script>
 var AR4=/[?&]s=ar4(&|$)/.test(location.search), Q4=AR4?"?s=ar4":"";
-var AR="٠١٢٣٤٥", CAT=["🌟 الموهوبون","♿ ذوو الإعاقة","🧩 المتعثرون"];
+var AR="٠١٢٣٤٥", CAT=["الموهوبون","ذوو الإعاقة","المتعثرون"];
 var G="https://www.moe.gov.sa/media/uploads/dd/dd3e4abe4ba3942d6c1786e98265e6d88d63833b1b7c457c9f9300bdd9ea0a2a.pdf";
 /* 0 رمز · 1 المحطة · 2 العنوان · 3 لك أولًا · 4 خطوة صغيرة · 5 [الاستراتيجية، نصها من الدليل، الصفحة] · 6 الفئات */
 var S=[
@@ -132,7 +132,7 @@ DAY.forEach(function(s,i){
  var T=$("day"),b=document.createElement("button");b.type="button";b.className="st"+(i%2?" o":"");b.setAttribute("aria-expanded","false");b.innerHTML=badge(i+1)+'<span>'+s[1]+'<small>'+s[2]+'</small></span><em>'+s[0]+'</em>';
  var p=document.createElement("section");p.className="pan";p.innerHTML='<div class="box"><ul>'+s[3].map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><div class="row">'+s[4].map(function(t){return'<a class="btn alt" href="'+url(t[1])+'">'+t[0]+'</a>'}).join("")+'</div></div>';
  b.onclick=function(){toggle(b,p,T)};T.appendChild(b);T.appendChild(p)});
-var rf=document.createElement("details");rf.className="box";rf.innerHTML='<summary>📚 مراجعنا</summary><ul>'+[["دليل برنامج تنمية الدافعية لرفع المستوى التحصيلي — وزارة التعليم",G],["قواعد السلوك والمواظبة ١٤٤٧ — صفحة الأنظمة بوزارة التعليم",QW],["مبادئ التدريس، باراك روزنشاين (٢٠١٢) — بالإنجليزية",RS],["تدخلات القراءة للصفوف ٤–٩ — معهد علوم التربية الأمريكي، بالإنجليزية",IES],["التصرف المهم في أوقات التوتر — منظمة الصحة العالمية",WHO]].map(function(r){return'<li><a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+'</a></li>'}).join("")+'</ul><p>الخطوات مختصرة بصياغتنا، فارجع إلى الأصل للتفصيل.</p>';$("day").appendChild(rf);
+var rf=document.createElement("details");rf.className="box";rf.innerHTML='<summary>مراجعنا</summary><ul>'+[["دليل برنامج تنمية الدافعية لرفع المستوى التحصيلي — وزارة التعليم",G],["قواعد السلوك والمواظبة ١٤٤٧ — صفحة الأنظمة بوزارة التعليم",QW],["مبادئ التدريس، باراك روزنشاين (٢٠١٢) — بالإنجليزية",RS],["تدخلات القراءة للصفوف ٤–٩ — معهد علوم التربية الأمريكي، بالإنجليزية",IES],["التصرف المهم في أوقات التوتر — منظمة الصحة العالمية",WHO]].map(function(r){return'<li><a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+'</a></li>'}).join("")+'</ul><p>الخطوات مختصرة بصياغتنا، فارجع إلى الأصل للتفصيل.</p>';$("day").appendChild(rf);
 
 /* ===== رحلتي مع العام ===== */
 var EV=["سهولة الموقع ومصادره","أثره في تيسير عملي","أثره في تحصيل طلابي"];
@@ -283,7 +283,7 @@ function impact(){
   var f=a[0],l=a[a.length-1],ks=Object.keys(l.o).filter(function(o){return o in f.o});if(!ks.length)continue;
   var av=function(z){return Math.round(ks.reduce(function(s,o){return s+z.o[o]},0)/ks.length)},cls=k.slice(k.lastIndexOf("_")+1);
   if(av(l)>av(f))up.push({n:l.n||"درس من بنك الدروس",from:av(f),to:av(l)});
-  var fd=feeds(f.t,l.t,l.n);out.push('<div class="ind">'+esc(l.n||"درس من بنك الدروس")+(cls==="all"?"":" · "+esc(cls))+"<br><b>من "+nd(av(f))+"٪ إلى "+nd(av(l))+"٪"+(av(l)>av(f)?" 🌟":"")+"</b><br><small>ما سجّلتَه بين الورقتين: "+(fd.length?fd.slice(0,3).map(esc).join("؛ "):"لا شرارة ولا خطوة بعد")+"</small></div>")}}catch(e){}
+  var fd=feeds(f.t,l.t,l.n);out.push('<div class="ind">'+esc(l.n||"درس من بنك الدروس")+(cls==="all"?"":" · "+esc(cls))+"<br><b>من "+nd(av(f))+"٪ إلى "+nd(av(l))+"٪"+(av(l)>av(f)?" ":"")+"</b><br><small>ما سجّلتَه بين الورقتين: "+(fd.length?fd.slice(0,3).map(esc).join("؛ "):"لا شرارة ولا خطوة بعد")+"</small></div>")}}catch(e){}
  window.upLessons=function(){return up};
  return out.length?out.join(""):"<p>أرسل ورقتين للدرس نفسه من «أثري في طلابي»، فيظهر هنا ما تغيّر.</p>"}
 impact();document.dispatchEvent(new Event("jar"));
@@ -300,10 +300,10 @@ function grow(){
  var all=Object.keys(IND).map(function(i){return[i,IND[i][0]]}).concat(d.own.map(function(o){return[o.id,o.t]}));
  var pk=ds(new Date(+W[0].slice(0,4),+W[0].slice(5,7)-1,+W[0].slice(8)-7)),pv=d.swot[pk];
  if(pv&&pv.step&&!pv.did)h+='<div class="box"><h2>نويتَ في أسبوعك الماضي</h2><p>'+esc(pv.step)+'</p><div class="row"><button type="button" class="chip" data-swdid="y">جرّبتها</button><button type="button" class="chip" data-swdid="l">ليس بعد</button><button type="button" class="chip" data-swdid="n">لم تناسبني</button></div></div>';
- h+='<details class="box" data-d="x"><summary>🧭 تحليلي الأسبوعي (SWOT)</summary>'+swotBox(d)+'</details>';
- h+='<details class="box" data-d="w"><summary>📅 حصادي الأسبوعي'+(wi&&wi.num?' · الأسبوع '+nd(wi.num):'')+(complete(d)?'':' 🔒')+'</summary>'+week(d)+'</details>'
-  +'<details class="box" data-d="i"><summary>📊 أثري في تحقق أهداف الدروس عند طلابي</summary>'+impact()+'</details>'
-  +'<details class="box" data-d="m"><summary>✏️ مؤشراتي (اختر واكتب)</summary><div class="row">'+all.map(function(a){return'<button type="button" class="chip'+(d.off.indexOf(a[0])<0?" on":"")+'" data-t="'+a[0]+'">'+esc(a[1])+'</button>'}).join("")+'</div><div class="row"><input class="txt" id="own" maxlength="80" placeholder="مؤشر بكلماتك"><button type="button" class="btn" data-add style="flex:0 0 90px">أضف</button></div></details>'
+ h+='<details class="box" data-d="x"><summary>تحليلي الأسبوعي (SWOT)</summary>'+swotBox(d)+'</details>';
+ h+='<details class="box" data-d="w"><summary>حصادي الأسبوعي'+(wi&&wi.num?' · الأسبوع '+nd(wi.num):'')+(complete(d)?'':' 🔒')+'</summary>'+week(d)+'</details>'
+  +'<details class="box" data-d="i"><summary>أثري في تحقق أهداف الدروس عند طلابي</summary>'+impact()+'</details>'
+  +'<details class="box" data-d="m"><summary>مؤشراتي (اختر واكتب)</summary><div class="row">'+all.map(function(a){return'<button type="button" class="chip'+(d.off.indexOf(a[0])<0?" on":"")+'" data-t="'+a[0]+'">'+esc(a[1])+'</button>'}).join("")+'</div><div class="row"><input class="txt" id="own" maxlength="80" placeholder="مؤشر بكلماتك"><button type="button" class="btn" data-add style="flex:0 0 90px">أضف</button></div></details>'
   +'<details class="box" data-d="s"><summary>🔒 خصوصيتي ونسختي</summary><p>ما تكتبه هنا يُحفظ في <b>هذا المتصفح فقط</b>، ولا يُرسل لأحد. ومن يستعمل جهازك قد يراه. احفظ نسخة حتى لا يضيع.</p><div class="row"><button type="button" class="btn" data-save>احفظ نسختي</button><label class="btn alt">استرجاع<input type="file" id="imp" accept=".json" hidden></label><button type="button" class="btn alt" data-wipe>امسح الكل</button></div><p class="msg" id="gm"></p></details>';
  var G3=$("grow");G3.innerHTML=h;
  [].forEach.call(G3.querySelectorAll("details"),function(x){x.open=!!openD[x.dataset.d];x.ontoggle=function(){openD[x.dataset.d]=x.open}});

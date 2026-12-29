@@ -84,7 +84,7 @@ function drawGrid() {
 /* لوحة «مسميات الخانات وتوزيع الدرجات» */
 function colsUI(box) {
   if ($("colb")) return;
-  box.insertAdjacentHTML("beforebegin", '<button type="button" class="btn btn-primary" id="colb" style="margin-top:10px;width:100%">✏️ مسميات الخانات وتوزيع الدرجات</button><div id="colp" hidden></div>');
+  box.insertAdjacentHTML("beforebegin", '<button type="button" class="btn btn-primary" id="colb" style="margin-top:10px;width:100%">مسميات الخانات وتوزيع الدرجات</button><div id="colp" hidden></div>');
   $("colb").onclick = () => $("colp").hidden ? openCols() : ($("colp").hidden = true);
   box.addEventListener("click", e => { const b = e.target.closest(".colh"); if (b) openCols(b.dataset.col); });
 }
@@ -309,14 +309,14 @@ function preview(out) {
 
 function init() {
   const root = $("rasd"); if (!root) return;
-  root.innerHTML = '<div class="card"><h2 style="margin:0 0 4px">🧮 رصد الدرجات (المسودة)</h2>'
+  root.innerHTML = '<div class="card"><h2 style="margin:0 0 4px">رصد الدرجات (المسودة)</h2>'
     + '<details class="help"><summary>ⓘ محتار؟ كيف أرصد الدرجات</summary><ol><li>اختر <b>الفصل</b> و<b>الفترة</b>.</li><li>اكتب الدرجات في الجدول (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير)، وتُحفظ فور كتابتها.</li><li>اكتب <b>غ</b> للغائب بدون عذر، و<b>ع</b> للغائب بعذر.</li><li>المسودة <b>لا تنعكس مباشرة</b> على سجل المتابعة: افتح السجل واضغط <b>المسودة ← السجل</b>، فيظهر المجموع في خانتين: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</li></ol></details>'
     + '<div class="schbox"></div>'
     + '<div class="row" style="margin-top:8px"><div id="rcb" class="chp" role="group" aria-label="الفصل"></div><select id="rc" class="hide">' + CLS.concat(ALL).map(c => '<option>' + c + '</option>').join("") + '</select>'
-    + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2"' + (P2_OPEN ? "" : " disabled") + '>' + (P2_OPEN ? "" : "🔒 ") + 'الفترة الثانية</option></select></label></div>'
+    + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2"' + (P2_OPEN ? "" : " disabled") + '>' + 'الفترة الثانية' + (P2_OPEN ? "" : " (مغلقة)") + '</option></select></label></div>'
     + '<div id="rg"></div></div>'
-    + '<div class="card"><h2 style="margin:0 0 4px">📝 رصد ورقة عمل أو اختبار ورقي</h2><details class="help"><summary>ⓘ لماذا أرصد من هنا؟</summary><p>كل ورقة أو اختبار ترصده هنا أو تستورده يُحسب في المؤشر المبكر، ويظهر للطالب بعد ٤ أوراق عمل و٣ اختبارات.</p></details><details><summary class="btn">فتح الرصد</summary><div id="pb"></div></details></div>'
-    + '<div class="card" id="imp"><h2 style="margin:0 0 4px">📥 استيراد درجات من ورقة عمل أو اختبار أسبوعي أو فتري إلى المسودة</h2><div id="ib"></div></div>';
+    + '<div class="card"><h2 style="margin:0 0 4px">رصد ورقة عمل أو اختبار ورقي</h2><details class="help"><summary>ⓘ لماذا أرصد من هنا؟</summary><p>كل ورقة أو اختبار ترصده هنا أو تستورده يُحسب في المؤشر المبكر، ويظهر للطالب بعد ٤ أوراق عمل و٣ اختبارات.</p></details><details><summary class="btn">فتح الرصد</summary><div id="pb"></div></details></div>'
+    + '<div class="card" id="imp"><h2 style="margin:0 0 4px">استيراد درجات من ورقة عمل أو اختبار أسبوعي أو فتري إلى المسودة</h2><div id="ib"></div></div>';
   $("rc").value = cls; $("rp").value = per;
   const paintC = () => { $("rcb").innerHTML = A5.concat(ALL).map(c => '<button type="button" class="chip-b' + (c === cls ? " on" : "") + '" data-c="' + c + '" aria-pressed="' + (c === cls) + '"' + (okCls(c) ? "" : ' disabled title="ليس من فصولك"') + '>' + clsName(c) + '</button>').join(""); };
   const pick = c => { cls = c; $("rc").value = c; localStorage.setItem("bousla_rasd_c", c); paintC(); drawGrid(); resetImp(); };
