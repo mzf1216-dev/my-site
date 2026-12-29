@@ -78,3 +78,9 @@ body{font-size:16px}
 /* البطاقات التي تناسب وجه اليوم: كحلية ممتلئة، والبقية بيضاء */
 #tiles:not(.one) .tl.sug{background:#2a4170;color:#ffe6c2;border-color:#2a4170;box-shadow:0 4px 0 #ffd796}
 #tiles:not(.one) .tl.sug .ti{background:#ffe6c2}#tiles:not(.one) .tl.sug .ti svg{stroke:#2a4170}
+/* «تحليلي الأسبوعي»: خانات الإدخال والاختيار كبيرة تُقرأ */
+#grow #swt{font-size:1.1rem;min-height:52px}
+#grow #swo,#grow #swe{font-size:1.2rem;font-weight:800;min-height:54px;background-color:#ffe6c2;color:#2a4170;padding:6px 10px}
+#grow #swo option,#grow #swe option{font-size:1.1rem}
+#grow #swp{font-size:1.02rem;margin:8px 0}#grow [data-swadd]{font-size:1.1rem;min-height:50px;width:100%}
+#grow .swc b{font-size:1.15rem}#grow .swc small,#grow .swc em{font-size:.95rem}
