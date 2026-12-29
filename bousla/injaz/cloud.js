@@ -36,6 +36,7 @@ async function run() {
       busy = false; if (again) { again = false; sync(); }
     }
     window.cloudSync = sync;
+    const an = document.querySelector("#att .an"); if (an) an.textContent = "لا تصوّر وجوه الطلاب ولا أسماءهم ولا درجاتهم. المرفقات في جهازك وفي حسابك (تجربة).";
     document.querySelector("[data-note]").textContent = "سجل عملك ومرفقاتك تُحفظ أيضًا في حسابك (تجربة)، وباقي ما هنا في جهازك وحده.";
     await window.filesReady; sync();
   });
