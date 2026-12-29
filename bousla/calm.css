@@ -26,3 +26,5 @@ html body .mxb>summary,html body .mxb>summary b,html body .mxb>summary em,html b
 .faces button i,.wfb b[aria-hidden]{filter:grayscale(1) opacity(.8)}
 /* التنبيه بالذهبي العتيق */
 html body main .warn,html body .warn{border-color:#c9a44c}
+/* عدّاد أسئلة الفهم القرائي: رقم سكري على كحلي */
+html body .rcst span b{background:#2a4170!important;color:#FFF3E0!important;-webkit-text-fill-color:#FFF3E0!important;box-shadow:0 0 0 1px #ffe6c2}
