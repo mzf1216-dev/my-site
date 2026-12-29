@@ -84,3 +84,8 @@ body{font-size:16px}
 #grow #swo option,#grow #swe option{font-size:1.1rem}
 #grow #swp{font-size:1.02rem;margin:8px 0}#grow [data-swadd]{font-size:1.1rem;min-height:50px;width:100%}
 #grow .swc b{font-size:1.15rem}#grow .swc small,#grow .swc em{font-size:.95rem}
+/* نتيجة التحليل داخل الحصاد: على ترتيب الألوان نفسه وبخط معتدل */
+#grow details[data-d="w"] .box.me{background:#fff;border:2px solid #2a4170;border-radius:14px;padding:0 10px 10px;font-size:.95rem;text-align:start;color:#2a4170;overflow:hidden}
+#grow details[data-d="w"] .box.me h2{font:700 1.02rem Cairo,sans-serif;background:#2a4170;color:#ffe6c2;margin:0 -10px 6px;padding:7px 12px}
+#grow details[data-d="w"] .box.me p{margin:6px 0}
+#grow details[data-d="w"] .box.me b{display:block;background:#ffe6c2;color:#2a4170;border-radius:8px;padding:2px 10px;margin:8px 0 2px}
