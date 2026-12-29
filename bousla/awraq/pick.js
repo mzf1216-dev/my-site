@@ -1,14 +1,14 @@
 /* نافذة سحب الأسئلة في «نموذج من إعدادك»: اسحب (تختار بنفسك) أو اختر لي (توزّعها المنصة) */
 window.PICK = (function () {
   var css = '#pk{position:fixed;inset:0;z-index:9000;background:rgba(20,31,55,.6);display:flex;align-items:flex-end;justify-content:center}'
-    + '#pk .bx{background:#fff3e0;color:#2a3f6f;width:100%;max-width:720px;height:92dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}'
-    + '#pk h3{margin:0;font-size:1.25rem;color:#2a3f6f;background:none}#pk .hd,#pk .ft{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;flex:none}'
+    + '#pk .bx{background:#fff3e0;color:#2a4170;width:100%;max-width:720px;height:92dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}'
+    + '#pk h3{margin:0;font-size:1.25rem;color:#2a4170;background:none}#pk .hd,#pk .ft{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;flex:none}'
     + '#pk .bd{flex:1;overflow:auto;padding:0 14px 12px}#pk .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}'
-    + '#pk button{font:inherit;font-weight:800;border:2px solid #2a3f6f;border-radius:99px;min-height:44px;padding:4px 16px;background:#fff;color:#2a3f6f;cursor:pointer;box-shadow:none;margin:0;width:auto}'
-    + '#pk button.on{background:#2a3f6f;color:#fff3e0}#pk button.go{background:#2a3f6f;border-color:#2a3f6f;color:#fff}#pk button:disabled{opacity:.5}'
-    + '#pk select,#pk input[type=number]{font:inherit;font-weight:700;width:100%;min-height:46px;border-radius:14px;border:2px solid #2a3f6f;background:#fff;color:#2a3f6f;padding:4px 12px;margin:0 0 10px}'
-    + '#pk label.r{display:flex;gap:10px;align-items:flex-start;background:#fff;color:#2a3f6f;border:2px solid #ffda9f;border-radius:14px;padding:10px;margin:0 0 8px;font-weight:700;line-height:1.7;text-align:start;cursor:pointer}'
-    + '#pk label.r.sel{border-color:#2a3f6f}#pk label.r input{width:22px;height:22px;flex:none;margin:4px 0 0;accent-color:#2a3f6f}#pk label.r small{display:block;color:inherit;opacity:.85}#pk p{color:#2a3f6f;margin:8px 0;font-weight:700}';
+    + '#pk button{font:inherit;font-weight:800;border:2px solid #2a4170;border-radius:99px;min-height:44px;padding:4px 16px;background:#fff;color:#2a4170;cursor:pointer;box-shadow:none;margin:0;width:auto}'
+    + '#pk button.on{background:#2a4170;color:#fff3e0}#pk button.go{background:#2a4170;border-color:#2a4170;color:#fff}#pk button:disabled{opacity:.5}'
+    + '#pk select,#pk input[type=number]{font:inherit;font-weight:700;width:100%;min-height:46px;border-radius:14px;border:2px solid #2a4170;background:#fff;color:#2a4170;padding:4px 12px;margin:0 0 10px}'
+    + '#pk label.r{display:flex;gap:10px;align-items:flex-start;background:#fff;color:#2a4170;border:2px solid #ffda9f;border-radius:14px;padding:10px;margin:0 0 8px;font-weight:700;line-height:1.7;text-align:start;cursor:pointer}'
+    + '#pk label.r.sel{border-color:#2a4170}#pk label.r input{width:22px;height:22px;flex:none;margin:4px 0 0;accent-color:#2a4170}#pk label.r small{display:block;color:inherit;opacity:.85}#pk p{color:#2a4170;margin:8px 0;font-weight:700}';
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function close() { var e = document.getElementById("pk"); if (e) e.remove(); }

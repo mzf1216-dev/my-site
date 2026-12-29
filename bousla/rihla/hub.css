@@ -2,12 +2,12 @@
 #mood .faces button{font-size:.92rem;padding:2px}#mood .faces button i{font-size:1.35rem}
 #zad .zad{padding:10px 14px;margin-bottom:12px}#zad .zad .zt{font-size:1.12rem;line-height:1.8}#zad .row>*{font-size:.95rem;padding:6px}
 #tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;scroll-margin-top:8px}
-.tl{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid #ffd796;border-radius:20px;background:#fff;padding:10px 4px;color:#2a3f6f;font-weight:800;box-shadow:0 4px 0 #ffd796;transition:transform .15s}
+.tl{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid #ffd796;border-radius:20px;background:#fff;padding:10px 4px;color:#2a4170;font-weight:800;box-shadow:0 4px 0 #ffd796;transition:transform .15s}
 .tl:active{transform:scale(.94)}.tl b{font-size:.98rem;line-height:1.4}
-.ti{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#2a3f6f}.c1 .ti{background:#2a3f6f}.c2 .ti{background:#2a3f6f}
+.ti{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#2a4170}.c1 .ti{background:#2a4170}.c2 .ti{background:#2a4170}
 .ti svg{width:30px;height:30px;fill:none;stroke:#fff3e0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-#tiles.one{display:block}.tl.on{flex-direction:row;gap:12px;width:100%;padding:8px 14px;background:#2a3f6f;color:#fff;border-color:#2a3f6f;box-shadow:none;margin-bottom:10px}
-.tl.on .ti{width:44px;height:44px;background:#2a3f6f}.tl.on b{font-size:1.3rem;flex:1;text-align:right}
+#tiles.one{display:block}.tl.on{flex-direction:row;gap:12px;width:100%;padding:8px 14px;background:#2a4170;color:#fff;border-color:#2a4170;box-shadow:none;margin-bottom:10px}
+.tl.on .ti{width:44px;height:44px;background:#2a4170}.tl.on b{font-size:1.3rem;flex:1;text-align:right}
 .tl[hidden]{display:none}
 #stage>.hp,#stage .rd{animation:pop .35s ease-out}#stage .rd{margin:0}#stage .rh{display:none}#stage .rp{margin-top:0}
 #stage .hp>details>summary{display:none}#today{margin:0}
@@ -30,14 +30,14 @@ h1{font-size:2rem;line-height:1.5}.sub{margin:-8px 0 8px}#mood{margin-bottom:10p
 #grow.pan.on{display:flex;flex-wrap:wrap;gap:0 10px}#grow>*{width:100%}#grow>details.box:not([open]){width:calc(50% - 5px);text-align:center;display:grid;place-items:center;padding:12px 6px}
 #grow>details.box:not([open])>summary{list-style:none;font-size:1rem;line-height:1.6}#grow>details.box>summary::-webkit-details-marker{display:none}
 /* المعتمد: «تغذيتك الراجعة» لوحة تكريم، وكل ما يُختار ذهبي لا أزرق */
-*{-webkit-tap-highlight-color:rgba(42,63,111,.25)}
-#grow .box.me{background:linear-gradient(180deg,#fff6e8,#ffe8c2);color:#16223c;border:6px double #2a3f6f;border-radius:22px;text-align:center;font-size:1.12rem}
-#grow .box.me h2{color:#2a3f6f;font:700 1.9rem "Aref Ruqaa",serif;margin:0 0 8px}#grow .box.me p{margin:6px 0}#grow .box.me b{display:block;color:#2a3f6f}
-.faces button.on,.chip.on,.chips button.on,#mood .faces button.on,.tl.on{background:linear-gradient(135deg,#ffd28a,#2a3f6f)!important;border-color:#2a3f6f!important;color:#0d1322!important}
+*{-webkit-tap-highlight-color:rgba(42,65,112,.25)}
+#grow .box.me{background:linear-gradient(180deg,#fff6e8,#ffe6c2);color:#16223c;border:6px double #2a4170;border-radius:22px;text-align:center;font-size:1.12rem}
+#grow .box.me h2{color:#2a4170;font:700 1.9rem "Aref Ruqaa",serif;margin:0 0 8px}#grow .box.me p{margin:6px 0}#grow .box.me b{display:block;color:#2a4170}
+.faces button.on,.chip.on,.chips button.on,#mood .faces button.on,.tl.on{background:linear-gradient(135deg,#ffd28a,#2a4170)!important;border-color:#2a4170!important;color:#0d1322!important}
 
 /* «زادك اليوم» صار دائرة في صفحة المرحلة */
 #zad .box.me.zad{display:none}
 
-.tl.sug{order:-1;border-color:#2a3f6f;box-shadow:0 4px 0 #2a3f6f,0 0 0 3px rgba(42,63,111,.25)}
+.tl.sug{order:-1;border-color:#2a4170;box-shadow:0 4px 0 #2a4170,0 0 0 3px rgba(42,65,112,.25)}
 #tiles.one .tl.sug{order:0}
-#mood .fit{text-align:center;margin-top:8px;color:#2a3f6f;font-weight:700}
+#mood .fit{text-align:center;margin-top:8px;color:#2a4170;font-weight:700}

@@ -12,7 +12,7 @@ function link(u){var a=u.split("#");return"../"+a[0]+(AR4?"?s=ar4":"")+(a[1]?"#"
 function leaf(t,l){var a=jar(),d=new Date().toDateString();if(a.some(function(m){return m.t===t&&new Date(m.id).toDateString()===d}))return;a.push(l?{id:Date.now(),t:t,l:l}:{id:Date.now(),t:t});if(keep(a))document.dispatchEvent(new Event("jar"))}
 function ups(){return window.upLessons?window.upLessons():[]}
 var day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-function baa(n){return'<span class="rb"><svg viewBox="0 0 42 42"><path d="M6 12c0 24 30 24 30 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="21" cy="37" r="3.2" fill="#2a3f6f"/></svg><i>'+nd(n)+'</i></span>'}
+function baa(n){return'<span class="rb"><svg viewBox="0 0 42 42"><path d="M6 12c0 24 30 24 30 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="21" cy="37" r="3.2" fill="#2a4170"/></svg><i>'+nd(n)+'</i></span>'}
 
 var LET=[
 "أعرف أنك تعود أحيانًا إلى بيتك وفي رأسك درس لم يمشِ كما أردت. هذا ليس فشلًا، هذا قلب مشغول بطلابه. ضعه الليلة جانبًا، وغدًا تجرّبه بطريقة أخرى.",
@@ -71,7 +71,7 @@ box.innerHTML=DOORS.map(function(d,i){return'<div class="rd'+(i%2?" rd2":"")+'">
 
 /* رسالة */
 var li=day%LET.length;
-$("rpa").innerHTML='<button type="button" class="env" id="env" aria-label="افتح الرسالة"><svg viewBox="0 0 200 130"><rect x="4" y="4" width="192" height="122" rx="12" fill="#ffe8c2" stroke="#2a3f6f" stroke-width="4"/><path d="M6 10l94 68 94-68" fill="none" stroke="#2a3f6f" stroke-width="4"/><circle cx="100" cy="78" r="17" fill="#2a3f6f"/></svg><b>إليك أيها المعلم، اضغط لتفتحها</b></button><div class="paper" id="pap" hidden><p id="lt"></p><p class="sg">من زميل يعرف ما تحمله</p><button type="button" class="rbtn" id="ln2">رسالة أخرى</button></div>';
+$("rpa").innerHTML='<button type="button" class="env" id="env" aria-label="افتح الرسالة"><svg viewBox="0 0 200 130"><rect x="4" y="4" width="192" height="122" rx="12" fill="#ffe6c2" stroke="#2a4170" stroke-width="4"/><path d="M6 10l94 68 94-68" fill="none" stroke="#2a4170" stroke-width="4"/><circle cx="100" cy="78" r="17" fill="#2a4170"/></svg><b>إليك أيها المعلم، اضغط لتفتحها</b></button><div class="paper" id="pap" hidden><p id="lt"></p><p class="sg">من زميل يعرف ما تحمله</p><button type="button" class="rbtn" id="ln2">رسالة أخرى</button></div>';
 function letter(){$("lt").textContent=LET[li];var p=$("pap");p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop")}
 $("env").onclick=function(){this.hidden=true;$("pap").hidden=false;letter()};
 /* الرسالة والشرارة تتبعان حال اليوم فعلًا: ثقيل → كلمات مطمئنة وشرارات خفيفة، جميل → ما يحتفي ويجرّب جديدًا */
@@ -91,8 +91,8 @@ window.RUHMOOD=function(v){MV=v;var l=letSet(),s=spSet();li=l[day%l.length];si=s
 
 /* شجرة الأثر */
 $("rpc").innerHTML='<div id="tree"></div><p class="rc" id="tc"></p><div id="tfr"></div><textarea id="tw" maxlength="300" placeholder="طالب ابتسم، سؤال أدهشك، حصة مشت كما تحب…"></textarea><button type="button" class="rbtn" id="ts">علّقها في الشجرة</button><button type="button" class="rbtn alt" id="tg">ذكّرني بلحظة جميلة</button><p class="got" id="tm" role="status"></p><p class="rn">تبقى في هذا المتصفح وحده، ولا يراها غيرك.</p><button type="button" class="rz" id="tz">ابدأ شجرة جديدة</button>';
-function tree(){var up=ups(),n=jar().length,s='<svg viewBox="0 0 300 230" role="img" aria-label="شجرة أثرك"><path d="M150 224V140M150 172L112 140M150 158l40-34" stroke="#2a3f6f" stroke-width="11" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="92" rx="138" ry="86" fill="#2a3f6f" opacity=".08"/><path d="M90 226h120" stroke="#2a3f6f" stroke-width="5" stroke-linecap="round"/>';
- for(var i=0;i<Math.min(n,60);i++){var r=Math.sqrt((i+.6)/60),a=i*2.39996,x=150+Math.cos(a)*r*122,y=96+Math.sin(a)*r*72;s+='<circle class="lf'+(i===n-1?" new":"")+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="11" fill="'+["#2a3f6f","#2a3f6f","#2a3f6f"][i%3]+'"/>'}
+function tree(){var up=ups(),n=jar().length,s='<svg viewBox="0 0 300 230" role="img" aria-label="شجرة أثرك"><path d="M150 224V140M150 172L112 140M150 158l40-34" stroke="#2a4170" stroke-width="11" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="92" rx="138" ry="86" fill="#2a4170" opacity=".08"/><path d="M90 226h120" stroke="#2a4170" stroke-width="5" stroke-linecap="round"/>';
+ for(var i=0;i<Math.min(n,60);i++){var r=Math.sqrt((i+.6)/60),a=i*2.39996,x=150+Math.cos(a)*r*122,y=96+Math.sin(a)*r*72;s+='<circle class="lf'+(i===n-1?" new":"")+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="11" fill="'+["#2a4170","#2a4170","#2a4170"][i%3]+'"/>'}
  up.slice(0,8).forEach(function(u,i){s+='<circle class="fr" cx="'+(84+i*19)+'" cy="'+(118+(i%2)*16)+'" r="12"/>'});
  $("tree").innerHTML=s+'</svg>';
  $("tfr").innerHTML=up.length?'<b>ثمار من نتائج طلابك</b>'+up.map(function(u){return'<p>'+esc(u.n)+": من "+nd(u.from)+"٪ إلى "+nd(u.to)+"٪</p>"}).join(""):'<p class="rn">حين ترتفع نتيجة درس في <a href="'+link("awraq/#sheets")+'">أوراق العمل</a> تظهر هنا ثمرة من نفسها.</p>';
@@ -123,7 +123,7 @@ gems();
 
 /* دورة البوصلة */
 var RING=[["jadwal/","جدولك","يحدد درس اليوم"],["sijil/","الدرس","ومنه الشرارة والورقة"],["awraq/#sheets","ورقة العمل","نتيجتها تُثمر في شجرتك"],["sijil/#plan","العلاج","لمن لم يصل بعد"],["c","شجرتك","تذكّرك في اليوم الثقيل"],["d","كلمتك","تعود ورقة جديدة"]];
-$("rpf").innerHTML='<svg class="needle" viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#2a3f6f"/><path d="M21 6l5 15h-10z" fill="#2a3f6f"/><path d="M21 36l-5-15h10z" fill="#fff3e0"/></svg>'+RING.map(function(r,i){var in1=r[0].length===1,t=baa(i+1)+'<span><b>'+r[1]+'</b>'+r[2]+'</span>';return in1?'<button type="button" class="rg" data-o="'+r[0]+'">'+t+'</button>':'<a class="rg" href="'+link(r[0])+'">'+t+'</a>'}).join("")+'<p class="rc">ثم تدور من جديد.</p>';
+$("rpf").innerHTML='<svg class="needle" viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#2a4170"/><path d="M21 6l5 15h-10z" fill="#2a4170"/><path d="M21 36l-5-15h10z" fill="#fff3e0"/></svg>'+RING.map(function(r,i){var in1=r[0].length===1,t=baa(i+1)+'<span><b>'+r[1]+'</b>'+r[2]+'</span>';return in1?'<button type="button" class="rg" data-o="'+r[0]+'">'+t+'</button>':'<a class="rg" href="'+link(r[0])+'">'+t+'</a>'}).join("")+'<p class="rc">ثم تدور من جديد.</p>';
 window.RUH=function(k){var p=$("rp"+k);if(p.hidden)p.previousSibling.click();else p.previousSibling.scrollIntoView({behavior:"smooth"});if(k==="a")$("env").click();if(k==="c")$("tg").click()};
 box.addEventListener("click",function(e){var b=e.target.closest("[data-o]");if(!b)return;if(b.dataset.o==="b"&&b.classList.contains("gl")){si=0;spark()}window.RUH(b.dataset.o)});
 })();

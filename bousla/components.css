@@ -49,10 +49,10 @@ textarea.field{min-height:70px;resize:vertical}
 
 /* رجوع إلى أدوات الفترة، وشروحات تُفتح وتُقفل بالضغط */
 /* زر العودة الموحّد (هوية بوصلة): بطاقة مدوّرة بإبرة البوصلة */
-.bkx{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 24px;font-family:inherit;font-size:17px;font-weight:700;line-height:1.5;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:0 6px 18px rgba(42,63,111,.14);text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.bkx{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 24px;font-family:inherit;font-size:17px;font-weight:700;line-height:1.5;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:0 6px 18px rgba(42,65,112,.14);text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s}
 .bkc{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--tx);color:var(--card)}
 .bkx>*{pointer-events:none}.bkn{transform-origin:12px 12px;transition:transform .35s}
-.bkx:hover,.bkx:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(42,63,111,.22)}.bkx:hover .bkn{transform:rotate(-18deg)}
+.bkx:hover,.bkx:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(42,65,112,.22)}.bkx:hover .bkn{transform:rotate(-18deg)}
 @media (prefers-reduced-motion:reduce){.bkx,.bkn{transition:none}}
 html body a.bkx,html body button.bkx{color:var(--tx)}
 .homeback{margin:0 0 12px}
@@ -92,8 +92,8 @@ html body:has(#rasd:not(.hide) .bkbar) main{padding-bottom:180px}
 }
 /* شكل زر العودة: برتقالي يبرز على الخلفية في الوضعين، والبوصلة في دائرة بيضاء */
 @media screen{
-html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{background:linear-gradient(135deg,#2a3f6f,#2a3f6f)!important;color:#fff!important;border:3px solid #fff!important;font-family:"El Messiri",var(--font);font-weight:700;white-space:nowrap;box-shadow:0 0 0 2px #2a3f6f,0 10px 26px rgba(0,0,0,.3)!important}
-html body .bkx .bkc{background:#fff!important;color:#2a3f6f!important;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{background:linear-gradient(135deg,#2a4170,#2a4170)!important;color:#fff!important;border:3px solid #fff!important;font-family:"El Messiri",var(--font);font-weight:700;white-space:nowrap;box-shadow:0 0 0 2px #2a4170,0 10px 26px rgba(0,0,0,.3)!important}
+html body .bkx .bkc{background:#fff!important;color:#2a4170!important;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
 }
 html body .theme-toggle{background:var(--tx);color:var(--bg);border:2px solid var(--ac)}
 
@@ -117,7 +117,7 @@ html body .mxn::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
 /* وضوح الكتابة فوق الأزرق: عناوين المساعدة والتنبيهات والاختيار المحدد */
 .help>summary{color:inherit}
-html body .chip-b.on{background:#2a3f6f!important;border-color:#2a3f6f!important;color:#fff!important}
+html body .chip-b.on{background:#2a4170!important;border-color:#2a4170!important;color:#fff!important}
 html body main .warn{color:color-mix(in srgb,var(--bad) 40%,var(--tx))}
 
 /* الحاسب: «عودة» في هامش خاص بها يمين الشاشة، فلا تدخل على الجداول أبدًا */
@@ -127,12 +127,12 @@ html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{flex-dir
 }
 
 /* الأزرار الرئيسية بلون المنصة البرتقالي المحمر، لا بالوردي */
-html body .btn.btn-primary{background:#2a3f6f!important;border-color:#2a3f6f!important;color:#fff!important}
+html body .btn.btn-primary{background:#2a4170!important;border-color:#2a4170!important;color:#fff!important}
 
 /* إطار زر «عودة»: أزرق في الوضع الفاتح، وسكري في الداكن */
-html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{border-color:#2a3f6f!important}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body a.homeback.bkx,html:not([data-theme="light"]) body .ph a.back.bkx,html:not([data-theme="light"]) body #bkRow .bkx{border-color:#ffe8c2!important}}
-html[data-theme="dark"] body a.homeback.bkx,html[data-theme="dark"] body .ph a.back.bkx,html[data-theme="dark"] body #bkRow .bkx{border-color:#ffe8c2!important}
+html body a.homeback.bkx,html body .ph a.back.bkx,html body #bkRow .bkx{border-color:#2a4170!important}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body a.homeback.bkx,html:not([data-theme="light"]) body .ph a.back.bkx,html:not([data-theme="light"]) body #bkRow .bkx{border-color:#ffe6c2!important}}
+html[data-theme="dark"] body a.homeback.bkx,html[data-theme="dark"] body .ph a.back.bkx,html[data-theme="dark"] body #bkRow .bkx{border-color:#ffe6c2!important}
 
 /* زر العودة في الجوال: دائرة صغيرة تختفي أثناء السحب ثم تعود بوميض */
 @media (max-width:700px){

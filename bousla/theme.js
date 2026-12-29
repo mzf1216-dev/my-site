@@ -81,7 +81,7 @@ if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",s
   });
   document.addEventListener('pointerdown',function(){if(cur){cur.classList.remove('kb-cur');cur=null;}});
   var st=document.createElement('style');
-  st.textContent='html body .kb-cur{outline:4px solid #2a3f6f!important;outline-offset:2px}html body tr.kb-cur>td{background:#ffe8c2!important;color:#2a3f6f!important}';
+  st.textContent='html body .kb-cur{outline:4px solid #2a4170!important;outline-offset:2px}html body tr.kb-cur>td{background:#ffe6c2!important;color:#2a4170!important}';
   document.head.appendChild(st);
 })();
 
