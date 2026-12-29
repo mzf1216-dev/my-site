@@ -11,24 +11,26 @@ function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+
 function hijri(k){try{var d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8),12);return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){return k}}
 function store(m){return db.transaction("files",m).objectStore("files")}
 function all(done){var r=store("readonly").getAll();r.onsuccess=function(){done(r.result.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id}))}}
-box.innerHTML='<h2>فهرس مرفقاتي</h2><div id="att-l"></div><div class="noprint"><p class="aq">لتضيف: اضغط نوع العمل، فتفتح الكاميرا.</p><div class="ak" id="att-k"></div><label class="af2">أو اختر صورة أو ملف PDF من جهازك<input type="file" id="att-g" accept="image/*,application/pdf" hidden></label><input type="file" id="att-c" accept="image/*" capture="environment" hidden><p id="att-m" role="status"></p><p class="an">لا تصوّر وجوه الطلاب ولا أسماءهم ولا درجاتهم. المرفقات في جهازك وحده، فاحتفظ بأصلها.</p></div>';
-var $=function(i){return document.getElementById(i)};
+box.innerHTML='<h2>مرفقاتي</h2><div class="noprint"><button type="button" class="shoot" id="att-s">صوّر ورقة</button><label class="af2">أو اختر صورة أو ملف PDF من جهازك<input type="file" id="att-g" accept="image/*,application/pdf" hidden></label><input type="file" id="att-c" accept="image/*" capture="environment" hidden><p id="att-m" role="status"></p></div><div id="att-l"></div><p class="an noprint">لا تصوّر وجوه الطلاب ولا أسماءهم ولا درجاتهم. المرفقات في جهازك وحده، فاحتفظ بأصلها.</p>';
+var $=function(i){return document.getElementById(i)},openK={};
 function say(t){$("att-m").textContent=t}
-KINDS.forEach(function(k){$("att-k").appendChild(btn("akb",k,function(){kind=k;say("");$("att-c").click()}))});
+$("att-s").onclick=function(){kind="";say("");$("att-c").click()};
+function chips(onpick){var w=el("div","ak");KINDS.forEach(function(k){var b=btn("akb",k,function(){kind=k;[].forEach.call(w.children,function(x){x.setAttribute("aria-pressed",x===b)});onpick&&onpick()});b.setAttribute("aria-pressed",k===kind);w.appendChild(b)});return w}
 function close(v){v.remove();if(url){URL.revokeObjectURL(url);url=null}}
 function view(x){var v=el("div","av");url=URL.createObjectURL(x.blob);v.appendChild(el("b",null,x.title+" · "+hijri(x.date)));
  if(x.blob.type.indexOf("image/")===0){var i=el("img");i.src=url;i.alt=x.title;v.appendChild(i)}else{var a=el("a","abtn","افتح ملف PDF");a.href=url;a.target="_blank";a.rel="noopener";a.download=x.title+".pdf";v.appendChild(a)}
  var r=el("div","ar");r.appendChild(btn("abtn","إغلاق",function(){close(v)}));
  r.appendChild(btn("abtn alt","احذف",function(){if(!confirm("أحذف «"+x.title+"» من ملفك؟"))return;var q=store("readwrite").delete(x.id);q.onsuccess=function(){close(v);draw();if(x.cid){var g=JSON.parse(localStorage.getItem("bousla_trial_del")||"[]");g.push(x.cid);localStorage.setItem("bousla_trial_del",JSON.stringify(g));if(window.cloudSync)window.cloudSync()}}}));v.appendChild(r);document.body.appendChild(v)}
-/* الفهرس: العناوين وحدها مجموعة بنوعها، والصورة تظهر بالضغط. وتظهر الصور في الطباعة. */
+/* الفهرس: مجلد لكل نوع، يُفتح فتظهر عناوينه، والصورة تظهر بالضغط على العنوان. وتظهر الصور في الطباعة. */
 var prints=[];
 function draw(){all(function(list){var L=$("att-l");L.innerHTML="";prints.forEach(URL.revokeObjectURL);prints=[];
- if(!list.length){L.appendChild(el("p",null,"فهرسك فارغ. أول ما تصوّر يظهر العنوان هنا."));return}
+ if(!list.length){L.appendChild(el("p",null,"لا مرفقات بعد. أول ما تصوّر يظهر مجلده هنا."));return}
  var kinds=KINDS.concat(list.map(function(x){return x.kind}).filter(function(k){return KINDS.indexOf(k)<0}));
  kinds.forEach(function(k,n){if(kinds.indexOf(k)!==n)return;var g=list.filter(function(x){return x.kind===k});if(!g.length)return;
-  L.appendChild(el("h3",null,k+" ("+nd(g.length)+")"));
-  g.forEach(function(x,i){var b=btn("ai","",function(){view(x)});b.appendChild(el("i",null,nd(i+1)));var t=el("span");t.appendChild(el("b",null,x.title));t.appendChild(el("small",null,hijri(x.date)));b.appendChild(t);L.appendChild(b);
-   if(x.blob.type.indexOf("image/")===0){var p=el("img","ap");p.src=URL.createObjectURL(x.blob);prints.push(p.src);p.alt=x.title;L.appendChild(p)}})})})}
+  var h=btn("fd","",function(){openK[k]=!openK[k];draw()});h.setAttribute("aria-expanded",!!openK[k]);h.appendChild(el("b",null,k));h.appendChild(el("i",null,nd(g.length)));L.appendChild(h);
+  var w=el("div","fl"+(openK[k]?"":" off"));L.appendChild(w);
+  g.forEach(function(x,i){var b=btn("ai","",function(){view(x)});b.appendChild(el("i",null,nd(i+1)));var t=el("span");t.appendChild(el("b",null,x.title));t.appendChild(el("small",null,hijri(x.date)));b.appendChild(t);w.appendChild(b);
+   if(x.blob.type.indexOf("image/")===0){var p=el("img","ap");p.src=URL.createObjectURL(x.blob);prints.push(p.src);p.alt=x.title;w.appendChild(p)}})})})}
 /* شاشة ما بعد التصوير: تحسين وتدوير وعنوان جاهز */
 function load(f,done){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){var s=Math.min(1,1600/Math.max(i.width,i.height)),c=el("canvas");c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);done(c)};i.onerror=function(){URL.revokeObjectURL(u);done(null)};i.src=u}
 function render(src,turn,mode){var c=el("canvas"),side=turn%2;c.width=side?src.height:src.width;c.height=side?src.width:src.height;var x=c.getContext("2d");x.translate(c.width/2,c.height/2);x.rotate(turn*Math.PI/2);x.drawImage(src,-src.width/2,-src.height/2);
@@ -38,18 +40,18 @@ function render(src,turn,mode){var c=el("canvas"),side=turn%2;c.width=side?src.h
   var k=255/(hi-lo);for(j=0;j<p.length;j+=4){if(mode===2){var g=((p[j]*3+p[j+1]*6+p[j+2])/10-lo)*k;p[j]=p[j+1]=p[j+2]=g}else{p[j]=(p[j]-lo)*k;p[j+1]=(p[j+1]-lo)*k;p[j+2]=(p[j+2]-lo)*k}}
   x.putImageData(d,0,0)}
  return c}
-function editor(src){var turn=0,mode=1,out,v=el("div","av ed"),img=el("img"),name=el("input"),modes=el("div","ar");name.maxLength=90;name.value=kind;name.setAttribute("aria-label","العنوان");
+function editor(src){var turn=0,mode=1,out,v=el("div","av ed"),img=el("img"),name=el("input"),modes=el("div","ar");name.maxLength=90;name.placeholder="العنوان (اختياري)";name.setAttribute("aria-label","العنوان");var warn=el("p","aw");
  function paint(){out=render(src,turn,mode);img.src=out.toDataURL("image/jpeg",.85);[].forEach.call(modes.children,function(b,i){b.setAttribute("aria-pressed",i===mode)})}
  ["كما هي","أوضح","أبيض وأسود"].forEach(function(t,i){modes.appendChild(btn("amd",t,function(){mode=i;paint()}))});
- v.appendChild(img);v.appendChild(modes);v.appendChild(btn("amd","أدِر الصورة",function(){turn=(turn+1)%4;paint()}));v.appendChild(name);
- var r=el("div","ar");r.appendChild(btn("abtn","احفظ في ملفي",function(){out.toBlob(function(b){add(b,name.value.trim()||kind,function(){v.remove()})},"image/jpeg",.85)}));r.appendChild(btn("abtn alt","إلغاء",function(){v.remove()}));v.appendChild(r);document.body.appendChild(v);paint()}
+ v.appendChild(img);v.appendChild(modes);v.appendChild(btn("amd","أدِر الصورة",function(){turn=(turn+1)%4;paint()}));v.appendChild(el("p","aq","ما نوعه؟"));v.appendChild(chips(function(){warn.textContent=""}));v.appendChild(name);v.appendChild(warn);
+ var r=el("div","ar");r.appendChild(btn("abtn","احفظ في ملفي",function(){if(!kind){warn.textContent="اختر نوع العمل أولًا.";return}openK[kind]=true;out.toBlob(function(b){add(b,name.value.trim()||kind,function(){v.remove()})},"image/jpeg",.85)}));r.appendChild(btn("abtn alt","إلغاء",function(){v.remove()}));v.appendChild(r);document.body.appendChild(v);paint()}
 function add(blob,title,done){var r=store("readwrite").add({cid:newId(),title:title,kind:kind,date:today(),blob:blob});
  r.onsuccess=function(){say("حُفظ في فهرسك.");if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();done&&done();draw();if(window.cloudSync)window.cloudSync()};r.onerror=function(){say("تعذّر الحفظ على هذا الجهاز.")}}
 function picked(){var f=this.files[0];this.value="";if(!f)return;
- if(f.type==="application/pdf"){if(f.size>MAX){say("الملف أكبر من ١٠ ميغابايت.");return}kind=kind||"أخرى";add(f,f.name.replace(/\.pdf$/i,"").slice(0,90));return}
+ if(f.type==="application/pdf"){if(f.size>MAX){say("الملف أكبر من ١٠ ميغابايت.");return}kind="أخرى";openK[kind]=true;add(f,f.name.replace(/\.pdf$/i,"").slice(0,90));return}
  if(f.type.indexOf("image/")!==0){say("اختر صورة أو ملف PDF.");return}
- kind=kind||"أخرى";load(f,function(c){if(c)editor(c);else say("تعذّر قراءة هذه الصورة.")})}
-$("att-c").onchange=picked;$("att-g").onchange=function(){kind="";picked.call(this)};
+  kind="";load(f,function(c){if(c)editor(c);else say("تعذّر قراءة هذه الصورة.")})}
+$("att-c").onchange=picked;$("att-g").onchange=picked;
 var o=indexedDB.open("bousla_files",1);
 o.onupgradeneeded=function(){o.result.createObjectStore("files",{keyPath:"id",autoIncrement:true})};
 o.onsuccess=function(){db=o.result;box.hidden=false;draw();readyDone()};
