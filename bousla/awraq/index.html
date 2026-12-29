@@ -707,8 +707,10 @@ function drawQs() {
     +'<textarea class="field" data-f="q" placeholder="'+(q.t==="order"?"اكتب الجملة صحيحة، وتُبعثر كلماتها للطالب":"نص السؤال")+'">'+esc(q.q)+'</textarea>'
     +(q.t==="match" ? mzEdit(q) : q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><span class="lt">'+LT[j]+'</span><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
       +'<input type="text" class="field" data-f="o" data-j="'+j+'" placeholder="الخيار '+LT[j]+'" value="'+esc(o)+'"></div>').join("")
-      +'<div class="row"><button class="btn" data-ao="'+i+'">+ إضافة خيار</button><span class="mut">علّم دائرة الإجابة الصحيحة</span></div>') : (q.m ? '<div class="qm"><b>إجابة نموذجية (لك فقط، لا تظهر للطالب):</b> '+esc(q.m)+'</div>' : ""))
+      +'<div class="row"><button class="btn" data-ao="'+i+'">+ إضافة خيار</button><span class="mut">علّم دائرة الإجابة الصحيحة</span></div>') : (q.t==="order" ? (q.m ? '<div class="qm">'+esc(q.m)+'</div>' : "") : '<div class="qm"><b>إجابة نموذجية (لك فقط، لا تظهر للطالب)، ولك أن تعدّلها:</b><textarea class="field" data-f="m" aria-label="الإجابة النموذجية">'+esc(q.m||"")+'</textarea>'+(q.m0!=null&&q.m!==q.m0?'<button type="button" class="btn" data-m0="'+i+'">أعد الإجابة الأصلية</button>':"")+'</div>'))
     +'</div>').join("");
+  $("qs").querySelectorAll("[data-m0]").forEach(b => b.onclick = () => { sync(); const q = qs[+b.dataset.m0]; q.m = q.m0; drawQs(); });
+  $("qs").querySelectorAll('[data-f="m"]').forEach(t => t.onchange = () => { sync(); drawQs(); });
   $("qs").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { sync(); qs.splice(+b.dataset.x,1); drawQs(); });
   $("qs").querySelectorAll("[data-ao]").forEach(b => b.onclick = () => { sync(); const q = qs[+b.dataset.ao]; if (q.opts.length<6) q.opts.push(""); drawQs(); });
   $("qs").oninput = e => { if (e.target.dataset && e.target.dataset.f === "pts") { sync(); const t = qs.reduce((a, q) => a + ptsOf(q), 0); const el = $("ptsum"); if (el) el.textContent = Math.round(t*100)/100; } };
@@ -740,6 +742,7 @@ function sync() {
     const q = qs[+el.dataset.i]; if (!q) return;
     q.q = el.querySelector('[data-f="q"]').value;
     const pe = el.querySelector('[data-f="pts"]'); if (pe) q.pts = pe.value;
+    const me = el.querySelector('[data-f="m"]'); if (me && me.value !== (q.m || "")) { if (q.m0 == null) q.m0 = q.m || ""; q.m = me.value; }
     if (q.t === "match") {
       const v = f => [...el.querySelectorAll('[data-f="'+f+'"]')].map(x => x.value);
       const a = v("pa"), b = v("pb"); q.p = a.map((s, j) => [s, b[j]]); q.x = v("px");
@@ -895,7 +898,7 @@ async function results(w) {
       + rows.map(s => {
         const sc = Math.round(w.questions.reduce((a, q, i) => a + (q.t!=="text" && key["q"+i]!==undefined && s.answers ? (q.pts==null?1:+q.pts) * MATCH.frac(q, s.answers["q"+i], key["q"+i]) : 0), 0)*100)/100;
         const tx = w.questions.map((q,i) => q.t==="text" && s.answers?.["q"+i] ? '<div><b>'+(i+1)+'.</b> '+esc(s.answers["q"+i])+'</div>' : "").join("");
-        return '<tr><td>'+esc(s.name)+'</td>'+(cl.length?'<td>'+esc(s.cls||"-")+'</td>':'')+'<td><span class="chip chip-solid" style="background:'+(s.locked?"var(--bad)":s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.locked?"قُفل: "+(REASON[s.reason]||""):s.status==="done"?"أنهى":"مسودة")+'</span>'+(w.kind==="exam"||w.kind==="weekly"?'<button type="button" class="btn redo" data-u="'+esc(s.uid)+'">↺ إعادة الاختبار</button>':"")+'</td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
+        return '<tr><td>'+esc(s.name)+'</td>'+(cl.length?'<td>'+esc(s.cls||"-")+'</td>':'')+'<td><span class="chip chip-solid" style="background:'+(s.locked?"var(--bad)":s.status==="done"?"var(--ok)":"var(--l3)")+'">'+(s.locked?"قُفل: "+(REASON[s.reason]||""):s.status==="done"?"أنهى":"مسودة")+'</span>'+(w.kind==="exam"||w.kind==="weekly"?'<button type="button" class="btn redo" data-u="'+esc(s.uid)+'">إعادة الاختبار</button>':"")+'</td><td>'+(nM?sc:"-")+'</td><td>'+(tx||"-")+'</td></tr>';
       }).join("") + '</table>';
     $("sb").querySelectorAll(".redo").forEach(b => b.onclick = () => redo(w, rows.find(s => s.uid === b.dataset.u)));
   };

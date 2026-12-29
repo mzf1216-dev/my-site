@@ -97,14 +97,14 @@ html body .bkx .bkc{background:#fff!important;color:#a84e2b!important;width:38px
 }
 html body .theme-toggle{background:var(--tx);color:var(--bg);border:2px solid var(--ac)}
 
-/* «الباء تحتضن الرقم»: شارة الترقيم الموحدة في بوصلة */
-.bnum,html body .no,html body .obn,html body .dd-n,html body .mxn{position:relative;display:inline-block;flex:none;box-sizing:border-box;min-width:2.2em;width:auto;height:2.2em;padding:0 .2em;margin-inline:.12em;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font-weight:800;line-height:1.55em;text-align:center;vertical-align:middle}
+/* شارة الترقيم الموحدة: دائرة رفيعة حول الرقم، بلا منحنيات */
+.bnum,html body .no,html body .obn,html body .dd-n,html body .mxn{position:relative;display:inline-block;flex:none;box-sizing:border-box;min-width:2.2em;width:auto;height:2.2em;padding:0 .2em;margin-inline:.12em;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font-weight:800;line-height:2.2em;text-align:center;vertical-align:middle}
 html body .mxn,html body .dd-n,html body .obn,html body .no{font-size:1.05rem}
 .bnum::after,
 html body .no::after,
 html body .obn::after,
 html body .dd-n::after,
-html body .mxn::after{content:"";position:absolute;left:50%;top:0;width:2.2em;height:2.2em;transform:translateX(-50%);background:var(--bnum,var(--ac));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M4 17C2 39 42 39 40 17' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='40.5' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M4 17C2 39 42 39 40 17' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='40.5' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+html body .mxn::after{content:"";position:absolute;left:50%;top:0;width:2.2em;height:2.2em;transform:translateX(-50%);background:var(--bnum,var(--ac));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='20' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='20' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
 .chip-b .bnum,button[data-c] .bnum,.qn .bnum,.mxn{--bnum:currentColor}
 /* لا تأخذ شارة الباء خلفية أو إطارًا أو سطرًا مستقلًا من أنماط الحاوية */
 html body .bnum{display:inline-block!important;background:none!important;border:0!important;box-shadow:none!important}
