@@ -71,7 +71,7 @@ button.alt,a.x{background:#2a4170}
 #in.review .c>.lb{flex:none;background:#ffe6c2;color:#2a4170}#in.review .c.ans>.lb{background:#fff3e0}
 #in.review .c.off{opacity:.55;border-style:dashed}
 .rv .orig{align-self:flex-start;background:#ffe6c2;color:#2a4170}
-body.reviewing #st{cursor:auto}body.reviewing #br,body.reviewing #pv,body.reviewing #pg,body.reviewing #nx,body.reviewing #edb,body.reviewing #fin{display:none}
+body.reviewing #st,body.editing #st,#st.end{cursor:auto}.cube3d,.ph3d{cursor:default}button:not(:disabled){cursor:pointer}body.reviewing #br,body.reviewing #pv,body.reviewing #pg,body.reviewing #nx,body.reviewing #edb,body.reviewing #fin{display:none}
 body.reviewing #edn{display:block}
 /* ظهور هادئ: العنصر يتلاشى داخلًا فقط */
 .c,.c.new,.c.new>.n,.c.new>.s,.c.new>img,.c.new>.s+.s,#in>.s,#in>.n,#in>img,.c.pop,#end{animation:calm .45s ease both!important}
@@ -159,7 +159,7 @@ function ending(){var n="",g="";try{n=(localStorage.getItem("bousla_tname")||"")
 return'<div id="end"><h1>'+(mid?"انتهت حصتنا لهذا اليوم":"انتهى درسنا لهذا اليوم")+"</h1>"+(n?"<p>"+(g=="f"?"محبتكم معلمتكم":"محبكم معلمكم")+"</p><b>أ. "+esc(n)+"</b>":"")+"</div>"}
 /* تذكير على آخر شريحة: «التالي» ينبض حتى لا تُنسى شريحة الختام */
 function remind(){var b=el("nx"),last=i==D.length-2&&k>=steps().length;b.className=last?"last":"";b.textContent=last?"التالي: الختام":"التالي";b.style.visibility=i==D.length-1?"hidden":""}
-function draw(add){if(EDIT&&!add)k=steps().length;/* زرّا التعديل في الشريحة الأولى فقط حتى لا يشغلا الطلاب؛ ويبقى «انتهيت من لمستي» ما دام التعديل مفتوحًا */
+function draw(add){if(EDIT&&!add)k=steps().length;el("st").classList.toggle("end",i==D.length-1);/* زرّا التعديل في الشريحة الأولى فقط حتى لا يشغلا الطلاب؛ ويبقى «انتهيت من لمستي» ما دام التعديل مفتوحًا */
 el("edb").hidden=!mine()||i==D.length-1||(i>0&&!EDIT);el("rvb").hidden=!mine()||i>0;el("edn").hidden=!EDIT;el("in").className=AR?"ar":BIO?"bio"+(D[i].some(function(s){return s.t.some(function(t){return t[0].h})})?" fig":""):"";el("fin").hidden=i==D.length-1;if(i==D.length-1&&!add){keep(null);actDone();remind();el("in").innerHTML=ending();el("br").firstChild.style.width="100%";el("pg").textContent=hd(D.length)+" / "+hd(D.length);el("st").scrollTop=0;return}if(add>0){var pp=D[i].some(function(x){return!x.k&&x.t.some(function(t){return typeof t[0]=="string"&&t[0].length>1})});el("in").insertAdjacentHTML("beforeend",step(steps()[k-1],pp?"new pop":"new"))}else{var st=D[i].filter(function(s){return!s.k}).map(function(s){return step(s)}).join(""),c=steps().slice(0,k).map(function(s){return step(s,"old")}).join("");
 el("in").innerHTML=st+c}
 var h=el("hi");if(h)h.remove();if(k<steps().length)el("in").insertAdjacentHTML("beforeend",teaser());
