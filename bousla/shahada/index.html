@@ -35,11 +35,11 @@ details summary{cursor:pointer;font-weight:800;margin:6px 0}
 .rj{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:8px 0}.rj a{flex:1;max-width:220px;text-align:center;padding:10px 6px;border-radius:14px;background:#b85a34;color:#fff!important;font-weight:800;text-decoration:none;border:2px solid #fff}
 @media print{.rj{display:none}}
 </style>
-</head>
+<link rel="stylesheet" href="../calm.css"></head>
 <body>
 <main>
-<nav class="rj"><a href="../awraq/" data-to="awraq">→ أوراق العمل</a><a href="../sijil/" data-to="sijil">→ سجل المتابعة</a><a href="../" data-to="">🏠 الرئيسية</a></nav>
-<h1>🏅 شهادات الشكر</h1>
+<nav class="rj"><a href="../awraq/" data-to="awraq">→ أوراق العمل</a><a href="../sijil/" data-to="sijil">→ سجل المتابعة</a><a href="../" data-to="">الرئيسية</a></nav>
+<h1>شهادات الشكر</h1>
 <div class="pn">
 <div class="g2">
 <label>نوع الشهادة<select id="md"><option value="1">فردية</option><option value="g">جماعية (عمل مشترك)</option></select></label>
@@ -67,11 +67,11 @@ details summary{cursor:pointer;font-weight:800;margin:6px 0}
 <label>مدير المدرسة<input id="mg" maxlength="40"></label>
 <label>المدرسة<input id="sc" maxlength="60" readonly style="font-family:'Aref Ruqaa',serif"></label>
 </div>
-<div class="bt"><button type="button" class="main" id="go">🖨️ طباعة / حفظ PDF</button><button type="button" id="sv">＋ حفظ كقالب جديد</button><button type="button" id="rm" hidden>حذف القالب</button></div>
-<details id="emD"><summary>🧰 صندوق الشعارات (اضغط الشعار ثم اسحبه على الشهادة)</summary><div class="em" id="em"></div>
-<div class="bt"><button type="button" id="up">🖼️ شعار من جهازك</button><button type="button" id="big">تكبير</button><button type="button" id="sml">تصغير</button><button type="button" id="del">حذف المحدد</button></div><input type="file" id="fl" accept="image/*" hidden></details>
+<div class="bt"><button type="button" class="main" id="go">طباعة / حفظ PDF</button><button type="button" id="sv">＋ حفظ كقالب جديد</button><button type="button" id="rm" hidden>حذف القالب</button></div>
+<details id="emD"><summary>صندوق الشعارات (اضغط الشعار ثم اسحبه على الشهادة)</summary><div class="em" id="em"></div>
+<div class="bt"><button type="button" id="up">شعار من جهازك</button><button type="button" id="big">تكبير</button><button type="button" id="sml">تصغير</button><button type="button" id="del">حذف المحدد</button></div><input type="file" id="fl" accept="image/*" hidden></details>
 <label class="ck"><input type="checkbox" id="ok"> استأذنت ولي الأمر في إرسال الشهادة أو نشرها</label>
-<div class="bt"><button type="button" class="main" id="sh">📤 مشاركة الصورة (واتساب)</button><button type="button" id="pw">إرسال لولي الأمر على الخاص</button><button type="button" id="dl">⬇ حفظ الصورة</button></div>
+<div class="bt"><button type="button" class="main" id="sh">مشاركة الصورة (واتساب)</button><button type="button" id="pw">إرسال لولي الأمر على الخاص</button><button type="button" id="dl">⬇ حفظ الصورة</button></div>
 <div id="msg" role="status"></div>
 </div>
 <div id="pv"></div>
@@ -170,7 +170,7 @@ $("pw").onclick=function(){if(!need()||!okd())return;var S1=sheets();if(S1.lengt
 $("td").onclick=function(){$("dt").value=hijri();draw()};
 var SPOT=[[260,300],[W-260,300],[260,760],[W-260,760],[560,H-200],[W-560,H-200]];
 function addS(k){if(stk.length>=8){$("msg").textContent="يكفي ثمانية شعارات.";return}var p=SPOT[stk.length%SPOT.length];k.x=p[0];k.y=p[1];k.s=k.s||170;stk.push(k);sel=stk.length-1;paint();$("pv").scrollIntoView({behavior:"smooth",block:"nearest"})}
-["🏅","🥇","🏆","👑","⭐","🌟","📚","✏️","💡","🎯","🚀","👏","💐","🎉","🕌","🌴","🎖️","✅","🧠","🤝"].forEach(function(e){var b=document.createElement("button");b.type="button";b.textContent=e;b.setAttribute("aria-label","أضف الشعار "+e);b.onclick=function(){addS({e:e})};$("em").appendChild(b)});
+["","🥇","🏆","👑","⭐","🌟","📚","✏️","💡","🎯","🚀","👏","💐","🎉","🕌","🌴","🎖️","✅","🧠","🤝"].forEach(function(e){var b=document.createElement("button");b.type="button";b.textContent=e;b.setAttribute("aria-label","أضف الشعار "+e);b.onclick=function(){addS({e:e})};$("em").appendChild(b)});
 $("up").onclick=function(){$("fl").click()};
 $("fl").onchange=function(){var f=this.files[0];if(!f)return;var im=new Image();im.onload=function(){addS({im:im,s:220});URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);this.value=""};
 function size(m){if(stk[sel]){stk[sel].s=Math.max(60,Math.min(520,stk[sel].s*m));paint()}}

@@ -73,7 +73,13 @@ button.alt,a.x{background:#2a4170}
 .rv .orig{align-self:flex-start;background:#ffe6c2;color:#8a3d1f}
 body.reviewing #st{cursor:auto}body.reviewing #br,body.reviewing #pv,body.reviewing #pg,body.reviewing #nx,body.reviewing #edb,body.reviewing #fin{display:none}
 body.reviewing #edn{display:block}
-</style></head><body>
+/* ظهور هادئ: العنصر يتلاشى داخلًا فقط */
+.c,.c.new,.c.new>.n,.c.new>.s,.c.new>img,.c.new>.s+.s,#in>.s,#in>.n,#in>img,.c.pop,#end{animation:calm .45s ease both!important}
+.c.old{animation:none!important}.c.new::after{display:none}
+#hi{box-shadow:none}#nx.last{outline:3px solid #2a4170;outline-offset:2px}
+@keyframes calm{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){#in *{animation:none!important}}
+</style><link rel="stylesheet" href="../calm.css"></head><body>
 <div id="br" aria-hidden="true"><b></b></div>
 <div id="top"><button id="rvb" type="button" hidden>راجع الدرس كله</button><button id="edb" type="button" hidden>لمستي على الدرس</button><button id="fin" type="button" hidden>ختام الحصة</button></div>
 <div id="edn" hidden>أنت شريكنا في هذا الدرس. المس أي نص تحته خط متقطع وغيّره ليناسب صفك، ويُحفظ على جهازك وحدك، وأصل الدرس باقٍ لا يُمس. <span id="sv" role="status"></span> <button id="edr" type="button">أعد الأصل</button></div>

@@ -51,7 +51,7 @@
 :root[data-theme="dark"]{--ring:rgba(255,230,194,.14);--mark:rgba(246,235,221,.05);--cardA:90%}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ring:rgba(255,230,194,.14);--mark:rgba(246,235,221,.05);--cardA:90%}}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
- repeating-radial-gradient(circle at 100% 0,transparent 0 58px,var(--ring) 59px 60px) top right/520px 520px no-repeat,
+ 
  radial-gradient(900px 500px at 100% 0,var(--glow1),transparent 70%),radial-gradient(800px 500px at 0 100%,var(--glow2),transparent 70%),var(--pat);}
 
 :root[data-theme="dark"] body::after{filter:invert(1);opacity:.06}
