@@ -13,3 +13,12 @@ svg:has(>use[href="#bl"]),nav#nav .btn::before{display:none!important}
 /* بعد إزالة أيقونة البطاقة: عنوان المرحلة وصفّها في الوسط */
 html body .grid .tile.st{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:6px}
 .doors .fl.tx b{opacity:0;transform:none}.doors .fl.tx b:first-child{opacity:1}
+/* لونان: الكحلي والسكري. لا تدرّج بينهما يصنع لونًا ثالثًا، ولا كتابة بلون خلفيتها */
+:root:root:root:root:root body main #wel .wgo{background:#FFF3E0!important;color:#2a4170!important;-webkit-text-fill-color:#2a4170!important;border:2px solid #2a4170!important}
+html body #wel .wcta{background:#FFF3E0!important;color:#2a4170!important}
+html body .mxb>summary{background:#2a4170!important}
+html body .mxb>summary,html body .mxb>summary b,html body .mxb>summary em,html body .mxb>summary .mxn{color:#FFF3E0!important;-webkit-text-fill-color:#FFF3E0!important}
+/* الوضع الداكن: كل ألوان الأقسام سكرية، فلا يختفي كحلي على كحلي */
+:root[data-theme="dark"]{--c-blue:#ffe6c2;--c-navy:#ffe6c2;--c-teal:#ffe6c2;--c-orange:#ffe6c2;--c-purple:#ffe6c2;--c-cyan:#ffe6c2;--c-gold:#ffe6c2;--c-rose:#ffe6c2;--c-violet:#ffe6c2;--c-leaf:#ffe6c2;--c-green:#ffe6c2;--c-sky:#ffe6c2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-blue:#ffe6c2;--c-navy:#ffe6c2;--c-teal:#ffe6c2;--c-orange:#ffe6c2;--c-purple:#ffe6c2;--c-cyan:#ffe6c2;--c-gold:#ffe6c2;--c-rose:#ffe6c2;--c-violet:#ffe6c2;--c-leaf:#ffe6c2;--c-green:#ffe6c2;--c-sky:#ffe6c2}}
+:root:root:root:root body main .mxb>summary{background:#2a4170!important}
