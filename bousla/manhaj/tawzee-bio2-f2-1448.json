@@ -128,13 +128,13 @@
      "unit": "التكاثر والنمو في الإنسان",
      "title": "جهازا التكاثر في الإنسان",
      "chapter": 5,
-     "page": 130
+     "page": 130, "slides": "bio2-13-reproduction"
     },
     {
      "unit": "التكاثر والنمو في الإنسان",
      "title": "مراحل نمو الجنين قبل الولادة",
      "chapter": 5,
-     "page": 136
+     "page": 136, "slides": "bio2-14-development", "test": "bio2-15-test-ch5"
     }
    ]
   },
