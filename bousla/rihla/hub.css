@@ -75,3 +75,6 @@ body{font-size:16px}
 #grow .box [data-free].on{background:#2a4170!important;border-style:solid}
 /* علامة الحفظ: دائرة خضراء (لون الصواب المعتمد) تُرى على السكري وعلى الكحلي */
 .ck{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:#2e6a5a;color:#fff;font-size:.82em;line-height:1;vertical-align:middle;border:1.5px solid #fff}
+/* البطاقات التي تناسب وجه اليوم: كحلية ممتلئة، والبقية بيضاء */
+#tiles:not(.one) .tl.sug{background:#2a4170;color:#ffe6c2;border-color:#2a4170;box-shadow:0 4px 0 #ffd796}
+#tiles:not(.one) .tl.sug .ti{background:#ffe6c2}#tiles:not(.one) .tl.sug .ti svg{stroke:#2a4170}
