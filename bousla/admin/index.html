@@ -92,7 +92,7 @@ onAuthStateChanged(auth, u => {
   plain('<p>ادخل بحسابك.</p><button id="in">دخول بحساب قوقل</button><p id="er"></p>');
   document.getElementById("in").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => document.getElementById("er").textContent = "تعذّر الدخول (" + e.code + ")");
 });
-async function load() {
+async function load(quiet) {
   let admin = false;
   try { admin = (await getDoc(doc(db, "admins", user.uid))).exists(); } catch {}
   // التسجيل الأول: لا ينجح إلا للحساب المحدد في قواعد الحماية
@@ -105,7 +105,7 @@ async function load() {
     const g = await getDoc(doc(db, "settings", "gate")); gateOn = !!(g.exists() && g.data().on);
     list = (await getDocs(collection(db, "teachers"))).docs.map(d => ({id:d.id, ...d.data()}));
     list.forEach(t => { t.ms = t.createdAt && t.createdAt.toMillis ? t.createdAt.toMillis() : 0; });
-    draw();
+    if (!quiet) draw();
     return true;
   } catch (e) { fail(e); }
 }
@@ -259,8 +259,9 @@ const arrived = n => n === 1 ? "وصل طلب جديد." : n === 2 ? "وصل ط�
 async function refresh(b) {
   const before = new Set(list.map(t => t.id));
   b.disabled = true; b.classList.add("turn"); note("جارٍ التحديث…");
-  const [ok] = await Promise.all([load(), new Promise(r => setTimeout(r, 700))]);
-  b.disabled = false; b.classList.remove("turn");
+  // لا يُعاد رسم العمود إلا بعد أن تتم اللفة
+  const [ok] = await Promise.all([load(true), new Promise(r => setTimeout(r, 700))]);
+  b.disabled = false; b.classList.remove("turn"); if (ok) draw();
   if (!ok) return note("تعذّر التحديث.");
   const n = list.filter(t => t.status === "pending" && !before.has(t.id)).length;
   note(n ? arrived(n) : "لا طلبات جديدة.");
