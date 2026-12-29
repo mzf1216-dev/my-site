@@ -26,7 +26,7 @@ h1{font:400 2rem/1.4 Lalezar,Cairo,sans-serif;margin:0}
 .gate i{width:10px;height:10px;border-radius:50%;background:#9a3b4a}.gate.on i{background:#2e6a5a}
 .gate button{min-height:32px;padding:0 14px;border-radius:99px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.tools input{flex:1;min-width:180px;font:700 .95rem Cairo,sans-serif;color:#2a4170;background:#fff;border:2px solid #2a4170;border-radius:12px;padding:6px 14px}
+.tools input{flex:1 1 100%;min-width:0;line-height:1.9;font:700 .95rem Cairo,sans-serif;color:#2a4170;background:#fff;border:2px solid #2a4170;border-radius:12px;padding:6px 14px}
 .chip{background:#fff;color:#2a4170;border-radius:99px}.chip.on{background:#2a4170;color:#FFF3E0}
 /* الصفوف */
 .row{display:grid;grid-template-columns:28px 40px minmax(0,1.5fr) minmax(0,1.3fr) 130px auto;gap:12px;align-items:center;background:#fff;border:1.5px solid #2a417033;border-radius:14px;padding:10px 12px;margin-bottom:8px}
@@ -168,7 +168,7 @@ function sheet() {
       + '<td><input type="date" data-date="subEnd" value="' + esc(t.subEnd) + '" aria-label="نهاية اشتراك ' + esc(p.name) + '"><small>' + hijri(t.subEnd) + '</small></td>'
       + '<td><span class="tag ' + CLS[st] + '">' + STATES[st] + '</span></td></tr>';
   });
-  return rowsOf.length ? '<div class="sheet"><table><thead><tr><th>م</th><th>المعلم</th><th>طلب الانضمام</th><th>القبول</th><th>بداية الاشتراك</th><th>نهايته</th><th>الحالة</th></tr></thead><tbody>' + h + '</tbody></table></div>' : '<div class="empty">لا سجلات مطابقة.</div>';
+  return rowsOf.length ? '<div class="sheet"><table><thead><tr><th>م</th><th>المعلم</th><th>طلب الانضمام</th><th>القبول</th><th>بداية الاشتراك</th><th>نهايته</th><th>الحالة</th></tr></thead><tbody>' + h + '</tbody></table></div>' : '<div class="empty">' + (find || onlyMarked || state ? "لا سجلات مطابقة." : "السجل فارغ. يظهر فيه كل معلم تقبله من «الطلبات».") + '</div>';
 }
 // ملف للاحتفاظ والفتح في Excel. ما يبدأ بعلامة معادلة يُسبق بفاصلة عليا
 function csv() {
@@ -187,7 +187,7 @@ function draw() {
     + tabBtn("req", I.inbox, "الطلبات", pend) + tabBtn("all", I.people, "المعلمون", 0) + tabBtn("book", I.book, "السجل", 0)
     + '<div class="end"><button id="re">' + I.again + 'تحديث</button><button id="out">' + I.out + 'خروج</button></div></nav>'
     + '<main><header><h1>' + (tab === "req" ? "طلبات الانضمام" : tab === "book" ? "سجل المعلمين" : "المعلمون") + '</h1><div class="gate' + (gateOn ? " on" : "") + '"><i></i>التحكم في الدخول: ' + (gateOn ? "يعمل" : "متوقف") + '<button class="line" id="sw">' + (gateOn ? "إيقافه" : "تشغيله") + '</button></div></header>'
-    + '<div class="tools"><input id="q" type="search" placeholder="ابحث بالاسم أو المدرسة أو الإيميل" value="' + esc(find) + '" aria-label="بحث"><button class="chip' + (onlyMarked ? " on" : "") + '" id="mk">المعلَّمة: ' + num(count(t => t.flag && (tab === "req") === (t.status === "pending"))) + '</button>'
+    + '<div class="tools"><input id="q" type="search" placeholder="ابحث بالاسم أو الإيميل" value="' + esc(find) + '" aria-label="بحث"><button class="chip' + (onlyMarked ? " on" : "") + '" id="mk">المعلَّمة: ' + num(count(t => t.flag && (tab === "req") === (t.status === "pending"))) + '</button>'
     + (tab === "book" ? Object.entries(STATES).map(([k, v]) => '<button class="chip' + (state === k ? " on" : "") + '" data-state="' + k + '">' + v + ": " + num(count(t => t.status !== "pending" && subState(t) === k)) + '</button>').join("") + '<button id="csv">تصدير السجل</button>' : "") + '</div>'
     + '<div id="rows"></div></main><div id="bulk" hidden><span></span><button id="ok">قبول المحدد</button></div>';
   rows();
