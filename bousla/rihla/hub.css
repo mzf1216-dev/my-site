@@ -63,3 +63,15 @@ h1{font-size:2rem;line-height:1.5}.sub{margin:-8px 0 8px}#mood{margin-bottom:10p
 #trip .box .sup>a{white-space:normal;margin-top:8px}
 /* أزرار الانتقال إلى أداة: شكل غير مربعات الاختيار */
 #trip a.btn.alt,#day a.btn.alt{background:#fff;color:#2a4170;border:5px double #2a4170;border-radius:18px;align-content:center}
+/* خط أهدأ: أصغر قليلًا وأخف، في الصفحة كلها */
+body{font-size:16px}
+#stage .box{font-size:.93rem}#stage .box h2{font-size:1.02rem}#stage .box .chip{font-weight:700;font-size:.92rem}
+.tl.on b{font-size:1.12rem}
+/* صندوق «أسبوعك»: تاريخ الأسبوع بارز، والباقي من الأيام تحته، وزر الإجازة منفصل */
+#grow .box .wk{justify-content:center;background:#ffe6c2;border-radius:10px;padding:6px 10px;margin:0 0 4px;font-size:1rem}
+#grow .box .left{text-align:center;font-size:.86rem;margin:0 0 8px}
+#grow .row.days>*{flex:1 1 100px;white-space:nowrap;padding-inline:4px}
+#grow .box [data-free]{display:block;margin:14px auto 2px;font-size:.84rem;background:#fff;border:2px dashed #2a4170}
+#grow .box [data-free].on{background:#2a4170!important;border-style:solid}
+/* علامة الحفظ: دائرة خضراء (لون الصواب المعتمد) تُرى على السكري وعلى الكحلي */
+.ck{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:#2e6a5a;color:#fff;font-size:.82em;line-height:1;vertical-align:middle;border:1.5px solid #fff}
