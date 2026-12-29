@@ -53,3 +53,13 @@ h1{font-size:2rem;line-height:1.5}.sub{margin:-8px 0 8px}#mood{margin-bottom:10p
 .r5 .chip{padding:4px 0;line-height:1.4;font-size:1.1rem;background:#fff}.r5 .chip small{display:block;font-size:.78rem}
 #grow div.box:not(.me){padding:0 10px 10px;overflow:hidden}
 #grow div.box:not(.me)>h2:first-child{background:#2a4170;color:#ffe6c2;margin:0 -10px 8px;padding:6px 10px}
+/* كل مربع اختيار: سكري بكتابة كحلية، وعند الاختيار ينعكس اللونان */
+.r5 .chip,.faces button,#mood .faces button{background:#ffe6c2;color:#2a4170;border-color:#2a4170}
+/* ترتيب واحد للألوان: عنوان الصندوق كحلي، والعنوان الفرعي سكري، والتفصيل كحلي على أبيض */
+#trip .box .sup{background:#fff;border:2px solid #ffe6c2;padding:2px 10px 10px}
+#trip .box .sup>b,#trip .box>p>b:first-child{display:block;background:#ffe6c2;color:#2a4170;border-radius:8px;padding:2px 10px;margin:8px 0 4px}
+/* رقم الصفحة والمرجع: حبّة سكرية تُرى من أول نظرة */
+#trip .box>p>a,#trip .box .sup>a{display:inline-block;background:#ffe6c2;color:#2a4170;border:2px solid #2a4170;border-radius:999px;padding:0 14px;text-decoration:none;white-space:nowrap}
+#trip .box .sup>a{white-space:normal;margin-top:8px}
+/* أزرار الانتقال إلى أداة: شكل غير مربعات الاختيار */
+#trip a.btn.alt,#day a.btn.alt{background:#fff;color:#2a4170;border:5px double #2a4170;border-radius:18px;align-content:center}
