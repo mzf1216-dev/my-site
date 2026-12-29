@@ -20,7 +20,7 @@
   var st = document.createElement("style");
   function paint() {
     var f = full(), t = teacher();
-    st.textContent = ".schbox{margin:8px 0;text-align:center}.schbox span{display:inline-block;max-width:100%;box-sizing:border-box;padding:2px 20px;border:2px solid #cb6e47;border-radius:999px;background:#FFF3E0!important;color:#2a4170!important;font:700 1.15rem/1.9 " + FONT + "}.schbox span:empty{display:none}"
+    st.textContent = ".schbox{margin:8px 0;text-align:center}.schbox span{display:inline-block;max-width:100%;box-sizing:border-box;padding:2px 20px;border:2px solid #2a3f6f;border-radius:999px;background:#fff3e0!important;color:#2a3f6f!important;font:700 1.15rem/1.9 " + FONT + "}.schbox span:empty{display:none}"
       + "#schph,#schpf{display:none}@media print{.schbox{display:none!important}"
       + "html body main>#schph#schph{display:" + (f ? "block" : "none") + "!important;text-align:center;font:700 18px " + FONT + ";color:#111;margin:0 0 8px}"
       + "html body main>#schpf#schpf{display:" + (t ? "block" : "none") + "!important;text-align:left;font:700 16px " + FONT + ";color:#111;margin:14px 0 0 24px;break-inside:avoid}}";

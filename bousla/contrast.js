@@ -1,11 +1,11 @@
 /* قاعدة تعاكس الألوان: كل خانة أو زر أو شكل لونه من لون ما تحته (كحلي فوق كحلي أو فاتح فوق فاتح)
    ينقلب تلقائيًا إلى اللون المعاكس. للشاشة فقط. */
 (function(){
-var NAVY="--bg:#2a4170;--card:#344d80;--tx:#f8eee0;--mut:#dde2f0;--bd:#566ea4;--bd2:#8797c2;--ac:#ffe6c2;--soft:#3f5890;--ac-ink:#2a4170;--c-blue:#a9bdee;--c-navy:#a9bdee;--c-teal:#ffe6c2;--c-orange:#efb36a;--c-purple:#a9bdee;--c-green:#a9bdee;--c-red:#ef8b72;--ok:#4cc08a;--bad:#ec6f62;--bad-soft:#3a201e;--on-ac:#1a2a4d;--th-bg:#4a63a0;--field:#3f5890;--field-bd:#8797c2;color-scheme:dark;";
-var CREAM="--bg:#fbf5ec;--card:#fff6e8;--tx:#2a4170;--mut:#4d566d;--bd:#e3d4bd;--bd2:#c9b79e;--ac:#a84e2b;--soft:#f1e6d6;--ac-ink:#fff;--c-blue:#2a4170;--c-navy:#35508a;--c-teal:#a84e2b;--c-orange:#a84e2b;--c-purple:#35508a;--c-green:#35508a;--c-red:#b5482f;--ok:#1a6a43;--bad:#a8231b;--bad-soft:#fbe9e6;--on-ac:#fff;--th-bg:#efdfc8;--field:#fffefb;--field-bd:#c9b79e;color-scheme:light;";
+var NAVY="--bg:#2a3f6f;--card:#2a3f6f;--tx:#fff0d9;--mut:#ffecce;--bd:#2a3f6f;--bd2:#6381c5;--ac:#ffe8c2;--soft:#2a3f6f;--ac-ink:#2a3f6f;--c-blue:#ffd898;--c-navy:#ffd898;--c-teal:#ffe8c2;--c-orange:#6381c5;--c-purple:#ffd898;--c-green:#ffd898;--c-red:#e7a0a8;--ok:#8fc7b2;--bad:#e7a0a8;--bad-soft:#4a2a3c;--on-ac:#1c2b4b;--th-bg:#2a3f6f;--field:#2a3f6f;--field-bd:#6381c5;color-scheme:dark;";
+var CREAM="--bg:#fff6e8;--card:#fff6e8;--tx:#2a3f6f;--mut:#2a3f6f;--bd:#ffdba1;--bd2:#6381c5;--ac:#2a3f6f;--soft:#ffeac8;--ac-ink:#fff;--c-blue:#2a3f6f;--c-navy:#2a3f6f;--c-teal:#2a3f6f;--c-orange:#2a3f6f;--c-purple:#2a3f6f;--c-green:#2a3f6f;--c-red:#9a3b4a;--ok:#2e6a5a;--bad:#9a3b4a;--bad-soft:#f6e7e4;--on-ac:#fff;--th-bg:#ffe4b8;--field:#fffefb;--field-bd:#6381c5;color-scheme:light;";
 var F='html body [data-flip][data-flip]',css="@media screen{"+
-F+'[data-flip="navy"]{'+NAVY+'background:#2f4777!important;color:#f8eee0!important;border-color:#8797c2!important}'+
-F+'[data-flip="cream"]{'+CREAM+'background:#fff4e2!important;color:#2a4170!important;border-color:#c9b79e!important}'+
+F+'[data-flip="navy"]{'+NAVY+'background:#2a3f6f!important;color:#fff0d9!important;border-color:#6381c5!important}'+
+F+'[data-flip="cream"]{'+CREAM+'background:#fff4e2!important;color:#2a3f6f!important;border-color:#6381c5!important}'+
 F+'[data-flip] :is(small,b,strong,span:not(.tag):not(.bnum),summary,li,label){color:inherit}'+
 F+'::placeholder{color:var(--mut)!important;opacity:1}}'+
 "html.cx-measure *{transition:none!important}";
