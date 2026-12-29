@@ -70,6 +70,7 @@ button.alt,a.x{background:#2a4170}
 #in.review .rv>.s.big{font-size:1.6rem}#in.review .rv img{max-height:30vh}
 #in.review .c>.lb{flex:none;background:#ffe6c2;color:#8a3d1f}#in.review .c.ans>.lb{background:#FFF3E0}
 #in.review .c.off{opacity:.55;border-style:dashed}
+.rv .orig{align-self:flex-start;background:#ffe6c2;color:#8a3d1f}
 body.reviewing #st{cursor:auto}body.reviewing #br,body.reviewing #pv,body.reviewing #pg,body.reviewing #nx,body.reviewing #edb,body.reviewing #fin{display:none}
 body.reviewing #edn{display:block}
 </style></head><body>
@@ -130,7 +131,7 @@ function setEdit(v){EDIT=v;document.body.classList.toggle("editing",v);el("edb")
 el("edb").onclick=function(){if(ready&&!mid)setEdit(!EDIT)};
 el("edr").onclick=function(){ask("أعيد أصل الدرس كله، وتُحذف تعديلاتك فيه؟",[["أعد الأصل",function(){store(function(m){Object.keys(m).forEach(function(k){delete m[k]})});D=compose();RV?review():draw()},"go"],["إلغاء",function(){}]])};
 el("in").addEventListener("input",function(e){var p=e.target.getAttribute("data-p");if(!p)return;var v=e.target.innerText.trim(),q=p.split(".");
-store(function(m){if(q[0]=="+"){var l=m["a."+q[1]];if(l&&q[2]<l.length)l[q[2]]=v}else if(v)m[p]=v;else delete m[p]});if(!RV)D=compose()});
+store(function(m){if(q[0]=="+"){var l=m["a."+q[1]];if(l&&q[2]<l.length)l[q[2]]=v}else if(v)m[p]=v;else delete m[p]});if(RV)mark(e.target);else D=compose()});
 /* صفحة المراجعة: كل الشرائح بترتيبها، بالشكل نفسه، وكل سطر قابل للتعديل */
 function review(){var all=compose(true),h="";all.slice(0,-1).forEach(function(sl,x){i=x;D=all;
 h+='<section class="rv" data-i="'+x+'"><div class="rvh"><span>الشريحة '+hd(x+1)+" من "+hd(all.length-1)+'</span><span><button type="button" data-go="'+x+'">اعرض من هنا</button> <button type="button" class="alt" data-un="'+x+'">أصل هذه الشريحة</button></span></div>';
@@ -138,7 +139,11 @@ sl.forEach(function(b){var c=step(b,b.k?"old":"");if(b.n){var lab=b.add!=null?["
 c=c.replace(/^<div class="c old/,'<div class="c old'+(b.x?" off":"")+(b.add!=null?" addc":""));
 c=c.replace(/<\/div>$/,'<button type="button" class="lb" data-'+lab[0]+'="'+(b.add!=null?x+"."+b.add:b.p)+'">'+lab[1]+"</button></div>")}h+=c});
 h+='<button type="button" class="add" data-add="'+x+'">أضف سطرًا</button></section>'});
-el("in").className="review"+(BIO?" bio":"");el("in").innerHTML=h}
+el("in").className="review"+(BIO?" bio":"");el("in").innerHTML=h;[].forEach.call(el("in").querySelectorAll(".ed"),mark)}
+/* كل سطر غيّره المعلم يظهر تحته زر يعيده إلى أصله */
+function mark(x){var p=x.getAttribute("data-p");if(!p||p.charAt(0)=="+")return;var host=x.closest(".c")||x,sel='[data-orig="'+p+'"]',b=el("in").querySelector(sel),on=((edits()[d]||{})[p])!=null;
+if(on&&!b){b=document.createElement("button");b.type="button";b.className="orig";b.setAttribute("data-orig",p);b.textContent="أعد هذا السطر إلى أصله";host.parentNode.insertBefore(b,host.nextSibling)}else if(!on&&b)b.remove()}
+el("in").addEventListener("focusout",function(e){var p=e.target.getAttribute&&e.target.getAttribute("data-p");if(!p||p.charAt(0)=="+"||e.target.innerText.trim())return;var q=p.split(".");e.target.innerText=RAW[q[0]][q[1]].t[q[2]][0]});
 function setReview(v,at){var st=el("st"),y=st.scrollTop;if(v&&EDIT)setEdit(false);var from=i;RV=v;document.body.classList.toggle("reviewing",v);el("rvb").textContent=v?"انتهيت من المراجعة":"راجع الدرس كله";el("sv").textContent="";
 if(v){ready=true;mid=false;review();var t=el("in").querySelector('[data-i="'+from+'"]');st.scrollTop=0;if(t&&from)t.scrollIntoView()}
 else{D=compose();i=Math.min(at==null?0:at,D.length-2);k=first();el("fin").textContent=CL?"ختام الحصة · "+hd(CL):"ختام الحصة";if(at==null&&!CL){ready=false;start()}else{if(!CL)CL="";draw()}}}
@@ -149,7 +154,8 @@ if((v=b.getAttribute("data-go"))!=null){ready=true;setReview(false,+v)}
 else if((v=b.getAttribute("data-hide"))!=null){store(function(m){m["h."+v]=1});redraw()}
 else if((v=b.getAttribute("data-show"))!=null){store(function(m){delete m["h."+v]});redraw()}
 else if((v=b.getAttribute("data-add"))!=null){store(function(m){(m["a."+v]||(m["a."+v]=[])).push(PH)});redraw();var n=el("in").querySelectorAll('[data-i="'+v+'"] .addc .s'),z=n[n.length-1];if(z){z.focus();getSelection().selectAllChildren(z)}}
-else if((v=b.getAttribute("data-del"))!=null){var q=v.split(".");store(function(m){var l=m["a."+q[0]];l.splice(+q[1],1);if(!l.length)delete m["a."+q[0]]});redraw()}
+else if((v=b.getAttribute("data-orig"))!=null){store(function(m){delete m[v]});redraw()}
+else if((v=b.getAttribute("data-del"))!=null){var q=v.split(".");ask("أحذف السطر الذي أضفته؟",[["احذف",function(){store(function(m){var l=m["a."+q[0]];l.splice(+q[1],1);if(!l.length)delete m["a."+q[0]]});redraw()},"go"],["إلغاء",function(){}]])}
 else if((v=b.getAttribute("data-un"))!=null)ask("أعيد أصل الشريحة "+hd(+v+1)+"، وتُحذف تعديلاتك فيها؟",[["أعد الأصل",function(){store(function(m){Object.keys(m).forEach(function(k){var a=k.split(".");if(a[0]==v||((a[0]=="h"||a[0]=="a")&&a[1]==v))delete m[k]})});redraw()},"go"],["إلغاء",function(){}]])});
 function next(){if(!ready||RV)return;if(mid)return back();if(k<steps().length){k++;draw(1)}else if(i<D.length-1){i++;k=first();draw()}}
 function prev(){if(!ready||RV)return;if(mid)return back();if(EDIT){if(i>0){i--;draw()}return}if(k>first()){k--;draw()}else if(i>0){i--;k=steps().length;draw()}}
