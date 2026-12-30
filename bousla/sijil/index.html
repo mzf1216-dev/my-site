@@ -2966,7 +2966,7 @@ if(a=="new"||a=="edit")box.innerHTML=mmForm(l);
 else if(a=="add"){var w=box.querySelector(".mxeds");w.insertAdjacentHTML("beforeend",mmBranch({t:"",n:[]},999))}
 else if(a=="del"){if(confirm("حذف هذا المحور؟"))t.closest(".mxed").remove()}
 else if(a=="save"){var m=mmRead(l,box);if(!m){box.querySelector("[role=status]").textContent="اكتب فكرة واحدة على الأقل.";return}l.mm=m;save();box.innerHTML=mmHtml(l)}
-else if(a=="nx"){var h=box.querySelector(".mxb[hidden]");if(h)h.hidden=false;else Array.prototype.forEach.call(box.querySelectorAll(".mxb"),function(x){x.hidden=true;x.open=false});var n=box.querySelector("button[data-me=nx]");if(n)n.hidden=!box.querySelector(".mxb[hidden]")}
+else if(a=="nx"){var h=Array.prototype.slice.call(box.querySelectorAll(".mxb[hidden]")).sort(function(x,y){return x.getAttribute("data-b")-y.getAttribute("data-b")})[0];if(h)h.hidden=false;else Array.prototype.forEach.call(box.querySelectorAll(".mxb"),function(x){x.hidden=true;x.open=false});var n=box.querySelector("button[data-me=nx]");if(n)n.hidden=!box.querySelector(".mxb[hidden]")}
 else if(a=="cancel")box.innerHTML=mmHtml(l);
 else if(a=="reset"&&confirm("العودة للخريطة الأصلية وحذف تعديلك؟")){delete l.mm;save();box.innerHTML=mmHtml(l)}});
 function isQ(b){return b[0]=="قرآن وتجويد"}
