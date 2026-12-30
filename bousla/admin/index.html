@@ -203,7 +203,7 @@ function draw() {
     + tabBtn("req", I.inbox, "الطلبات", pend) + tabBtn("all", I.people, "المعلمون", 0) + tabBtn("book", I.book, "السجل", 0)
     + '<div class="end"><button id="re">' + I.again + 'تحديث</button><button id="out">' + I.out + 'خروج</button></div></nav>'
     + '<main><header><h1>' + (tab === "req" ? "طلبات الانضمام" : tab === "book" ? "سجل المعلمين" : "المعلمون") + '</h1><div class="gate' + (gateOn ? " on" : "") + '"><i></i>التحكم في الدخول: ' + (gateOn ? "يعمل" : "متوقف") + '<button class="line" id="sw">' + (gateOn ? "إيقافه" : "تشغيله") + '</button></div></header>'
-    + '<div class="tools"><input id="q" type="search" placeholder="ابحث بالاسم أو الإيميل" value="' + esc(find) + '" aria-label="بحث"><button class="chip' + (onlyMarked ? " on" : "") + '" id="mk">المعلَّمة: ' + num(count(t => t.flag && (tab === "req") === (t.status === "pending"))) + '</button>'
+    + '<div class="tools"><input id="q" type="search" placeholder="ابحث بالاسم أو الإيميل" value="' + esc(find) + '" aria-label="بحث"><button class="chip' + (onlyMarked ? " on" : "") + '" id="mk">المميَّزة بنجمة: ' + num(count(t => t.flag && (tab === "req") === (t.status === "pending"))) + '</button>'
     + (tab === "book" ? Object.entries(STATES).map(([k, v]) => '<button class="chip' + (state === k ? " on" : "") + '" data-state="' + k + '">' + v + ": " + num(count(t => t.status !== "pending" && subState(t) === k)) + '</button>').join("") + '<button id="csv">تصدير السجل</button>' : "") + '</div>'
     + '<div id="rows"></div></main><div id="bulk" hidden><span></span><button id="ok">قبول المحدد</button></div>';
   rows();
