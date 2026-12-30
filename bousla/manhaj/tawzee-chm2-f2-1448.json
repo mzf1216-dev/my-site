@@ -12,7 +12,9 @@
     {
      "unit": "الطاقة والتغيرات الكيميائية",
      "title": "الطاقة",
-     "chapter": 1
+     "chapter": 1,
+     "page": 12,
+     "slides": "chm2-01-energy"
     }
    ]
   },
@@ -24,12 +26,16 @@
     {
      "unit": "الطاقة والتغيرات الكيميائية",
      "title": "الحرارة",
-     "chapter": 1
+     "chapter": 1,
+     "page": 19,
+     "slides": "chm2-02-heat"
     },
     {
      "unit": "الطاقة والتغيرات الكيميائية",
      "title": "المعادلات الكيميائية الحرارية",
-     "chapter": 1
+     "chapter": 1,
+     "page": 25,
+     "slides": "chm2-03-thermo"
     }
    ]
   },
@@ -41,7 +47,10 @@
     {
      "unit": "الطاقة والتغيرات الكيميائية",
      "title": "حساب التغير في المحتوى الحراري",
-     "chapter": 1
+     "chapter": 1,
+     "page": 31,
+     "slides": "chm2-04-hess",
+     "test": "chm2-05-test-ch1"
     }
    ]
   },
