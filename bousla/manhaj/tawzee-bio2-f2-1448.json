@@ -53,7 +53,7 @@
      "title": "تأثير العقاقير",
      "chapter": 2,
      "page": 48
-    , "slides": "bio2-05-drugs"},
+    , "slides": "bio2-05-drugs", "test": "bio2-23-test-ch2"},
     {
      "unit": "الدوران والتنفس والإخراج",
      "title": "جهاز الدوران",
@@ -78,7 +78,7 @@
      "title": "الجهاز الإخراجي",
      "chapter": 3,
      "page": 77
-    , "slides": "bio2-08-excretion"}
+    , "slides": "bio2-08-excretion", "test": "bio2-24-test-ch3"}
    ]
   },
   {
