@@ -71,7 +71,7 @@ button.alt,a.x{background:#2a4170}
 #in.review .c>.lb{flex:none;background:#ffe6c2;color:#2a4170}#in.review .c.ans>.lb{background:#fff3e0}
 #in.review .c.off{opacity:.55;border-style:dashed}
 .rv .orig{align-self:flex-start;background:#ffe6c2;color:#2a4170}
-body.reviewing #st,body.editing #st,#st.end{cursor:auto}.cube3d,.ph3d{cursor:default}button:not(:disabled){cursor:pointer}body.reviewing #br,body.reviewing #pv,body.reviewing #pg,body.reviewing #nx,body.reviewing #edb,body.reviewing #fin{display:none}
+body.reviewing #st,body.editing #st,#st.end{cursor:auto}.cube3d,.ph3d,.m3d{cursor:default}button:not(:disabled){cursor:pointer}body.reviewing #br,body.reviewing #pv,body.reviewing #pg,body.reviewing #nx,body.reviewing #edb,body.reviewing #fin{display:none}
 body.reviewing #edn{display:block}
 /* ظهور هادئ: العنصر يتلاشى داخلًا فقط */
 .c,.c.new,.c.new>.n,.c.new>.s,.c.new>img,.c.new>.s+.s,#in>.s,#in>.n,#in>img,.c.pop,#end{animation:calm .45s ease both!important}
@@ -125,6 +125,7 @@ body.reviewing #edn{display:block}
 <div id="st" aria-live="polite"><div id="in">جارٍ التحميل…</div></div>
 <footer><button class="alt" id="pv" type="button">السابق</button><span id="pg"></span><a class="x" href="../sijil/" id="bk">إغلاق</a><button id="nx" type="button">التالي</button></footer>
 <script src="phases.js?v=1"></script>
+<script src="chem3d.js?v=1"></script>
 <script>
 var q=new URLSearchParams(location.search),d=q.get("d")||"",D,i=0,k=0,el=function(x){return document.getElementById(x)};
 function hd(n){return String(n).replace(/[0-9]/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[c]})}
@@ -134,13 +135,13 @@ var CUBE={1:["مساحة السطح: ٦ ميكرومترات مربعة","الح
 function cubeInfo(n){return CUBE[n].map(function(t){return"<li>"+t+"</li>"}).join("")}
 function cube(){return'<div class="cube3d"><div class="c3s" tabindex="0" aria-label="مكعب مجسم يمثل الخلية، طول ضلعه بالميكرومتر"><div class="c3" style="--n:1;transform:rotateX(-25deg) rotateY(-35deg)"><i></i><i></i><i></i><i></i><i></i><i></i></div><b class="nuc" aria-hidden="true"></b><em class="nucl" aria-hidden="true"><span>النواة</span></em></div><nav>'+[1,2,4].map(function(n){return'<button type="button" data-cube="'+n+'" aria-pressed="'+(n==1)+'">ضلعه '+hd(n)+"</button>"}).join("")+'</nav><ul class="c3info" aria-live="polite">'+cubeInfo(1)+"</ul></div>"}
 function turn(st,dx,dy){var c=st.firstChild,x=Math.max(-90,Math.min(90,+(st.dataset.x||-25)+dx)),y=+(st.dataset.y||-35)+dy;st.dataset.x=x;st.dataset.y=y;c.style.transform="rotateX("+x+"deg) rotateY("+y+"deg)"}
-function step(s,card){var h=(s.n?'<span class="n"><i>'+hd(s.n)+'</i></span>':"")+s.t.filter(function(t){return s.k||typeof t[0]!="string"||!/^[٠-٩]{1,2}$/.test(t[0])}).map(function(t){var m=t[0];if(m.cube)return cube();if(m.phases)return phasesHTML();if(m.i)return'<img class="'+(m.l?"lt":AR&&m.h==2?"tt":"")+'" style="width:'+Math.round(Math.min(1,m.w*1.5)*100)+'%'+(m.h?";max-height:52vh;background:#fff;border-radius:14px;padding:6px":"")+'" src="web/img/'+m.i+'" alt="">';var ed=(EDIT||RV)&&t[0].indexOf("﴿")<0;return'<div '+(ed?'contenteditable="true" data-p="'+s.p+"."+s.t.indexOf(t)+'" ':"")+'class="'+(ed?"ed ":"")+'s'+(t[1]>=32&&(t[0].length<60||BIO)?" big":"")+(AR&&/^(هيا نفكر|معلومة|فك[ّ]?ر وأجب|التحدي)( [٠-٩]+)?$/.test(t[0])?" hd":"")+(t[0].charAt(0)=="﴿"?" aya":"")+'">'+esc(t[0])+"</div>"}).join("");
+function step(s,card){var h=(s.n?'<span class="n"><i>'+hd(s.n)+'</i></span>':"")+s.t.filter(function(t){return s.k||typeof t[0]!="string"||!/^[٠-٩]{1,2}$/.test(t[0])}).map(function(t){var m=t[0];if(m.cube)return cube();if(m.phases)return phasesHTML();if(m.chem)return chemHTML(m.chem);if(m.i)return'<img class="'+(m.l?"lt":AR&&m.h==2?"tt":"")+'" style="width:'+Math.round(Math.min(1,m.w*1.5)*100)+'%'+(m.h?";max-height:52vh;background:#fff;border-radius:14px;padding:6px":"")+'" src="web/img/'+m.i+'" alt="">';var ed=(EDIT||RV)&&t[0].indexOf("﴿")<0;return'<div '+(ed?'contenteditable="true" data-p="'+s.p+"."+s.t.indexOf(t)+'" ':"")+'class="'+(ed?"ed ":"")+'s'+(t[1]>=32&&(t[0].length<60||BIO)?" big":"")+(AR&&/^(هيا نفكر|معلومة|فك[ّ]?ر وأجب|التحدي)( [٠-٩]+)?$/.test(t[0])?" hd":"")+(t[0].charAt(0)=="﴿"?" aya":"")+'">'+esc(t[0])+"</div>"}).join("");
 if(s.t.every(function(t){return t[0].i})&&!s.n)return h;return h?(card?'<div class="c '+card+(s.a?" ans":"")+'">'+h+"</div>":h):""}
 function steps(){return D[i].filter(function(s){return s.k>0})}
 function teaser(){var n=steps()[k].n;return'<div id="hi">'+(n?'<small>الفكرة '+hd(n)+'</small>':"")+'<b>؟</b><small>المس لتكشفها</small></div>'}
 function first(){return D[i].some(function(s){return!s.k})?0:Math.min(1,steps().length)}
 /* مكان الوقوف يُحفظ لكل درس ولكل شعبة، على جهاز المعلم */
-var AR=d.indexOf("ar4/")==0,BIO=d.indexOf("bio2-")==0,CL="",mid=false,ready=false;
+var AR=d.indexOf("ar4/")==0,CHM=d.indexOf("chm2-")==0,BIO=CHM||d.indexOf("bio2-")==0,CL="",mid=false,ready=false;
 function places(){try{return JSON.parse(localStorage.getItem("bousla_pos_v1")||"{}")||{}}catch(e){return{}}}
 function act(k,l){try{if(!l)return;var a=JSON.parse(localStorage.getItem("bousla_act_v1")||"[]");if(!Array.isArray(a))a=[];var d=new Date().toDateString();if(a.some(function(x){return x.k===k&&x.l===l&&new Date(x.t).toDateString()===d}))return;a.push({k:k,l:l,t:Date.now()});localStorage.setItem("bousla_act_v1",JSON.stringify(a.slice(-300)))}catch(e){}}
 function actDone(){var stem=d.replace(/^.*\//,"").replace(/^\d+-/,"")+".json",ar=/^ar4\//.test(d),L=ar?["bank-ar4-f2"]:["bank-f2","bank"];
@@ -149,7 +150,7 @@ function keep(v){var p=places(),id=d+"|"+CL;if(v)p[id]=v;else delete p[id];try{l
 function ask(title,list){var a=el("ask");a.innerHTML="<h2>"+title+"</h2>";list.forEach(function(o){var b=document.createElement("button");b.type="button";b.className=o[2]||"";b.textContent=o[0];b.onclick=function(){a.hidden=true;o[1]()};a.appendChild(b)});a.hidden=false}
 function begin(){ready=true;el("fin").hidden=false;el("fin").textContent="ختام الحصة · "+hd(CL);k=first();draw()}
 function resume(c){CL=c;var v=places()[d+"|"+CL];if(v&&v.i<D.length-1)ask("وقفنا مع "+hd(esc(CL))+" في الشريحة "+hd(v.i+1),[["نكمل من حيث وقفنا",function(){i=v.i;begin();k=Math.min(v.k,steps().length);draw()},"go"],["من البداية",function(){i=0;begin()}]]);else begin()}
-function start(){var G=BIO?"ثاني ثانوي":AR?"رابع":"ثالث",c=[];try{c=JSON.parse(localStorage.getItem(BIO?"bousla_my_cls_bio":AR?"bousla_my_cls_ar4":"bousla_my_cls")||"[]")}catch(e){}
+function start(){var G=BIO?"ثاني ثانوي":AR?"رابع":"ثالث",c=[];try{c=JSON.parse(localStorage.getItem(BIO?(CHM?"bousla_my_cls_chm":"bousla_my_cls_bio"):AR?"bousla_my_cls_ar4":"bousla_my_cls")||"[]")}catch(e){}
 if(!Array.isArray(c)||!c.length)c=[1,2,3,4,5].map(function(n){return G+" "+n});
 el("in").textContent="";if(c.length==1)resume(c[0]);else ask("لأي شعبة هذه الحصة؟",c.map(function(x){return[hd(x),function(){resume(x)}]}))}
 function finish(){if(!ready||mid||i>=D.length-1)return;if(EDIT)setEdit(false);mid=true;keep({i:i,k:k});el("in").className="";el("in").innerHTML=ending();el("st").scrollTop=0;el("fin").hidden=true;el("edb").hidden=el("rvb").hidden=true;el("nx").className="";el("nx").textContent="التالي"}
@@ -219,7 +220,7 @@ el("in").addEventListener("keydown",function(e){var st=e.target.closest(".c3s"),
 el("in").addEventListener("click",function(e){var box=e.target.closest(".cube3d");if(!box)return;e.stopPropagation();var b=e.target.closest("[data-cube]");if(!b)return;var n=+b.dataset.cube,c=box.querySelector(".c3");c.style.setProperty("--n",n);c.style.setProperty("--a","calc(var(--u)*"+n+")");box.querySelector(".c3info").innerHTML=cubeInfo(n);[].forEach.call(box.querySelectorAll("[data-cube]"),function(x){x.setAttribute("aria-pressed",x==b)})});
 el("fin").onclick=finish;el("nx").onclick=next;el("pv").onclick=prev;el("st").onclick=function(){if(!EDIT&&!RV)next()};
 el("bk").onclick=function(e){if(history.length>1){e.preventDefault();history.back()}else if(window.opener){e.preventDefault();window.close()}};
-if(d.indexOf("ar4/")==0)el("bk").href="../sijil/?s=ar4";if(BIO)el("bk").href="../thanawi/";
+if(d.indexOf("ar4/")==0)el("bk").href="../sijil/?s=ar4";if(BIO)el("bk").href="../thanawi/"+(CHM?"?s=chm2":"");
 addEventListener("keydown",function(e){if(RV||e.target.tagName=="BUTTON"||e.target.isContentEditable)return;if(["Enter"," ","PageDown","ArrowLeft","ArrowDown"].indexOf(e.key)>-1){e.preventDefault();next()}else if(["PageUp","ArrowRight","ArrowUp","Backspace"].indexOf(e.key)>-1){e.preventDefault();prev()}});
 if(/^(ar4\/)?[a-z0-9-]+$/.test(d))fetch("web/"+d+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){RAW=j;D=compose();el("rvb").hidden=!mine();if(q.get("review")&&mine())setReview(true);else start()}).catch(function(){el("in").textContent="تعذّر فتح العرض، تأكد من الاتصال ثم أعد المحاولة."});else el("in").textContent="لم يُحدَّد عرض.";
 </script><script src="../gate.js?v=10"></script>

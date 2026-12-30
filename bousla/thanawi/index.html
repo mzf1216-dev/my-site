@@ -26,12 +26,14 @@ a.back{display:inline-block;background:#2a4170;color:#fff3e0;border-radius:99px;
 function hd(s){return String(s).replace(/[0-9]/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[c]})}
 function md(s){var a=s.split("/");return hd(a[1]+"/"+a[0])}
 var box=document.getElementById("list");
-fetch("../manhaj/tawzee-bio2-f2-1448.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+var C=new URLSearchParams(location.search).get("s")=="chm2",P=C?"tawzee-chm2-f2-1448":"tawzee-bio2-f2-1448";
+if(C){document.title="الكيمياء ٢ · الثاني الثانوي";document.querySelector("h1").textContent="الكيمياء ٢"}
+fetch("../manhaj/"+P+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
 box.innerHTML=j.weeks.map(function(w){
 if(w.break)return'<div class="brk">'+w.break+" · من "+md(w.start)+" إلى "+md(w.end)+"</div>";
 return'<section class="wk"><header><span class="n"><i>'+hd(w.week)+'</i></span><span class="dt">من '+md(w.start)+" إلى "+md(w.end)+"</span></header>"
-+(w.title?'<p class="note">'+w.title+"</p>":"<ul>"+w.lessons.map(function(l){return"<li><small>الفصل "+hd(l.chapter)+" · "+l.unit+"</small>"+l.title+" · ص "+hd(l.page)+(l.slides?'<br><a class="back" href="../slides/play.html?d='+l.slides+'">عرض الدرس</a> · <a class="back" href="../slides/play.html?review=1&d='+l.slides+'">راجعه وعدّله</a>':"")+(l.test?' · <a class="back" href="../slides/play.html?d='+l.test+'">اختبار مقنن للفصل</a> · <a class="back" href="../slides/play.html?review=1&d='+l.test+'">راجعه وعدّله</a>':"")+"</li>"}).join("")+"</ul>")
-+(w.note?'<p class="note">'+w.note+"</p>":"")+"</section>"}).join("")
++(w.title?'<p class="note">'+w.title+"</p>":"<ul>"+w.lessons.map(function(l){return"<li><small>الفصل "+hd(l.chapter)+" · "+l.unit+"</small>"+l.title+(l.page?" · ص "+hd(l.page):"")+(l.slides?'<br><a class="back" href="../slides/play.html?d='+l.slides+'">عرض الدرس</a> · <a class="back" href="../slides/play.html?review=1&d='+l.slides+'">راجعه وعدّله</a>':"")+(l.test?' · <a class="back" href="../slides/play.html?d='+l.test+'">اختبار مقنن للفصل</a> · <a class="back" href="../slides/play.html?review=1&d='+l.test+'">راجعه وعدّله</a>':"")+"</li>"}).join("")+"</ul>")
++(w.review?'<p class="note">'+w.review+"</p>":"")+(w.note?'<p class="note">'+w.note+"</p>":"")+"</section>"}).join("")
 }).catch(function(){box.textContent="تعذّر تحميل التوزيع، أعد المحاولة."})})();
 </script>
 <script src="../contrast.js"></script>
