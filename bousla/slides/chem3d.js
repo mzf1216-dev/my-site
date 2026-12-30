@@ -7,11 +7,11 @@ var CSS='.m3d{display:flex;flex-direction:column;align-items:center;gap:8px;widt
 '.m3d button[aria-pressed=true]{background:#2a4170;color:#FFF3E0}'+
 '.m3d input[type=range]{width:100%;max-width:640px;accent-color:#2a4170;cursor:pointer}'+
 '.m3d .say{background:#ffe6c2;border-radius:14px;padding:6px 14px;max-width:640px;text-align:center;font-weight:800;line-height:1.8}'+
-'.m3d bdi{direction:ltr;unicode-bidi:isolate}.m3d svg{width:100%;max-width:420px;height:auto}.m3d .en{width:100%;display:flex;justify-content:center}'+
+'.m3d bdi{direction:ltr;unicode-bidi:isolate}.m3d svg{width:100%;max-width:420px;height:auto}.m3d .en{width:100%;display:flex;justify-content:center}.m3d .en svg{max-height:20vh}'+
 '@media(min-width:900px){.m3d{display:grid;grid-template-columns:1.25fr 1fr;column-gap:16px;align-items:center}.m3d canvas{grid-column:1;grid-row:1/4;height:54vh}.m3d>nav,.m3d>input,.m3d>.say,.m3d>.en{grid-column:2}}'+
 '@media(max-width:899px){.m3d canvas{height:30vh}}';
 var st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
-var COL={C:["#8b93a3","#2c313c",.42],H:["#ffffff","#b9c2d6",.27],O:["#f0a0ac","#9a3b4a",.4]};
+var COL={C:["#8b93a3","#2c313c",.42],H:["#ffffff","#b9c2d6",.27],O:["#f0a0ac","#9a3b4a",.4],N:["#cfe4ff","#4f7fc4",.41]};
 function hd(n){return String(n).replace(/[0-9]/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[c]})}
 function mix(a,b,f){return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
 function rnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
@@ -89,9 +89,33 @@ box.querySelector(".en").innerHTML=graph(v);paint()}
 box.querySelector("input").addEventListener("input",function(e){v=e.target.value/100;show()});
 show()}
 
+/* ٣) نظرية التصادم: احتمالات الشكل ٢-٤ للتفاعل CO + NO₂ */
+function coll(box){
+var NAMES=["تصادم أ","تصادم ب","تصادم ج","تصادم د"],
+SAY0='التفاعل: <bdi>CO + NO₂ → CO₂ + NO</bdi><br>اختر تصادمًا، وتوقّع قبل أن تضغط: هل ينجح؟',
+SAY=['<b>اتجاه غير صحيح (O مع O).</b> ارتدّت الجزيئات: ذرة الكربون لم تلامس ذرة أكسجين، فلا روابط جديدة.','<b>اتجاه غير صحيح (C مع N).</b> ارتدّت الجزيئات مع أن السرعة كافية.','<b>تصادم مثمر.</b> تكوّن المعقد المنشط لحظةً، ثم انتقلت ذرة أكسجين إلى <bdi>CO</bdi> فنتج <bdi>CO₂ + NO</bdi>.','<b>طاقة غير كافية.</b> الاتجاه صحيح، لكن الطاقة أقل من طاقة التنشيط، فارتدّت الجزيئات.'];
+/* الترتيب: C ثم O (جزيء CO)، ثم N وO وO (جزيء NO₂) */
+var T=["C","O","N","O","O"];
+function pose(c,g){var co=c==0?[[-g-1.55,0,0],[-g-.75,0,0]]:[[-g-.75,0,0],[-g-1.55,0,0]],
+no=c==1?[[g+.75,0,0],[g+1.35,.65,0],[g+1.35,-.65,0]]:[[g+1.35,0,0],[g+.75,0,0],[g+1.9,.75,0]];return co.concat(no)}
+var HIT=0,FAR=2,CX=[[-1.05,0,0],[-1.85,0,0],[1.1,0,0],[-.2,0,0],[1.65,.75,0]],END=[[-2.3,0,0],[-3.3,0,0],[2.2,0,0],[-1.3,0,0],[2.95,.35,0]];
+var cur=pose(2,FAR),bonds=[[0,1],[2,3],[2,4]],run=0;
+function diagram(x,y){return'<svg viewBox="0 0 420 140" role="img" aria-label="مخطط طاقة التفاعل وقمته طاقة التنشيط"><path d="M40 70H130C170 70 180 18 210 18S255 112 290 112H390" fill="none" stroke="#2a4170" stroke-width="4"/><path d="M130 70H210M210 18V70" stroke="#8a6a24" stroke-width="2" stroke-dasharray="5 4" fill="none"/><text x="236" y="46" font-size="14" font-weight="800" fill="#8a6a24" text-anchor="start" direction="ltr">Ea</text><text x="85" y="94" text-anchor="middle" font-size="15" font-weight="800" fill="#2a4170">المتفاعلات</text><text x="340" y="136" text-anchor="middle" font-size="15" font-weight="800" fill="#2a4170">النواتج</text><circle cx="'+x+'" cy="'+y+'" r="9" fill="#ffe6c2" stroke="#2a4170" stroke-width="4"/></svg>'}
+box.innerHTML='<canvas tabindex="0" aria-label="تصادم جزيئي أول أكسيد الكربون وثاني أكسيد النيتروجين"></canvas><nav>'+NAMES.map(function(n,i){return'<button type="button" data-c="'+i+'" aria-pressed="false">'+n+"</button>"}).join("")+'</nav><div class="say" aria-live="polite">'+SAY0+'</div><div class="en">'+diagram(70,70)+"</div>";
+var paint=view(box.querySelector("canvas"),[8,4],function(){return{atoms:T.map(function(t,i){return{t:t,p:cur[i]}}),lines:bonds.map(function(b){return[cur[b[0]],cur[b[1]],.12]})}});
+box.addEventListener("click",function(e){var b=e.target.closest("[data-c]");if(!b)return;var c=+b.dataset.c,t0=null,id=++run,say=box.querySelector(".say"),en=box.querySelector(".en");
+[].forEach.call(box.querySelectorAll("[data-c]"),function(x){x.setAttribute("aria-pressed",x==b)});say.textContent="…";
+requestAnimationFrame(function tick(t){if(id!=run)return;if(t0==null)t0=t;var f=Math.min(1,(t-t0)/2800),x=70,y=70,u;bonds=[[0,1],[2,3],[2,4]];
+if(f<.4){u=f/.4;cur=pose(c,FAR+(HIT-FAR)*u);x=70+60*u}
+else if(c!=2){u=(f-.4)/.6;cur=pose(c,HIT+(FAR*.8)*Math.sin(u*Math.PI/2));var top=c==3?.55:.3,a=Math.sin(u*Math.PI)*top;x=130+80*a;y=70-52*Math.sin(a*Math.PI/2)}
+else if(f<.65){u=(f-.4)/.25;var k=Math.min(1,u*2);cur=pose(2,0).map(function(p,i){return mix(p,CX[i],k)});bonds=[[0,1],[2,3],[2,4],[0,3]];x=130+80*u;y=70-52*Math.sin(u*Math.PI/2)}
+else{u=(f-.65)/.35;var s=u*u*(3-2*u);cur=CX.map(function(p,i){return mix(p,END[i],s)});bonds=[[0,1],[2,4],[0,3]];x=210+110*u;y=18+94*Math.sin(u*Math.PI/2)}
+en.innerHTML=diagram(x,y);paint();if(f<1)requestAnimationFrame(tick);else say.innerHTML=SAY[c]})});
+paint()}
+
 window.chemHTML=function(k){return'<div class="m3d" data-k="'+k+'"></div>'};
 function scan(){[].forEach.call(document.querySelectorAll(".m3d:not([data-on])"),function(b){b.setAttribute("data-on","");
 ["click","keydown"].forEach(function(n){b.addEventListener(n,function(e){e.stopPropagation()})});
-(b.dataset.k=="heat"?heat:react)(b)})}
+({heat:heat,coll:coll,react:react}[b.dataset.k])(b)})}
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
 })();
