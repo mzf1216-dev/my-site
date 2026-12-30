@@ -496,6 +496,7 @@ body.allmode #wel{display:none!important}
 .m4 [hidden]{display:none!important}
 .m4 button{font-family:inherit;cursor:pointer}
 .m4o{position:relative;width:164px;height:164px;display:flex;align-items:center;justify-content:center}
+.m4o{cursor:pointer;user-select:none}#lsl .m4 .m4c[hidden]{display:none!important}
 .m4o::before{content:"";position:absolute;inset:0;border:4px dashed #2a4170;border-radius:50%;animation:m4spin 40s linear infinite}
 .m4o>div{width:140px;height:140px;border-radius:50%;background:#2a4170;box-shadow:0 0 0 7px #ffe6c2;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box}
 .m4 h3{margin:0;color:#fff3e0;font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:1.45rem;line-height:1.4}
@@ -2936,12 +2937,13 @@ var R=[],L=[];m.b.forEach(function(b,i){(i%2?L:R).push(br(b,i))});
 return'<div class="mx"><div class="mxc"><div class="mxo" data-me="nx" role="button" tabindex="0" title="اضغط لإظهار المحور التالي"><i>خريطة ذهنية</i><b>'+esc(m.c||lsParts(l)[1])+'</b><small>'+m.b.length+' محاور · '+pts+' نقطة</small></div></div><div class="mxr">'+R.join("")+'</div><div class="mxl">'+L.join("")+'</div><div class="mxs">'+(l.mm?"خريطة عدّلتها بيدك":"المصدر: "+esc(m.src||""))+'</div></div><div class="row">'+(m.b.length>1?'<button type="button" class="btn btn-primary" data-me="nx">المحور التالي</button> ':'')+'<button type="button" class="btn" data-me="edit">✎ عدّل الخريطة أو أضف</button></div>'}
 /* خريطة الرابع: فكرة تنبض، ثم عناصرها واحدًا واحدًا، ثم الجواب بالضغط */
 function mm4Html(l,m){var hd=function(n){return String(n).replace(/[0-9]/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})};
-var cards=m.b.map(function(b,i){return'<button type="button" class="m4c'+(i%2?" alt":"")+'" data-m4="'+i+'" aria-pressed="false"><span class="m4b"><i>'+hd(i+1)+'</i></span><b'+(b.t.length>24?' class="long"':"")+'>'+esc(b.t)+'</b></button>'}).join("");
+var cards=m.b.map(function(b,i){return'<button type="button" class="m4c'+(i%2?" alt":"")+'" data-m4="'+i+'" aria-pressed="false"'+(i?" hidden":"")+'><span class="m4b"><i>'+hd(i+1)+'</i></span><b'+(b.t.length>24?' class="long"':"")+'>'+esc(b.t)+'</b></button>'}).join("");
 var panels=m.b.map(function(b,i){var items=b.n.map(function(n,k){var top=n.q||n.h||n.x||"",hide=n.q?(n.a||""):[n.h?n.x:"",n.d].filter(Boolean).join(" ");
 return'<div class="m4i"'+(k?" hidden":"")+'>'+(hide?'<button type="button" data-m4a aria-expanded="false"><span>'+esc(top)+'</span><em>اضغط ليظهر الجواب</em></button><div class="m4a" hidden>'+esc(hide)+'</div>':'<p>'+esc(top)+'</p>')+'</div>'}).join("");
 return'<div class="m4p" data-p="'+i+'" hidden>'+items+(b.n.length>1?'<button type="button" class="m4n" data-m4n>التالي</button>':"")+'</div>'}).join("");
-return'<div class="m4"><div class="m4o"><div><h3>'+esc(m.c||lsParts(l)[1])+'</h3></div></div><div class="m4g">'+cards+'</div>'+panels+'<p class="m4s">'+(l.mm?"خريطة عدّلتها بيدك":esc(m.src||""))+'</p></div><div class="row"><button type="button" class="btn" data-me="edit">✎ عدّل الخريطة أو أضف</button></div>'}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-m4],[data-m4a],[data-m4n]");if(!t)return;var box=t.closest(".m4");
+return'<div class="m4"><div class="m4o" data-m4c role="button" tabindex="0" title="اضغط لإظهار الفكرة التالية"><div><h3>'+esc(m.c||lsParts(l)[1])+'</h3></div></div><div class="m4g">'+cards+'</div>'+panels+'<p class="m4s">'+(l.mm?"خريطة عدّلتها بيدك":esc(m.src||""))+'</p></div><div class="row"><button type="button" class="btn" data-me="edit">✎ عدّل الخريطة أو أضف</button></div>'}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-m4],[data-m4a],[data-m4n],[data-m4c]");if(!t)return;var box=t.closest(".m4");
+if(t.hasAttribute("data-m4c")){var h=box.querySelector("[data-m4][hidden]");if(h)h.hidden=false;else{[].forEach.call(box.querySelectorAll("[data-m4]"),function(c){c.hidden=true;c.setAttribute("aria-pressed","false")});[].forEach.call(box.querySelectorAll(".m4p"),function(p){p.hidden=true})}return}
 if(t.hasAttribute("data-m4a")){var a=t.nextElementSibling;a.hidden=!a.hidden;t.setAttribute("aria-expanded",!a.hidden);t.querySelector("em").hidden=!a.hidden;return}
 if(t.hasAttribute("data-m4n")){var nx=t.parentNode.querySelector(".m4i[hidden]");if(nx)nx.hidden=false;if(!t.parentNode.querySelector(".m4i[hidden]"))t.hidden=true;return}
 var on=t.getAttribute("aria-pressed")!="true",i=t.getAttribute("data-m4");[].forEach.call(box.querySelectorAll("[data-m4]"),function(c){c.setAttribute("aria-pressed",c==t&&on)});
@@ -2958,7 +2960,7 @@ var n=lines(e,"n").map(function(z){return o.filter(function(y){return mmLine(y)=
 lines(e,"q").forEach(function(z){var k=z.indexOf("=");n.push(k<0?{q:z,a:""}:{q:z.slice(0,k).trim(),a:z.slice(k+1).trim()})});
 return{t:e.querySelector('[data-k="t"]').value.trim(),n:n}}).filter(function(x){return x.t||x.n.length});
 return b.length?{c:box.querySelector('[data-k="c"]').value.trim(),src:old&&old.src||"",b:b}:null}
-document.addEventListener("keydown",function(e){if((e.key=="Enter"||e.key==" ")&&e.target.classList&&e.target.classList.contains("mxo")){e.preventDefault();e.target.click()}});
+document.addEventListener("keydown",function(e){if((e.key=="Enter"||e.key==" ")&&e.target.classList&&(e.target.classList.contains("mxo")||e.target.classList.contains("m4o"))){e.preventDefault();e.target.click()}});
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-me]");if(!t)return;var d=t.closest("[data-lid]");if(!d)return;var l=lsById(d.getAttribute("data-lid")),box=d.querySelector(".mmv"),a=t.getAttribute("data-me");
 if(a=="new"||a=="edit")box.innerHTML=mmForm(l);
 else if(a=="add"){var w=box.querySelector(".mxeds");w.insertAdjacentHTML("beforeend",mmBranch({t:"",n:[]},999))}
