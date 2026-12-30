@@ -2,7 +2,7 @@
 /* الحركات المتكررة */
 .orb svg,.play button,.crest svg.ring,body.inner .wel,html body .p1 details.zsh>summary,.grd,html body #stg .st .badge,
 .open-b small.tap,.jc svg,.qsm span,.mxo::before,#wel .wn,.m4o::before,#bl .bn,#shBox svg,#shBox .shHop,
-#ptd::after,#qs .qn::after,#qs .qt::after,#qs .opt::after,.wsi .btn::after,.doors .gbk .br,.doors .msw b,.doors .fl b,.brand li,#rkGo,
+#ptd::after,#qs .qn::after,#qs .qt::after,#qs .opt::after,.wsi .btn::after,.doors .gbk .br,.doors .msw b,.brand li,#rkGo,
 #in>#hi,#in>#hi b,#nx.last,.tm.low{animation:none!important}
 /* زخارف حول العناوين والأزرار */
 body.inner .wel::before,body.inner .wel::after{display:none!important}
@@ -12,7 +12,6 @@ svg:has(>use[href="#bl"]),nav#nav .btn::before{display:none!important}
 .rca>summary::before,.rcd::before{display:none!important}
 /* بعد إزالة أيقونة البطاقة: عنوان المرحلة وصفّها في الوسط */
 html body .grid .tile.st{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:6px}
-.doors .fl.tx b{opacity:0;transform:none}.doors .fl.tx b:first-child{opacity:1}
 /* لونان: الكحلي والسكري. لا تدرّج بينهما يصنع لونًا ثالثًا، ولا كتابة بلون خلفيتها */
 :root:root:root:root:root body main #wel .wgo{background:#FFF3E0!important;color:#2a4170!important;-webkit-text-fill-color:#2a4170!important;border:2px solid #2a4170!important}
 html body #wel .wcta{background:#FFF3E0!important;color:#2a4170!important}
