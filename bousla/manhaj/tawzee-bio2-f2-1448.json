@@ -242,7 +242,9 @@
      "unit": "الوراثة المعقدة والوراثة البشرية",
      "title": "الكروموسومات ووراثة الإنسان",
      "chapter": 9,
-     "page": 249
+     "page": 249,
+     "slides": "bio2-31-chromosomes-heredity",
+     "test": "bio2-32-test-ch9"
     },
     {
      "unit": "الوراثة الجزيئية",
