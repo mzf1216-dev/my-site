@@ -212,6 +212,8 @@ html body.inner .shelf.subj{margin-top:64px}@media (max-width:700px){html body.i
 html body .shelf.subj>.folder{display:flex;flex-direction:column;align-items:center;flex:0 0 calc((100% - 10px)/2);width:auto;box-sizing:border-box}
 .shelf.subj>.folder>svg{flex:none}.shelf.subj>.folder>b{display:flex;align-items:center;justify-content:center}
 html body .shelf.subj>.folder>span{margin-top:auto}
+/* بطاقات الصفوف على الجوال: الأيقونة مخفية، فالاسم يأخذ عرض السطر */
+@media (max-width:700px){html body .mid .folder{grid-template-columns:1fr auto}}
 @media (min-width:701px){html body .shelf.subj>.folder{flex-basis:calc((100% - 50px)/6)}.shelf.subj>.folder>b{min-height:4.4em}}
 </style>
 <style>
