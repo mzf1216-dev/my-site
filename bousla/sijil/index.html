@@ -373,6 +373,10 @@ html body #lsl .lpn>summary.lph .lbk{color:#2a4170!important;background:#ffe6c2!
 #lsl .lc[open]>summary>.lps{order:5}
 @media(max-width:600px){#lsl .lps{display:grid;grid-template-columns:1fr 1fr;padding-inline-start:0}#lsl .lps .qsum{grid-column:1/-1}}
 @media print{#lsl .lbk{display:none!important}}
+/* الأيقونة المختارة وحدها: تغيب بقية الأقسام والفروع حتى تضغط «عودة» أو «إغلاق» */
+@media screen{nav#nav:has(>.on)>:not(.on),nav#nav:has(>.on)+.stbtn,#lsl .btg:has(+.brv){display:none!important}
+html body nav#nav>.btn.on{flex-direction:row;justify-content:flex-start;gap:12px;min-height:60px;padding:6px 16px;font-size:1.2rem;background:#2a4170;color:#fff3e0;animation:none;cursor:default}nav#nav>.btn.on::after{display:none!important}
+nav#nav>.btn.on>.tbk{color:#2a4170!important}#nav .stbtn{margin-top:8px}}
 #lsl .rcnav{top:54px}#lsl .mxc{position:static}
 
 .rcob{font-size:.85rem;color:var(--mut);margin:2px 0 4px}
@@ -795,14 +799,14 @@ html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
 <section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>الكل</option><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفترة الدراسية<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأولى"><option value="الثانية"></datalist></label><label>الفترة<select id="per"><option value="1">الفترة الأولى</option><option value="2" disabled>الفترة الثانية (مغلقة)</option></select></label><label class="wlb"><span>تقويم الطالب</span><select id="exm"><option value="">تقويم مستمر</option><option value="1">اختبار نهاية الفترة الدراسية الأولى</option><option value="2">اختبار نهاية الفترة الدراسية الثانية</option></select></label></section><div id="exmN" class="box" style="display:none;margin:10px 0;text-align:center"></div>
 <div id="al" class="hide"></div>
 <nav id="nav">
-<button class="btn" data-t="at">الحضور والغياب</button>
-<button class="btn" data-t="log">سجل الدرجات</button>
-<button class="btn" data-t="an">التحليل والرسم البياني</button>
-<button class="btn" data-t="rp">التقارير</button>
-<button class="btn" data-t="plan">الخطة العلاجية</button>
-<button class="btn" data-t="bl">دليل الأهداف (بلوم)</button>
-<button class="btn" data-t="ls">المنهج والدروس</button>
-<button class="btn" data-t="md">مكتبة الوسائط</button>
+<button class="btn" data-t="at">الحضور والغياب<span class="tbk">عودة</span></button>
+<button class="btn" data-t="log">سجل الدرجات<span class="tbk">عودة</span></button>
+<button class="btn" data-t="an">التحليل والرسم البياني<span class="tbk">عودة</span></button>
+<button class="btn" data-t="rp">التقارير<span class="tbk">عودة</span></button>
+<button class="btn" data-t="plan">الخطة العلاجية<span class="tbk">عودة</span></button>
+<button class="btn" data-t="bl">دليل الأهداف (بلوم)<span class="tbk">عودة</span></button>
+<button class="btn" data-t="ls">المنهج والدروس<span class="tbk">عودة</span></button>
+<button class="btn" data-t="md">مكتبة الوسائط<span class="tbk">عودة</span></button>
 </nav>
 
 <section id="wel" aria-label="الشاشة الرئيسية" class="in">
@@ -817,7 +821,7 @@ html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
 <button class="wgo" id="wGo" type="button"></button>
 <details class="wfb"><summary>رضا المستفيد: شاركنا رأيك</summary>
 <form id="wF" onsubmit="return false"><fieldset><legend>سهّلت بوصلة عملي اليومي</legend><div class="fc"><label><input type="radio" name="wq0" value="راضٍ جدًا"><span><b aria-hidden="true">😊</b>راضٍ جدًا</span></label><label><input type="radio" name="wq0" value="راضٍ"><span><b aria-hidden="true">🙂</b>راضٍ</span></label><label><input type="radio" name="wq0" value="محايد"><span><b aria-hidden="true">😐</b>محايد</span></label><label><input type="radio" name="wq0" value="أطمح للأفضل"><span><b aria-hidden="true">🌱</b>أطمح للأفضل</span></label></div></fieldset><fieldset><legend>أصل إلى ما أريده بسرعة</legend><div class="fc"><label><input type="radio" name="wq1" value="راضٍ جدًا"><span><b aria-hidden="true">😊</b>راضٍ جدًا</span></label><label><input type="radio" name="wq1" value="راضٍ"><span><b aria-hidden="true">🙂</b>راضٍ</span></label><label><input type="radio" name="wq1" value="محايد"><span><b aria-hidden="true">😐</b>محايد</span></label><label><input type="radio" name="wq1" value="أطمح للأفضل"><span><b aria-hidden="true">🌱</b>أطمح للأفضل</span></label></div></fieldset><fieldset><legend>الشكل والخط مريحان لي</legend><div class="fc"><label><input type="radio" name="wq2" value="راضٍ جدًا"><span><b aria-hidden="true">😊</b>راضٍ جدًا</span></label><label><input type="radio" name="wq2" value="راضٍ"><span><b aria-hidden="true">🙂</b>راضٍ</span></label><label><input type="radio" name="wq2" value="محايد"><span><b aria-hidden="true">😐</b>محايد</span></label><label><input type="radio" name="wq2" value="أطمح للأفضل"><span><b aria-hidden="true">🌱</b>أطمح للأفضل</span></label></div></fieldset><fieldset><legend>المحتوى يخدم دروسي وأهدافها</legend><div class="fc"><label><input type="radio" name="wq3" value="راضٍ جدًا"><span><b aria-hidden="true">😊</b>راضٍ جدًا</span></label><label><input type="radio" name="wq3" value="راضٍ"><span><b aria-hidden="true">🙂</b>راضٍ</span></label><label><input type="radio" name="wq3" value="محايد"><span><b aria-hidden="true">😐</b>محايد</span></label><label><input type="radio" name="wq3" value="أطمح للأفضل"><span><b aria-hidden="true">🌱</b>أطمح للأفضل</span></label></div></fieldset><label class="sg" for="wFx">مقترحك</label><textarea id="wFx" placeholder="اكتب ما يسهّل عملك أكثر… (لا تكتب أسماء طلاب)"></textarea><div class="r"><button type="button" class="p" id="wFs">إرسال (واتساب وغيره)</button><button type="button" id="wFc">نسخ</button></div><small id="wFm" role="status"></small></form></details>
-<p class="wh">أو اختر أي تبويب من الأعلى · وللخروج منه اضغط «عودة»</p>
+<p class="wh">أو اختر أي تبويب من الأعلى · يفتح وحده وتغيب البقية، و«عودة» ترجعها</p>
 </section>
 
 <section id="gate" class="hide" aria-live="polite"><h2>قبل أن تبدأ: اختر بياناتك</h2><p id="gHint"></p><div class="gg"><label>الشعبة<select id="gC"></select></label><label>الفترة الدراسية<select id="gS"></select></label><label>الفترة<select id="gP"></select></label><label>تقويم الطالب<select id="gE"></select></label></div><button type="button" id="gOk" disabled>ابدأ</button></section>
@@ -1493,7 +1497,8 @@ try{sessionStorage.setItem("bousla_gate",JSON.stringify({t:t,v:v,gate:gate}))}ca
 function gResume(){var r=null;try{r=JSON.parse(sessionStorage.getItem("bousla_gate")||"null");sessionStorage.removeItem("bousla_gate")}catch(x){}if(r&&r.t&&r.v){if(ALLM){AV_TAB={at:"at",log:"log",an:"an"}[r.t]||"ov";renderAll()}else if(r.gate)wGate(r.t);else gApply(r.v,r.t)}}
 document.getElementById("nav").addEventListener("click",function(e){var tb=e.target.closest("[data-t]");var t=tb&&tb.getAttribute("data-t");if(!t)return;if(FOCK){FOCK=null;renderTable()}
 var bx=document.querySelector("#shBox.open .gb");if(bx&&e.isTrusted)bx.click();
-if(!ALLM&&e.isTrusted&&tb.classList.contains("on"))return; /* لمس التبويب المفتوح لا يغلقه، والخروج بزر «عودة» */
+if(e.isTrusted&&e.detail&&tb.classList.contains("on")&&!e.target.closest(".tbk"))return; /* القسم المفتوح لا يغلقه إلا «عودة» (أو لوحة المفاتيح) */
+if(!ALLM&&e.isTrusted&&tb.classList.contains("on")){wClose();return}
 if(ALLM&&e.isTrusted&&tb.classList.contains("on")){["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.add("hide")});tb.classList.remove("on");document.body.classList.remove("blm");return}
 if(!ALLM&&t=="bl"){window.__gt=0;document.body.classList.remove("gating");document.getElementById("gate").classList.add("hide")}
 if(!ALLM&&t!="bl"&&(e.isTrusted||window.__gt)){window.__gt=0;if(t=="at"){var gl=null;try{gl=JSON.parse(localStorage.getItem("bousla_gate_last")||"null")}catch(x){}if(gl&&gl.s&&gl.p&&gl.e){gApply({c:CLS,s:gl.s,p:gl.p,e:gl.e},t);return}}wGate(t);return}
@@ -1743,7 +1748,7 @@ function brOf(l){return LBR.filter(function(b){return b[0]&&b[0]==l.type})[0]||L
 function lnum(l){var m=(l.t||"").split(":")[0].match(/(\d+)\s*$/);return(l.t||"").indexOf(":")>-1&&m?m[1]:""}
 function cnt(n){return n==1?"درس واحد":n==2?"درسان":n<=10?n+" دروس":n+" درسًا"}
 function filled(l,k){if(k=="mm")return!!mmOf(l);if(k=="rc")return!!rcOf(l)||filled(l,"sum")||filled(l,"q");return!!(l[k]&&String(l[k]).trim())}
-function lcHead(l){var n=lnum(l);return(n?'<span class="ln">'+n+'</span>':'<span class="ln">+</span>')+'<b class="lt">'+esc(lsParts(l)[1]||"درس بلا عنوان")+'</b>'+(l.w?'<span class="lw">الأسبوع '+esc(l.w)+'</span>':'<span class="lw nw">بلا أسبوع</span>')+'<span class="lps">'+LPN.map(function(p){var on=filled(l,p[0]);return'<i class="'+(on?"on":"")+'" style="--pc:'+p[2]+'" title="'+p[1]+(on?": مكتمل":": لم يُكتب بعد")+'" data-pn="'+p[0]+'">'+p[1]+'</i>'}).join("")+'</span><button type="button" class="lbk" data-lbk>كل الدروس</button>'}
+function lcHead(l){var n=lnum(l);return(n?'<span class="ln">'+n+'</span>':'<span class="ln">+</span>')+'<b class="lt">'+esc(lsParts(l)[1]||"درس بلا عنوان")+'</b>'+(l.w?'<span class="lw">الأسبوع '+esc(l.w)+'</span>':'<span class="lw nw">بلا أسبوع</span>')+'<span class="lps">'+LPN.map(function(p){var on=filled(l,p[0]);return'<i class="'+(on?"on":"")+'" style="--pc:'+p[2]+'" aria-label="'+p[1]+(on?": مكتمل":": لم يُكتب بعد")+'" data-pn="'+p[0]+'">'+p[1]+'</i>'}).join("")+'</span><button type="button" class="lbk" data-lbk>كل الدروس</button>'}
 function objView(o){if(!o||!o.trim())return'<div class="ove">لا توجد أهداف بعد. اضغط «توليد الأهداف» أو اكتبها بنفسك من «تعديل الأهداف».</div>';
 var h="",open=false,C=[["المعرفي","var(--c-navy)"],["الوجداني","var(--c-rose)"],["النفس","var(--c-green)"]];
 o.split("\n").forEach(function(s){s=s.trim();if(!s)return;var m=s.match(/^(أولًا|ثانيًا|ثالثًا|رابعًا)\s*:\s*(.*)$/);
@@ -3072,7 +3077,7 @@ function qCols(w){var c=[];(WR[w]||[]).forEach(function(x){var k=/^تلاوة/.t
 function qKind(x){return/^تلاوة/.test(x)?["تلاوة","var(--c-cyan)"]:/^حفظ/.test(x)?["حفظ","var(--c-teal)"]:/^مراجعة/.test(x)?["مراجعة","var(--c-purple)"]:/^اختبار/.test(x)?["اختبار","var(--c-orange)"]:/^إجازة/.test(x)?["إجازة","var(--mut)"]:["","var(--mut)"]}
 function qFill(w,k){var q=qwOf(w);if(k=="tr"){var m=q.m||{};return Object.keys(m).some(function(s){var v=m[s]||{};return Object.keys(v).some(function(c){return!!v[c]})})}return!!(q[k]&&String(q[k]).trim())}
 function qStat(w){var c=qCols(w),m=qwOf(w).m||{},st=S.st||[];if(!c.length||!st.length)return"";return c.map(function(k){return k[1]+": أتقن "+st.filter(function(s){return m[s.id]&&m[s.id][k[0]]=="m"}).length+" من "+st.length}).join("، ")}
-function qHead(w){var a=WR[w]||[],s=qStat(w);return'<span class="ln">'+w+'</span><b class="lt">'+a.map(esc).join("، ")+'</b>'+(WD[w]?'<span class="lw">من '+WD[w][0]+' إلى '+WD[w][1]+' هـ</span>':'')+'<span class="lps">'+QPN.map(function(p){var on=qFill(w,p[0]);return'<i class="'+(on?"on":"")+'" style="--pc:'+p[2]+'" title="'+p[1]+(on?": مكتمل":": لم يُكتب بعد")+'" data-pn="'+p[0]+'">'+p[1]+'</i>'}).join("")+(s?'<small class="qsum">'+esc(s)+'</small>':'')+'</span><button type="button" class="lbk" data-lbk>كل الأسابيع</button>'}
+function qHead(w){var a=WR[w]||[],s=qStat(w);return'<span class="ln">'+w+'</span><b class="lt">'+a.map(esc).join("، ")+'</b>'+(WD[w]?'<span class="lw">من '+WD[w][0]+' إلى '+WD[w][1]+' هـ</span>':'')+'<span class="lps">'+QPN.map(function(p){var on=qFill(w,p[0]);return'<i class="'+(on?"on":"")+'" style="--pc:'+p[2]+'" aria-label="'+p[1]+(on?": مكتمل":": لم يُكتب بعد")+'" data-pn="'+p[0]+'">'+p[1]+'</i>'}).join("")+(s?'<small class="qsum">'+esc(s)+'</small>':'')+'</span><button type="button" class="lbk" data-lbk>كل الأسابيع</button>'}
 function qObj(o){return o&&o.trim()?objView(o):'<div class="ove">لم تُكتب أهداف هذا الأسبوع بعد. اكتبها في الخانة أدناه، هدفًا في كل سطر.</div>'}
 function qTrack(w){var c=qCols(w),q=qwOf(w),m=q.m||{},st=S.st||[],h="";
 if(!c.length)h+='<div class="ove">لا تلاوة ولا حفظ في هذا الأسبوع حسب توزيع المنهج'+((WR[w]||[]).some(function(x){return/^اختبار/.test(x)})?'، وتُرصد درجات الاختبارات في «سجل الدرجات»':'')+'.</div>';
