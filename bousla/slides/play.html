@@ -63,6 +63,8 @@ button.alt,a.x{background:#2a4170}
 @media(min-width:900px) and (min-height:600px){#in.bio>.s.big{font-size:1.6rem}#in.bio{gap:7px}#in.bio .c{padding-block:6px}body.editing #in.fig>img{top:24vh;height:61vh}#in.bio.fig{gap:6px}#in.bio.fig .c{padding:3px 12px}#in.bio.fig .c>.s{font-size:1rem;line-height:1.6}#in.bio.fig>.s.big{font-size:1.6rem}}
 .c.addc .n{color:#2e6a5a;background:#e4efe9;border-color:#2e6a5a}
 #rvb{margin:8px 10px 0;order:1;font-size:.9rem;min-height:40px;background:#2a4170;color:#fff3e0}
+/* الجوال: ختام الحصة في سطر، وزرّا المراجعة واللمسة في سطر تحته حتى لا يخرج زر عن الشاشة */
+@media(max-width:640px){#top{display:grid;grid-template-columns:auto auto}#top button{padding-inline:12px}#fin{grid-column:1/-1;justify-self:start}#rvb{grid-column:1;justify-self:start}#edb{grid-column:2;justify-self:end}}
 #in.review{max-width:900px;gap:22px}#in.review *{animation:none!important}
 .rv{border:2px solid #2a4170;border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .rvh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:.85rem;color:#2a4170}
