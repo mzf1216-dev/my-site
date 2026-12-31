@@ -185,7 +185,8 @@
      "unit": "التكاثر الجنسي والوراثة",
      "title": "الانقسام المنصف",
      "chapter": 8,
-     "page": 200
+     "page": 200,
+     "slides": "bio2-25-meiosis"
     }
    ]
   },
@@ -198,13 +199,16 @@
      "unit": "التكاثر الجنسي والوراثة",
      "title": "الوراثة المندلية",
      "chapter": 8,
-     "page": 208
+     "page": 208,
+     "slides": "bio2-26-mendel"
     },
     {
      "unit": "التكاثر الجنسي والوراثة",
      "title": "ارتباط الجينات وتعدد المجموعات الكروموسومية",
      "chapter": 8,
-     "page": 216
+     "page": 216,
+     "slides": "bio2-27-linkage",
+     "test": "bio2-28-test-ch8"
     }
    ]
   },
@@ -217,13 +221,15 @@
      "unit": "الوراثة المعقدة والوراثة البشرية",
      "title": "الأنماط الأساسية لوراثة الإنسان",
      "chapter": 9,
-     "page": 232
+     "page": 232,
+     "slides": "bio2-29-basic-patterns"
     },
     {
      "unit": "الوراثة المعقدة والوراثة البشرية",
      "title": "الأنماط الوراثية المعقدة",
      "chapter": 9,
-     "page": 239
+     "page": 239,
+     "slides": "bio2-30-complex-patterns"
     }
    ]
   },
@@ -236,13 +242,16 @@
      "unit": "الوراثة المعقدة والوراثة البشرية",
      "title": "الكروموسومات ووراثة الإنسان",
      "chapter": 9,
-     "page": 249
+     "page": 249,
+     "slides": "bio2-31-chromosomes-heredity",
+     "test": "bio2-32-test-ch9"
     },
     {
      "unit": "الوراثة الجزيئية",
      "title": "المادة الوراثية DNA",
      "chapter": 10,
-     "page": 266
+     "page": 266,
+     "slides": "bio2-33-dna"
     }
    ]
   },
@@ -255,7 +264,8 @@
      "unit": "الوراثة الجزيئية",
      "title": "تضاعف DNA",
      "chapter": 10,
-     "page": 274
+     "page": 274,
+     "slides": "bio2-34-replication"
     }
    ]
   },
@@ -273,7 +283,8 @@
      "unit": "الوراثة الجزيئية",
      "title": "DNA وRNA والبروتين",
      "chapter": 10,
-     "page": 277
+     "page": 277,
+     "slides": "bio2-35-dna-rna-protein"
     }
    ]
   },
@@ -286,7 +297,8 @@
      "unit": "الوراثة الجزيئية",
      "title": "التنظيم الجيني والطفرة",
      "chapter": 10,
-     "page": 283
+     "page": 283,
+     "slides": "bio2-36-regulation-mutation"
     }
    ],
    "note": "مراجعة عامة واختبارات سابقة وتطبيقات عملية"
@@ -300,7 +312,9 @@
      "unit": "الوراثة الجزيئية",
      "title": "التنظيم الجيني والطفرة",
      "chapter": 10,
-     "page": 283
+     "page": 283,
+     "slides": "bio2-36-regulation-mutation",
+     "test": "bio2-37-test-ch10"
     }
    ],
    "note": "مراجعة شاملة ونماذج اختبارات نهائية"
