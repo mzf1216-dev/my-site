@@ -127,7 +127,7 @@
         return '<button type="button" class="row1" data-s="' + esc(s.id) + '"><span class="no">' + pad(s.no) + "</span><span>" + esc(s.name) + "</span></button>";
       }).join("");
     }
-    h += '<p style="text-align:center"><button type="button" data-a="close">عودة إلى سجل المتابعة</button></p></div>';
+    h += '<p style="text-align:center"><button type="button" data-a="close">عودة إلى لوحة المعلّم</button></p></div>';
     pane.innerHTML = h;
   }
   function click(e) {

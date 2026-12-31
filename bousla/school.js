@@ -7,7 +7,7 @@
     var n = clean(o.n).trim();
     return !n || /مدرسة|ابتدائية|متوسطة|ثانوية|مجمع/.test(n) ? n : (/\/thanawi\//.test(location.pathname) ? "ثانوية" : STAGE) + " " + n;
   }
-  /* اسم المعلم كما سجّله في سجل المتابعة: يُذيَّل به كل ما يُطبع أو يُصدَّر */
+  /* اسم المعلم كما سجّله في لوحة المعلّم: يُذيَّل به كل ما يُطبع أو يُصدَّر */
   function teacher() {
     var n = "", g = "";
     try { n = clean(localStorage.getItem("bousla_tname")).trim(); g = localStorage.getItem("bousla_tgender"); } catch (_) {}
@@ -46,7 +46,7 @@
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", function () {
     paint();
-    /* سجل المتابعة: سجل الدرجات، والتحليل والرسم البياني، والتقارير، والخطة العلاجية */
+    /* لوحة المعلّم: سجل الدرجات، والتحليل والرسم البياني، والتقارير، والخطة العلاجية */
     ["log", "an", "rp", "plan"].forEach(function (id) { var sec = document.getElementById(id); if (sec && !sec.querySelector(".schbox")) sec.insertAdjacentHTML("afterbegin", '<div class="schbox"></div>'); });
     scan();
   });

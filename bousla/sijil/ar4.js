@@ -1,4 +1,4 @@
-/* نسخة «لغتي الجميلة» للرابع من سجل المتابعة ورصد المسودة: تُفعَّل بالرابط ?s=ar4 بالتصميم نفسه.
+/* نسخة «لغتي الجميلة» للرابع من لوحة المعلّم ورصد المسودة: تُفعَّل بالرابط ?s=ar4 بالتصميم نفسه.
    حفظها مستقل تمامًا عن الإسلامية: تُبدَّل مفاتيح التخزين قبل أن يقرأها أي ملف. */
 window.AR4 = /[?&]s=ar4(&|$)/.test(location.search);
 window.G = window.AR4 ? "رابع" : "ثالث";
@@ -44,7 +44,7 @@ if (window.AR4) (function () {
     function swap(s) { R.forEach(function (r) { s = s.split(r[0]).join(r[1]); }); return s; }
     while ((n = w.nextNode())) if (!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) { var t = swap(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }
     [].forEach.call(document.querySelectorAll("[placeholder]"), function (e) { e.placeholder = swap(e.placeholder); });
-    document.title = "سجل المتابعة: لغتي الجميلة، رابع ابتدائي";
+    document.title = "لوحة المعلّم: لغتي الجميلة، رابع ابتدائي";
     var h = document.querySelector("a.homeback"); if (h) h.setAttribute("href", "../#p2");
   };
 })();

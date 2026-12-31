@@ -1,5 +1,5 @@
-// رصد الدرجات (المسودة): تُستورد إليها نتائج أوراق العمل والاختبارات الأسبوعية والفترية، ومنها تُستورد إلى سجل المتابعة.
-// البيانات في متصفحك فقط (نفس مفاتيح سجل المتابعة)، ولا تُرفع لأي خادم.
+// رصد الدرجات (المسودة): تُستورد إليها نتائج أوراق العمل والاختبارات الأسبوعية والفترية، ومنها تُستورد إلى لوحة المعلّم.
+// البيانات في متصفحك فقط (نفس مفاتيح لوحة المعلّم)، ولا تُرفع لأي خادم.
 import { auth, db, esc } from "../firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
@@ -13,7 +13,7 @@ const okCls = c => c === ALL || CLS.includes(c);
 const clsName = c => c === ALL ? c : "الفصل " + "١٢٣٤٥"[c.slice(-1) - 1];
 const KEY = { [G+" 1"]: "is_g9_tracker_v1", [G+" 2"]: "is_g9_tracker_v1_c2", [G+" 3"]: "is_g9_tracker_v1_c3", [G+" 4"]: "is_g9_tracker_v1_c4", [G+" 5"]: "is_g9_tracker_v1_c5" };
 const FIELDS = [["t1", "تقويم تحريري 1", "t"], ["t2", "تقويم تحريري 2", "t"], ["t3", "تقويم شفهي", "t"], ["hw", "مهام أدائية وواجبات", "p"], ["beh", "مشاركة وتفاعل", "p"], ["rep", "تقارير ومشروعات", "p"]];
-/* اختبار نهاية الفترة (لغتي) يُكتب في سجل المتابعة مباشرة، فلا خانة له في المسودة */
+/* اختبار نهاية الفترة (لغتي) يُكتب في لوحة المعلّم مباشرة، فلا خانة له في المسودة */
 const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", fin: "نهائي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
 const DEFMAX = window.AR4 ? { t1: 7, t2: 7, t3: 6, fin: 40, hw: 20, beh: 10, rep: 10 } : { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
 const AB = { "غ": "غ", "ع": "ع" };
@@ -42,7 +42,7 @@ if (okCls(q.get("c"))) cls = q.get("c");
 if (q.get("p") === "1" || q.get("p") === "2") per = q.get("p");
 if (!P2_OPEN) per = "1"; /* الفترة الثانية مقفلة حتى يحين وقتها (ومثلها sijil) */
 
-/* S = سجل المتابعة (للقراءة فقط: الأسماء والحدود العليا). D = المسودة (تُحفظ وحدها ولا تمس السجل) */
+/* S = لوحة المعلّم (للقراءة فقط: الأسماء والحدود العليا). D = المسودة (تُحفظ وحدها ولا تمس السجل) */
 let S = null, D = { "1": {}, "2": {} };
 const DK = c => "bousla_draft_" + KEY[c];
 function load() {
@@ -79,7 +79,7 @@ function drawGrid() {
     h.textContent = clsName(c); box.append(h, d); drawOne(d, c);
   });
   cls = sel;
-  if (empty.length) box.insertAdjacentHTML("beforeend", '<div class="msg" style="margin-top:8px">لا توجد أسماء بعد في: ' + esc(empty.join("، ")) + '. أضفها من سجل المتابعة.</div>');
+  if (empty.length) box.insertAdjacentHTML("beforeend", '<div class="msg" style="margin-top:8px">لا توجد أسماء بعد في: ' + esc(empty.join("، ")) + '. أضفها من لوحة المعلّم.</div>');
 }
 /* لوحة «مسميات الخانات وتوزيع الدرجات» */
 function colsUI(box) {
@@ -107,7 +107,7 @@ function openCols(focus) {
       + '<div class="colr2"><input type="text" class="field colnm" maxlength="25" value="' + esc(n) + '" aria-label="اسم الخانة"><input type="text" inputmode="decimal" class="field colmx" value="' + esc(mx[k]) + '" aria-label="درجة الخانة"></div></div>'; };
   const grp = (g, title) => '<h4>' + title + ' <span class="colsum" data-g="' + g + '"></span></h4>' + FIELDS.filter(f => f[2] === g).map(row).join("");
   box.innerHTML = '<style>.colh{background:none;border:1px solid currentColor;border-radius:10px;color:inherit;font:inherit;padding:2px 8px;max-width:110px;white-space:normal;cursor:pointer}#colp{margin-top:8px}.colr{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:12px}.colr select{width:100%}.colr2{display:flex;gap:6px;margin-top:6px}.colr2 .colnm{flex:1;min-width:0}.colr2 .colmx{width:72px;text-align:center}.colsum.bad{background:#9a3b4a;color:#fff;border-radius:8px;padding:0 8px}</style>'
-    + '<div class="mut">اختر مسمى من القائمة أو اكتب ما تريد، ووزّع الدرجات كما تريد بشرط: ' + T_NAME + ' ' + ar(TARGET.t) + ' والمهام الأدائية ٤٠. يُطبَّق على كل فصولك وينعكس في سجل المتابعة.' + (window.AR4 ? ' أما اختبار نهاية الفترة (' + ar(finMax()) + ') فيُكتب في سجل المتابعة.' : '') + '</div>'
+    + '<div class="mut">اختر مسمى من القائمة أو اكتب ما تريد، ووزّع الدرجات كما تريد بشرط: ' + T_NAME + ' ' + ar(TARGET.t) + ' والمهام الأدائية ٤٠. يُطبَّق على كل فصولك وينعكس في لوحة المعلّم.' + (window.AR4 ? ' أما اختبار نهاية الفترة (' + ar(finMax()) + ') فيُكتب في لوحة المعلّم.' : '') + '</div>'
     + grp("t", T_NAME) + grp("p", "المهام الأدائية")
     + '<div id="colm"></div><div class="row"><button type="button" class="btn btn-primary" id="cols">حفظ</button><button type="button" class="btn" id="cold">استرجاع الأصل</button><button type="button" class="btn" id="colx">إغلاق</button></div>';
   box.hidden = false;
@@ -136,7 +136,7 @@ function openCols(focus) {
   const target = focus && box.querySelector('.colr[data-k="' + focus + '"]');
   (target || box).scrollIntoView({ behavior: "smooth", block: "center" });
 }
-/* سجل كل ورقة أو اختبار لكل طالب: منه يُبنى المؤشر المبكر في سجل المتابعة (إعادة رصد الورقة نفسها لا تُعدّ مرتين) */
+/* سجل كل ورقة أو اختبار لكل طالب: منه يُبنى المؤشر المبكر في لوحة المعلّم (إعادة رصد الورقة نفسها لا تُعدّ مرتين) */
 function logMark(sid, id, kind, pct) {
   D.log = D.log || {}; const p = D.log[per] = D.log[per] || {};
   (p[sid] = p[sid] || {})[id] = { k: kind, p: Math.round(pct * 10) / 10 };
@@ -147,7 +147,7 @@ function paper() {
   if (cls === ALL) { out.innerHTML = '<div class="mut">اختر فصلًا محددًا من الأعلى.</div>'; return; }
   load();
   const R = roster();
-  if (!R.length) { out.innerHTML = '<div class="mut">أضف أسماء الطلاب من سجل المتابعة أولًا.</div>'; return; }
+  if (!R.length) { out.innerHTML = '<div class="mut">أضف أسماء الطلاب من لوحة المعلّم أولًا.</div>'; return; }
   out.innerHTML = '<label>عنوان الورقة أو الاختبار<input type="text" id="pt" class="field" maxlength="60" placeholder="مثال: ورقة عمل 1"></label>'
     + '<label>النوع<select id="pk" class="field"><option value="ws">ورقة عمل</option><option value="test">اختبار</option></select></label>'
     + '<label>الخانة التي تُرصد فيها الدرجة<select id="pc" class="field">' + FIELDS.filter(f => f[0] !== "fin").map(f => '<option value="' + f[0] + '">' + esc(f[1]) + ' (من ' + ar(capOf(f[0])) + ')</option>').join("") + '</select></label>'
@@ -175,7 +175,7 @@ function paper() {
 function drawOne(box, own) {
   const R = roster();
   if (!R.length) {
-    box.innerHTML = '<div class="msg" style="margin-top:8px">لا يوجد طلاب في ' + esc(cls) + ' بعد. أضف الأسماء من «سجل المتابعة ← إدخال أسماء الطلاب»، ثم عد إلى هنا.</div>';
+    box.innerHTML = '<div class="msg" style="margin-top:8px">لا يوجد طلاب في ' + esc(cls) + ' بعد. أضف الأسماء من «لوحة المعلّم ← إدخال أسماء الطلاب»، ثم عد إلى هنا.</div>';
     return;
   }
   const tm = grpMax("t"), pm = grpMax("p");
@@ -268,7 +268,7 @@ function preview(out) {
   const { w, col, key, pts, total, subs } = cur, studs = roster(), mx = capOf(col);
   const essays = (w.questions || []).map((x, i) => x.t === "text" ? i : -1).filter(i => i >= 0);
   const mcqMax = rnd((w.questions || []).reduce((a, x, i) => a + ((x.t === "mcq" || x.t === "match") && key["q" + i] !== undefined ? pts[i] : 0), 0));
-  if (!studs.length) { out.innerHTML = msg("لا يوجد طلاب في " + cls + ". أضف الأسماء من سجل المتابعة أولًا."); return; }
+  if (!studs.length) { out.innerHTML = msg("لا يوجد طلاب في " + cls + ". أضف الأسماء من لوحة المعلّم أولًا."); return; }
   out.innerHTML = '<div class="mut">مجموع درجات الورقة: <b>' + ar(total) + '</b> ← تُحوَّل إلى ' + ar(mx) + ' (الخانة: ' + esc(FIELDS.find(f => f[0] === col)[1]) + ').</div><div class="scroll"><table><tr><th>اعتماد</th><th>الطالب في الورقة</th><th>الحالة</th><th>الاختيارات (من ' + ar(mcqMax) + ')</th>'
     + essays.map(i => '<th>مقالي ' + ar(i + 1) + ' (من ' + ar(pts[i]) + ')</th>').join("") + '<th>الدرجة</th><th>طالب السجل</th></tr>'
     + subs.map((s, n) => {
@@ -303,14 +303,14 @@ function preview(out) {
     });
     if (!done.length) { $("wsmsg").innerHTML = msg("لم يُحدَّد أي طالب للاعتماد." + (skip.length ? " " + skip.join("، ") : "")); return; }
     save(); drawGrid();
-    $("wsmsg").innerHTML = msg("تم رصد الدرجات في «" + cls + " · " + (per === "1" ? "الفترة الأولى" : "الفترة الثانية") + "» لـ " + done.length + " طالب. تظهر في الجدول أعلاه، وتنتقل إلى سجل المتابعة حين تضغط فيه «المسودة ← السجل»." + (skip.length ? " لم تُرصد: " + skip.join("، ") : ""), 1);
+    $("wsmsg").innerHTML = msg("تم رصد الدرجات في «" + cls + " · " + (per === "1" ? "الفترة الأولى" : "الفترة الثانية") + "» لـ " + done.length + " طالب. تظهر في الجدول أعلاه، وتنتقل إلى لوحة المعلّم حين تضغط فيه «المسودة ← السجل»." + (skip.length ? " لم تُرصد: " + skip.join("، ") : ""), 1);
   };
 }
 
 function init() {
   const root = $("rasd"); if (!root) return;
   root.innerHTML = '<div class="card"><h2 style="margin:0 0 4px">رصد الدرجات (المسودة)</h2>'
-    + '<details class="help"><summary>ⓘ محتار؟ كيف أرصد الدرجات</summary><ol><li>اختر <b>الفصل</b> و<b>الفترة</b>.</li><li>اكتب الدرجات في الجدول (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير)، وتُحفظ فور كتابتها.</li><li>اكتب <b>غ</b> للغائب بدون عذر، و<b>ع</b> للغائب بعذر.</li><li>المسودة <b>لا تنعكس مباشرة</b> على سجل المتابعة: افتح السجل واضغط <b>المسودة ← السجل</b>، فيظهر المجموع في خانتين: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</li></ol></details>'
+    + '<details class="help"><summary>ⓘ محتار؟ كيف أرصد الدرجات</summary><ol><li>اختر <b>الفصل</b> و<b>الفترة</b>.</li><li>اكتب الدرجات في الجدول (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير)، وتُحفظ فور كتابتها.</li><li>اكتب <b>غ</b> للغائب بدون عذر، و<b>ع</b> للغائب بعذر.</li><li>المسودة <b>لا تنعكس مباشرة</b> على لوحة المعلّم: افتح السجل واضغط <b>المسودة ← السجل</b>، فيظهر المجموع في خانتين: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</li></ol></details>'
     + '<div class="schbox"></div>'
     + '<div class="row" style="margin-top:8px"><div id="rcb" class="chp" role="group" aria-label="الفصل"></div><select id="rc" class="hide">' + CLS.concat(ALL).map(c => '<option>' + c + '</option>').join("") + '</select>'
     + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2"' + (P2_OPEN ? "" : " disabled") + '>' + 'الفترة الثانية' + (P2_OPEN ? "" : " (مغلقة)") + '</option></select></label></div>'
