@@ -250,7 +250,8 @@
      "unit": "الوراثة الجزيئية",
      "title": "المادة الوراثية DNA",
      "chapter": 10,
-     "page": 266
+     "page": 266,
+     "slides": "bio2-33-dna"
     }
    ]
   },
@@ -263,7 +264,8 @@
      "unit": "الوراثة الجزيئية",
      "title": "تضاعف DNA",
      "chapter": 10,
-     "page": 274
+     "page": 274,
+     "slides": "bio2-34-replication"
     }
    ]
   },
