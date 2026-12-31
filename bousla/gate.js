@@ -70,7 +70,7 @@
     if (mySchool()) location.replace(file);
   }
   if (HOME) addEventListener("hashchange", function () { vis(); fence(); });
-  if (d.indexOf("bio2-") === 0) return; /* الأحياء خارج البوابة حتى تكتمل */
+  if (d.indexOf("bio2-") === 0 || d.indexOf("chm2-") === 0) return; /* الأحياء والكيمياء خارج البوابة */
   var S = d.indexOf("ar4/") === 0 || /[?&]s=ar4(&|$)/.test(location.search) ? "ar4" : "g9";
   var NAMES = {g9: "الدراسات الإسلامية · ثالث متوسط", ar4: "لغتي · رابع ابتدائي"};
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
