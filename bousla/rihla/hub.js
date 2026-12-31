@@ -1,4 +1,4 @@
-/* «رحلتي» في شاشة واحدة: أيقونات صغيرة، تفتح الواحدة فتغيب البقية، وتضغطها ثانية فترجع. */
+/* «رحلتي» في شاشة واحدة: أيقونات صغيرة، تفتح الواحدة فتغيب البقية، وترجع بزر «عودة». */
 (function(){
 function $(i){return document.getElementById(i)}
 function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
@@ -40,7 +40,7 @@ var T=[["a","رسالة لك",rd[0]],["b","شرارة",rd[1]],["c","شجرة أ�
 ["grow","طوِّر نفسك",wrap(gw)],["bank","اطمئنان",wrap(bv)],["f","دورة بوصلتك",rd[5]]];
 $("day").classList.add("on");$("trip").classList.add("on");grow.classList.add("on");
 $("more").hidden=true;$("top").hidden=true;$("now").hidden=true;
-grid.innerHTML=T.map(function(t,i){return'<button type="button" class="tl c'+(i%3)+'" data-k="'+t[0]+'" aria-expanded="false"><span class="ti"><svg viewBox="0 0 42 42">'+IC[t[0]]+'</svg></span><b>'+t[1]+'</b></button>'}).join("");
+grid.innerHTML=T.map(function(t,i){return'<button type="button" class="tl c'+(i%3)+'" data-k="'+t[0]+'" aria-expanded="false"><span class="ti"><svg viewBox="0 0 42 42">'+IC[t[0]]+'</svg></span><b>'+t[1]+'</b><span class="tbk">عودة</span></button>'}).join("");
 var open=null;
 function show(k){
  open=k;
@@ -50,7 +50,7 @@ function show(k){
  if(k==="grow")window.grow_?window.grow_():0;
  if(k&&grid.getBoundingClientRect().top<0)grid.scrollIntoView(); /* بلا تمرير متحرك: قد يبتلع أول ضغطة */
 }
-grid.onclick=function(e){var b=e.target.closest("button");if(b)show(open===b.dataset.k?null:b.dataset.k)};
+grid.onclick=function(e){var b=e.target.closest("button");if(!b)return;if(open===b.dataset.k&&e.detail&&!e.target.closest(".tbk"))return; /* المفتوح لا يغلقه إلا «عودة» (أو لوحة المفاتيح) */show(open===b.dataset.k?null:b.dataset.k)};
 
 /* وجه اليوم ↔ صفّ من ثلاث بطاقات: أربعة وجوه × ثلاثة أعمدة = اثنتا عشرة بطاقة. الصف المناسب يتقدّم ويُميَّز، والبقية في مكانها */
 var FIT=[["a","bank","book"],["b","e","f"],["today","day","trip"],["c","d","grow"]];

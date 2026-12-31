@@ -27,3 +27,14 @@ html body .mxb>summary,html body .mxb>summary b,html body .mxb>summary em,html b
 html body main .warn,html body .warn{border-color:#c9a44c}
 /* عدّاد أسئلة الفهم القرائي: رقم سكري على كحلي */
 html body .rcst span b{background:#2a4170!important;color:#FFF3E0!important;-webkit-text-fill-color:#FFF3E0!important;box-shadow:0 0 0 1px #ffe6c2}
+/* الأزرار العائمة («عودة»، والوضع الداكن، وملف الإنجاز) لا تغطي المحتوى: شريط سفلي معتم لها حين لا يتسع الهامش */
+@media screen and (max-width:1240px){
+html:has(body>#bjur,body>.theme-toggle,a.homeback.bkx)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(76px + env(safe-area-inset-bottom,0px));background:var(--bg,#fff3e0);border-top:2px solid var(--bd,#ffd796);z-index:49}
+html:has(body>#bjur,body>.theme-toggle,a.homeback.bkx) body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+html:has(body>#bjur,body>.theme-toggle,a.homeback.bkx) body main{padding-bottom:16px!important}}
+@media screen{html:has(body>.theme-toggle) #bjur{left:70px!important}}
+/* «عودة» داخل شريط القسم المفتوح: هو وحده الذي يغلقه */
+.tbk{display:none}.on>.tbk{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:#ffe6c2;color:#2a4170;font-size:.95rem;font-weight:800;flex:none;margin-inline-start:auto;cursor:pointer}
+button.on:has(>.tbk){cursor:default}
+html body .st>.tbk{flex:none;font-size:.95rem}
+@media print{.tbk{display:none!important}}
