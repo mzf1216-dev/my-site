@@ -374,9 +374,9 @@ html body #lsl .lpn>summary.lph .lbk{color:#2a4170!important;background:#ffe6c2!
 @media(max-width:600px){#lsl .lps{display:grid;grid-template-columns:1fr 1fr;padding-inline-start:0}#lsl .lps .qsum{grid-column:1/-1}}
 @media print{#lsl .lbk{display:none!important}}
 /* الأيقونة المختارة وحدها: تغيب بقية الأقسام والفروع حتى تضغط «عودة» أو «إغلاق» */
-@media screen{nav#nav:has(>.on)>:not(.on),nav#nav:has(>.on)+.stbtn,#lsl .btg:has(+.brv){display:none!important}
-html body nav#nav>.btn.on{flex-direction:row;justify-content:flex-start;gap:12px;min-height:60px;padding:6px 16px;font-size:1.2rem;background:#2a4170;color:#fff3e0;animation:none;cursor:default}nav#nav>.btn.on::after{display:none!important}
-nav#nav>.btn.on>.tbk{color:#2a4170!important}#nav .stbtn{margin-top:8px}}
+@media screen{body:not(.allmode):has(nav#nav>.on) :is(header.ban,header.ban+.sub){display:none!important}nav#nav:has(>.on)>:not(.on),nav#nav:has(>.on)+.stbtn,#lsl .btg:has(+.brv){display:none!important}
+html body nav#nav>.btn.on{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 4px;font-size:1.2rem;background:none!important;border:0!important;box-shadow:none!important;color:var(--tx)!important;animation:none;cursor:default;transform:none!important}nav#nav>.btn.on::after{display:none!important}
+nav#nav>.btn.on>.tbk{background:#2a4170;color:#fff3e0!important;min-width:104px;min-height:48px}[data-theme="dark"] nav#nav>.btn.on>.tbk{background:#ffe6c2;color:#2a4170!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav#nav>.btn.on>.tbk{background:#ffe6c2;color:#2a4170!important}}#nav .stbtn{margin-top:8px}}
 #lsl .rcnav{top:54px}#lsl .mxc{position:static}
 
 .rcob{font-size:.85rem;color:var(--mut);margin:2px 0 4px}
