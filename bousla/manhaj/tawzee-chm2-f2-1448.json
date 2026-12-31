@@ -122,7 +122,8 @@
      "title": "استعمال ثوابت الاتزان",
      "chapter": 3,
      "page": 98,
-     "slides": "chm2-12-using-constants"
+     "slides": "chm2-12-using-constants",
+     "test": "chm2-13-test-ch3"
     }
    ]
   },
