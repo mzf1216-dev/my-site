@@ -44,7 +44,7 @@ grid.innerHTML=T.map(function(t,i){return'<button type="button" class="tl c'+(i%
 var open=null;
 function show(k){
  open=k;
- T.forEach(function(t){var on=t[0]===k;t[2].hidden=!on;var p=t[2].querySelector(".rp");if(p)p.hidden=!on});
+ T.forEach(function(t){var on=t[0]===k;t[2].hidden=!on;if(!on)[].forEach.call(t[2].querySelectorAll("details[open]"),function(d){d.open=false});var p=t[2].querySelector(".rp");if(p)p.hidden=!on});
  [].forEach.call(grid.children,function(b){var on=b.dataset.k===k;b.hidden=!!k&&!on;b.classList.toggle("on",on);b.setAttribute("aria-expanded",on)});
  grid.classList.toggle("one",!!k);zad.hidden=!!k;mo.classList.toggle("off",!!k);
  if(k==="grow")window.grow_?window.grow_():0;
