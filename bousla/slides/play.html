@@ -59,7 +59,7 @@ button.alt,a.x{background:#2a4170}
 #in .s.aya{font-family:Amiri,serif;font-weight:700;font-size:2.1rem;line-height:2.1}
 .c.pop{text-align:center;border:3px solid #2a4170;background:#ffefd6;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}.c.pop::after{display:none}.c.pop>.s,.c.pop>.s+.s{animation:none;font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:2.6rem;line-height:1.4;color:#2a4170;margin:0}.c.pop>.s+.s{font-size:1.7rem;margin-top:6px;color:#2e6a5a}@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:none}}
 /* الأحياء: تتسع الشريحة دون تمرير */
-@media(max-width:600px){#in.bio{gap:6px}#in.bio .c{padding:4px 10px;gap:8px}#in.bio .c>.s{font-size:.88rem;line-height:1.6}#in.bio>img{max-height:18vh!important}#in.bio .c>.s{line-height:1.5}#in.bio>.s.big{font-size:1.45rem}#in.bio .c>.n{zoom:.8}}
+@media(max-width:600px){#in.bio{gap:6px}#in.bio .c{padding:4px 10px;gap:8px}#in.bio .c>.s{font-size:.88rem;line-height:1.6}#in.bio>img{max-height:18vh!important}#in.bio .c>.s{line-height:1.5}#in.bio>.s.big{font-size:1.45rem}#in.bio .c>.n{zoom:.8}#in.bio .c.ans>.s{font-size:1.45rem;min-width:0}}
 @media(min-width:900px) and (min-height:600px){#in.bio>.s.big{font-size:1.6rem}#in.bio{gap:7px}#in.bio .c{padding-block:6px}body.editing #in.fig>img{top:24vh;height:61vh}#in.bio.fig{gap:6px}#in.bio.fig .c{padding:3px 12px}#in.bio.fig .c>.s{font-size:1rem;line-height:1.6}#in.bio.fig>.s.big{font-size:1.6rem}}
 .c.addc .n{color:#2e6a5a;background:#e4efe9;border-color:#2e6a5a}
 #rvb{margin:8px 10px 0;order:1;font-size:.9rem;min-height:40px;background:#2a4170;color:#fff3e0}
@@ -163,10 +163,12 @@ function ending(){var n="",g="";try{n=(localStorage.getItem("bousla_tname")||"")
 return'<div id="end"><h1>'+(mid?"انتهت حصتنا لهذا اليوم":"انتهى درسنا لهذا اليوم")+"</h1>"+(n?"<p>"+(g=="f"?"محبتكم معلمتكم":"محبكم معلمكم")+"</p><b>أ. "+esc(n)+"</b>":"")+"</div>"}
 /* تذكير على آخر شريحة: «التالي» ينبض حتى لا تُنسى شريحة الختام */
 function remind(){var b=el("nx"),last=i==D.length-2&&k>=steps().length;b.className=last?"last":"";b.textContent=last?"التالي: الختام":"التالي";b.style.visibility=i==D.length-1?"hidden":""}
+/* معادلة لا تنكسر على سطرين: يصغر جوابها وحده بقدر ما يسعه عرض الجوال */
+function fit(){[].forEach.call(el("in").querySelectorAll(".ans>.s"),function(x){x.style.fontSize="";if(x.scrollWidth>x.clientWidth+1)x.style.fontSize=parseFloat(getComputedStyle(x).fontSize)*x.clientWidth/x.scrollWidth*.98+"px"})}
 function draw(add){if(EDIT&&!add)k=steps().length;el("st").classList.toggle("end",i==D.length-1);/* زرّا التعديل في الشريحة الأولى فقط حتى لا يشغلا الطلاب؛ ويبقى «انتهيت من لمستي» ما دام التعديل مفتوحًا */
 el("edb").hidden=!mine()||i==D.length-1||(i>0&&!EDIT);el("rvb").hidden=!mine()||i>0;el("edn").hidden=!EDIT;el("in").className=AR?"ar":BIO?"bio"+(D[i].some(function(s){return s.t.some(function(t){return t[0].h})})?" fig":""):"";el("fin").hidden=i==D.length-1;if(i==D.length-1&&!add){keep(null);actDone();remind();el("in").innerHTML=ending();el("br").firstChild.style.width="100%";el("pg").textContent=hd(D.length)+" / "+hd(D.length);el("st").scrollTop=0;return}if(add>0){var pp=D[i].some(function(x){return!x.k&&x.t.some(function(t){return typeof t[0]=="string"&&t[0].length>1})});el("in").insertAdjacentHTML("beforeend",step(steps()[k-1],pp?"new pop":"new"))}else{var st=D[i].filter(function(s){return!s.k}).map(function(s){return step(s)}).join(""),c=steps().slice(0,k).map(function(s){return step(s,"old")}).join("");
 el("in").innerHTML=st+c}
-var h=el("hi");if(h)h.remove();if(k<steps().length)el("in").insertAdjacentHTML("beforeend",teaser());
+fit();var h=el("hi");if(h)h.remove();if(k<steps().length)el("in").insertAdjacentHTML("beforeend",teaser());
 el("br").firstChild.style.width=((i+(steps().length?k/steps().length:1))/D.length*100)+"%";el("pg").textContent=hd(i+1)+" / "+hd(D.length);if(add)el("st").scrollTo({top:el("st").scrollHeight,behavior:"smooth"});else el("st").scrollTop=0;remind()}
 /* لمستة المعلم: تُحفظ على جهازه لكل درس، ولا تمس الأصل */
 var EDIT=false,EK="bousla_bio_ed_v1";
@@ -194,7 +196,7 @@ sl.forEach(function(b){var c=step(b,b.k?"old":"");if(b.n){var lab=b.add!=null?["
 c=c.replace(/^<div class="c old/,'<div class="c old'+(b.x?" off":"")+(b.add!=null?" addc":""));
 c=c.replace(/<\/div>$/,'<button type="button" class="lb" data-'+lab[0]+'="'+(b.add!=null?x+"."+b.add:b.p)+'">'+lab[1]+"</button></div>")}h+=c});
 h+='<button type="button" class="add" data-add="'+x+'">أضف سطرًا</button></section>'});
-el("in").className="review"+(BIO?" bio":AR?" ar":"");el("in").innerHTML=h;[].forEach.call(el("in").querySelectorAll(".ed"),mark)}
+el("in").className="review"+(BIO?" bio":AR?" ar":"");el("in").innerHTML=h;[].forEach.call(el("in").querySelectorAll(".ed"),mark);fit()}
 /* كل سطر غيّره المعلم يظهر تحته زر يعيده إلى أصله */
 function mark(x){var p=x.getAttribute("data-p");if(!p||p.charAt(0)=="+")return;var host=x.closest(".c")||x,sel='[data-orig="'+p+'"]',b=el("in").querySelector(sel),on=((edits()[d]||{})[p])!=null;
 if(on&&!b){b=document.createElement("button");b.type="button";b.className="orig";b.setAttribute("data-orig",p);b.textContent="أعد هذا السطر إلى أصله";host.parentNode.insertBefore(b,host.nextSibling)}else if(!on&&b)b.remove()}
