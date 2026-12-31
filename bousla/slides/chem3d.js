@@ -23,11 +23,11 @@ cv.width=W*q;cv.height=H*q;g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
 var u=Math.min(W/scale[0],H/scale[1]),cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry);
 function pr(p){var x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1]*cx-z*sx,z2=p[1]*sx+z*cx,f=14/(14-z2);return[W/2+x*u*f,H/2-y*u*f,z2,f*u]}
 var s=scene(),items=[];
-(s.lines||[]).forEach(function(l){var a=pr(l[0]),b=pr(l[1]);items.push({z:(a[2]+b[2])/2-(l[3]?99:0),a:a,b:b,w:l[2]||.1,al:l[4]==null?1:l[4]})});
+(s.lines||[]).forEach(function(l){var a=pr(l[0]),b=pr(l[1]);items.push({z:(a[2]+b[2])/2-(l[3]?99:0),a:a,b:b,w:l[2]||.1,al:l[4]==null?1:l[4],c:l[5]})});
 s.atoms.forEach(function(a){var p=pr(a.p);items.push({z:p[2],p:p,t:a.t,r:a.r||1})});
 items.sort(function(a,b){return a.z-b.z});
 items.forEach(function(o){
-if(o.a){g.globalAlpha=o.al;g.strokeStyle="#7b86a6";g.lineWidth=o.w*u;g.lineCap="round";g.beginPath();g.moveTo(o.a[0],o.a[1]);g.lineTo(o.b[0],o.b[1]);g.stroke();g.globalAlpha=1;return}
+if(o.a){g.globalAlpha=o.al;g.strokeStyle=o.c||"#7b86a6";g.lineWidth=o.w*u;g.lineCap="round";g.beginPath();g.moveTo(o.a[0],o.a[1]);g.lineTo(o.b[0],o.b[1]);g.stroke();g.globalAlpha=1;return}
 var c=COL[o.t],R=c[2]*o.r*o.p[3],x=o.p[0],y=o.p[1],gr=g.createRadialGradient(x-R*.35,y-R*.4,R*.1,x,y,R);
 gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);g.fillStyle=gr;g.beginPath();g.arc(x,y,R,0,7);g.fill();
 if(o.r>.8){g.fillStyle=o.t=="H"?"#2a4170":"#fff";g.font="800 "+Math.round(R*.85)+"px Cairo,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(o.t,x,y+1)}})}
@@ -113,9 +113,10 @@ else{u=(f-.65)/.35;var s=u*u*(3-2*u);cur=CX.map(function(p,i){return mix(p,END[i
 en.innerHTML=diagram(x,y);paint();if(f<1)requestAnimationFrame(tick);else say.innerHTML=SAY[c]})});
 paint()}
 
+window.m3dKit={view:view,col:COL,mix:mix,rnd:rnd,hd:hd};
 window.chemHTML=function(k){return'<div class="m3d" data-k="'+k+'"></div>'};
 function scan(){[].forEach.call(document.querySelectorAll(".m3d:not([data-on])"),function(b){b.setAttribute("data-on","");
 ["click","keydown"].forEach(function(n){b.addEventListener(n,function(e){e.stopPropagation()})});
-({heat:heat,coll:coll,react:react}[b.dataset.k])(b)})}
+({heat:heat,coll:coll,react:react}[b.dataset.k]||window.bioScenes[b.dataset.k])(b)})}
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
 })();
