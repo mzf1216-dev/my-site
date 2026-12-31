@@ -91,7 +91,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");i
  else if(b.dataset.v&&SEL){rate(SEL,b.dataset.k,+b.dataset.v);all()}});
 document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.n&&SEL){var o=D[SEL]=D[SEL]||{a:{},n:{}};o.n=o.n||{};o.n[t.dataset.n]=t.value.trim();save()}});
 function start(){find();$("sub").textContent="بطاقتا تقويم القراءة الجهرية والإملاء، مبنيتان على دروس توزيعك";
- if(!CL.length){$("empty").hidden=false;$("empty").innerHTML="<h2>أضف طلاب فصلك أولًا</h2><p>تظهر هنا أسماء طلابك من «سجل المتابعة». أضفهم هناك ثم عد إلى هنا.</p>";return}
+ if(!CL.length){$("empty").hidden=false;$("empty").innerHTML="<h2>أضف طلاب فصلك أولًا</h2><p>تظهر هنا أسماء طلابك من «دليل المعلّم». أضفهم هناك ثم عد إلى هنا.</p>";return}
  $("app").hidden=false;TK=CL[0];load();pickCls();pickCard();all()}
 fetch("../manhaj/tawzee-ar4-f2.json").then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];WK=curWeek()}).catch(function(){}).then(start);
 </script></body></html>
