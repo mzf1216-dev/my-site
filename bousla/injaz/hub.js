@@ -20,7 +20,7 @@ function draw(){
   h+='<button type="button" class="tl'+(on?" on":"")+(t[0]==="att"?" cam":"")+'" data-k="'+t[0]+'" aria-expanded="'+on+'"><svg viewBox="0 0 42 42">'+t[2]+'</svg><b>'+t[1]+'</b>'+(n&&!on?'<i>'+nd(n)+'</i>':"")+(on?'<span class="tbk">عودة</span>':"")+'</button>'});
  if(last!==h){last=h;nav.innerHTML=h}nav.classList.toggle("one",!!open);
  T.forEach(function(t){var s=$(t[0]);if(s)s.classList.toggle("off",open!==t[0])})}
-nav.onclick=function(e){var b=e.target.closest("button");if(!b||open===b.dataset.k&&e.detail&&!e.target.closest(".tbk"))return;open=open===b.dataset.k?null:b.dataset.k;draw()};
+nav.onclick=function(e){var b=e.target.closest("button");if(!b||open===b.dataset.k&&e.detail&&!e.target.closest(".tbk"))return;open=open===b.dataset.k?null:b.dataset.k;[].forEach.call(main.querySelectorAll("details[open]"),function(d){d.open=false});draw()};
 new MutationObserver(function(){draw()}).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden"]});
 draw();
 })();
