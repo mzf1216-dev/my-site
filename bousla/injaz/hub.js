@@ -1,4 +1,4 @@
-/* ملف الإنجاز في شاشة واحدة: أبواب صغيرة، يفتح الواحد فتغيب البقية، وتضغطه ثانية فيرجع. والطباعة تُخرج الملف كله. */
+/* ملف الإنجاز في شاشة واحدة: أبواب صغيرة، يفتح الواحد فتغيب البقية، وترجع بزر «عودة». والطباعة تُخرج الملف كله. */
 (function(){
 var T=[["att","مرفقاتي",'<path d="M5 13h8l3-5h10l3 5h8v22H5z"/><circle cx="21" cy="23" r="7"/>'],
 ["lg","سجل عملي",'<path d="M15 11h22M15 21h22M15 31h22M6 11h1M6 21h1M6 31h1"/>'],
@@ -17,10 +17,10 @@ function count(id){var s=$(id),n=id==="att"?s.querySelectorAll(".ai").length:id=
 function draw(){
  var h="";T.forEach(function(t){var s=$(t[0]);if(!s||s.hidden&&!s.classList.contains("hid"))return;
   var n=count(t[0]),on=open===t[0];if(open&&!on)return;
-  h+='<button type="button" class="tl'+(on?" on":"")+(t[0]==="att"?" cam":"")+'" data-k="'+t[0]+'" aria-expanded="'+on+'"><svg viewBox="0 0 42 42">'+t[2]+'</svg><b>'+t[1]+'</b>'+(n&&!on?'<i>'+nd(n)+'</i>':"")+'</button>'});
+  h+='<button type="button" class="tl'+(on?" on":"")+(t[0]==="att"?" cam":"")+'" data-k="'+t[0]+'" aria-expanded="'+on+'"><svg viewBox="0 0 42 42">'+t[2]+'</svg><b>'+t[1]+'</b>'+(n&&!on?'<i>'+nd(n)+'</i>':"")+(on?'<span class="tbk">عودة</span>':"")+'</button>'});
  if(last!==h){last=h;nav.innerHTML=h}nav.classList.toggle("one",!!open);
  T.forEach(function(t){var s=$(t[0]);if(s)s.classList.toggle("off",open!==t[0])})}
-nav.onclick=function(e){var b=e.target.closest("button");if(!b)return;open=open===b.dataset.k?null:b.dataset.k;draw()};
+nav.onclick=function(e){var b=e.target.closest("button");if(!b||open===b.dataset.k&&e.detail&&!e.target.closest(".tbk"))return;open=open===b.dataset.k?null:b.dataset.k;draw()};
 new MutationObserver(function(){draw()}).observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden"]});
 draw();
 })();

@@ -374,8 +374,7 @@ html body #lsl .lpn>summary.lph .lbk{color:#2a4170!important;background:#ffe6c2!
 @media(max-width:600px){#lsl .lps{display:grid;grid-template-columns:1fr 1fr;padding-inline-start:0}#lsl .lps .qsum{grid-column:1/-1}}
 @media print{#lsl .lbk{display:none!important}}
 #lsl .rcnav{top:54px}#lsl .mxc{position:static}
-/* شريط سفلي معتم لزرّي «عودة» والوضع الداكن حين لا يتسع الهامش، فلا يطفوان فوق المحتوى */
-@media screen and (max-width:1240px){html:has(body:not(.home))::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(72px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:2px solid var(--bd);z-index:49}}
+
 .rcob{font-size:.85rem;color:var(--mut);margin:2px 0 4px}
 .rcd{position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 9%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--pc) 30%,var(--bd));border-radius:var(--r-lg);padding:14px 16px 12px;margin-bottom:12px;box-shadow:0 6px 18px color-mix(in srgb,var(--pc) 10%,transparent)}
 .rcd::before{content:"";position:absolute;top:-18px;left:10px;font-size:120px;line-height:1;color:var(--pc);opacity:.08;font-family:serif}
