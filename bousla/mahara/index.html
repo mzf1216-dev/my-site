@@ -94,4 +94,4 @@ function start(){find();$("sub").textContent="بطاقتا تقويم القرا
  if(!CL.length){$("empty").hidden=false;$("empty").innerHTML="<h2>أضف طلاب فصلك أولًا</h2><p>تظهر هنا أسماء طلابك من «لوحة المعلّم». أضفهم هناك ثم عد إلى هنا.</p>";return}
  $("app").hidden=false;TK=CL[0];load();pickCls();pickCard();all()}
 fetch("../manhaj/tawzee-ar4-f2.json").then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];WK=curWeek()}).catch(function(){}).then(start);
-</script></body></html>
+</script><script src="../from-panel.js"></script></body></html>

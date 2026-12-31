@@ -198,4 +198,4 @@ $("edr").onclick=function(){if(!Object.keys(S.ed).length||!confirm("ستعود �
 fetch("../manhaj/fahm-ar4-f2/"+LID+".json").then(function(r){return r.json()}).then(function(d){D=d;$("sub").textContent="درس «"+D.title+"» · الصف الرابع · لغتي";$("lsw").innerHTML=LS.map(function(x){return'<a class="chip'+(x[0]===LID?" on":"")+'" href="?'+(AR4?"s=ar4&":"")+"l="+x[0]+'">'+x[1]+"</a>"}).join("");Object.keys(S.ed).forEach(function(p){try{sp(p,S.ed[p])}catch(e){}});
  var n=0;D.text.forEach(function(m){m.paras.forEach(function(p){p.forEach(function(t){SENT[m.id+"-"+(n++)]=t})})});
  var first=0;for(var i=0;i<ST.length;i++){if(!S.done[ST[i][0]]){first=i;break}}show(first)}).catch(function(){$("stage").innerHTML='<div class="card">تعذّر تحميل الدرس. أعد فتح الصفحة.</div>'});
-</script></body></html>
+</script><script src="../from-panel.js"></script></body></html>

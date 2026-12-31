@@ -376,7 +376,8 @@ html body #lsl .lpn>summary.lph .lbk{color:#2a4170!important;background:#ffe6c2!
 /* الأيقونة المختارة وحدها: تغيب بقية الأقسام والفروع حتى تضغط «عودة» أو «إغلاق» */
 @media screen{body:not(.allmode):has(nav#nav>.on) :is(header.ban,header.ban+.sub){display:none!important}nav#nav:has(>.on)>:not(.on),nav#nav:has(>.on)+.stbtn,#lsl .btg:has(+.brv){display:none!important}
 html body nav#nav>.btn.on{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 4px;font-size:1.2rem;background:none!important;border:0!important;box-shadow:none!important;color:var(--tx)!important;animation:none;cursor:default;transform:none!important}nav#nav>.btn.on::after{display:none!important}
-nav#nav>.btn.on>.tbk{background:#2a4170;color:#fff3e0!important;min-width:104px;min-height:48px}[data-theme="dark"] nav#nav>.btn.on>.tbk{background:#ffe6c2;color:#2a4170!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav#nav>.btn.on>.tbk{background:#ffe6c2;color:#2a4170!important}}#nav .stbtn{margin-top:8px}}
+nav#nav>.btn.on>.tbk{background:#2a4170;color:#fff3e0!important;min-width:104px;min-height:48px}[data-theme="dark"] nav#nav>.btn.on>.tbk{background:#ffe6c2;color:#2a4170!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav#nav>.btn.on>.tbk{background:#ffe6c2;color:#2a4170!important}}#nav :is(.stbtn,.pgl){margin-top:3px;min-height:44px}}#nav .nbr{flex:0 0 100%;height:0}
+#nav .pgl,#nav .stbtn:has(+.pgl){flex:1 1 40%;width:auto;font-size:17px;font-weight:800;text-decoration:none;text-align:center}#nav .pg2{flex-basis:30%;min-width:0;margin-top:0;font-size:15px;line-height:1.3}@media(min-width:601px){#nav .pg2{flex-basis:12%!important}}#nav .nbr~.nbr{margin-top:-5px}@media print{#nav .pgl{display:none}}
 .rcst button{display:inline-flex;align-items:center;gap:6px;min-height:44px;border-radius:var(--r-pill);padding:3px 14px 3px 6px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;touch-action:manipulation}
 html body #lsl .rcst button b{background:#2a4170!important;color:#fff3e0!important}html body #lsl .rcst button[aria-pressed=true]{background:#ffd898!important;color:#2a4170!important;box-shadow:0 0 0 3px #6d8fd6}
 #lsl .rcnav{top:54px}#lsl .mxc{position:static}
@@ -3216,6 +3217,7 @@ window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[]
 </script>
 <script src="names-import.js"></script>
 <script src="students.js"></script>
+<script>/* روابط الصفحات الأخرى: بجانب «بيانات الطلاب»، وتغيب مع بقية الأيقونات عند فتح قسم */(function(){var n=document.getElementById("nav"),q=window.AR4?"?s=ar4&from=sijil":"?from=sijil",b=document.createElement("span");b.className="nbr";n.insertBefore(b,document.getElementById("stBtn"));[["../jadwal/","جدولي"]].concat(window.AR4?[["../mahara/","مهارات طلابي"],["../fahm/","ورشة الفهم القرائي"]]:[],[["../shahada/","الشهادات"],["../injaz/","إنجازي"],["../rihla/","رحلتي"]]).forEach(function(x,i){var a=document.createElement("a");a.className="btn pgl"+(i?" pg2":"");a.href=x[0]+q;a.textContent=x[1];if(i==1)n.appendChild(b.cloneNode());n.appendChild(a)})})()</script>
 
 <script>
 (function(){var CONT=!SUBJ.final,e=document.getElementById("exm");if(e&&CONT){e.value="";Array.prototype.forEach.call(e.options,function(o){if(o.value){o.disabled=true;o.textContent+=" (غير متاح لهذه المادة)"}})}var _x=e,n=document.getElementById("exmN"),log=document.getElementById("log");if(!e)return;
