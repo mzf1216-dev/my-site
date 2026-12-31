@@ -236,7 +236,7 @@ button.kp:hover,.lg button:hover{outline:2px solid var(--ac)}
 .led{border-top:1px dashed var(--bd);padding-top:8px}
 .wkd>summary{cursor:pointer;font-weight:700;font-size:1.1rem}
 /* الدرس المختار وحده */
-.brv:has(details.lc[data-lid][open]) details.lc[data-lid]:not([open]),.brv:has(details.lc[data-lid][open]) .bvs:has(>.dtb){display:none}
+.brv:has(details.lc[data-lid][open]) details.lc[data-lid]:not([open]),.brv:has(details.lc[data-lid][open]) .bvs>.sub{display:none}
 .brv details.lc[data-lid][open]::before{content:"للرجوع إلى كل الدروس اضغط على عنوان الدرس";display:block;text-align:center;font-weight:800;font-size:.85rem;padding:6px;color:#2a4170;background:#ffe6c2}
 /* الأسابيع: بطاقات متقابلة نابضة */
 #wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:12px}
@@ -3081,7 +3081,7 @@ lsl.addEventListener("input",qIn);lsl.addEventListener("change",qIn);
 lsl.addEventListener("toggle",function(e){var d=e.target;if(d.matches&&d.matches("details.lc[data-lid]")){if(d.open){Array.prototype.forEach.call(lsl.querySelectorAll("details.lc[data-lid][open]"),function(x){if(x!=d)x.open=false});d.scrollIntoView({behavior:"smooth",block:"start"})}return}if(!d.classList||!d.classList.contains("qwc")||!d.open)return;Array.prototype.forEach.call(lsl.querySelectorAll("details.qwc[open]"),function(x){if(x!=d)x.open=false})},true);
 function bvHtml(b){var a=lsOf(b),h='<section class="brv" style="--bc:'+b[2]+'"><div class="bvh"><span>'+esc(b[1])+'</span><small>'+brSub(b,a)+'</small><button class="btn" data-brx>إغلاق</button></div>';
 if(isQ(b))h+='<div class="bvs"><h3>توزيع مقرر القرآن الكريم على الأسابيع</h3><p class="sub" style="text-align:right;margin:0 0 6px">اضغط على أي أسبوع لتفتح مقرره وأقسامه: الأهداف، والاستراتيجيات، ومتابعة التلاوة والحفظ لكل طالب.</p><div>'+qRows()+'</div></div>';
-if(a.length)h+='<div class="bvs"><h3>توزيع دروس '+esc(b[1])+'</h3><p class="sub" style="text-align:right;margin:0 0 6px">اضغط على أي درس لتنتقل إلى بطاقته. النقاط: الأهداف، الاستراتيجيات، الخريطة الذهنية، الفهم القرائي.</p><div class="dtb">'+a.map(rowHtml).join("")+'</div></div><div class="bvs"><h3>الدروس وأقسامها</h3>'+a.map(lcHtml).join("")+'</div>';
+if(a.length)h+='<div class="bvs"><h3>توزيع دروس '+esc(b[1])+'</h3><p class="sub" style="text-align:right;margin:0 0 6px">اضغط على أي درس لتفتحه، أو على القسم الذي تريده مباشرة.</p>'+a.map(lcHtml).join("")+'</div>';
 else if(!isQ(b))h+='<div class="empty">لا توجد دروس في هذا الفرع بعد.</div>';
 return h+'</section>'}
 function renderLs(){var el=document.getElementById("lsl"),bs=brList();if(BR&&!bs.some(function(b){return b[1]==BR}))BR="";
