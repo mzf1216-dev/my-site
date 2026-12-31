@@ -121,7 +121,8 @@
      "unit": "الاتزان الكيميائي",
      "title": "استعمال ثوابت الاتزان",
      "chapter": 3,
-     "page": 98
+     "page": 98,
+     "slides": "chm2-12-using-constants"
     }
    ]
   },
