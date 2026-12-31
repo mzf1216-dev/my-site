@@ -317,9 +317,10 @@ button.dr2:hover{outline:2px solid var(--bc)}
 .mmbar{justify-content:space-between;align-items:center}
 .mmbar .mmed{width:34px;height:34px;min-height:0;padding:0;margin:0;margin-inline-start:auto;border-radius:50%;border:1px solid #2a4170;background:transparent;color:#2a4170;box-shadow:none;cursor:pointer;opacity:.55;font-size:1rem}.mmbar .mmed:hover,.mmbar .mmed:focus-visible{opacity:1}
 .mx:not(:has(.mxb:not([hidden]))) .mxo,.m4:not(:has(.m4c:not([hidden]))) .m4o{animation:mmpulse 1.6s ease-in-out infinite}
-.mx:not(:has(.mxb:not([hidden]))) .mxo::after,.m4:not(:has(.m4c:not([hidden]))) .m4o::after{content:"☝ اضغط هنا";position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff3e0;color:#2a4170;border:2px solid #2a4170;border-radius:999px;padding:0 10px;font-size:.75rem;font-weight:800;z-index:2;animation:mmblink 1s ease-in-out infinite}
-.mx:not(:has(.mxb:not([hidden]))) .mxc,.m4:not(:has(.m4c:not([hidden]))) .m4o{margin-bottom:20px}
-@keyframes mmpulse{50%{transform:scale(1.05)}}@keyframes mmblink{50%{opacity:.35}}
+.mx:not(:has(.mxb:not([hidden]))) .mxo::after,.m4:not(:has(.m4c:not([hidden]))) .m4o::after{content:"☝ اضغط هنا";position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff3e0;color:#2a4170;border:2px solid #2a4170;border-radius:999px;padding:0 10px;font-size:.75rem;font-weight:800;z-index:2;animation:mmblink 1s ease-in-out infinite}
+.mx:not(:has(.mxb:not([hidden]))) .mxc,.m4:not(:has(.m4c:not([hidden]))) .m4o{margin-bottom:48px}
+.mx:not(:has(.mxb:not([hidden])))::after{display:none}
+@keyframes mmpulse{50%{transform:scale(1.05)}}@keyframes mmblink{50%{opacity:.75}}
 .mxb>summary::after,.mxq>summary::after,#lsl .m4 .m4c::after{content:"▾";font-size:.9rem;flex:none}
 .mxb[open]>summary::after,.mxq[open]>summary::after,#lsl .m4 .m4c[aria-pressed=true]::after{content:"▴"}
 @media(prefers-reduced-motion:reduce){.mxo,.m4o,.mxo::after,.m4o::after{animation:none!important}}
@@ -2950,7 +2951,7 @@ var cards=m.b.map(function(b,i){return'<button type="button" class="m4c'+(i%2?" 
 var panels=m.b.map(function(b,i){var items=b.n.map(function(n,k){var top=n.q||n.h||n.x||"",hide=n.q?(n.a||""):[n.h?n.x:"",n.d].filter(Boolean).join(" ");
 return'<div class="m4i"'+(k?" hidden":"")+'>'+(hide?'<button type="button" data-m4a aria-expanded="false"><span>'+esc(top)+'</span><em>اضغط ليظهر الجواب</em></button><div class="m4a" hidden>'+esc(hide)+'</div>':'<p>'+esc(top)+'</p>')+'</div>'}).join("");
 return'<div class="m4p" data-p="'+i+'" hidden>'+items+(b.n.length>1?'<button type="button" class="m4n" data-m4n>التالي</button>':"")+'</div>'}).join("");
-return'<div class="m4"><div class="m4o" data-m4c role="button" tabindex="0" title="اضغط لإظهار الفكرة التالية"><div><h3>'+esc(m.c||lsParts(l)[1])+'</h3></div></div><div class="m4g">'+cards+'</div>'+panels+'<p class="m4s">'+(l.mm?"خريطة عدّلتها بيدك":esc(m.src||""))+'</p></div><div class="row mmbar"><button type="button" class="btn btn-primary" data-m4c>المحور التالي</button><button type="button" class="mmed" data-me="edit" title="عدّل الخريطة" aria-label="عدّل الخريطة">✎</button></div>'}
+return'<div class="m4"><div class="m4o" data-m4c role="button" tabindex="0" title="اضغط لإظهار الفكرة التالية"><div><h3'+(String(m.c||lsParts(l)[1]).length>14?' style="font-size:1rem!important;line-height:1.5!important"':'')+'>'+esc(m.c||lsParts(l)[1])+'</h3></div></div><div class="m4g">'+cards+'</div>'+panels+'<p class="m4s">'+(l.mm?"خريطة عدّلتها بيدك":esc(m.src||""))+'</p></div><div class="row mmbar"><button type="button" class="btn btn-primary" data-m4c>المحور التالي</button><button type="button" class="mmed" data-me="edit" title="عدّل الخريطة" aria-label="عدّل الخريطة">✎</button></div>'}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-m4],[data-m4a],[data-m4n],[data-m4c]");if(!t)return;var box=t.closest(".m4")||t.parentNode.previousElementSibling;
 if(t.hasAttribute("data-m4c")){var h=box.querySelector("[data-m4][hidden]");if(h)h.hidden=false;else{[].forEach.call(box.querySelectorAll("[data-m4]"),function(c){c.hidden=true;c.setAttribute("aria-pressed","false")});[].forEach.call(box.querySelectorAll(".m4p"),function(p){p.hidden=true})}var nb=box.parentNode.querySelector("button[data-m4c]");if(nb)nb.hidden=!box.querySelector("[data-m4][hidden]");return}
 if(t.hasAttribute("data-m4a")){var a=t.nextElementSibling;a.hidden=!a.hidden;t.setAttribute("aria-expanded",!a.hidden);t.querySelector("em").hidden=!a.hidden;return}
