@@ -143,7 +143,8 @@
      "unit": "الهيدروكربونات",
      "title": "الألكانات",
      "chapter": 4,
-     "page": 126
+     "page": 126,
+     "slides": "chm2-15-alkanes"
     }
    ]
   },
@@ -156,7 +157,8 @@
      "unit": "الهيدروكربونات",
      "title": "الألكينات والألكاينات",
      "chapter": 4,
-     "page": 136
+     "page": 136,
+     "slides": "chm2-16-alkenes-alkynes"
     },
     {
      "unit": "الهيدروكربونات",
