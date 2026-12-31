@@ -17,7 +17,8 @@ const FIELDS = [["t1", "تقويم تحريري 1", "t"], ["t2", "تقويم ت�
 const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", fin: "نهائي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
 const DEFMAX = window.AR4 ? { t1: 7, t2: 7, t3: 6, fin: 40, hw: 20, beh: 10, rep: 10 } : { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
 const AB = { "غ": "غ", "ع": "ع" };
-/* المعلم يسمي الخانات ويوزع درجاتها؛ الاختبارات 60 والمهام الأدائية 40 */
+/* DEFMAX توزيع مقترح لا يُلزم: المعلم يسمي الخانات ويوزع درجاتها ويترك ما لا يحتاجه فارغًا.
+   الثابت مجموع كل قسم فقط (دليل توزيع درجات المواد الدراسية): التقويمات 60 (منها النهائي في لغتي) والمهام الأدائية 40 */
 const NAME0 = Object.fromEntries(FIELDS.map(f => [f[0], f[1]])), SHORT0 = { ...SHORT }, TARGET = { t: 60, p: 40 };
 const finMax = () => window.AR4 ? +(window.ar4Cols().max || {}).fin || DEFMAX.fin : 0;
 const T_NAME = window.AR4 ? "التقويمات" : "الاختبارات";
@@ -51,12 +52,16 @@ function load() {
   if (window.AR4 && S.max && S.max.fin == null) S.max = null;
   S.max = { ...DEFMAX, ...(S.max || {}) };
   const c = applyCols(); if (c.max) S.max = { ...c.max };
+  TARGET.t = 60 - finMax();
   try { D = JSON.parse(localStorage.getItem(DK(cls)) || "null") || {}; } catch (_) { D = {}; }
   if (!D["1"]) D["1"] = {}; if (!D["2"]) D["2"] = {};
 }
 function save() { try { localStorage.setItem(DK(cls), JSON.stringify(D)); } catch (_) {} }
 const val = (st, k) => { const v = D[per] && D[per][st.id] ? D[per][st.id][k] : ""; return v == null ? "" : v; };
 const put = (st, k, v) => { (D[per][st.id] = D[per][st.id] || {})[k] = v; };
+/* الخانات المستعملة: ما تركه المعلم فارغًا لا يظهر في الجدول ولا في قوائم الرصد */
+const used = () => FIELDS.filter(f => capOf(f[0]) > 0);
+const pickCol = el => { el.value = "hw"; if (!el.value) el.selectedIndex = 0; };
 const roster = () => S.st.filter(x => !x.ex);
 const capOf = k => +S.max[k] || 0;
 const grpMax = g => rnd(FIELDS.filter(f => f[2] === g).reduce((a, f) => a + capOf(f[0]), 0));
@@ -89,32 +94,23 @@ function colsUI(box) {
   box.addEventListener("click", e => { const b = e.target.closest(".colh"); if (b) openCols(b.dataset.col); });
 }
 const recOf = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { return null; } };
-/* أعلى درجة مرصودة في خانة، في السجل أو المسودة، لكل فصول المعلم */
-function topScore(k) {
-  let top = 0; const see = o => { const v = o && parseFloat(o[k]); if (v > top) top = v; };
-  CLS.forEach(c => {
-    const r = recOf(KEY[c]), d = recOf(DK(c));
-    (r && r.st || []).filter(x => !x.ex).forEach(x => { see(x.s); see(x.ps && x.ps["1"]); see(x.ps && x.ps["2"]); });
-    ["1", "2"].forEach(p => Object.values(d && d[p] || {}).forEach(see));
-  });
-  return top;
-}
 function openCols(focus) {
   const box = $("colp"), c = applyCols(), mx = c.max || (load(), S.max);
   TARGET.t = 60 - finMax();
   const row = f => { const k = f[0], n = c.nm[k] || NAME0[k], list = PRESETS[f[2]];
     return '<div class="colr" data-k="' + k + '" data-g="' + f[2] + '"><select class="field colsel" aria-label="اختر مسمى"><option value="">اختر مسمى جاهزًا…</option>' + list.map(x => '<option>' + esc(x) + '</option>').join("") + '</select>'
-      + '<div class="colr2"><input type="text" class="field colnm" maxlength="25" value="' + esc(n) + '" aria-label="اسم الخانة"><input type="text" inputmode="decimal" class="field colmx" value="' + esc(mx[k]) + '" aria-label="درجة الخانة"></div></div>'; };
+      + '<div class="colr2"><input type="text" class="field colnm" maxlength="25" value="' + esc(n) + '" aria-label="اسم الخانة"><input type="text" inputmode="decimal" class="field colmx" value="' + (+mx[k] > 0 ? esc(mx[k]) : "") + '" placeholder="—" aria-label="درجة الخانة"></div></div>'; };
   const grp = (g, title) => '<h4>' + title + ' <span class="colsum" data-g="' + g + '"></span></h4>' + FIELDS.filter(f => f[2] === g).map(row).join("");
-  box.innerHTML = '<style>.colh{background:none;border:1px solid currentColor;border-radius:10px;color:inherit;font:inherit;padding:2px 8px;max-width:110px;white-space:normal;cursor:pointer}#colp{margin-top:8px}.colr{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:12px}.colr select{width:100%}.colr2{display:flex;gap:6px;margin-top:6px}.colr2 .colnm{flex:1;min-width:0}.colr2 .colmx{width:72px;text-align:center}.colsum.bad{background:#9a3b4a;color:#fff;border-radius:8px;padding:0 8px}</style>'
-    + '<div class="mut">اختر مسمى من القائمة أو اكتب ما تريد، ووزّع الدرجات كما تريد بشرط: ' + T_NAME + ' ' + ar(TARGET.t) + ' والمهام الأدائية ٤٠. يُطبَّق على كل فصولك وينعكس في لوحة المعلّم.' + (window.AR4 ? ' أما اختبار نهاية الفترة (' + ar(finMax()) + ') فيُكتب في لوحة المعلّم.' : '') + '</div>'
+  box.innerHTML = '<style>.colh{background:none;border:1px solid currentColor;border-radius:10px;color:inherit;font:inherit;padding:2px 8px;max-width:110px;white-space:normal;cursor:pointer}#colp{margin-top:8px}.colr{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:12px}.colr select{width:100%}.colr2{display:flex;gap:6px;margin-top:6px}.colr2 .colnm{flex:1;min-width:0}.colr2 .colmx{width:72px;text-align:center}.colr.off{opacity:.65;border-style:dashed}.colsum.bad{background:#9a3b4a;color:#fff;border-radius:8px;padding:0 8px}</style>'
+    + '<div class="mut">التوزيع الظاهر مقترح وليس إلزاميًا: سمِّ كل خانة ووزّع درجاتها كما تشاء، واترك درجة أي خانة لا تحتاجها فارغة فلا تظهر في المسودة. المطلوب المجموع فقط: ' + T_NAME + ' ' + ar(TARGET.t) + ' والمهام الأدائية ' + ar(TARGET.p) + '. يُطبَّق على كل فصولك وينعكس في لوحة المعلّم.' + (window.AR4 ? ' أما اختبار نهاية الفترة (' + ar(finMax()) + ') فيُكتب في لوحة المعلّم.' : '') + '</div>'
     + grp("t", T_NAME) + grp("p", "المهام الأدائية")
-    + '<div id="colm"></div><div class="row"><button type="button" class="btn btn-primary" id="cols">حفظ</button><button type="button" class="btn" id="cold">استرجاع الأصل</button><button type="button" class="btn" id="colx">إغلاق</button></div>';
+    + '<div id="colm"></div><div class="row"><button type="button" class="btn btn-primary" id="cols">حفظ</button><button type="button" class="btn" id="cold">التوزيع المقترح</button><button type="button" class="btn" id="colx">إغلاق</button></div>';
   box.hidden = false;
   const rows = [...box.querySelectorAll(".colr")];
-  const read = () => rows.map(r => ({ k: r.dataset.k, g: r.dataset.g, n: r.querySelector(".colnm").value.replace(/[<>"'&`\\]/g, "").trim(), m: parseFloat(nd(r.querySelector(".colmx").value)) }));
-  const check = () => { const v = read(); let ok = v.every(x => x.m > 0);
-    box.querySelectorAll(".colsum").forEach(el => { const g = el.dataset.g, t = rnd(v.filter(x => x.g === g).reduce((a, x) => a + (x.m || 0), 0)); el.textContent = "(" + ar(t) + " من " + ar(TARGET[g]) + ")"; el.classList.toggle("bad", t !== TARGET[g]); if (t !== TARGET[g]) ok = false; });
+  const read = () => rows.map(r => ({ k: r.dataset.k, g: r.dataset.g, n: r.querySelector(".colnm").value.replace(/[<>"'&`\\]/g, "").trim(), m: (t => t === "" ? 0 : /^\d*\.?\d+$|^\d+\.$/.test(t) ? parseFloat(t) : NaN)(nd(r.querySelector(".colmx").value).trim()) }));
+  const check = () => { const v = read(); let ok = v.every(x => x.m >= 0);
+    rows.forEach((r, i) => r.classList.toggle("off", v[i].m === 0));
+    box.querySelectorAll(".colsum").forEach(el => { const g = el.dataset.g, t = rnd(v.filter(x => x.g === g).reduce((a, x) => a + (x.m || 0), 0)); el.textContent = "(" + ar(t) + " من " + ar(TARGET[g]) + (t < TARGET[g] ? "، باقي " + ar(rnd(TARGET[g] - t)) : t > TARGET[g] ? "، زائد " + ar(rnd(t - TARGET[g])) : "") + ")"; el.classList.toggle("bad", t !== TARGET[g]); if (t !== TARGET[g]) ok = false; });
     $("cols").disabled = !ok; return ok; };
   box.oninput = check;
   box.onchange = e => { const s = e.target.closest(".colsel"); if (s && s.value) { s.closest(".colr").querySelector(".colnm").value = s.value; s.value = ""; } };
@@ -122,15 +118,15 @@ function openCols(focus) {
   $("cold").onclick = () => { rows.forEach(r => { r.querySelector(".colnm").value = NAME0[r.dataset.k]; r.querySelector(".colmx").value = DEFMAX[r.dataset.k]; }); check(); };
   $("cols").onclick = () => {
     if (!check()) return;
-    const v = read(), over = v.filter(x => topScore(x.k) > x.m);
-    if (over.length) { $("colm").innerHTML = msg("توجد درجات مرصودة أعلى من الحد الجديد في: " + over.map(x => (x.n || NAME0[x.k]) + " (أعلى درجة " + topScore(x.k) + ")").join("، ") + ". عدّل الدرجات أولًا أو ارفع الحد."); return; }
+    const v = read(), keys = CLS.map(cl => KEY[cl]), over = v.map(x => window.colBlock(x.k, x.n || NAME0[x.k], x.m, keys)).filter(Boolean);
+    if (over.length) { $("colm").innerHTML = msg("لم يُحفظ التوزيع: " + over.join("، ") + "."); return; }
     const data = { nm: Object.fromEntries(v.filter(x => x.n && x.n !== NAME0[x.k]).map(x => [x.k, x.n])), max: Object.fromEntries(v.map(x => [x.k, x.m])) };
     if (window.AR4) data.max.fin = finMax();
     try {
       localStorage.setItem(window.AR4_COLS, JSON.stringify(data));
       CLS.forEach(cl => { const r = recOf(KEY[cl]); if (r) { r.max = data.max; localStorage.setItem(KEY[cl], JSON.stringify(r)); } });
     } catch (_) { $("colm").innerHTML = msg("تعذّر الحفظ في هذا المتصفح."); return; }
-    box.hidden = true; applyCols(); drawGrid(); drawImp();
+    box.hidden = true; applyCols(); drawGrid(); resetImp();
   };
   check();
   const target = focus && box.querySelector('.colr[data-k="' + focus + '"]');
@@ -150,11 +146,11 @@ function paper() {
   if (!R.length) { out.innerHTML = '<div class="mut">أضف أسماء الطلاب من لوحة المعلّم أولًا.</div>'; return; }
   out.innerHTML = '<label>عنوان الورقة أو الاختبار<input type="text" id="pt" class="field" maxlength="60" placeholder="مثال: ورقة عمل 1"></label>'
     + '<label>النوع<select id="pk" class="field"><option value="ws">ورقة عمل</option><option value="test">اختبار</option></select></label>'
-    + '<label>الخانة التي تُرصد فيها الدرجة<select id="pc" class="field">' + FIELDS.filter(f => f[0] !== "fin").map(f => '<option value="' + f[0] + '">' + esc(f[1]) + ' (من ' + ar(capOf(f[0])) + ')</option>').join("") + '</select></label>'
+    + '<label>الخانة التي تُرصد فيها الدرجة<select id="pc" class="field">' + used().map(f => '<option value="' + f[0] + '">' + esc(f[1]) + ' (من ' + ar(capOf(f[0])) + ')</option>').join("") + '</select></label>'
     + '<label>الدرجة العظمى للورقة<input type="text" inputmode="decimal" id="pm" class="field" value="10"></label>'
     + '<div class="scroll"><table>' + R.map(s => '<tr><td>' + esc(s.name) + '</td><td><input type="text" inputmode="decimal" class="field pv" data-id="' + esc(s.id) + '" style="width:80px" aria-label="درجة ' + esc(s.name) + '"></td></tr>').join("") + '</table></div>'
     + '<div class="row"><button type="button" class="btn btn-primary" id="ps">رصد الدرجات</button></div><div id="pmsg"></div>';
-  $("pc").value = "hw";
+  pickCol($("pc"));
   $("ps").onclick = () => {
     const title = $("pt").value.trim(), kind = $("pk").value, col = $("pc").value, full = parseFloat(nd($("pm").value));
     if (!title || !(full > 0)) { $("pmsg").innerHTML = msg("اكتب العنوان والدرجة العظمى."); return; }
@@ -178,11 +174,11 @@ function drawOne(box, own) {
     box.innerHTML = '<div class="msg" style="margin-top:8px">لا يوجد طلاب في ' + esc(cls) + ' بعد. أضف الأسماء من «لوحة المعلّم ← إدخال أسماء الطلاب»، ثم عد إلى هنا.</div>';
     return;
   }
-  const tm = grpMax("t"), pm = grpMax("p");
-  let h = '<div class="scroll"><table class="rg"><tr><th>الطالب</th>' + FIELDS.map(f => '<th title="' + esc(f[1]) + '">' + '<button type="button" class="colh" data-col="' + f[0] + '">' + esc(SHORT[f[0]]) + ' ▾</button>' + '<br><span class="mut">(' + ar(capOf(f[0])) + ')</span></th>').join("")
+  const tm = grpMax("t"), pm = grpMax("p"), F = used();
+  let h = (tm !== TARGET.t || pm !== TARGET.p ? msg("مجموع الخانات لا يساوي المطلوب (" + T_NAME + " " + ar(TARGET.t) + " والمهام الأدائية " + ar(TARGET.p) + "). عدّله من «مسميات الخانات وتوزيع الدرجات».") : "") + '<div class="scroll"><table class="rg"><tr><th>الطالب</th>' + F.map(f => '<th title="' + esc(f[1]) + '">' + '<button type="button" class="colh" data-col="' + f[0] + '">' + esc(SHORT[f[0]]) + ' ▾</button>' + '<br><span class="mut">(' + ar(capOf(f[0])) + ')</span></th>').join("")
     + '<th class="gt">' + T_NAME + '<br><span class="mut">(' + ar(tm) + ')</span></th><th class="gp">المهام الأدائية<br><span class="mut">(' + ar(pm) + ')</span></th></tr>';
   R.forEach(st => {
-    h += '<tr data-id="' + esc(st.id) + '"><td>' + esc(st.name) + '</td>' + FIELDS.map(f => { const v = val(st, f[0]); return '<td><input type="text" inputmode="decimal" data-k="' + f[0] + '" value="' + (v == null ? "" : esc(v)) + '"' + (AB[v] ? ' class="ab"' : '') + ' aria-label="' + esc(f[1] + " - " + st.name) + '"></td>'; }).join("")
+    h += '<tr data-id="' + esc(st.id) + '"><td>' + esc(st.name) + '</td>' + F.map(f => { const v = val(st, f[0]); return '<td><input type="text" inputmode="decimal" data-k="' + f[0] + '" value="' + (v == null ? "" : esc(v)) + '"' + (AB[v] ? ' class="ab"' : '') + ' aria-label="' + esc(f[1] + " - " + st.name) + '"></td>'; }).join("")
       + '<td class="gt">' + tot(st, "t") + '</td><td class="gp">' + tot(st, "p") + '</td></tr>';
   });
   h += '</table></div><p class="mut" style="margin:8px 0 0">الغياب: اكتب <b>غ</b> للغائب بدون عذر فتُحسب الخانة صفرًا، و<b>ع</b> للغائب بعذر فلا تدخل في الحساب حتى يُعاد الاختبار. تُحفظ المسودة فور كتابتها في متصفحك.</p><div class="rm"></div>';
@@ -241,9 +237,9 @@ function step1(body) {
   if (!sheets.length) { body.innerHTML = '<div class="mut">لا توجد أوراق بعد. أنشئ ورقة أو اختبارًا أسبوعيًا من الأعلى (تبويب «أوراق العمل والاختبارات»).</div>'; return; }
   body.innerHTML = '<div class="mut">يستورد الدرجات إلى «' + esc(cls) + '» في «' + (per === "1" ? "الفترة الأولى" : "الفترة الثانية") + '» (غيّرهما من الأعلى).</div>'
     + '<label>الورقة أو الاختبار<select id="wsw" class="field">' + sheets.map(w => '<option value="' + esc(w.id) + '">[' + (KIND[w.kind] || "ورقة عمل") + '] ' + esc(w.title) + '</option>').join("") + '</select></label>'
-    + '<label>الخانة التي تُرصد فيها الدرجة<select id="wsc" class="field">' + FIELDS.map(f => '<option value="' + f[0] + '">' + esc(f[1]) + ' (من ' + ar(capOf(f[0])) + ')</option>').join("") + '</select></label>'
+    + '<label>الخانة التي تُرصد فيها الدرجة<select id="wsc" class="field">' + used().map(f => '<option value="' + f[0] + '">' + esc(f[1]) + ' (من ' + ar(capOf(f[0])) + ')</option>').join("") + '</select></label>'
     + '<div class="row"><button class="btn btn-primary" id="wsl">عرض إجابات الطلاب</button></div><div id="wsr"></div>';
-  $("wsc").value = "hw"; $("wsl").onclick = loadSubs;
+  pickCol($("wsc")); $("wsl").onclick = loadSubs;
   if (want && sheets.some(w => w.id === want)) $("wsw").value = want;
   $("wsw").onchange = () => { want = $("wsw").value; };
   if (auto) { auto = false; loadSubs().then(() => $("imp").scrollIntoView({ block: "start" })); }
@@ -310,7 +306,7 @@ function preview(out) {
 function init() {
   const root = $("rasd"); if (!root) return;
   root.innerHTML = '<div class="card"><h2 style="margin:0 0 4px">رصد الدرجات (المسودة)</h2>'
-    + '<details class="help"><summary>ⓘ محتار؟ كيف أرصد الدرجات</summary><ol><li>اختر <b>الفصل</b> و<b>الفترة</b>.</li><li>اكتب الدرجات في الجدول (تحريري 1 و2 والشفهي، ثم المهام والمشاركة والتقارير)، وتُحفظ فور كتابتها.</li><li>اكتب <b>غ</b> للغائب بدون عذر، و<b>ع</b> للغائب بعذر.</li><li>المسودة <b>لا تنعكس مباشرة</b> على لوحة المعلّم: افتح السجل واضغط <b>المسودة ← السجل</b>، فيظهر المجموع في خانتين: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</li></ol></details>'
+    + '<details class="help"><summary>ⓘ محتار؟ كيف أرصد الدرجات</summary><ol><li>اختر <b>الفصل</b> و<b>الفترة</b>.</li><li>سمِّ الخانات ووزّع درجاتها كما تشاء من زر <b>مسميات الخانات وتوزيع الدرجات</b>. التوزيع الظاهر مقترح، والمطلوب أن يكتمل مجموع كل قسم.</li><li>اكتب الدرجات في الجدول، وتُحفظ فور كتابتها.</li><li>اكتب <b>غ</b> للغائب بدون عذر، و<b>ع</b> للغائب بعذر.</li><li>المسودة <b>لا تنعكس مباشرة</b> على لوحة المعلّم: افتح السجل واضغط <b>المسودة ← السجل</b>، فيظهر المجموع في خانتين: <b>الاختبارات من 60</b> و<b>المهام الأدائية من 40</b>.</li></ol></details>'
     + '<div class="schbox"></div>'
     + '<div class="row" style="margin-top:8px"><div id="rcb" class="chp" role="group" aria-label="الفصل"></div><select id="rc" class="hide">' + CLS.concat(ALL).map(c => '<option>' + c + '</option>').join("") + '</select>'
     + '<label style="margin:0">الفترة <select id="rp" class="field" style="display:inline-block;width:auto"><option value="1">الفترة الأولى</option><option value="2"' + (P2_OPEN ? "" : " disabled") + '>' + 'الفترة الثانية' + (P2_OPEN ? "" : " (مغلقة)") + '</option></select></label></div>'
@@ -324,7 +320,7 @@ function init() {
   window.addEventListener("bousla-cls", e => pick(e.detail));
   $("rc").onchange = () => pick($("rc").value);
   $("rp").onchange = () => { per = $("rp").value; localStorage.setItem("bousla_rasd_p", per); drawGrid(); resetImp(); };
-  window.addEventListener("storage", e => { if (cls === ALL || e.key === KEY[cls] || e.key === DK(cls)) drawGrid(); });
+  window.addEventListener("storage", e => { if (cls === ALL || e.key === KEY[cls] || e.key === DK(cls) || e.key === window.AR4_COLS) drawGrid(); });
   paintC(); drawGrid(); resetImp();
 }
 init();

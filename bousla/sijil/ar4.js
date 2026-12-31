@@ -55,6 +55,26 @@ window.ar4Cols = function () {
   var c = null; try { c = JSON.parse(localStorage.getItem(window.AR4_COLS) || "null"); } catch (_) {}
   var out = { nm: {}, max: null };
   if (c && c.nm) Object.keys(c.nm).forEach(function (k) { var v = String(c.nm[k]).replace(/[<>"'&`\\]/g, "").trim().slice(0, 25); if (v) out.nm[k] = v; });
-  if (c && c.max && Object.keys(c.max).every(function (k) { return +c.max[k] > 0; })) out.max = c.max;
+  if (c && c.max && Object.keys(c.max).every(function (k) { return +c.max[k] >= 0; })) out.max = c.max;
   return out;
+};
+/* المستعمل من خانة في السجل والمسودة لطلاب الفصول المعطاة: أعلى درجة، وهل فيها رصد (درجة أو غياب). keys = مفاتيح حفظ الفصول */
+window.colUsed = function (k, keys) {
+  var o = { top: 0, any: false };
+  function rd(x) { try { return JSON.parse(localStorage.getItem(x) || "null"); } catch (_) { return null; } }
+  function see(r) { var v = r ? r[k] : ""; if (v === "" || v == null) return; o.any = true; v = parseFloat(v); if (v > o.top) o.top = v; }
+  keys.forEach(function (key) {
+    var r = rd(key), d = rd("bousla_draft_" + key) || {};
+    (r && r.st || []).filter(function (x) { return !x.ex; }).forEach(function (x) {
+      if (x.ps) { see(x.ps["1"]); see(x.ps["2"]); } else see(x.s);
+      ["1", "2"].forEach(function (p) { see(d[p] && d[p][x.id]); });
+    });
+  });
+  return o;
+};
+/* سبب رفض درجة جديدة للخانة، أو "" إن كانت مقبولة */
+window.colBlock = function (k, name, m, keys) {
+  var u = window.colUsed(k, keys);
+  if (!(m > 0)) return u.any ? "«" + name + "» فيها درجات مرصودة، فامسحها قبل ترك الخانة فارغة" : "";
+  return u.top > m ? "«" + name + "» فيها درجة مرصودة أعلى من الحد الجديد (" + u.top + ")" : "";
 };
