@@ -22,5 +22,6 @@
   } else {
     m = document.querySelector("main"); a = document.createElement("a"); a.className = "b"; a.style.textDecoration = "none"; a.textContent = "‹ لوحة المعلم"; m.insertBefore(a, m.firstChild);
   }
-  a.href = "../sijil/" + (/[?&]s=ar4(&|$)/.test(location.search) ? "?s=ar4" : "") + (/\/awraq\//.test(p) ? "#trk" : "");
+  var sm = location.search.match(/[?&]s=(ar4|bio2|chm2)(&|$)/);
+  a.href = "../sijil/" + (sm ? "?s=" + sm[1] : "") + (/\/awraq\//.test(p) ? "#trk" : "");
 })();

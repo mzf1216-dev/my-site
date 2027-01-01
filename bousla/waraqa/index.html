@@ -109,7 +109,7 @@ function clsBox(ws, cur) {
 const clsVal = () => document.getElementById("cl")?.value || "";
 function hero(ws, nq) {
   return '<div class="hero">'+(ws.school?'<div><b>'+esc(ws.school)+'</b></div>':"")+'<small>'+esc(KIND[ws.kind]||KIND.ws)+'</small><h1>'+esc(ws.title)+'</h1>'+secsHtml(ws)
-    +'<div class="chips"><span>'+nq+' أسئلة</span>'+(+ws.mins>0?'<span>⏱ '+(+ws.mins)+' دقيقة</span>':"")+'<span>'+((ws.classes||[]).some(c=>String(c).startsWith("رابع"))?"لغتي الجميلة":"الدراسات الإسلامية")+'</span></div></div>';
+    +'<div class="chips"><span>'+nq+' أسئلة</span>'+(+ws.mins>0?'<span>⏱ '+(+ws.mins)+' دقيقة</span>':"")+'<span>'+(ws.subject?esc(ws.subject):(ws.classes||[]).some(c=>String(c).startsWith("رابع"))?"لغتي الجميلة":"الدراسات الإسلامية")+'</span></div></div>';
 }
 
 async function start() {
@@ -195,7 +195,7 @@ function render(ws, sub, subRef, uid, skew) {
   let h = hero(ws, nq)
     +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة" value="'+esc(sub?sub.name:"")+'"'+(sub&&(secure||timed||ws.uniq)?" readonly":"")+'>'+clsBox(ws, sub&&sub.cls)+'</div>'
     +'<div class="prog"><div class="t"><span id="pt">لم تجب بعد</span>'+(timed?'<span id="tm" class="tm">--:--</span>':"")+'<span id="pc">0 / '+nq+'</span></div><div class="bar"><i id="pb"></i></div></div>';
-  document.documentElement.classList.toggle("g3", !(ws.classes||[]).some(c=>String(c).startsWith("رابع")));
+  document.documentElement.classList.toggle("g3", !(ws.classes||[]).some(c=>/^(رابع|ثاني)/.test(String(c))));
   (ws.questions||[]).forEach((q, i) => {
     const k = "q"+i;
     if (q.sec && q.sec !== (i ? ws.questions[i-1].sec : "")) h += '<h3 class="secH" style="margin:16px 0 8px;color:'+(UCOL[q.sec]||"var(--ac)")+';border-bottom:2px solid '+(UCOL[q.sec]||"var(--ac)")+';padding-bottom:4px">قسم '+esc(q.sec)+'</h3>';

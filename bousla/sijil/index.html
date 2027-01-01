@@ -922,7 +922,7 @@ html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
 <script src="mm-bank.js"></script>
 <script src="rc-bank.js"></script>
 <script src="rc-f2.js"></script>
-<script>if(window.SEC)document.write('<script src="sec-'+window.SEC+'.js?v=1"><\/script>')</script>
+<script>if(window.SEC)document.write('<script src="sec-'+window.SEC+'.js?v=2"><\/script>')</script>
 <script>if(window.AR4)ar4Text()</script>
 <script>/* نصوص الأحياء والكيمياء، وإخفاء ما لا محتوى له بعد: الدروس والأهداف والوسائط ورصد المسودة */
 (function(){var S=window.SEC;if(!S)return;document.body.classList.add("sec");document.title="لوحة المعلّم: "+SN+"، "+GN;
@@ -1728,6 +1728,8 @@ var WK={"التوحيد":[1,2,4,5,7,8,10,11,13,14,16],"التفسير":[1,2,3,4,
 if(window.AR4){WK={};AR4DATA.order.forEach(function(u){WK[u]=AR4DATA.lessons[u].map(function(x){return x[1]})})}
 lb.onclick=function(){var n=0,wn=0,id=Date.now();CUR.forEach(function(b){b[2].forEach(function(x,i){var t=b[0]+" "+(i+1)+": "+x,w=(WK[b[0]]||[])[i]||0,ex=S.ls.filter(function(l){return l.t==t})[0];if(ex){if(!ex.w&&w){ex.w=String(w);wn++}return}S.ls.push({id:id+n,t:t,w:w?String(w):"",type:b[1],sum:"",q:"",rem:"",obj:window.AR4?AR4DATA.lessons[b[0]][i][2]:"",str:""});n++})});save();renderLs();renderCs();lm.textContent=(n?"أُضيف "+n+" درسًا":"الدروس مضافة مسبقًا")+(wn?"، وحُدّدت أسابيع "+wn+" درسًا":"")};
 /* دروس الفترة الدراسية الثانية تُضاف وحدها مرة واحدة لكل شعبة */
+/* أهداف الأحياء والكيمياء المحفوظة التي لم تُعدَّل تأخذ الصيغة الجديدة (المعرفي ثم الوجداني) */
+function secObj(){if(!window.SECB||ALLM)return;var n=0;(S.ls||[]).forEach(function(l){var x=SECB.lessons.filter(function(y){return y.u==l.type&&y.title==lsParts(l)[1]})[0];if(x&&l.obj===x.obj0){l.obj=x.obj;n++}});if(n)save()}
 var lsSeed=function(){if(!window.AR4&&!ALLM&&!S.lsT){S.lsT=2;if(!(S.ls||[]).length||S.reseed){delete S.reseed;lb.onclick();lm.textContent=""}else save()}};
 document.getElementById("csT").onchange=function(){var w=document.getElementById("csOw");w.classList.toggle("hide",this.value!="أخرى");if(this.value=="أخرى")document.getElementById("csO").focus()};
 document.getElementById("csA").onclick=function(){var sid=document.getElementById("csS").value,ln=document.getElementById("csL").value.trim(),m=document.getElementById("csM");
@@ -3187,7 +3189,7 @@ lb.onclick=function(){var n=0,id=Date.now();SECB.lessons.forEach(function(x){var
 var sj=document.getElementById("subj");if(sj)sj.options[0].text=SN+" – "+GN;
 var mt=document.querySelector('#md [placeholder*="الذكاة"]');if(mt)mt.placeholder="مثال: عرض درس "+SECB.lessons[0].title;
 var lp=document.querySelector("#ls .lsh p");if(lp)lp.textContent="اضغط على الفصل لتفتح دروسه، ثم اضغط على الدرس واختر القسم الذي تريده."}
-load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;cfg();lvcfg();all();wInit();lsSeed();gResume();
+load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;cfg();lvcfg();all();wInit();lsSeed();secObj();gResume();
 window.addEventListener("storage",function(e){if(e.key==="bousla_draft_"+KEY&&!ALLM){drPanel();return}if((e.key===KEY||e.key===AR4_COLS)&&!ALLM){load();cfg();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;all()}});
 var cs=document.getElementById("cls");cs.value=CLS;cs.addEventListener("change",function(e){e.stopPropagation();localStorage.setItem("bousla_cls",cs.value);location.reload()});
 window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[];S.cs=[];S.sel=0;save();all()},cls:function(){return CLS},addNames:function(list){var base=Date.now(),nk=function(x){return String(x).replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064A ]/g," ").split(/\s+/).filter(function(w){return w&&w!="بن"&&w!="ابن"}).join(" ")},add=0,upd=0,have={};S.st=S.st.filter(function(x){return !x.ex});S.st.forEach(function(x){have[nk(x.name)]=x});list.forEach(function(nm,i){nm=nm.trim();if(!nm)return;var k=nk(nm),ex=have[k];if(ex){if(ex.name!==nm){ex.name=nm;upd++}return}var st={id:base+i,name:nm,ps:{"1":{},"2":{}}};have[k]=st;S.st.push(st);add++});bind();if(S.st.length&&!S.st.some(function(x){return x.id==S.sel}))S.sel=S.st[0].id;save();all();return{add:add,upd:upd}},students:function(){return S.st},max:function(k){return +S.max[k]},fields:FIELDS,period:function(){return PER[S.cp]},commit:function(){save();all()}};

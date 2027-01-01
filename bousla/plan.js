@@ -5,6 +5,8 @@ window.PLAN = (function () {
   var SEC = ["القرآن", "التوحيد", "التفسير", "الحديث", "الفقه"];
   var C = {
     ar4: { tawzee: "tawzee-ar4-f2", bank: "bank-ar4-f2", weekly: "weekly-ar4-f2", last: 16 },
+    bio2: { tawzee: "tawzee-bio2-f2-1448", bank: "bank-bio2-f2", weekly: "weekly-bio2-f2", last: 17, one: true },
+    chm2: { tawzee: "tawzee-chm2-f2-1448", bank: "bank-chm2-f2", weekly: "weekly-chm2-f2", last: 17, one: true },
     f1: { tawzee: "tawzee-f1-1448", bank: "bank", weekly: "weekly", last: 17 },
     f2: { tawzee: "tawzee-f2-1448", bank: "bank-f2", weekly: "weekly-f2", last: 17 }
   };
@@ -20,7 +22,7 @@ window.PLAN = (function () {
     var a = [], seen = {};
     D.weeks.forEach(function (w) {
       if (w.week > C[cfg].last) return;
-      if (cfg === "ar4") (w.lessons || []).forEach(function (l) { a.push({ key: l.file, label: l.title, group: l.unit, week: w.week, item: l }); });
+      if (cfg === "ar4" || C[cfg].one) (w.lessons || []).forEach(function (l) { a.push({ key: l.file || l.slides + "|" + w.week, label: l.title, group: l.unit, week: w.week, item: C[cfg].one ? Object.assign({ file: l.slides + ".json" }, l) : l }); });
       else (w.days || []).forEach(function (d, n) {
         if (FIXED.test(d.title)) return;
         var t = n + "|" + d.title;
@@ -37,7 +39,7 @@ window.PLAN = (function () {
     return Object.assign({}, D, { weeks: D.weeks.map(function (w) {
       if (w.week > C[cfg].last) return w;
       var here = R.filter(function (x) { return (p[x.key] || x.week) == w.week; });
-      if (cfg === "ar4") return Object.assign({}, w, { lessons: here.map(function (x) { return x.item; }) });
+      if (cfg === "ar4" || C[cfg].one) return Object.assign({}, w, { lessons: here.map(function (x) { return x.item; }) });
       if (!w.days) return w;
       var all = w.days.map(function (d, n) {
         var got = here.filter(function (x) { return x.n === n; }).map(function (x) { return x.item; });
