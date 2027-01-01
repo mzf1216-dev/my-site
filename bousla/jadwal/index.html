@@ -7,69 +7,69 @@
 <script src="../theme.js"></script><script>/* قبل school.js: مدرسة لغتي الرابع ابتدائية */window.AR4=/[?&]s=ar4(&|$)/.test(location.search)</script><script src="../school.js"></script>
 <style>
 body{font-family:var(--font);background:var(--bg);margin:0;color:var(--tx)}
-main{max-width:980px;margin:0 auto;padding:14px 14px 76px}
-h1{font-size:22px;margin:6px 0}h2{font-size:17px;margin:18px 0 8px}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--bd);padding:4px;text-align:center;font-size:13px}
-th{background:var(--soft)}select,input{font:inherit;padding:5px;border:2px solid var(--bd2);border-radius:var(--r-sm);background:var(--card);max-width:100%}
-.field{padding:5px}
-td .field{width:100%;margin:1px 0;font-size:12px;padding:5px;border-radius:var(--r-sm)}
-.warn{color:var(--bad);font-size:13px;margin:3px 0}.ok{color:var(--ok);font-size:13px;margin:3px 0}
-.p{background:var(--soft);border-radius:var(--r-sm);padding:8px 10px;margin:6px 0}
-.ovd{margin-top:10px}.ovd summary{cursor:pointer;color:var(--ac);font-weight:700}.ovr{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;margin:4px 0}.ovr.t{background:var(--soft);border-radius:var(--r-sm);padding:2px 4px}.cn{border:0;background:transparent;width:8ch;font:inherit;text-align:center;padding:0;color:inherit}.cn:focus{outline:2px solid var(--ac);border-radius:4px}.cd{border:0;background:none;color:var(--bad);cursor:pointer;font:inherit;padding:0 2px}.p b{color:var(--ac)}.muted{color:var(--mut);font-size:13px}
-.sh{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sh .btn{padding:3px 10px;font-size:12px;border-radius:999px;background:transparent;opacity:.85}
+main{max-width:980px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:24px;margin:8px 0}h2{font-size:18px;margin:16px 0 8px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--bd);padding:4px;text-align:center;font-size:14px}
+th{background:var(--soft)}select,input{font:inherit;padding:4px;border:2px solid var(--bd2);border-radius:var(--r-sm);background:var(--card);max-width:100%}
+.field{padding:4px}
+td .field{width:100%;margin:1px 0;font-size:14px;padding:4px;border-radius:var(--r-sm)}
+.warn{color:var(--bad);font-size:14px;margin:4px 0}.ok{color:var(--ok);font-size:14px;margin:4px 0}
+.p{background:var(--soft);border-radius:var(--r-sm);padding:8px 8px;margin:8px 0}
+.ovd{margin-top:8px}.ovd summary{cursor:pointer;color:var(--ac);font-weight:700}.ovr{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin:4px 0}.ovr.t{background:var(--soft);border-radius:var(--r-sm);padding:2px 4px}.cn{border:0;background:transparent;width:8ch;font:inherit;text-align:center;padding:0;color:inherit}.cn:focus{outline:2px solid var(--ac);border-radius:4px}.cd{border:0;background:none;color:var(--bad);cursor:pointer;font:inherit;padding:0 2px}.p b{color:var(--ac)}.muted{color:var(--mut);font-size:14px}
+.sh{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sh .btn{padding:4px 8px;font-size:14px;border-radius:999px;background:transparent;opacity:.85}
 /* بطاقات الأيام: لون معاكس للخلفية، وعنوان اليوم داخل إطار */
-.top{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:6px 0 16px;font-weight:700}
+.top{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:8px 0 16px;font-weight:700}
 .top a{color:var(--ac);font-weight:800}
 .days{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px}
-.day,.full{background:var(--tx);color:var(--bg);border:3px solid #2a4170;border-radius:22px;box-shadow:0 10px 24px rgba(0,0,0,.2);text-align:center}
+.day,.full{background:var(--tx);color:var(--bg);border:3px solid #2a4170;border-radius:22px;box-shadow:var(--sh-2,0 8px 24px rgba(28,42,73,.20));text-align:center}
 .day{width:calc(50% - 8px);min-width:0;box-sizing:border-box;padding:0 12px 12px;scroll-margin:12px}
 .day .open-b{min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.ph1{font:700 23px/1.5 "El Messiri",var(--font)}.sum{font-size:16px}.now{font-style:normal;font-size:15px;font-weight:800;color:#2a4170}.open-b .bnum{--bnum:#2a4170}
-.open-b small.tap{display:inline-block;margin-top:auto;font-size:13px;padding:1px 14px;border-radius:99px;background:#2a4170;color:#fff;opacity:1;animation:tap 1.8s ease-in-out infinite}
+.ph1{font:700 24px/1.5 "El Messiri",var(--font)}.sum{font-size:16px}.now{font-style:normal;font-size:16px;font-weight:800;color:#2a4170}.open-b .bnum{--bnum:#2a4170}
+.open-b small.tap{display:inline-block;margin-top:auto;font-size:14px;padding:1px 16px;border-radius:99px;background:#2a4170;color:#fff9f0;opacity:1;animation:tap 1.8s ease-in-out infinite}
 @keyframes tap{50%{transform:scale(1.1)}}@media (prefers-reduced-motion:reduce){.open-b small.tap{animation:none}}
 .full[open]{position:fixed;inset:0;margin:auto;width:min(820px,94vw);max-width:94vw;max-height:94vh;box-sizing:border-box;overflow:auto;cursor:pointer}
 .full::backdrop{background:rgba(11,17,31,.75)}
 .full table{width:100%}.mk{position:absolute;top:8px;right:14px;width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #2a4170}@media (max-width:700px){.mk{width:34px;height:34px;right:10px}}.full[open] td{height:clamp(38px,6.5vh,56px)}
-.full #chk{margin-top:6px}.full #chk .warn,.full #chk .ok{color:var(--bg)!important}
-.shutb{display:block;margin:10px auto 0 0;margin-right:0;margin-left:auto;font:800 20px "El Messiri",var(--font);padding:8px 40px;border-radius:99px;border:3px solid #fff;background:#2a4170;color:#fff;cursor:pointer}
+.full #chk{margin-top:8px}.full #chk .warn,.full #chk .ok{color:var(--bg)!important}
+.shutb{display:block;margin:8px auto 0 0;margin-right:0;margin-left:auto;font:800 20px "El Messiri",var(--font);padding:8px 40px;border-radius:99px;border:3px solid #fff9f0;background:#2a4170;color:#fff9f0;cursor:pointer}
 .ln .les em{font-style:normal;color:var(--ac)}.ln label.les{display:flex;align-items:center;gap:8px}.ln label.les>span{white-space:nowrap}.ln label.les select{flex:1;min-width:0;font:800 16px var(--font);padding:8px;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--tx);cursor:pointer}
-.back-o{display:block;width:100%;margin-top:8px;font:800 18px var(--font);padding:10px;border-radius:14px;border:3px solid #2a4170;background:var(--bg);color:var(--tx);cursor:pointer}
-.keep{border:0;background:none;color:inherit;font:700 14px var(--font);text-decoration:underline;margin-top:6px;cursor:pointer}
-.day.today{box-shadow:0 0 0 6px rgba(42,65,112,.35),0 10px 24px rgba(0,0,0,.2)}
-.tag{display:inline-block;margin:-2px 0 6px;padding:3px 34px;border-radius:0 0 18px 18px;background:#2a4170;color:#fff;font:700 24px/1.5 "El Messiri",var(--font)}
-.open-b{display:block;width:100%;border:0;background:none;color:inherit;font:800 18px/1.6 var(--font);cursor:pointer;padding:6px}
-.open-b small{display:block;font-size:15px;font-weight:700;opacity:.85}
-.ln{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;align-items:center;background:var(--bg);color:var(--tx);border-radius:14px;padding:8px 10px;margin-top:8px;text-align:right}
-.ln>.bnum{font-size:22px}
+.back-o{display:block;width:100%;margin-top:8px;font:800 18px var(--font);padding:8px;border-radius:14px;border:3px solid #2a4170;background:var(--bg);color:var(--tx);cursor:pointer}
+.keep{border:0;background:none;color:inherit;font:700 14px var(--font);text-decoration:underline;margin-top:8px;cursor:pointer}
+.day.today{box-shadow:0 0 0 6px rgba(42,65,112,.35),var(--sh-2,0 8px 24px rgba(28,42,73,.20))}
+.tag{display:inline-block;margin:-2px 0 8px;padding:4px 32px;border-radius:0 0 18px 18px;background:#2a4170;color:#fff9f0;font:700 24px/1.5 "El Messiri",var(--font)}
+.open-b{display:block;width:100%;border:0;background:none;color:inherit;font:800 18px/1.6 var(--font);cursor:pointer;padding:8px}
+.open-b small{display:block;font-size:16px;font-weight:700;opacity:.85}
+.ln{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;align-items:center;background:var(--bg);color:var(--tx);border-radius:14px;padding:8px 8px;margin-top:8px;text-align:right}
+.ln>.bnum{font-size:24px}
 .ln select,.pick>summary{width:100%;box-sizing:border-box;font:800 16px var(--font);padding:8px;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--tx);cursor:pointer}
-.ln .les{grid-column:2/-1;font-size:15px;font-weight:700;color:var(--mut)}
-.del{border:0;background:none;color:var(--bad);font:800 20px var(--font);cursor:pointer;padding:4px 6px}
+.ln .les{grid-column:2/-1;font-size:16px;font-weight:700;color:var(--mut)}
+.del{border:0;background:none;color:var(--bad);font:800 20px var(--font);cursor:pointer;padding:4px 8px}
 .pick{position:relative}.pick>summary{list-style:none;text-align:center}.pick>summary::-webkit-details-marker{display:none}.pick>summary:after{content:" ▾"}
-.menu{position:absolute;z-index:20;top:calc(100% + 4px);right:0;left:0;min-width:150px;background:var(--bg);border:2px solid var(--ac);border-radius:14px;padding:6px;box-shadow:0 12px 26px rgba(0,0,0,.3)}
-.menu button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:var(--tx);font:800 17px var(--font);padding:8px 10px;border-radius:10px;cursor:pointer}
+.menu{position:absolute;z-index:20;top:calc(100% + 4px);right:0;left:0;min-width:150px;background:var(--bg);border:2px solid var(--ac);border-radius:14px;padding:8px;box-shadow:var(--sh-2,0 8px 24px rgba(28,42,73,.20))}
+.menu button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:var(--tx);font:800 18px var(--font);padding:8px 8px;border-radius:10px;cursor:pointer}
 .menu button:hover:not(:disabled){background:var(--soft)}
 .menu button:disabled{cursor:not-allowed;background:var(--soft);color:var(--mut);box-shadow:inset 0 0 12px rgba(0,0,0,.18)}
-.addp{margin-top:10px}.addp>summary{background:none!important;color:inherit!important;border:2px dashed currentColor!important;font-size:17px!important;padding:10px!important}
-.addp>summary:after{content:""}.grid7[class]{position:static;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
-.acts{display:flex;gap:8px;margin-top:10px}.acts button{flex:1;font:800 18px var(--font);padding:10px;border-radius:14px;border:2px solid #fff;background:#2a4170;color:#fff;cursor:pointer}.acts button.x{flex:0 0 auto;background:none;color:inherit;border-color:currentColor;padding-inline:18px}
+.addp{margin-top:8px}.addp>summary{background:none!important;color:inherit!important;border:2px dashed currentColor!important;font-size:18px!important;padding:8px!important}
+.addp>summary:after{content:""}.grid7[class]{position:static;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}
+.acts{display:flex;gap:8px;margin-top:8px}.acts button{flex:1;font:800 18px var(--font);padding:8px;border-radius:14px;border:2px solid #fff9f0;background:#2a4170;color:#fff9f0;cursor:pointer}.acts button.x{flex:0 0 auto;background:none;color:inherit;border-color:currentColor;padding-inline:16px}
 .msg{font-weight:800;margin-top:8px}.msg:empty{display:none}
 .full{padding:0 12px 12px;text-align:center}.full table{border-collapse:separate;border-spacing:4px}
 .full th{background:none;border:0;color:inherit;font-size:16px}.full th .bnum{color:#2a4170;--bnum:#2a4170}
-.full td{border:0;border-radius:10px;height:46px;font-size:14px;font-weight:700}.full td.on{background:var(--bg);color:var(--tx)}.full td.emp{background:color-mix(in srgb,var(--bg) 14%,transparent)}.full td b{display:block;font-size:15px}
-.fold{margin-top:16px}.fold>summary{cursor:pointer;font:800 19px "El Messiri",var(--font)}
-@media (max-width:700px){.full{padding:0 4px 8px}.full table{border-spacing:2px;table-layout:fixed}.full th,.full td,.full td b{font-size:12px;padding:2px 0;overflow-wrap:anywhere}.day{width:100%}.ln{grid-template-columns:auto 1fr auto}.ln .pick{grid-column:2}.ln>select{grid-column:2}.ln .del{grid-column:3;grid-row:1}.ln .les{grid-column:1/-1}}
+.full td{border:0;border-radius:10px;height:46px;font-size:14px;font-weight:700}.full td.on{background:var(--bg);color:var(--tx)}.full td.emp{background:color-mix(in srgb,var(--bg) 14%,transparent)}.full td b{display:block;font-size:16px}
+.fold{margin-top:16px}.fold>summary{cursor:pointer;font:800 20px "El Messiri",var(--font)}
+@media (max-width:700px){.full{padding:0 4px 8px}.full table{border-spacing:2px;table-layout:fixed}.full th,.full td,.full td b{font-size:14px;padding:2px 0;overflow-wrap:anywhere}.day{width:100%}.ln{grid-template-columns:auto 1fr auto}.ln .pick{grid-column:2}.ln>select{grid-column:2}.ln .del{grid-column:3;grid-row:1}.ln .les{grid-column:1/-1}}
 html body main #chk .warn{color:var(--bad)}
-@media (max-width:700px){.full th{font-size:11px!important;white-space:nowrap;overflow:visible}.full th:first-child{width:36px;font-size:0!important}.full th:first-child .bnum{font-size:14px}}
+@media (max-width:700px){.full th{font-size:14px!important;white-space:nowrap;overflow:visible}.full th:first-child{width:36px;font-size:0!important}.full th:first-child .bnum{font-size:14px}}
 /* الشعار فوق العنوان، وبطاقات أصغر: ثلاث في الصف، واليوم المفتوح يأخذ الصف كله */
 .jc{position:relative;width:96px;height:96px;margin:0 auto}.jc svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ac);animation:jspin 9s linear infinite}.jc img{position:absolute;inset:13px;width:70px;height:70px;border-radius:50%;box-shadow:0 0 0 3px var(--tx)}
 @keyframes jspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.jc svg{animation:none}}
 .days{gap:12px}.day{width:calc(33.333% - 8px);padding:0 8px 8px;border-radius:18px}.day.wide{width:100%;max-width:640px}
-.day>.tag{font-size:19px;padding:1px 22px;margin-bottom:2px}.day .open-b{min-height:88px;gap:2px;padding:2px}.day .ph1{font-size:18px}.day .sum{font-size:14px}.day .now{font-size:13px}
+.day>.tag{font-size:20px;padding:1px 24px;margin-bottom:2px}.day .open-b{min-height:88px;gap:2px;padding:2px}.day .ph1{font-size:18px}.day .sum{font-size:14px}.day .now{font-size:14px}
 @media (max-width:700px){.day{width:calc(50% - 6px)}.day.wide{width:100%}.day .ph1{font-size:16px}}
 .day .now,.day .open-b .bnum,.day .add,.day .msg{--ob:color-mix(in srgb,var(--bg) 55%,#2a4170)}.day .now{color:var(--ob)}.day .open-b .bnum{--bnum:var(--ob);color:var(--bg)}
 /* الجوال: «عودة» في آخر الصفحة لا تطفو فوق البطاقات */
-@media screen and (max-width:899px){html body main a.homeback.bkx.bkx{position:static!important;width:max-content;max-width:100%;margin:20px auto 0}html body:has(.bkx) main{padding-bottom:80px}}
-.qsm{display:inline-grid;vertical-align:middle;text-align:center;padding:2px 20px;border-radius:50%/50%;background:#2a4170;color:#fff;border:2px solid #ffe6c2;line-height:1.7}
+@media screen and (max-width:899px){html body main a.homeback.bkx.bkx{position:static!important;width:max-content;max-width:100%;margin:24px auto 0}html body:has(.bkx) main{padding-bottom:80px}}
+.qsm{display:inline-grid;vertical-align:middle;text-align:center;padding:2px 24px;border-radius:50%/50%;background:#2a4170;color:#fff9f0;border:2px solid #ffe6c2;line-height:1.7}
 .qsm span{grid-area:1/1;white-space:nowrap;animation:qsm 5.4s ease-in-out infinite}.qsm span:nth-child(2){animation-delay:-3.6s}.qsm span:nth-child(3){animation-delay:-1.8s}
 @keyframes qsm{0%{opacity:0;transform:translateY(9px) scale(.8)}6%,29%{opacity:1;transform:none}35%,100%{opacity:0;transform:translateY(-9px) scale(.8)}}
 @media (prefers-reduced-motion:reduce){.qsm{display:inline-block}.qsm span{animation:none}.qsm span+span::before{content:" "}}
@@ -125,8 +125,8 @@ var D=null,ORIG=null;
 /* توزيع المعلم: أسبوع لكل درس، لكل مادة وفترة؛ الحفظ يعيد بناء الجدول وتتبعه الاختبارات */
 function planUI(msg){var p=PLAN.get(CFG)||{},G={},order=[],last=PLAN.last(CFG);el("plan").style.display="";
  PLAN.rows(ORIG,CFG).forEach(function(x){if(!G[x.group]){G[x.group]="";order.push(x.group)}var w=p[x.key]||x.week,o="";for(var i=1;i<=last;i++)o+='<option value="'+i+'"'+(i==w?" selected":"")+">أسبوع "+i+"</option>";
-  G[x.group]+='<label style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0;font-size:1.05rem"><span>'+esc(x.label)+'</span><select class="field field-auto" data-plan="'+esc(x.key)+'" data-def="'+x.week+'">'+o+"</select></label>"});
- el("planb").innerHTML='<p style="font-size:1.05rem">اختر أسبوع كل درس ثم اضغط «حفظ التوزيع». يتغير الجدول والاختبارات الأسبوعية واختبارا الفترتين.</p>'+order.map(function(g){return'<details style="margin:8px 0"><summary style="font-size:1.15rem">'+esc(g)+"</summary>"+G[g]+"</details>"}).join("")+
+  G[x.group]+='<label style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0;font-size:1rem"><span>'+esc(x.label)+'</span><select class="field field-auto" data-plan="'+esc(x.key)+'" data-def="'+x.week+'">'+o+"</select></label>"});
+ el("planb").innerHTML='<p style="font-size:1rem">اختر أسبوع كل درس ثم اضغط «حفظ التوزيع». يتغير الجدول والاختبارات الأسبوعية واختبارا الفترتين.</p>'+order.map(function(g){return'<details style="margin:8px 0"><summary style="font-size:1.125rem">'+esc(g)+"</summary>"+G[g]+"</details>"}).join("")+
  '<div class="acts"><button type="button" class="btn btn-primary" id="planSave">حفظ التوزيع</button><button type="button" class="btn" id="planReset">العودة للتوزيع الأصلي</button></div><div role="status" style="font-weight:700">'+(msg||"")+"</div>"}
 document.addEventListener("click",function(e){var id=e.target.id;if(id!="planSave"&&id!="planReset")return;var p={};
  if(id=="planSave")document.querySelectorAll("[data-plan]").forEach(function(s){if(s.value!=s.dataset.def)p[s.dataset.plan]=+s.value});

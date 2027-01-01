@@ -11,7 +11,7 @@ body.inner .wel::before,body.inner .wel::after{display:none!important}
 svg:has(>use[href="#bl"]),nav#nav .btn::before{display:none!important}
 .rca>summary::before,.rcd::before{display:none!important}
 /* بعد إزالة أيقونة البطاقة: عنوان المرحلة وصفّها في الوسط */
-html body .grid .tile.st{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:6px}
+html body .grid .tile.st{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:8px}
 /* لونان: الكحلي والسكري. لا تدرّج بينهما يصنع لونًا ثالثًا، ولا كتابة بلون خلفيتها */
 :root:root:root:root:root body main #wel .wgo{background:#FFF3E0!important;color:#2a4170!important;-webkit-text-fill-color:#2a4170!important;border:2px solid #2a4170!important}
 html body #wel .wcta{background:#FFF3E0!important;color:#2a4170!important}
@@ -34,7 +34,7 @@ html:has(body>#bjur,body>.theme-toggle,a.homeback.bkx) body{padding-bottom:calc(
 html:has(body>#bjur,body>.theme-toggle,a.homeback.bkx) body main{padding-bottom:16px!important}}
 @media screen{html:has(body>.theme-toggle) #bjur{left:70px!important}}
 /* «عودة» داخل شريط القسم المفتوح: هو وحده الذي يغلقه */
-.tbk{display:none}.on>.tbk{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:#ffe6c2;color:#2a4170;font-size:.95rem;font-weight:800;flex:none;margin-inline-start:auto;cursor:pointer}
+.tbk{display:none}.on>.tbk{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;background:#ffe6c2;color:#2a4170;font-size:1rem;font-weight:800;flex:none;margin-inline-start:auto;cursor:pointer}
 button.on:has(>.tbk){cursor:default}
-html body .st>.tbk{flex:none;font-size:.95rem}
+html body .st>.tbk{flex:none;font-size:1rem}
 @media print{.tbk{display:none!important}}
