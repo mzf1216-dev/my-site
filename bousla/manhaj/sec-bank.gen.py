@@ -42,6 +42,9 @@ def lesson_data(deck):
     return obj, branches, qs
 
 
+# الهدف الوجداني لكل درس، بترتيب دروس المادة. مستنبط من محتوى الدرس (وليس من شريحة أهدافه)
+AFF = load('manhaj/sec-affective.json')
+
 for sub, name in (('bio2', 'الأحياء ٢'), ('chm2', 'الكيمياء ٢')):
     taw = load('manhaj/tawzee-%s-f2-1448.json' % sub)
     units, lessons, seen, count = [], [], {}, {}
@@ -59,9 +62,12 @@ for sub, name in (('bio2', 'الأحياء ٢'), ('chm2', 'الكيمياء ٢')
                 lessons.append(seen[key])
             if l.get('test'):
                 seen[key]['test'] = l['test']
-    for x in lessons:
+    assert len(AFF[sub]) == len(lessons), (sub, len(AFF[sub]), len(lessons))
+    for x, aff in zip(lessons, AFF[sub]):
         obj, branches, qs = lesson_data(x['slides'])
-        x['obj'] = '\n'.join('%d. %s' % (i + 1, o) for i, o in enumerate(obj))
+        # obj0: الصيغة السابقة، لتُحدَّث بها الأهداف المحفوظة التي لم يعدّلها المعلم
+        x['obj0'] = '\n'.join('%d. %s' % (i + 1, o) for i, o in enumerate(obj))
+        x['obj'] = 'أولًا: المجال المعرفي\n' + x['obj0'] + '\nثانيًا: المجال الوجداني\n1. ' + aff
         k = x['u'] + '|' + x['title']
         src = 'عرض الدرس «%s»، من كتاب الطالب، %s' % (x['title'], name)
         if branches:
