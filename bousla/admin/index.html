@@ -88,9 +88,9 @@ const I = {
   slides:'<svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/></svg>',
   out:'<svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></svg>'
 };
-/* العروض المحمية: مرحلة التجربة بعرض واحد */
-const TRIAL = {id:"01-aljihad", title:"الجهاد", subject:"g9"};
-let deckMsg = "", deckDone = false;
+/* العروض المحمية: تُنقل كلها من ملفات الموقع إلى Firestore. المتطابق منها يُتخطّى، فيكمل من حيث وقف */
+const subjectOf = d => d.startsWith("ar4/") ? "ar4" : d.startsWith("bio2-") ? "bio2" : d.startsWith("chm2-") ? "chm2" : "g9";
+let deckMsg = "", uploading = false;
 let user, list = [], gateOn = false, tab = "req", onlyMarked = false, find = "", state = "";
 const picked = new Set(), open = new Set();
 const plain = h => { app.innerHTML = '<div class="msg"><h1>لوحة التحكم</h1>' + h + '</div>'; };
@@ -208,29 +208,40 @@ function csv() {
   a.download = "bousla-teachers-" + iso(Date.now()) + ".csv"; a.click(); URL.revokeObjectURL(a.href);
 }
 function decks() {
-  return '<div class="deck"><b>عرض التجربة: ' + TRIAL.title + '</b><span>' + SUBS[TRIAL.subject] + '</span><div class="tools"><button id="up">ارفعه إلى التخزين المحمي</button>'
-    + '<a class="go" href="../slides/play.html?d=' + TRIAL.id + '&cloud=1" target="_blank" rel="noopener">افتحه من التخزين المحمي</a></div><p id="upm" role="status">' + esc(deckMsg) + '</p></div>';
+  return '<div class="deck"><b>كل العروض للمواد الأربع</b><span>يُرفع الجديد والمعدَّل وحده، وإن توقف الرفع فاضغط مرة أخرى ليكمل. أبقِ الصفحة مفتوحة حتى ينتهي.</span><div class="tools"><button id="up"' + (uploading ? " disabled" : "") + '>ارفع كل العروض</button>'
+    + '<a class="go" href="../slides/play.html?d=01-aljihad&cloud=1" target="_blank" rel="noopener">افحص من التخزين المحمي</a></div><p id="upm" role="status">' + esc(deckMsg) + '</p></div>';
 }
 const asData = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
 async function file(u) { const r = await fetch(u, {cache:"no-cache"}); if (!r.ok) throw new Error("لم يُقرأ " + u); return r; }
-async function upload(b) {
+async function upload() {
   const say = t => { deckMsg = t; const p = document.getElementById("upm"); if (p) p.textContent = t; };
-  b.disabled = true;
+  const busy = on => { uploading = on; const b = document.getElementById("up"); if (b) b.disabled = on; };
+  busy(true);
+  let done = 0, sent = 0, all = 0;
   try {
-    say("جارٍ الرفع…");
-    const json = await (await file("../slides/web/" + TRIAL.id + ".json")).text(), names = new Set();
-    JSON.parse(json).forEach(s => s.forEach(st => st.t.forEach(t => { if (t[0] && t[0].i) names.add(t[0].i); })));
-    let n = 0;
-    for (const name of names) {
-      const data = await asData(await (await file("../slides/web/img/" + name)).blob());
-      await setDoc(doc(db, "decks", TRIAL.id, "img", name), {subject:TRIAL.subject, data});
-      say("رُفعت الصور: " + num(++n) + " من " + num(names.size));
+    say("جارٍ التجهيز…");
+    const ids = await (await file("../slides/decks.json")).json(); all = ids.length;
+    for (const d of ids) {
+      const id = d.replace("/", "~"), subject = subjectOf(d), json = await (await file("../slides/web/" + d + ".json")).text();
+      const old = await getDoc(doc(db, "decks", id)).catch(() => null);
+      if (!(old && old.exists() && old.data().json === json && old.data().subject === subject)) {
+        const names = new Set();
+        JSON.parse(json).forEach(s => s.forEach(st => st.t.forEach(t => { if (t[0] && t[0].i) names.add(t[0].i); })));
+        await Promise.all([...names].map(async name => {
+          const data = await asData(await (await file("../slides/web/img/" + name)).blob());
+          await setDoc(doc(db, "decks", id, "img", name), {subject, data});
+        }));
+        // مستند العرض آخرًا، فلا يُعدّ مرفوعًا إلا بعد صوره
+        await setDoc(doc(db, "decks", id), {subject, json, updatedAt:serverTimestamp()});
+        sent++;
+      }
+      say("تم " + num(++done) + " من " + num(all));
     }
-    await setDoc(doc(db, "decks", TRIAL.id), {subject:TRIAL.subject, json, updatedAt:serverTimestamp()});
-    say("تم الرفع ✓ افتحه الآن من التخزين المحمي.");
+    say("اكتمل ✓ العروض في التخزين المحمي: " + num(all) + "، رُفع منها الآن: " + num(sent) + ".");
   } catch (e) {
-    say(e.code === "permission-denied" ? "لم يُرفع: انشر قواعد الحماية الجديدة في Firebase أولًا." : "تعذّر الرفع (" + (e.code || e.message) + ")");
-  } finally { b.disabled = false; }
+    const why = e.code === "permission-denied" ? "انشر قواعد الحماية في Firebase أولًا" : e.code === "resource-exhausted" ? "بلغتَ حد Firebase اليومي، أكمل غدًا" : (e.code || e.message);
+    say("توقف الرفع عند " + num(done) + " من " + num(all) + " (" + why + ").");
+  } finally { busy(false); }
 }
 function draw() {
   const count = s => list.filter(s).length, pend = count(t => t.status === "pending");
@@ -276,7 +287,7 @@ app.addEventListener("click", async e => {
     if (b.dataset.tab) { tab = b.dataset.tab; onlyMarked = false; state = ""; return draw(); }
     if (b.dataset.state) { state = state === b.dataset.state ? "" : b.dataset.state; return draw(); }
     if (b.id === "csv") return csv();
-    if (b.id === "up") return upload(b);
+    if (b.id === "up") return upload();
     if (b.id === "re") return refresh(b);
     if (b.id === "out") return signOut(auth);
     if (b.id === "mk") { onlyMarked = !onlyMarked; return draw(); }

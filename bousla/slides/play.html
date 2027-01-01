@@ -139,7 +139,7 @@ var CUBE={1:["مساحة السطح: ٦ ميكرومترات مربعة","الح
 function cubeInfo(n){return CUBE[n].map(function(t){return"<li>"+t+"</li>"}).join("")}
 function cube(){return'<div class="cube3d"><div class="c3s" tabindex="0" aria-label="مكعب مجسم يمثل الخلية، طول ضلعه بالميكرومتر"><div class="c3" style="--n:1;transform:rotateX(-25deg) rotateY(-35deg)"><i></i><i></i><i></i><i></i><i></i><i></i></div><b class="nuc" aria-hidden="true"></b><em class="nucl" aria-hidden="true"><span>النواة</span></em></div><nav>'+[1,2,4].map(function(n){return'<button type="button" data-cube="'+n+'" aria-pressed="'+(n==1)+'">ضلعه '+hd(n)+"</button>"}).join("")+'</nav><ul class="c3info" aria-live="polite">'+cubeInfo(1)+"</ul></div>"}
 function turn(st,dx,dy){var c=st.firstChild,x=Math.max(-90,Math.min(90,+(st.dataset.x||-25)+dx)),y=+(st.dataset.y||-35)+dy;st.dataset.x=x;st.dataset.y=y;c.style.transform="rotateX("+x+"deg) rotateY("+y+"deg)"}
-function step(s,card){var h=(s.n?'<span class="n"><i>'+hd(s.n)+'</i></span>':"")+s.t.filter(function(t){return s.k||typeof t[0]!="string"||!/^[٠-٩]{1,2}$/.test(t[0])}).map(function(t){var m=t[0];if(m.cube)return cube();if(m.phases)return phasesHTML();if(m.chem)return chemHTML(m.chem);if(m.i)return'<img class="'+(m.l?"lt":AR&&m.h==2?"tt":"")+'" style="width:'+Math.round(Math.min(1,m.w*1.5)*100)+'%'+(m.h?";max-height:52vh;background:#fff9f0;border-radius:14px;padding:8px":"")+'" src="'+(CLOUD?IMG[m.i]||"":"web/img/"+m.i)+'" alt="">';var ed=(EDIT||RV)&&t[0].indexOf("﴿")<0;return'<div '+(ed?'contenteditable="true" data-p="'+s.p+"."+s.t.indexOf(t)+'" ':"")+'class="'+(ed?"ed ":"")+'s'+(t[1]>=32&&(t[0].length<60||BIO)?" big":"")+(AR&&/^(هيا نفكر|معلومة|فك[ّ]?ر وأجب|التحدي)( [٠-٩]+)?$/.test(t[0])?" hd":"")+(t[0].charAt(0)=="﴿"?" aya":"")+'">'+esc(t[0])+"</div>"}).join("");
+function step(s,card){var h=(s.n?'<span class="n"><i>'+hd(s.n)+'</i></span>':"")+s.t.filter(function(t){return s.k||typeof t[0]!="string"||!/^[٠-٩]{1,2}$/.test(t[0])}).map(function(t){var m=t[0];if(m.cube)return cube();if(m.phases)return phasesHTML();if(m.chem)return chemHTML(m.chem);if(m.i)return'<img class="'+(m.l?"lt":AR&&m.h==2?"tt":"")+'" style="width:'+Math.round(Math.min(1,m.w*1.5)*100)+'%'+(m.h?";max-height:52vh;background:#fff9f0;border-radius:14px;padding:8px":"")+'" src="'+(FROM?IMG[m.i]||"":"web/img/"+m.i)+'" alt="">';var ed=(EDIT||RV)&&t[0].indexOf("﴿")<0;return'<div '+(ed?'contenteditable="true" data-p="'+s.p+"."+s.t.indexOf(t)+'" ':"")+'class="'+(ed?"ed ":"")+'s'+(t[1]>=32&&(t[0].length<60||BIO)?" big":"")+(AR&&/^(هيا نفكر|معلومة|فك[ّ]?ر وأجب|التحدي)( [٠-٩]+)?$/.test(t[0])?" hd":"")+(t[0].charAt(0)=="﴿"?" aya":"")+'">'+esc(t[0])+"</div>"}).join("");
 if(s.t.every(function(t){return t[0].i})&&!s.n)return h;return h?(card?'<div class="c '+card+(s.a?" ans":"")+'">'+h+"</div>":h):""}
 function steps(){return D[i].filter(function(s){return s.k>0})}
 function teaser(){var n=steps()[k].n;return'<div id="hi">'+(n?'<small>الفكرة '+hd(n)+'</small>':"")+'<b>؟</b><small>المس لتكشفها</small></div>'}
@@ -228,16 +228,20 @@ el("fin").onclick=finish;el("nx").onclick=next;el("pv").onclick=prev;el("st").on
 el("bk").onclick=function(e){if(history.length>1){e.preventDefault();history.back()}else if(window.opener){e.preventDefault();window.close()}};
 if(d.indexOf("ar4/")==0)el("bk").href="../sijil/?s=ar4";if(BIO)el("bk").href="../thanawi/"+(CHM?"?s=chm2":"");
 addEventListener("keydown",function(e){if(RV||e.target.tagName=="BUTTON"||e.target.isContentEditable)return;if(["Enter"," ","PageDown","ArrowLeft","ArrowDown"].indexOf(e.key)>-1){e.preventDefault();next()}else if(["PageUp","ArrowRight","ArrowUp","Backspace"].indexOf(e.key)>-1){e.preventDefault();prev()}});
-/* cloud=1: العرض وصوره من التخزين المحمي (Firestore)، ولا يُقرأ إلا بحساب معتمد لمادته */
-var CLOUD=q.get("cloud")=="1",IMG={};
+/* العرض وصوره من التخزين المحمي (Firestore)، ولا يُقرأ إلا بحساب معتمد لمادته. وإن تعذّر قُرئ من ملفات الموقع
+   ما دامت باقية. وcloud=1 للفحص: من التخزين المحمي وحده */
+var CLOUD=q.get("cloud")=="1",IMG={},FROM=false;
 function fromFiles(){return fetch("web/"+d+".json").then(function(r){if(!r.ok)throw 0;return r.json()})}
 function fromCloud(){var F="https://www.gstatic.com/firebasejs/11.0.2/";
 return Promise.all([import(new URL("../firebase-config.js",location.href).href),import(F+"firebase-auth.js"),import(F+"firebase-firestore.js")]).then(function(m){var db=m[0].db,A=m[1],S=m[2],id=d.replace("/","~");
 return new Promise(function(ok){var off=A.onAuthStateChanged(m[0].auth,function(u){setTimeout(function(){off()});ok(u)})}).then(function(u){if(!u||u.isAnonymous)throw{code:"signin"};
 return S.getDoc(S.doc(db,"decks",id))}).then(function(x){if(!x.exists())throw{code:"missing"};var j=JSON.parse(x.data().json),names={};
 j.forEach(function(sl){sl.forEach(function(st){st.t.forEach(function(t){if(t[0]&&t[0].i)names[t[0].i]=1})})});
-return Promise.all(Object.keys(names).map(function(n){return S.getDoc(S.doc(db,"decks",id,"img",n)).then(function(y){if(y.exists())IMG[n]=y.data().data})})).then(function(){return j})})})}
+return Promise.all(Object.keys(names).map(function(n){return S.getDoc(S.doc(db,"decks",id,"img",n)).then(function(y){if(!y.exists())throw{code:"missing"};IMG[n]=y.data().data})})).then(function(){return j})})})}
 function why(e){var c=e&&e.code;return!CLOUD?"تعذّر فتح العرض، تأكد من الاتصال ثم أعد المحاولة.":c=="signin"?"ادخل بحسابك من الرئيسية، ثم افتح العرض.":c=="permission-denied"?"هذا العرض لا يفتح إلا لمعلم معتمد لمادته.":c=="missing"?"لم يُرفع هذا العرض إلى التخزين المحمي بعد.":"تعذّر فتح العرض، تأكد من الاتصال ثم أعد المحاولة."}
-if(/^(ar4\/)?[a-z0-9-]+$/.test(d))(CLOUD?fromCloud():fromFiles()).then(function(j){RAW=j;D=compose();el("rvb").hidden=!mine();if(CLOUD)el("br").insertAdjacentHTML("afterend",'<div id="cl">من التخزين المحمي</div>');if(q.get("review")&&mine())setReview(true);else start()}).catch(function(e){el("in").textContent=why(e)});else el("in").textContent="لم يُحدَّد عرض.";
+function load(){var run=fromCloud().then(function(j){return{j:j,c:true}});if(CLOUD)return run;
+var late=new Promise(function(ok,no){setTimeout(function(){no({code:"late"})},6000)});
+return Promise.race([run,late]).catch(function(){return fromFiles().then(function(j){return{j:j,c:false}})})}
+if(/^(ar4\/)?[a-z0-9-]+$/.test(d))load().then(function(x){var j=x.j;FROM=x.c;RAW=j;D=compose();el("rvb").hidden=!mine();if(CLOUD)el("br").insertAdjacentHTML("afterend",'<div id="cl">من التخزين المحمي</div>');if(q.get("review")&&mine())setReview(true);else start()}).catch(function(e){el("in").textContent=why(e)});else el("in").textContent="لم يُحدَّد عرض.";
 </script><script src="../gate.js?v=16"></script>
 </body></html>
