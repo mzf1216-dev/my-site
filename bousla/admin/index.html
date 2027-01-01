@@ -169,7 +169,7 @@ function row(t) {
     + '<div class="more"' + (open.has(t.id) ? "" : " hidden") + '>' + Object.entries(SUBS).map(([k, v]) => '<label><input type="checkbox" data-sub="' + k + '"' + (subs.includes(k) ? " checked" : "") + '>' + v + '</label>').join("")
     + '<span>الأجهزة: ' + num((t.devices || []).length) + ' من ٢</span>'
     + (t.status === "approved" ? '<button class="line" data-a="approved">حفظ المواد</button>' : "")
-    + '<button class="line" data-a="dev">تصفير الأجهزة</button>' + (t.status === "blocked" ? "" : '<button class="bad" data-a="blocked">إيقاف</button>') + (pend ? '<button class="bad" data-a="del">حذف الطلب</button>' : history(t)) + '</div></article>';
+    + '<button class="line" data-a="dev">تصفير الأجهزة</button>' + (t.status === "blocked" ? "" : '<button class="bad" data-a="blocked">إيقاف</button>') + (pend ? '<button class="bad" data-a="del">حذف الطلب</button>' : '<button class="bad" data-a="del">حذف نهائي</button>' + history(t)) + '</div></article>';
 }
 // السجل: كل من قُبل أو أُوقف، مرتبين بتاريخ طلبهم
 function book() {
@@ -262,7 +262,7 @@ app.addEventListener("click", async e => {
     if (a === "copy") return navigator.clipboard.writeText(t.email || "").then(() => { b.textContent = "نُسخ"; setTimeout(() => { b.textContent = t.email; }, 1200); });
     if (a === "flag") { await save(t, {flag:!t.flag}); return draw(); }
     if (a === "dev") { if (confirm("تصفير أجهزة هذا المعلم؟")) { await save(t, {devices:[]}); draw(); } return; }
-    if (a === "del") { if (confirm("حذف طلب " + parts(t).name + "؟ لا يمكن التراجع.")) { await deleteDoc(ref(t.id)); list = list.filter(x => x !== t); draw(); } return; }
+    if (a === "del") { if (confirm(t.status === "pending" ? "حذف طلب " + parts(t).name + "؟ لا يمكن التراجع." : "حذف " + parts(t).name + " نهائيًا؟ يُحذف سجله واشتراكه، ويستطيع التسجيل من جديد. لا يمكن التراجع.")) { await deleteDoc(ref(t.id)); list = list.filter(x => x !== t); draw(); } return; }
     const subjects = subjectsOf(t);
     if (a === "approved" && !subjects.length) { open.add(t.id); rows(); return alert("أشّر على المادة أولًا."); }
     if (a === "blocked" && !confirm("إيقاف " + parts(t).name + "؟")) return;
