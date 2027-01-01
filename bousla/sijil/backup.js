@@ -2,10 +2,10 @@
    تقرأ بصمة الحساب من Firebase ولا تكتب فيه شيئًا. وفي لغتي (?s=ar4) يفصل ar4.js المفاتيح تلقائيًا. */
 (function () {
   var APP = "bousla-backup", VER = 1, OWNER = "bousla_backup_owner", LAST = "bousla_backup_at", FLASH = "bousla_backup_flash";
-  var AR4 = !!window.AR4, SUB = AR4 ? "ar4" : "g9";
+  var AR4 = !!window.AR4, SEC = window.SEC || "", SUB = SEC || (AR4 ? "ar4" : "g9");
   var CLASSES = ["", "_c2", "_c3", "_c4", "_c5"].map(function (x) { return "is_g9_tracker_v1" + x; });
-  var GRADE = AR4 ? "رابع" : "ثالث", NAMES = [1, 2, 3, 4, 5].map(function (n) { return GRADE + " " + n; });
-  var SUBJECT = { g9: "الدراسات الإسلامية، ثالث متوسط", ar4: "لغتي الجميلة، رابع ابتدائي" };
+  var GRADE = SEC ? "ثاني" : AR4 ? "رابع" : "ثالث", NAMES = [1, 2, 3, 4, 5].map(function (n) { return GRADE + " " + n; });
+  var SUBJECT = { g9: "الدراسات الإسلامية، ثالث متوسط", ar4: "لغتي الجميلة، رابع ابتدائي", bio2: "الأحياء ٢، ثاني ثانوي", chm2: "الكيمياء ٢، ثاني ثانوي" };
   /* ما يخص الفصل الواحد، ويُستبدل معه */
   function extra(k) { return ["bousla_draft_" + k].concat(AR4 ? ["bousla_mahara_" + k] : []); }
   /* ما يخص المعلم في المادة كلها */

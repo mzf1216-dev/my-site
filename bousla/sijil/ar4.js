@@ -4,6 +4,23 @@ window.AR4 = /[?&]s=ar4(&|$)/.test(location.search);
 window.G = window.AR4 ? "رابع" : "ثالث";
 window.SN = window.AR4 ? "لغتي الجميلة" : "الدراسات الإسلامية";
 window.GN = window.AR4 ? "الرابع الابتدائي" : "الثالث المتوسط";
+/* الأحياء ٢ والكيمياء ٢ (?s=bio2 و?s=chm2): اللوحة نفسها بحفظ مستقل لكل مادة. اسم المعلم والمدرسة مشتركان */
+window.SEC = (location.search.match(/[?&]s=(bio2|chm2)(&|$)/) || [])[1] || "";
+if (window.SEC) {
+  window.G = "ثاني"; window.GN = "الثاني الثانوي"; window.SN = window.SEC === "bio2" ? "الأحياء ٢" : "الكيمياء ٢";
+  (function () {
+    var P = Storage.prototype, S = window.SEC;
+    function map(k) {
+      k = String(k);
+      if (/_ar4$/.test(k) || /^bousla_(theme|tname|tgender|term|school)$/.test(k)) return k;
+      return /^(bousla_|is_g9)/.test(k) ? S + ":" + k : k;
+    }
+    ["getItem", "setItem", "removeItem"].forEach(function (n) {
+      var f = P[n];
+      P[n] = function (k, v) { return n === "setItem" ? f.call(this, map(k), v) : f.call(this, map(k)); };
+    });
+  })();
+}
 if (window.AR4) (function () {
   var P = Storage.prototype;
   function map(k) {

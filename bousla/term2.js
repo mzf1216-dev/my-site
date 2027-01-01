@@ -2,7 +2,7 @@
    وحضورها ومسودتها إلى أرشيف فلا تظهر في الثانية. لا يُمسح شيء: النسخة الأصلية في bousla_t1_<المفتاح>.
    تعمل مرة واحدة لكل فصل. رابع ابتدائي لا يُلمس. */
 (function () {
-  if (/[?&]s=ar4(&|$)/.test(location.search)) return;
+  if (/[?&]s=(ar4|bio2|chm2)(&|$)/.test(location.search)) return;
   /* «المنهج والدروس»: دروس الفترة الأولى تُحفظ جانبًا (arch.ls1) لتحل محلها دروس الثانية */
   ["", "_c2", "_c3", "_c4", "_c5"].forEach(function (x) {
     var key = "is_g9_tracker_v1" + x, mark = "bousla_t2ls_" + key;

@@ -23,6 +23,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(88px +
 </style><link rel="stylesheet" href="../calm.css"></head><body><main>
 <a class="back ret" href="../#h2">عودة</a>
 <h1>الأحياء ٢</h1><p class="sub">الثاني الثانوي · الفترة الدراسية الثانية ١٤٤٨هـ</p>
+<p><a class="back" id="loha" href="../sijil/?s=bio2">لوحة المعلّم</a></p>
 <div id="list">جارٍ التحميل…</div>
 </main>
 <script>
@@ -31,7 +32,7 @@ function hd(s){return String(s).replace(/[0-9]/g,function(c){return"٠١٢٣٤٥
 function md(s){var a=s.split("/");return hd(a[1]+"/"+a[0])}
 var box=document.getElementById("list");
 var C=new URLSearchParams(location.search).get("s")=="chm2",P=C?"tawzee-chm2-f2-1448":"tawzee-bio2-f2-1448";
-if(C){document.title="الكيمياء ٢ · الثاني الثانوي";document.querySelector("h1").textContent="الكيمياء ٢"}
+if(C){document.getElementById("loha").href="../sijil/?s=chm2";document.title="الكيمياء ٢ · الثاني الثانوي";document.querySelector("h1").textContent="الكيمياء ٢"}
 fetch("../manhaj/"+P+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
 var last="";function chap(l){var t="الفصل "+hd(l.chapter)+" · "+l.unit;if(t==last)return"";last=t;return'<h2 class="ch">'+t+"</h2>"}
 box.innerHTML=j.weeks.map(function(w){
