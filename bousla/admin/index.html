@@ -42,6 +42,9 @@ h1{font:400 2rem/1.4 Lalezar,Cairo,sans-serif;margin:0}
 .acts{display:flex;gap:6px;justify-content:flex-end}
 .more{grid-column:1/-1;border-top:1.5px dashed #2a417033;padding-top:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:.86rem}
 .more label{display:flex;gap:6px;align-items:center}
+.deck{background:#fff;border:1.5px solid #2a417033;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}.deck .tools{margin:8px 0 0}.deck p{margin:0}.deck p:empty{display:none}
+.deck .tools>*{flex:0 1 264px;justify-content:center}
+.deck .go{display:inline-flex;align-items:center;font-size:.92rem;font-weight:800;border:2px solid #2a4170;border-radius:12px;min-height:40px;padding:2px 16px;color:#2a4170;text-decoration:none}
 .empty{text-align:center;padding:40px 10px;border:2px dashed #2a417055;border-radius:16px}
 #bulk{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#2a4170;color:#FFF3E0;border-radius:99px;padding:6px 8px 6px 18px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px #0004;white-space:nowrap}
 #bulk button{background:#FFF3E0;color:#2a4170;border-radius:99px}
@@ -82,8 +85,12 @@ const I = {
   star:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.500l6.100-.9z"/></svg>',
   again:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 4v5h-5"/></svg>',
   book:'<svg viewBox="0 0 24 24"><path d="M5 3h13v18H5zM9 3v18M12 8h3M12 12h3"/></svg>',
+  slides:'<svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/></svg>',
   out:'<svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></svg>'
 };
+/* العروض المحمية: مرحلة التجربة بعرض واحد */
+const TRIAL = {id:"01-aljihad", title:"الجهاد", subject:"g9"};
+let deckMsg = "", deckDone = false;
 let user, list = [], gateOn = false, tab = "req", onlyMarked = false, find = "", state = "";
 const picked = new Set(), open = new Set();
 const plain = h => { app.innerHTML = '<div class="msg"><h1>لوحة التحكم</h1>' + h + '</div>'; };
@@ -200,19 +207,45 @@ function csv() {
   a.href = URL.createObjectURL(new Blob(["\ufeff" + [head.map(cell).join(",")].concat(lines).join("\r\n")], {type:"text/csv;charset=utf-8"}));
   a.download = "bousla-teachers-" + iso(Date.now()) + ".csv"; a.click(); URL.revokeObjectURL(a.href);
 }
+function decks() {
+  return '<div class="deck"><b>عرض التجربة: ' + TRIAL.title + '</b><span>' + SUBS[TRIAL.subject] + '</span><div class="tools"><button id="up">ارفعه إلى التخزين المحمي</button>'
+    + '<a class="go" href="../slides/play.html?d=' + TRIAL.id + '&cloud=1" target="_blank" rel="noopener">افتحه من التخزين المحمي</a></div><p id="upm" role="status">' + esc(deckMsg) + '</p></div>';
+}
+const asData = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+async function file(u) { const r = await fetch(u, {cache:"no-cache"}); if (!r.ok) throw new Error("لم يُقرأ " + u); return r; }
+async function upload(b) {
+  const say = t => { deckMsg = t; const p = document.getElementById("upm"); if (p) p.textContent = t; };
+  b.disabled = true;
+  try {
+    say("جارٍ الرفع…");
+    const json = await (await file("../slides/web/" + TRIAL.id + ".json")).text(), names = new Set();
+    JSON.parse(json).forEach(s => s.forEach(st => st.t.forEach(t => { if (t[0] && t[0].i) names.add(t[0].i); })));
+    let n = 0;
+    for (const name of names) {
+      const data = await asData(await (await file("../slides/web/img/" + name)).blob());
+      await setDoc(doc(db, "decks", TRIAL.id, "img", name), {subject:TRIAL.subject, data});
+      say("رُفعت الصور: " + num(++n) + " من " + num(names.size));
+    }
+    await setDoc(doc(db, "decks", TRIAL.id), {subject:TRIAL.subject, json, updatedAt:serverTimestamp()});
+    say("تم الرفع ✓ افتحه الآن من التخزين المحمي.");
+  } catch (e) {
+    say(e.code === "permission-denied" ? "لم يُرفع: انشر قواعد الحماية الجديدة في Firebase أولًا." : "تعذّر الرفع (" + (e.code || e.message) + ")");
+  } finally { b.disabled = false; }
+}
 function draw() {
   const count = s => list.filter(s).length, pend = count(t => t.status === "pending");
   const tabBtn = (k, icon, label, n) => '<button data-tab="' + k + '" class="' + (tab === k ? "on" : "") + '">' + icon + label + (n ? '<span class="n">' + num(n) + '</span>' : "") + '</button>';
   app.innerHTML = '<nav aria-label="أقسام اللوحة"><img class="logo" src="../logo.svg" alt="بوصلة">'
-    + tabBtn("req", I.inbox, "الطلبات", pend) + tabBtn("all", I.people, "المعلمون", 0) + tabBtn("book", I.book, "السجل", 0)
+    + tabBtn("req", I.inbox, "الطلبات", pend) + tabBtn("all", I.people, "المعلمون", 0) + tabBtn("book", I.book, "السجل", 0) + tabBtn("decks", I.slides, "العروض", 0)
     + '<div class="end"><button id="re">' + I.again + 'تحديث</button><button id="out">' + I.out + 'خروج</button></div></nav>'
-    + '<main><header><h1>' + (tab === "req" ? "طلبات الانضمام" : tab === "book" ? "سجل المعلمين" : "المعلمون") + '</h1><div class="gate' + (gateOn ? " on" : "") + '"><i></i>التحكم في الدخول: ' + (gateOn ? "يعمل" : "متوقف") + '<button class="line" id="sw">' + (gateOn ? "إيقافه" : "تشغيله") + '</button></div></header>'
-    + '<div class="tools"><input id="q" type="search" placeholder="ابحث بالاسم أو الإيميل" value="' + esc(find) + '" aria-label="بحث"><button class="chip' + (onlyMarked ? " on" : "") + '" id="mk">المميَّزة بنجمة: ' + num(count(t => t.flag && (tab === "req") === (t.status === "pending"))) + '</button>'
-    + (tab === "book" ? Object.entries(STATES).map(([k, v]) => '<button class="chip' + (state === k ? " on" : "") + '" data-state="' + k + '">' + v + ": " + num(count(t => t.status !== "pending" && subState(t) === k)) + '</button>').join("") + '<button id="csv">تصدير السجل</button>' : "") + '</div>'
+    + '<main><header><h1>' + (tab === "decks" ? "العروض المحمية" : tab === "req" ? "طلبات الانضمام" : tab === "book" ? "سجل المعلمين" : "المعلمون") + '</h1><div class="gate' + (gateOn ? " on" : "") + '"><i></i>التحكم في الدخول: ' + (gateOn ? "يعمل" : "متوقف") + '<button class="line" id="sw">' + (gateOn ? "إيقافه" : "تشغيله") + '</button></div></header>'
+    + (tab === "decks" ? "" : '<div class="tools"><input id="q" type="search" placeholder="ابحث بالاسم أو الإيميل" value="' + esc(find) + '" aria-label="بحث"><button class="chip' + (onlyMarked ? " on" : "") + '" id="mk">المميَّزة بنجمة: ' + num(count(t => t.flag && (tab === "req") === (t.status === "pending"))) + '</button>'
+    + (tab === "book" ? Object.entries(STATES).map(([k, v]) => '<button class="chip' + (state === k ? " on" : "") + '" data-state="' + k + '">' + v + ": " + num(count(t => t.status !== "pending" && subState(t) === k)) + '</button>').join("") + '<button id="csv">تصدير السجل</button>' : "") + '</div>')
     + '<div id="rows"></div></main><div id="bulk" hidden><span></span><button id="ok">قبول المحدد</button></div>';
   rows();
 }
 function rows() {
+  if (tab === "decks") { document.getElementById("rows").innerHTML = decks(); return bulk(); }
   if (tab === "book") { document.getElementById("rows").innerHTML = sheet(); return bulk(); }
   const s = shown();
   document.getElementById("rows").innerHTML = s.length ? s.map(row).join("") : '<div class="empty">' + (find || onlyMarked ? "لا نتائج مطابقة." : tab === "req" ? "لا طلبات تنتظرك الآن." : "لا معلمين بعد.") + '</div>';
@@ -243,6 +276,7 @@ app.addEventListener("click", async e => {
     if (b.dataset.tab) { tab = b.dataset.tab; onlyMarked = false; state = ""; return draw(); }
     if (b.dataset.state) { state = state === b.dataset.state ? "" : b.dataset.state; return draw(); }
     if (b.id === "csv") return csv();
+    if (b.id === "up") return upload(b);
     if (b.id === "re") return refresh(b);
     if (b.id === "out") return signOut(auth);
     if (b.id === "mk") { onlyMarked = !onlyMarked; return draw(); }
