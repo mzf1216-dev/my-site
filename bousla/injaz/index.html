@@ -197,4 +197,6 @@ fetch("../manhaj/"+(AR4?"tawzee-ar4-f2.json":"tawzee-f2-1448.json")).then(functi
 [].forEach.call(document.querySelectorAll("a[href]"),function(a){var h=a.getAttribute("href");
 if(/^\.\.\/#p[12]$/.test(h))a.setAttribute("href","../thanawi/?s="+s);else if(/^\.\.\/(rihla|injaz|shahada|sijil|awraq|jadwal)\/(#[\w-]*)?$/.test(h))a.setAttribute("href",h.replace(/\/(#|$)/,"/?s="+s+"$1"))})})();
 </script>
+<style>/* الوزنية: لا يبقى فراغ في جهة واحدة */
+@media screen{html body main a#back.back{display:flex!important;width:max-content;margin-inline:auto!important}}</style>
 </body></html>

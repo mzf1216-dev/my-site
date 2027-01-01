@@ -261,7 +261,7 @@ html body main #rasd select#rp{display:block!important;width:100%!important;max-
 <body>
 <main>
 
-<a class="homeback bkx" id="hb" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span id="hbt">عودة للملف الرئيسي</span></a>
+<a class="homeback bkx" id="hb" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span id="hbt">الرئيسية</span></a>
 <div id="auth" class="hello"></div>
 <div id="home">
 <header class="brand"><img src="../logo.svg" alt="" width="96" height="96"><div class="bn">بوصلة</div><h1>التقويم التفاعلي</h1>
@@ -283,7 +283,7 @@ html body main #rasd select#rp{display:block!important;width:100%!important;max-
 </div>
 <script>
 (function(){var $=function(x){return document.getElementById(x)},hb=$("hb"),root=hb.getAttribute("href");
-function view(){var h=location.hash,v=h==="#rasd"?"rasd":h==="#sheets"?"pWork":"home";["home","pWork","rasd"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});$("auth").classList.toggle("hide",v==="rasd");hb.setAttribute("href",v==="home"?root:"#");$("hbt").textContent=v==="home"?"عودة للملف الرئيسي":"عودة";scrollTo(0,0)}
+function view(){var h=location.hash,v=h==="#rasd"?"rasd":h==="#sheets"?"pWork":"home";["home","pWork","rasd"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});$("auth").classList.toggle("hide",v==="rasd");hb.setAttribute("href",v==="home"?root:"#");$("hbt").textContent=v==="home"?"الرئيسية":"عودة";scrollTo(0,0)}
 addEventListener("hashchange",view);
 if(/[?&]c=/.test(location.search))location.hash="rasd";
 if(/[?&]s=ar4(&|$)/.test(location.search)){root="../#p2";hb.setAttribute("href",root);document.querySelector('#termsw [data-term="1"]').style.display="none";}
@@ -504,7 +504,7 @@ function newSheet(m) {
     +'<div class="chp" id="mnc">'+[["بلا حد",""],["10",10],["15",15],["30",30],["45",45],["60",60]].map(c => '<button type="button" class="chip-b" data-v="'+c[1]+'">'+c[0]+'</button>').join("")+'</div>'
     +'<input type="number" class="field" id="mn" min="1" max="240" value="'+d.mn+'" placeholder="أو اكتب المدة" aria-label="مدة الحل بالدقائق"></div>'
     +'<div class="stg-c"><div class="stg-t"><span class="ci">'+IC.cal+'</span><div><b>الإغلاق التلقائي</b><small>اختياري: يُقفل الرابط في هذا الموعد</small></div></div>'
-    +'<input type="datetime-local" class="field" id="ca" aria-label="موعد الإغلاق التلقائي"><button type="button" class="btn" id="cax" style="align-self:flex-start">مسح الموعد</button></div>'
+    +'<input type="datetime-local" class="field" id="ca" aria-label="موعد الإغلاق التلقائي"><button type="button" class="btn" id="cax">مسح الموعد</button></div>'
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.shield+'</span><div><b>وضع الاختبار الآمن</b><small>يُقفل الرابط إذا غادر الطالب الصفحة</small></div></div><span class="sw"><input type="checkbox" id="sc"'+(d.sc?" checked":"")+'><i></i></span></label>'
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.user+'</span><div><b>منع الدخول بنفس الاسم</b><small>من جهاز آخر</small></div></div><span class="sw"><input type="checkbox" id="uq"'+(d.uq?" checked":"")+'><i></i></span></label>'
     +'</div><details class="help"><summary>ⓘ ما معنى وضع الاختبار الآمن ومنع الاسم؟</summary><ol><li><b>الاختبار الآمن:</b> إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا، وتُرسل إجاباته، ولا يُفتح مرة أخرى.</li><li><b>منع الاسم المكرر:</b> يمنع الدخول بالاسم نفسه من جهاز آخر، ويتطلب تحديث قواعد Firebase أولًا.</li></ol></details></details>'
@@ -945,5 +945,8 @@ async function results(w) {
 </main>
 <script src="../contrast.js"></script>
 <script src="../gate.js?v=14"></script>
+<style>/* الوزنية: لا يبقى فراغ في جهة واحدة */
+@media screen{html body main :is(.chp,.stg-c,.pt-r,.em,#mnc,#pubc){justify-content:center!important;text-align:center!important}
+html body main#main#main .stg-c>button#cax,html body main .stg-c>button#cax{align-self:center!important;margin-inline:auto!important}}</style>
 </body>
 </html>

@@ -782,7 +782,7 @@ html body #al button.btn[data-av].on::before,html body #al button.btn[data-avp].
 #plW .waC{display:flex;gap:8px;align-items:center}</style>
 <link rel="stylesheet" href="../calm.css"></head>
 <body>
-<main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
+<main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>الرئيسية</span></a>
 
 <style>/* رأس السجل: الشعار وحده في الأعلى وتحته العنوان، وأيقونات الأقسام تنزل وتدخل كدرجات السلّم */
 html body header.ban{display:flex!important;flex-direction:column!important;align-items:center;gap:8px;padding:24px 16px 16px}
@@ -3415,6 +3415,18 @@ html body main #md#md #mdV>*{text-align:center}
 html body main #md#md #mdV .btn{min-width:96px}
 /* شاشة الاختيار قبل الدخول: أزرار متساوية */
 html body main #gate#gate .gq>div{display:grid!important;grid-template-columns:repeat(2,1fr);gap:8px}
+/* الوزنية: ما يلتف في أسطر (أفعال، دروس، وسوم، أزرار) يتوسّط، فلا يبقى فراغ في جهة واحدة */
+@media screen{
+html body main#main#main :is(.bv,.mdR,.sxm,.sxb,.rcst,.mmbar,.lps,.rph,.bvh,details.mdS>summary),
+html body main :is(.bv,.mdR,.sxm,.sxb,.rcst,.mmbar,.lps,.rph,.bvh){justify-content:center!important;text-align:center!important}
+html body main details.mdS>summary{text-align:center;grid-column:1/-1;flex:0 0 100%;width:100%}
+html body main .sxg{grid-template-columns:repeat(auto-fit,minmax(260px,480px));justify-content:center}
+html body main#main#main #lsl .mmbar>.btn,html body main #lsl .mmbar>.btn{margin-inline:0!important}
+html body main #lsl .mmbar>.mmed{margin-inline-start:8px}
+html body main #wk>.box:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}
+html body main #lsl .btg{display:flex!important;flex-wrap:wrap;justify-content:center;gap:16px}
+html body main #lsl .btg>.btl{flex:0 0 calc(50% - 8px);min-width:0;box-sizing:border-box;margin:0}}
+@media screen and (min-width:900px){html body main #lsl .btg>.btl{flex-basis:calc(33.333% - 11px)}}
 /* التكرار مرفوض: شعار بوصلة في رأس الصفحة وحده، فلا يعاد بجانب «قبل أن تبدأ» */
 html body main #gate#gate h2::before{content:none!important;display:none!important}
 /* على الشاشة العريضة: المجموعات الأربع في صفين، لتظهر الشاشة كاملة مع زر «ابدأ» دون تمرير */
