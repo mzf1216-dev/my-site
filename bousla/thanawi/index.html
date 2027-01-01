@@ -4,10 +4,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Lalezar&family=Aref+Ruqaa:wght@700&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff3e0;color:#2a4170;font:700 1rem/1.7 Cairo,sans-serif}
-main{max-width:760px;margin:auto;padding:16px 12px 40px;text-align:center}
+main{max-width:760px;margin:auto;padding:16px 12px 96px;text-align:center}
 h1{font:400 2.5rem/1.4 Lalezar,Cairo,sans-serif;margin:8px 0 0}.sub{margin:0 0 8px;color:#2a4170}
 a.back{display:inline-block;background:#2a4170;color:#fff3e0;border-radius:99px;padding:8px 24px;text-decoration:none}
 .schbox{margin:8px 0}
+a.back.ret{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-width:112px;min-height:56px;display:flex;align-items:center;justify-content:center;border:2px solid #ffe6c2;font:800 1.25rem Cairo,sans-serif}
+.wk li a.back{margin:4px 0 0 4px}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(88px + env(safe-area-inset-bottom,0px));background:#fff3e0;border-top:2px solid #ffe6c2;z-index:50}
+.ch{background:#ffe6c2;color:#2a4170;border-radius:10px;padding:4px 12px;margin:16px 0 8px;font-size:1rem;font-weight:800}
 .wk{background:#fff9f0;color:#2a4170;border:2px solid #2a4170;border-radius:16px;padding:8px 12px;margin:0 0 8px;text-align:start}
 .wk header{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .n{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#ffe6c2;border:2px solid #2a4170;color:#2a4170;flex:none}.n i{font-style:normal;font-weight:800;font-size:1.125rem;line-height:1}
@@ -15,10 +19,11 @@ a.back{display:inline-block;background:#2a4170;color:#fff3e0;border-radius:99px;
 .wk ul{list-style:none;margin:8px 0 0;padding:0}.wk li{border-top:1px solid #ffe0af;padding:8px 0}.wk li small{display:block;color:#2a4170;font-size:.875rem}
 .note{margin:8px 0 0;background:#ffe6c2;color:#2a4170;border-radius:10px;padding:4px 8px}
 .brk{background:#2a4170;color:#fff9f0;border-radius:16px;padding:8px;margin:0 0 8px}
-@media print{a.back{display:none}.wk,.brk{break-inside:avoid}}
+@media print{a.back,a.back.ret,body::after{display:none}.wk,.brk{break-inside:avoid}}
 </style><link rel="stylesheet" href="../calm.css"></head><body><main>
-<a class="back" href="../#h2">رجوع</a>
+<a class="back ret" href="../#h2">عودة</a>
 <h1>الأحياء ٢</h1><p class="sub">الثاني الثانوي · الفترة الدراسية الثانية ١٤٤٨هـ</p>
+<p><a class="back" id="loha" href="../sijil/?s=bio2">لوحة المعلّم</a></p>
 <div id="list">جارٍ التحميل…</div>
 </main>
 <script>
@@ -27,15 +32,17 @@ function hd(s){return String(s).replace(/[0-9]/g,function(c){return"٠١٢٣٤٥
 function md(s){var a=s.split("/");return hd(a[1]+"/"+a[0])}
 var box=document.getElementById("list");
 var C=new URLSearchParams(location.search).get("s")=="chm2",P=C?"tawzee-chm2-f2-1448":"tawzee-bio2-f2-1448";
-if(C){document.title="الكيمياء ٢ · الثاني الثانوي";document.querySelector("h1").textContent="الكيمياء ٢"}
+if(C){document.getElementById("loha").href="../sijil/?s=chm2";document.title="الكيمياء ٢ · الثاني الثانوي";document.querySelector("h1").textContent="الكيمياء ٢"}
 fetch("../manhaj/"+P+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+var last="";function chap(l){var t="الفصل "+hd(l.chapter)+" · "+l.unit;if(t==last)return"";last=t;return'<h2 class="ch">'+t+"</h2>"}
 box.innerHTML=j.weeks.map(function(w){
 if(w.break)return'<div class="brk">'+w.break+" · من "+md(w.start)+" إلى "+md(w.end)+"</div>";
-return'<section class="wk"><header><span class="n"><i>'+hd(w.week)+'</i></span><span class="dt">من '+md(w.start)+" إلى "+md(w.end)+"</span></header>"
-+(w.title?'<p class="note">'+w.title+"</p>":"<ul>"+w.lessons.map(function(l){return"<li><small>الفصل "+hd(l.chapter)+" · "+l.unit+"</small>"+l.title+(l.page?" · ص "+hd(l.page):"")+(l.slides?'<br><a class="back" href="../slides/play.html?d='+l.slides+'">عرض الدرس</a> · <a class="back" href="../slides/play.html?review=1&d='+l.slides+'">راجعه وعدّله</a>':"")+(l.test?' · <a class="back" href="../slides/play.html?d='+l.test+'">اختبار مقنن للفصل</a> · <a class="back" href="../slides/play.html?review=1&d='+l.test+'">راجعه وعدّله</a>':"")+"</li>"}).join("")+"</ul>")
+var head=w.title||!w.lessons.length?"":chap(w.lessons[0]);
+return head+'<section class="wk"><header><span class="n"><i>'+hd(w.week)+'</i></span><span class="dt">من '+md(w.start)+" إلى "+md(w.end)+"</span></header>"
++(w.title?'<p class="note">'+w.title+"</p>":"<ul>"+w.lessons.map(function(l){return"<li>"+chap(l)+l.title+(l.page?" · ص "+hd(l.page):"")+(l.slides?'<br><a class="back" href="../slides/play.html?d='+l.slides+'">عرض الدرس</a> <a class="back" href="../slides/play.html?review=1&d='+l.slides+'">راجعه وعدّله</a>':"")+(l.test?' <a class="back" href="../slides/play.html?d='+l.test+'">اختبار مقنن للفصل</a> <a class="back" href="../slides/play.html?review=1&d='+l.test+'">عدّل الاختبار</a>':"")+"</li>"}).join("")+"</ul>")
 +(w.review?'<p class="note">'+w.review+"</p>":"")+(w.note?'<p class="note">'+w.note+"</p>":"")+"</section>"}).join("")
 }).catch(function(){box.textContent="تعذّر تحميل التوزيع، أعد المحاولة."})})();
 </script>
 <script src="../contrast.js"></script>
-<script src="../gate.js?v=13"></script>
+<script src="../gate.js?v=14"></script>
 </body></html>

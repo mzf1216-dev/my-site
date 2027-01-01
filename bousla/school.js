@@ -1,6 +1,6 @@
 /* اسم المدرسة: يكتبه المعلم مرة واحدة عند الدخول (يُحفظ في متصفحه) ويظهر تلقائيًا في بقية الصفحات */
 (function () {
-  var AR4 = !!window.AR4, KEY = AR4 ? "bousla_school_ar4" : "bousla_school", STAGE = AR4 ? "ابتدائية" : "متوسطة";
+  var AR4 = !!window.AR4, KEY = AR4 ? "bousla_school_ar4" : "bousla_school", STAGE = AR4 ? "ابتدائية" : window.SEC ? "ثانوية" : "متوسطة";
   var clean = function (v) { return String(v || "").replace(/[<>"'&`\\]/g, "").slice(0, 60); };
   function full() {
     var o = {}; try { o = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (_) {}

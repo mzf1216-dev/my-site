@@ -2,10 +2,10 @@
    تقرأ بصمة الحساب من Firebase ولا تكتب فيه شيئًا. وفي لغتي (?s=ar4) يفصل ar4.js المفاتيح تلقائيًا. */
 (function () {
   var APP = "bousla-backup", VER = 1, OWNER = "bousla_backup_owner", LAST = "bousla_backup_at", FLASH = "bousla_backup_flash";
-  var AR4 = !!window.AR4, SUB = AR4 ? "ar4" : "g9";
+  var AR4 = !!window.AR4, SEC = window.SEC || "", SUB = SEC || (AR4 ? "ar4" : "g9");
   var CLASSES = ["", "_c2", "_c3", "_c4", "_c5"].map(function (x) { return "is_g9_tracker_v1" + x; });
-  var GRADE = AR4 ? "رابع" : "ثالث", NAMES = [1, 2, 3, 4, 5].map(function (n) { return GRADE + " " + n; });
-  var SUBJECT = { g9: "الدراسات الإسلامية، ثالث متوسط", ar4: "لغتي الجميلة، رابع ابتدائي" };
+  var GRADE = SEC ? "ثاني" : AR4 ? "رابع" : "ثالث", NAMES = [1, 2, 3, 4, 5].map(function (n) { return GRADE + " " + n; });
+  var SUBJECT = { g9: "الدراسات الإسلامية، ثالث متوسط", ar4: "لغتي الجميلة، رابع ابتدائي", bio2: "الأحياء ٢، ثاني ثانوي", chm2: "الكيمياء ٢، ثاني ثانوي" };
   /* ما يخص الفصل الواحد، ويُستبدل معه */
   function extra(k) { return ["bousla_draft_" + k].concat(AR4 ? ["bousla_mahara_" + k] : []); }
   /* ما يخص المعلم في المادة كلها */
@@ -329,10 +329,9 @@
   if (!nav) return;
   var btn = document.createElement("button");
   btn.type = "button"; btn.className = "btn pgl bkpb"; btn.textContent = "النسخة الاحتياطية"; btn.onclick = function (e) { e.stopPropagation(); open(); };
-  nav.appendChild(btn);
   /* حالة النسخة فوق الزر: خضراء ٢٤ ساعة من آخر تنزيل، ثم حمراء تنبّه */
   var st = document.createElement("button");
-  st.type = "button"; st.className = "btn bkst"; st.onclick = btn.onclick; nav.insertBefore(st, btn);
+  st.type = "button"; st.className = "btn bkst"; st.onclick = btn.onclick; nav.appendChild(st);   /* زر واحد للنسخ: حالته ومدخله معًا */
   mark(); setInterval(mark, 60000); document.addEventListener("visibilitychange", mark);
   var msg = ""; try { msg = sessionStorage.getItem(FLASH) || ""; sessionStorage.removeItem(FLASH); } catch (e) {}
   if (msg) { screen("<p>جارٍ التحقق من الحساب…</p>"); account().then(function (id) { fp = id; home(msg); }, function () { screen('<p class="bkcard bkgood">' + esc(msg) + "</p>"); }); }

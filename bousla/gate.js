@@ -78,8 +78,8 @@
     if (mySchool()) location.replace(file);
   }
   if (HOME) addEventListener("hashchange", function () { vis(); fence(); });
-  /* الأحياء والكيمياء: العرض من اسمه، وصفحة الثانوية من معامل الرابط */
-  var sec = d.indexOf("bio2-") === 0 ? "bio2" : d.indexOf("chm2-") === 0 ? "chm2" : location.pathname.indexOf("/thanawi/") > -1 ? (/[?&]s=chm2(&|$)/.test(location.search) ? "chm2" : "bio2") : "";
+  /* الأحياء والكيمياء: العرض من اسمه، وصفحة الثانوية ولوحة المعلّم من معامل الرابط */
+  var sec = d.indexOf("bio2-") === 0 ? "bio2" : d.indexOf("chm2-") === 0 ? "chm2" : location.pathname.indexOf("/thanawi/") > -1 ? (/[?&]s=chm2(&|$)/.test(location.search) ? "chm2" : "bio2") : (location.search.match(/[?&]s=(bio2|chm2)(&|$)/) || [])[1] || "";
   var S = sec || (d.indexOf("ar4/") === 0 || /[?&]s=ar4(&|$)/.test(location.search) ? "ar4" : "g9");
   var NAMES = {g9: "الدراسات الإسلامية · ثالث متوسط", ar4: "لغتي · رابع ابتدائي", bio2: "الأحياء ٢ · ثاني ثانوي", chm2: "الكيمياء ٢ · ثاني ثانوي"};
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
