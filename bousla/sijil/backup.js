@@ -96,6 +96,34 @@
     return "";
   }
 
+  /* ملفات الأزرار القديمة و«نسخة البداية»: لا تحمل بصمة حساب، فتُفحص مادتها وفصولها */
+  function legacy(f) {
+    var classes = null, data = {}, bad = "", one = !f.classes && (f.data || f);
+    if (f.app === "bousla-sijil-all" && f.classes) classes = f.classes;
+    else if ((f.app === "bousla-sijil" || !f.app) && one && Array.isArray(one.st) && one.max) {
+      var cur = window.BOUSLA_SIJIL && window.BOUSLA_SIJIL.cls();
+      if (NAMES.indexOf(cur) < 0) return "هذا ملف شعبة واحدة من النظام القديم. اختر الشعبة من القائمة أولًا، لا «الكل».";
+      classes = {}; classes[cur] = one;
+    } else return "";
+    Object.keys(classes).forEach(function (n) {
+      var i = NAMES.indexOf(n), raw = JSON.stringify(classes[n]), r = record(raw);
+      if (i < 0 || (r && (r.max.fin != null) !== AR4)) bad = "هذا الملف يخص مادة أخرى.";
+      else if (!r || r.st.some(function (x) { return !x || x.id == null || typeof x.name !== "string"; })) bad = "الملف تالف: بيانات أحد الفصول ناقصة.";
+      else data[CLASSES[i]] = raw;
+    });
+    if (!bad && !Object.keys(data).length) bad = "لا توجد فصول في الملف.";
+    if (bad) return bad;
+    if (f.cols && f.cols.max) data[window.AR4_COLS] = JSON.stringify(f.cols);
+    return { legacy: true, starter: !!f.starter, date: f.at, data: data, counts: count(data) };
+  }
+  /* هل في الفصل رصد أو حضور أو حالات؟ */
+  function hasWork(raw) {
+    var r = raw != null && record(raw);
+    if (!r) return false;
+    function filled(o) { return !!o && Object.keys(o).some(function (k) { return o[k] !== "" && o[k] != null; }); }
+    return !!((r.att && r.att.length) || (r.cs && r.cs.length) || r.st.some(function (x) { return !x.ex && (filled(x.s) || (x.ps && (filled(x.ps["1"]) || filled(x.ps["2"])))); }));
+  }
+
   /* ===== الشاشة ===== */
   var SRC = document.currentScript.src, box, body, fp = "";
   var css = document.createElement("style");
@@ -184,15 +212,21 @@
       setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
       localStorage.setItem(OWNER, fp); localStorage.setItem(LAST, String(now.getTime())); localStorage.setItem("bousla_bk_at", String(now.getTime()));
     } catch (e) { return say("تعذّر تنزيل الملف في هذا المتصفح."); }
-    home("نزل الملف " + a.download + "، فاحتفظ به في مكان خاص.");
+    home("طُلب تنزيل الملف " + a.download + ". تأكد أنه ظهر في التنزيلات، واحتفظ به في مكان خاص.");
   }
   function review(f) {
-    var why = check(f, fp);
+    var old = f && typeof f === "object" && f.app !== APP ? legacy(f) : "";
+    if (typeof old === "object") f = old;
+    var why = typeof old === "object" ? "" : old || check(f, fp);
+    /* نسخة البداية لجهاز جديد، ولا تمحو رصدًا قائمًا */
+    if (!why && f.starter && Object.keys(f.data).some(function (k) { return CLASSES.indexOf(k) > -1 && hasWork(get(k)); }))
+      why = "هذه «نسخة بداية» بلا درجات، وفصولك هنا فيها رصد أو حضور، فلا تُستورد فوقها.";
     if (why) return say(why + " لم يتغير شيء.");
     var cur = count(local()), keys = CLASSES.filter(function (k) { return f.data[k] != null || cur.per[k] != null; });
     var rows = keys.map(function (k) { return [cls(k), cur.per[k] == null ? "—" : hd(cur.per[k]), f.data[k] == null ? "يبقى كما هو" : hd(f.counts.per[k])]; });
     var lose = CLASSES.some(function (k) { return f.data[k] != null && hasNotes(get(k)); });
-    screen('<p class="bkcard">نسخة بتاريخ ' + when(f.date) + "</p>" + table(["الفصل", "طلابه الآن", "بعد الاستيراد"], rows) +
+    screen('<p class="bkcard">نسخة بتاريخ ' + when(f.date) + "</p>" +
+      (f.legacy ? '<p class="bkcard bkbad">هذا ملف من النظام القديم، ولا يحمل ما يدل على صاحبه. تأكد أنه ملفك قبل الاستبدال.</p>' : "") + table(["الفصل", "طلابه الآن", "بعد الاستيراد"], rows) +
       "<p>تُستبدل بيانات الفصول التي في الملف، ومعها جدولك وتوزيعك. ولا دمج.</p>" +
       (lose ? '<p class="bkcard bkbad">ملاحظات الحالات المكتوبة في هذا الجهاز ليست في الملف، وستزول من الفصول المستبدلة. ويعيدها التراجع.</p>' : ""),
       [["استبدال بيانات الفصول", function () { apply(f); }]]);
@@ -202,7 +236,8 @@
     CLASSES.forEach(function (k) {
       if (f.data[k] == null) return;
       next[k] = f.data[k];
-      extra(k).forEach(function (x) { next[x] = f.data[x] == null ? null : f.data[x]; });
+      /* الملف القديم لا يحمل المسودة ولا المهارات، فتبقى كما هي */
+      if (!f.legacy) extra(k).forEach(function (x) { next[x] = f.data[x] == null ? null : f.data[x]; });
     });
     SHARED.forEach(function (k) { if (f.data[k] != null) next[k] = f.data[k]; });
     /* رقم آخر طالب لا يرجع إلى الوراء حتى لا يتكرر رقم في فصل لم يُستبدل */
