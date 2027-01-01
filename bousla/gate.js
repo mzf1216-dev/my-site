@@ -60,8 +60,15 @@
   }
   /* المعتمد على مادة واحدة لا يُفتح له غير ملفها */
   function fence() {
-    if (!HOME || !want() || get(ON) !== "1") return;
+    if (!HOME || get(ON) !== "1") return;
     var o = get(OK), h = location.hash;
+    /* معلم الكيمياء: المراحل تفتح صفحته، والرجوع منها إلى الرئيسية */
+    if (o === "chm2") {
+      if (h === "#high" || h === "#h2") location.replace("#");
+      else if (want()) location.replace(home + "thanawi/?s=chm2");
+      return;
+    }
+    if (!want()) return;
     if (o !== "g9" && o !== "ar4") return;
     if ((o === "g9" ? ["#p1", "#cls"] : ["#p2", "#cls4"]).indexOf(h) > -1) return;
     var file = o === "g9" ? "#p1" : "#p2";
