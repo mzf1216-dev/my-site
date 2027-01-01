@@ -1476,7 +1476,7 @@ function gCheck(){var c=document.getElementById("gC"),ok=!!c.value&&(c.value=="�
 /* زر «تابع» يمرّ على الأيقونات ويضيء الأيقونة نفسها أعلاه */
 var wGoT=null,wGoK="at",wGoHold=false;
 function wUnlit(){clearInterval(wGoT);[].forEach.call(document.querySelectorAll("#nav .wlit"),function(x){x.classList.remove("wlit")})}
-function wGoShow(k){var b=document.getElementById("wGo"),tile=document.querySelector('#nav [data-t="'+k+'"]');wGoK=k;b.setAttribute("data-t",k);b.textContent="تابع: "+WTN[k]+" ←";[].forEach.call(document.querySelectorAll("#nav .wlit"),function(x){x.classList.remove("wlit")});b.style.color=b.style.borderColor="";if(tile){tile.classList.add("wlit");var th=document.documentElement.getAttribute("data-theme"),dark=th?th==="dark":matchMedia("(prefers-color-scheme:dark)").matches;if(!dark){var c=getComputedStyle(tile).borderTopColor;b.style.color=c;b.style.borderColor=c}}}
+function wGoShow(k){var b=document.getElementById("wGo"),tile=document.querySelector('#nav [data-t="'+k+'"]');wGoK=k;b.setAttribute("data-t",k);b.textContent="تابع: "+WTN[k]+" ←";[].forEach.call(document.querySelectorAll("#nav .wlit"),function(x){x.classList.remove("wlit")});b.style.color=b.style.borderColor="";if(k=="at"||k=="log")tile=document.getElementById("trkB")||tile;if(tile){tile.classList.add("wlit");var th=document.documentElement.getAttribute("data-theme"),dark=th?th==="dark":matchMedia("(prefers-color-scheme:dark)").matches;if(!dark){var c=getComputedStyle(tile).borderTopColor;b.style.color=c;b.style.borderColor=c}}}
 function wGoStart(){wUnlit();var keys=[].map.call(document.querySelectorAll("#nav .btn"),function(x){return x.getAttribute("data-t")}).filter(function(k){return WTN[k]}),b=document.getElementById("wGo");
 if(!b.getAttribute("data-h")){b.setAttribute("data-h","1");["mouseenter","focus"].forEach(function(n){b.addEventListener(n,function(){wGoHold=true})});["mouseleave","blur"].forEach(function(n){b.addEventListener(n,function(){wGoHold=false})})}
 wGoHold=false;wGoShow(WLAST);
@@ -3228,6 +3228,18 @@ e.addEventListener("change",function(){var v=e.value;if(!v){n.style.display="non
 n.style.display="block";n.textContent=CONT?"مادة "+SN+" تُقوَّم بالتقويم المستمر، ولا يوجد لها اختبار نهاية "+(v=="1"?"الفترة الدراسية الأولى":"الفترة الدراسية الثانية")+". درجاتها تُرصد في سجل الدرجات (تقويم مستمر).":"اختبار نهاية الفترة"});
 })();
 </script>
+<style>/* متابعة الطلاب: أيقونة واحدة تفتح الحضور والدرجات وبيانات الطلاب */
+nav#nav:not(.trk)>:is([data-t="at"],[data-t="log"],#stBtn):not(.on){display:none!important}
+nav#nav.trk:not(:has(>.on))>:not(#trkB):not([data-t="at"]):not([data-t="log"]):not(#stBtn){display:none!important}
+html body nav#nav #trkB{flex:1 0 100%;width:100%;grid-column:1/-1;font-size:1.25rem;min-height:64px}
+html body nav#nav.trk:not(:has(>.on))>:is([data-t="at"],[data-t="log"],#stBtn){flex:1 0 100%!important;width:100%;min-height:64px;font-size:1.125rem;animation-delay:0s!important}
+nav#nav.trk #trkB::after{content:"عودة";font-size:.875rem;border:2px solid currentColor;border-radius:999px;padding:0 16px}
+@media print{#trkB{display:none!important}}</style>
+<script>(function(){var n=document.getElementById("nav"),b=document.createElement("button");b.type="button";b.className="btn";b.id="trkB";b.textContent="متابعة الطلاب";b.setAttribute("aria-expanded","false");n.insertBefore(b,n.firstChild);
+function set(v){n.classList.toggle("trk",v);b.setAttribute("aria-expanded",v)}
+b.addEventListener("click",function(){set(!n.classList.contains("trk"))});
+/* بعد الاختيار تُغلق المجموعة، فتعود اللوحة كما كانت عند «عودة» */
+n.addEventListener("click",function(e){if(e.target.closest('[data-t="at"],[data-t="log"],#stBtn'))set(false)})})()</script>
 <script src="../contrast.js"></script>
 <script>/* فتح قسم مباشرة من صفحة «رحلتي»: #bl أو #plan */addEventListener("load",function(){var h=location.hash.slice(1);if(h==="bl"||h==="plan"){var b=document.querySelector('nav .btn[data-t="'+h+'"]');if(b)setTimeout(function(){b.click();b.scrollIntoView({block:"start"})},300)}})</script>
 <script>
