@@ -1,0 +1,276 @@
+/* النسخة الاحتياطية للمعلم: تصدير بيانات الفصول في ملف JSON، واستيراده بالاستبدال مع تراجع.
+   تقرأ بصمة الحساب من Firebase ولا تكتب فيه شيئًا. وفي لغتي (?s=ar4) يفصل ar4.js المفاتيح تلقائيًا. */
+(function () {
+  var APP = "bousla-backup", VER = 1, OWNER = "bousla_backup_owner", LAST = "bousla_backup_at", FLASH = "bousla_backup_flash";
+  var AR4 = !!window.AR4, SUB = AR4 ? "ar4" : "g9";
+  var CLASSES = ["", "_c2", "_c3", "_c4", "_c5"].map(function (x) { return "is_g9_tracker_v1" + x; });
+  var GRADE = AR4 ? "رابع" : "ثالث", NAMES = [1, 2, 3, 4, 5].map(function (n) { return GRADE + " " + n; });
+  var SUBJECT = { g9: "الدراسات الإسلامية، ثالث متوسط", ar4: "لغتي الجميلة، رابع ابتدائي" };
+  /* ما يخص الفصل الواحد، ويُستبدل معه */
+  function extra(k) { return ["bousla_draft_" + k].concat(AR4 ? ["bousla_mahara_" + k] : []); }
+  /* ما يخص المعلم في المادة كلها */
+  var SHARED = ["bousla_my_cls", "bousla_seq", "bousla_jadwal_v1", "bousla_rc_ed_v1", window.AR4_COLS || "bousla_cols_isl"]
+    .concat(AR4 ? ["bousla_plan_ar4"] : ["bousla_plan_f1", "bousla_plan_f2"]);
+  var ALLOWED = SHARED.concat(CLASSES, [].concat.apply([], CLASSES.map(extra)));
+
+  function hd(n) { return String(n).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[c]; }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function get(k) { return localStorage.getItem(k); }
+  function parse(s) { try { return JSON.parse(s); } catch (e) { return undefined; } }
+  function record(s) { var r = parse(s); return r && typeof r === "object" && Array.isArray(r.st) && r.max && typeof r.max === "object" ? r : null; }
+  function students(r) { return r.st.filter(function (x) { return x && !x.ex; }).length; }
+  function count(data) {
+    var per = {}, total = 0, n = 0;
+    CLASSES.forEach(function (k) { var r = data[k] != null && record(data[k]); if (r) { per[k] = students(r); total += per[k]; n++; } });
+    return { classes: n, students: total, per: per };
+  }
+  function cls(k) { return hd(NAMES[CLASSES.indexOf(k)]); }
+  function local() { var o = {}; ALLOWED.forEach(function (k) { var v = get(k); if (v != null) o[k] = v; }); return o; }
+  function noNotes(raw) {
+    var r = record(raw); if (!r || !Array.isArray(r.cs)) return raw;
+    var had = false; r.cs.forEach(function (c) { if (c && c.note) { c.note = ""; had = true; } });
+    return had ? JSON.stringify(r) : raw;
+  }
+  function hasNotes(raw) { var r = record(raw); return !!(r && Array.isArray(r.cs) && r.cs.some(function (c) { return c && c.note; })); }
+  function teacher() { return (get("bousla_tname") || "").trim(); }
+  function day(d) { function p(n) { return (n < 10 ? "0" : "") + n; } return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+  function when(t) { var d = new Date(+t || t); return isNaN(d) ? "" : d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }); }
+
+  /* الحساب: قراءة فقط */
+  function account() {
+    if (navigator.onLine === false) return Promise.reject("offline");
+    return Promise.all([import(new URL("../firebase-config.js", SRC).href), import("https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js")]).then(function (m) {
+      return new Promise(function (ok, no) {
+        var off = m[1].onAuthStateChanged(m[0].auth, function (u) {
+          setTimeout(function () { off(); });
+          if (!u || u.isAnonymous) return no("signin");
+          crypto.subtle.digest("SHA-256", new TextEncoder().encode("bousla-backup:" + u.uid)).then(function (h) {
+            ok([].map.call(new Uint8Array(h).slice(0, 12), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""));
+          }, no);
+        }, no);
+      });
+    }, function () { throw "offline"; });
+  }
+
+  /* النسخة التلقائية قبل الاستيراد */
+  function db(mode, run) {
+    return new Promise(function (ok, no) {
+      var o = indexedDB.open("bousla_backup", 1);
+      o.onupgradeneeded = function () { o.result.createObjectStore("auto"); };
+      o.onerror = function () { no(o.error); };
+      o.onsuccess = function () {
+        var d = o.result, t = d.transaction("auto", mode), q = run(t.objectStore("auto"));
+        t.oncomplete = function () { d.close(); ok(q.result); };
+        t.onerror = t.onabort = function () { d.close(); no(t.error); };
+      };
+    });
+  }
+  function autoGet() { return db("readonly", function (s) { return s.get(SUB); }); }
+  function autoPut(v) { return db("readwrite", function (s) { return s.put(v, SUB); }); }
+  function autoDel() { return db("readwrite", function (s) { return s.delete(SUB); }); }
+
+  /* يكتب المفاتيح كلها، وإن تعذّر واحد رجع كل شيء كما كان */
+  function write(next) {
+    var before = {}; Object.keys(next).forEach(function (k) { before[k] = get(k); });
+    function put(map) { Object.keys(map).forEach(function (k) { if (map[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, map[k]); }); }
+    try { put(next); } catch (e) {
+      Object.keys(next).forEach(function (k) { localStorage.removeItem(k); });
+      put(before); throw e;
+    }
+  }
+
+  /* التحقق من الملف: يعيد سبب الرفض، أو نصًا فارغًا */
+  function check(f, fp) {
+    if (!f || typeof f !== "object" || f.app !== APP || !f.data || typeof f.data !== "object" || !f.counts) return "الملف تالف أو ليس نسخة احتياطية من بوصلة.";
+    if (!(f.version >= 1)) return "الملف تالف: رقم الإصدار غير صحيح.";
+    if (f.version > VER) return "الملف من إصدار أحدث من هذه الصفحة. حدّث الصفحة ثم أعد المحاولة.";
+    if (f.account !== fp) return "هذا الملف يخص حسابًا آخر.";
+    if (f.subject !== SUB) return "هذا الملف يخص مادة أخرى: " + (SUBJECT[f.subject] || "غير معروفة") + ".";
+    var keys = Object.keys(f.data);
+    if (keys.some(function (k) { return ALLOWED.indexOf(k) < 0 || typeof f.data[k] !== "string"; })) return "في الملف بيانات غير معروفة.";
+    if (keys.some(function (k) { return k !== "bousla_seq" && parse(f.data[k]) === undefined; })) return "الملف تالف: بعض بياناته لا تُقرأ.";
+    if (keys.some(function (k) { return CLASSES.indexOf(k) > -1 && !record(f.data[k]); })) return "الملف تالف: بيانات أحد الفصول ناقصة.";
+    var c = count(f.data);
+    if (!c.classes) return "لا توجد فصول في الملف.";
+    if (c.students !== f.counts.students || c.classes !== f.counts.classes) return "عدد الطلاب في الملف لا يطابق العدد المكتوب فيه.";
+    return "";
+  }
+
+  /* ملفات الأزرار القديمة و«نسخة البداية»: لا تحمل بصمة حساب، فتُفحص مادتها وفصولها */
+  function legacy(f) {
+    var classes = null, data = {}, bad = "", one = !f.classes && (f.data || f);
+    if (f.app === "bousla-sijil-all" && f.classes) classes = f.classes;
+    else if ((f.app === "bousla-sijil" || !f.app) && one && Array.isArray(one.st) && one.max) {
+      var cur = window.BOUSLA_SIJIL && window.BOUSLA_SIJIL.cls();
+      if (NAMES.indexOf(cur) < 0) return "هذا ملف شعبة واحدة من النظام القديم. اختر الشعبة من القائمة أولًا، لا «الكل».";
+      classes = {}; classes[cur] = one;
+    } else return "";
+    Object.keys(classes).forEach(function (n) {
+      var i = NAMES.indexOf(n), raw = JSON.stringify(classes[n]), r = record(raw);
+      if (i < 0 || (r && (r.max.fin != null) !== AR4)) bad = "هذا الملف يخص مادة أخرى.";
+      else if (!r || r.st.some(function (x) { return !x || x.id == null || typeof x.name !== "string"; })) bad = "الملف تالف: بيانات أحد الفصول ناقصة.";
+      else data[CLASSES[i]] = raw;
+    });
+    if (!bad && !Object.keys(data).length) bad = "لا توجد فصول في الملف.";
+    if (bad) return bad;
+    if (f.cols && f.cols.max) data[window.AR4_COLS] = JSON.stringify(f.cols);
+    return { legacy: true, starter: !!f.starter, date: f.at, data: data, counts: count(data) };
+  }
+  /* هل في الفصل رصد أو حضور أو حالات؟ */
+  function hasWork(raw) {
+    var r = raw != null && record(raw);
+    if (!r) return false;
+    function filled(o) { return !!o && Object.keys(o).some(function (k) { return o[k] !== "" && o[k] != null; }); }
+    return !!((r.att && r.att.length) || (r.cs && r.cs.length) || r.st.some(function (x) { return !x.ex && (filled(x.s) || (x.ps && (filled(x.ps["1"]) || filled(x.ps["2"])))); }));
+  }
+
+  /* ===== الشاشة ===== */
+  var SRC = document.currentScript.src, box, body, fp = "";
+  var css = document.createElement("style");
+  /* ألوان الشاشة محمية من تنسيق اللوحة: فاتح سكري وداكن كحلي */
+  var LIGHT = "--bkb:#fff3e0;--bkt:#2a4170;--bkc:#ffe6c2;--bke:#9a3b4a;--bkg:#2e6a5a", DARK = "--bkb:#1c2a49;--bkt:#fff3e0;--bkc:#1c2a49;--bke:#ffd0d6;--bkg:#bfe8da";
+  css.textContent = "#bkpS{" + LIGHT + ";position:fixed;inset:0;z-index:2147482000;overflow:auto;padding:16px 14px 40px;background:var(--bkb);color:var(--bkt);font:700 1.05rem/1.9 Cairo,sans-serif;text-align:center}" +
+    "[data-theme=dark] #bkpS,[data-theme=dark] #nav .bkpb{" + DARK + "}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #bkpS,:root:not([data-theme=light]) #nav .bkpb{" + DARK + "}}" +
+    "#nav .bkpb{" + LIGHT + "}" +
+    "#bkpS .w{max-width:640px;margin:auto;display:flex;flex-direction:column;gap:12px}#bkpS p{margin:0;color:var(--bkt)!important}" +
+    "#bkpS h2{font:400 2rem/1.5 Lalezar,Cairo,sans-serif!important;margin:0;color:var(--bkt)!important;background:none!important;border:0!important;padding:0!important}" +
+    "#bkpS button,#bkpS a.b,#nav#nav .bkpb{font:800 1.1rem Cairo,sans-serif!important;min-height:52px;border-radius:999px!important;border:2px solid var(--bkt)!important;background:var(--bkt)!important;color:var(--bkb)!important;cursor:pointer;width:100%;padding:8px 18px;text-decoration:none;box-sizing:border-box;margin:0}" +
+    "#nav#nav .bkpb{flex:1 1 100%;margin-top:8px}#bkpS button.bkalt{background:var(--bkb)!important;color:var(--bkt)!important}#bkpS button:disabled{opacity:.6;cursor:default}" +
+    "#bkpS .bkcard{background:var(--bkc)!important;color:var(--bkt);border:2px solid var(--bkt);border-radius:16px;padding:10px 14px}" +
+    "#bkpS table{width:100%!important;min-width:0!important;table-layout:fixed;border-collapse:collapse;margin:0;background:var(--bkb)!important}" +
+    "#bkpS th,#bkpS td{border:1px solid var(--bkt)!important;padding:4px 6px!important;white-space:normal!important;min-width:0!important;position:static!important;text-align:center!important;font:700 1rem/1.7 Cairo,sans-serif!important;background:var(--bkb)!important;color:var(--bkt)!important}" +
+    "#bkpS th{background:var(--bkt)!important;color:var(--bkb)!important}" +
+    "#bkpS p.bkbad{color:var(--bke)!important;border-color:var(--bke)}#bkpS p.bkgood{color:var(--bkg)!important;border-color:var(--bkg)}";
+  document.head.appendChild(css);
+
+  function close() { if (box) { box.remove(); box = null; document.documentElement.style.overflow = ""; } }
+  function screen(html, actions) {
+    if (!box) {
+      box = document.createElement("div"); box.id = "bkpS"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "النسخة الاحتياطية");
+      document.body.appendChild(box); document.documentElement.style.overflow = "hidden";
+      box.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Escape") close(); });
+      box.addEventListener("click", function (e) { e.stopPropagation(); });
+    }
+    box.innerHTML = '<div class="w"><h2>النسخة الاحتياطية</h2>' + html + '<p id="bkpM" role="status"></p></div>';
+    body = box.firstChild; box.scrollTop = 0;
+    (actions || []).concat([["عودة إلى لوحة المعلّم", close, "bkalt"]]).forEach(function (a) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = a[0]; if (a[2]) b.className = a[2]; b.onclick = a[1];
+      body.insertBefore(b, body.lastChild);
+    });
+  }
+  function say(t, kind) { var m = box && box.querySelector("#bkpM"); if (m) { m.textContent = t; m.className = "bkcard " + (kind === "good" ? "bkgood" : "bkbad"); } }
+  function table(head, rows) {
+    return "<table><tr>" + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr>" +
+      rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+  }
+
+  function open() {
+    screen("<p>جارٍ التحقق من الحساب…</p>");
+    account().then(function (id) { fp = id; owner(); }, function (why) {
+      if (why === "offline") return screen('<p class="bkcard">النسخة الاحتياطية تحتاج إلى اتصال بالإنترنت للتحقق من حسابك.</p>');
+      screen('<p class="bkcard">سجّل الدخول بحسابك أولًا من الصفحة الرئيسية، ثم عد إلى هنا.</p><a class="b" href="../#stages">الصفحة الرئيسية</a>');
+    });
+  }
+  /* لمن هذه البيانات؟ */
+  function owner() {
+    var o = get(OWNER);
+    if (o && o !== fp) return screen('<p class="bkcard bkbad">البيانات المحفوظة في هذا المتصفح تخص حسابًا آخر، فلا يمكن تصديرها ولا استبدالها من حسابك.</p>');
+    var c = count(local());
+    if (!o && c.students) return screen("<p>هل هؤلاء طلابك؟</p>" + table(["الفصل", "عدد الطلاب"], Object.keys(c.per).filter(function (k) { return c.per[k]; }).map(function (k) { return [cls(k), hd(c.per[k])]; })),
+      [["نعم، هؤلاء طلابي", function () { home(); }], ["لا", function () { screen('<p class="bkcard bkbad">لن تُصدَّر ولن تُستبدل بيانات ليست لطلابك.</p>'); }, "bkalt"]]);
+    home();
+  }
+  function home(note) {
+    var c = count(local()), last = get(LAST);
+    var head = '<p class="bkcard">' + esc(teacher() || "المعلم") + "<br>" + SUBJECT[SUB] + "<br>" + (last ? "آخر نسخة: " + when(last) : "لم تُصدَّر نسخة من هذا الجهاز بعد.") + "</p>";
+    var file = document.createElement("input"); file.type = "file"; file.accept = ".json,application/json"; file.hidden = true; file.id = "bkpF";
+    file.onchange = function () {
+      var f = file.files && file.files[0]; file.value = ""; if (!f) return;
+      if (f.size > 8e6) return say("الملف أكبر من أن يكون نسخة احتياطية.");
+      var r = new FileReader(); r.onload = function () { review(parse(r.result)); }; r.onerror = function () { say("تعذّرت قراءة الملف."); }; r.readAsText(f);
+    };
+    function show(auto) {
+      var act = [["تصدير نسخة (الفصول: " + hd(c.classes) + "، الطلاب: " + hd(c.students) + ")", warn], ["استيراد نسخة", function () { file.click(); }]];
+      if (auto) act.push(["تراجع عن آخر استيراد", function () { undo(auto); }, "bkalt"]);
+      screen(head, act); box.appendChild(file);
+      if (note) say(note, "good");
+    }
+    autoGet().then(show, function () { show(null); });
+  }
+  function warn() {
+    screen('<p class="bkcard bkbad">الملف غير مشفّر، وفيه أسماء الطلاب ودرجاتهم وأرقام أولياء أمورهم. احفظه في مكان خاص، ولا ترسله لأحد.</p><p>ملاحظات الحالات المكتوبة لا تدخل الملف.</p>', [["تنزيل الملف", save]]);
+  }
+  function save() {
+    var data = local();
+    CLASSES.forEach(function (k) { if (data[k] != null) { if (record(data[k])) data[k] = noNotes(data[k]); else delete data[k]; } });
+    var c = count(data);
+    if (!c.classes) return say("لا توجد بيانات فصول لتصديرها.");
+    var now = new Date(), f = { app: APP, version: VER, account: fp, teacher: teacher(), subject: SUB, date: now.toISOString(), counts: c, data: data };
+    try {
+      var u = URL.createObjectURL(new Blob([JSON.stringify(f)], { type: "application/json" })), a = document.createElement("a");
+      a.href = u; a.download = "bousla-backup-" + SUB + "-" + day(now) + ".json"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
+      localStorage.setItem(OWNER, fp); localStorage.setItem(LAST, String(now.getTime())); localStorage.setItem("bousla_bk_at", String(now.getTime()));
+    } catch (e) { return say("تعذّر تنزيل الملف في هذا المتصفح."); }
+    home("طُلب تنزيل الملف " + a.download + ". تأكد أنه ظهر في التنزيلات، واحتفظ به في مكان خاص.");
+  }
+  function review(f) {
+    var old = f && typeof f === "object" && f.app !== APP ? legacy(f) : "";
+    if (typeof old === "object") f = old;
+    var why = typeof old === "object" ? "" : old || check(f, fp);
+    /* نسخة البداية لجهاز جديد، ولا تمحو رصدًا قائمًا */
+    if (!why && f.starter && Object.keys(f.data).some(function (k) { return CLASSES.indexOf(k) > -1 && hasWork(get(k)); }))
+      why = "هذه «نسخة بداية» بلا درجات، وفصولك هنا فيها رصد أو حضور، فلا تُستورد فوقها.";
+    if (why) return say(why + " لم يتغير شيء.");
+    var cur = count(local()), keys = CLASSES.filter(function (k) { return f.data[k] != null || cur.per[k] != null; });
+    var rows = keys.map(function (k) { return [cls(k), cur.per[k] == null ? "—" : hd(cur.per[k]), f.data[k] == null ? "يبقى كما هو" : hd(f.counts.per[k])]; });
+    var lose = CLASSES.some(function (k) { return f.data[k] != null && hasNotes(get(k)); });
+    screen('<p class="bkcard">نسخة بتاريخ ' + when(f.date) + "</p>" +
+      (f.legacy ? '<p class="bkcard bkbad">هذا ملف من النظام القديم، ولا يحمل ما يدل على صاحبه. تأكد أنه ملفك قبل الاستبدال.</p>' : "") + table(["الفصل", "طلابه الآن", "بعد الاستيراد"], rows) +
+      "<p>تُستبدل بيانات الفصول التي في الملف" + (f.legacy ? " فقط، ويبقى جدولك وتوزيعك ومسودتك كما هي" : "، ومعها جدولك وتوزيعك") + ". ولا دمج.</p>" +
+      (lose ? '<p class="bkcard bkbad">ملاحظات الحالات المكتوبة في هذا الجهاز ليست في الملف، وستزول من الفصول المستبدلة. ويعيدها التراجع.</p>' : ""),
+      [["استبدال بيانات الفصول", function () { apply(f); }]]);
+  }
+  function apply(f) {
+    var next = {};
+    CLASSES.forEach(function (k) {
+      if (f.data[k] == null) return;
+      next[k] = f.data[k];
+      /* الملف القديم لا يحمل المسودة ولا المهارات، فتبقى كما هي */
+      if (!f.legacy) extra(k).forEach(function (x) { next[x] = f.data[x] == null ? null : f.data[x]; });
+    });
+    SHARED.forEach(function (k) { if (f.data[k] != null) next[k] = f.data[k]; });
+    /* رقم آخر طالب لا يرجع إلى الوراء حتى لا يتكرر رقم في فصل لم يُستبدل */
+    if (next.bousla_seq != null && +get("bousla_seq") > +next.bousla_seq) next.bousla_seq = get("bousla_seq");
+    next[OWNER] = fp;
+    var before = {}; Object.keys(next).forEach(function (k) { before[k] = get(k); });
+    var copy = { at: Date.now(), keys: before };
+    var buttons = box.querySelectorAll("button"); [].forEach.call(buttons, function (b) { b.disabled = true; });
+    function stop(msg) { [].forEach.call(buttons, function (b) { b.disabled = false; }); say(msg); }
+    autoGet().then(function (old) {
+      return autoPut(copy).then(autoGet).then(function (got) {
+        if (!got || JSON.stringify(got) !== JSON.stringify(copy)) throw 0;
+        try { write(next); } catch (e) {
+          return (old ? autoPut(old) : autoDel()).then(function () { stop("تعذّر الحفظ في هذا المتصفح (ربما امتلأت مساحته). رجع كل شيء كما كان."); });
+        }
+        done("تم الاستيراد. راجع فصولك، وإن لم تكن هي المقصودة فاضغط «تراجع عن آخر استيراد».");
+      });
+    }).catch(function () { stop("تعذّر حفظ النسخة التلقائية، فأُوقف الاستيراد. لم يتغير شيء."); });
+  }
+  function undo(auto) {
+    screen('<p class="bkcard">يعيد ما كان في هذا الجهاز قبل استيراد ' + when(auto.at) + "، ويلغي ما عدّلته بعده.</p>", [["نعم، تراجع", function () {
+      try { write(auto.keys); } catch (e) { return say("تعذّر التراجع، ولم يتغير شيء."); }
+      autoDel().then(function () { done("رجعت بياناتك كما كانت قبل الاستيراد."); }, function () { done("رجعت بياناتك كما كانت قبل الاستيراد."); });
+    }]]);
+  }
+  /* تُعاد الصفحة لتقرأ البيانات الجديدة، ثم تظهر النتيجة */
+  function done(msg) { try { sessionStorage.setItem(FLASH, msg); } catch (e) {} location.reload(); }
+
+  var nav = document.getElementById("nav");
+  if (!nav) return;
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "btn pgl bkpb"; btn.textContent = "النسخة الاحتياطية"; btn.onclick = function (e) { e.stopPropagation(); open(); };
+  nav.appendChild(btn);
+  var msg = ""; try { msg = sessionStorage.getItem(FLASH) || ""; sessionStorage.removeItem(FLASH); } catch (e) {}
+  if (msg) { screen("<p>جارٍ التحقق من الحساب…</p>"); account().then(function (id) { fp = id; home(msg); }, function () { screen('<p class="bkcard bkgood">' + esc(msg) + "</p>"); }); }
+})();
