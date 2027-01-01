@@ -1437,10 +1437,12 @@ function wSwap(i){var q=document.getElementById("wQ");if(!q)return;var rm=window
 function wTick(){if(WPAUSE||document.hidden||document.getElementById("wel").classList.contains("hide"))return;wSwap(WI+1)}
 function wNum(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
 function wWeek(){try{var now=Date.now(),cur=0;for(var w=1;w<=19;w++){var t=wkStart(S.cp,w);if(t!=null&&t<=now)cur=w}var l=wkStart(S.cp,19);return cur&&l!=null&&now<l+7*864e5?cur:0}catch(e){return 0}}
-function wStatus(){var d=new Date(),h=hjf(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))),w=wWeek(),c=[];
-c.push("<span>"+DAYS_FULL[d.getDay()]+" <b>"+wNum(h.d)+" "+HMN[h.m-1]+" "+wNum(h.y)+"هـ</b></span>");if(w){var rg=(wkLbl(w).split(" — ")[1]||"");c.push("<span><b>الأسبوع "+wNum(w)+"</b> من "+wNum(19)+(rg?" · "+wNum(rg):"")+"</span>")}
-var t=0;try{t=+localStorage.getItem("bousla_bk_at")||0}catch(e){}var bd=t?Math.floor((Date.now()-t)/864e5):-1;c.push(bd<0?'<span style="border-color:var(--l1);color:var(--l1)">⚠ لا توجد نسخة احتياطية</span>':bd>14?'<span style="border-color:var(--l1);color:var(--l1)">⚠ آخر نسخة قبل '+wNum(bd)+' يومًا</span>':"<span>آخر نسخة احتياطية: <b>"+(bd<1?"اليوم":bd==1?"أمس":"قبل "+wNum(bd)+" أيام")+"</b></span>");
-document.getElementById("wS").innerHTML=c.join("")}
+/* خانة واحدة: الأسبوع ثم التاريخ، تتبدل كل دقيقتين */
+var WSX=0;
+function wStatus(){var d=new Date(),h=hjf(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))),w=wWeek(),day="<span>"+DAYS_FULL[d.getDay()]+" <b>"+wNum(h.d)+" "+HMN[h.m-1]+" "+wNum(h.y)+"هـ</b></span>",wk="";
+if(w){var rg=(wkLbl(w).split(" — ")[1]||"");wk="<span><b>الأسبوع "+wNum(w)+"</b> من "+wNum(19)+(rg?" · "+wNum(rg):"")+"</span>"}
+document.getElementById("wS").innerHTML=wk&&WSX%2==0?wk:day}
+setInterval(function(){WSX++;wStatus()},120000);
 function wOpen(){document.body.classList.add("home");var e=document.getElementById("wel");e.classList.remove("hide");e.classList.remove("in");void e.offsetWidth;e.classList.add("in");var hr=new Date().getHours();wRot();wStatus();wGoStart()}
 /* الترحيب ثابت في الوسط */
 var WRT=0,WG="";try{WG=localStorage.getItem("bousla_tgender")||""}catch(e){}
@@ -3215,7 +3217,7 @@ window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[]
 <script src="names-import.js"></script>
 <script src="students.js"></script>
 <script>/* روابط الصفحات الأخرى: بجانب «بيانات الطلاب»، وتغيب مع بقية الأيقونات عند فتح قسم */(function(){var n=document.getElementById("nav"),q=window.AR4?"?s=ar4&from=sijil":"?from=sijil",b=document.createElement("span");b.className="nbr";n.insertBefore(b,document.getElementById("stBtn"));[["../jadwal/","جدولي"]].concat(window.AR4?[["../mahara/","مهارات طلابي"],["../fahm/","ورشة الفهم القرائي"]]:[],[["../shahada/","الشهادات"],["../injaz/","إنجازي"],["../rihla/","رحلتي"]]).forEach(function(x,i){var a=document.createElement("a");a.className="btn pgl"+(i?" pg2":"");a.href=x[0]+q;a.textContent=x[1];if(i==1)n.appendChild(b.cloneNode());n.appendChild(a)})})()</script>
-<script src="backup.js?v=3"></script>
+<script src="backup.js?v=4"></script>
 
 <script>
 (function(){var CONT=!SUBJ.final,e=document.getElementById("exm");if(e&&CONT){e.value="";Array.prototype.forEach.call(e.options,function(o){if(o.value){o.disabled=true;o.textContent+=" (غير متاح لهذه المادة)"}})}var _x=e,n=document.getElementById("exmN"),log=document.getElementById("log");if(!e)return;
