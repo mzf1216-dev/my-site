@@ -3256,7 +3256,7 @@ n.style.display="block";n.textContent=CONT?"مادة "+SN+" تُقوَّم با�
 </script>
 <style>/* مجموعتان: كل أيقونة تفتح ما بداخلها وحده */
 nav#nav:not(.trk)>:is([data-t="at"],[data-t="log"],#stBtn):not(.on){display:none!important}
-nav#nav.trk:not(:has(>.on))>:not(#trkB):not([data-t="at"]):not([data-t="log"]):not(#stBtn){display:none!important}
+nav#nav.trk:not(:has(>.on))>:not(#trkB):not([data-t="at"]):not([data-t="log"]):not(#stBtn):not(#rsdB){display:none!important}
 html body nav#nav.trk:not(:has(>.on))>:is([data-t="at"],[data-t="log"],#stBtn){flex:1 0 100%!important;width:100%;min-height:64px;font-size:1.125rem;animation-delay:0s!important}
 nav#nav:not(.anl)>:is([data-t="an"],[data-t="rp"],[data-t="plan"]):not(.on){display:none!important}
 nav#nav.anl:not(:has(>.on))>:not(#anlB):not([data-t="an"]):not([data-t="rp"]):not([data-t="plan"]){display:none!important}
@@ -3317,6 +3317,13 @@ html[data-theme="dark"] body .mgrL input#mgr{background:#2a4170;color:#fff3e0;bo
 /* فراغ أسفل اللوحة حتى لا يلامس آخرها الشريط السفلي */
 html body:not(.allmode) main{padding-bottom:128px}
 html body main #wel#wel{padding-bottom:24px;margin-bottom:24px}
+/* «مسودة الرصد»: بطاقة رابعة في متابعة الطلاب، فتصير البطاقات اثنتين في الصف */
+html body nav#nav:not(.trk)>#rsdB,html body nav#nav:has(>.on)>#rsdB{display:none!important}
+html body nav#nav.trk:not(:has(>.on))>#rsdB{text-decoration:none;border-radius:16px;font-size:.875rem;line-height:1.5;gap:8px;text-align:center}
+html body nav#nav#nav.trk:not(:has(>.on))>:is([data-t="at"],[data-t="log"],#stBtn,#rsdB):is(*,#x){flex:0 0 min(180px,calc((100% - 8px) / 2))!important;width:min(180px,calc((100% - 8px) / 2))!important;min-height:104px!important;align-self:stretch;margin:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start!important;padding:16px 4px;animation-delay:0s!important}
+html body.sec nav#nav#nav.trk:not(:has(>.on))>:is([data-t="at"],[data-t="log"],#stBtn):is(*,#x){flex-basis:min(120px,calc((100% - 16px) / 3))!important;width:min(120px,calc((100% - 16px) / 3))!important}
+html body nav#nav:not(:has(>.on))>#rsdB::before{content:""!important;display:block!important;flex:none;width:32px!important;height:32px!important;background:currentColor!important;border:0;border-radius:0;transform:none!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2020l1-4L15.5%205.5a2.1%202.1%200%200%201%203%203L8%2019zM13.5%207.5l3%203M12%2020h8%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2020l1-4L15.5%205.5a2.1%202.1%200%200%201%203%203L8%2019zM13.5%207.5l3%203M12%2020h8%27/%3E%3C/svg%3E") center/contain no-repeat}
+body:not(.sec) #goRasd{display:none!important}
 @media print{.grpB,#grpBack{display:none!important}}</style>
 <script>(function(){var n=document.getElementById("nav"),G=[["trkB","trk","متابعة الطلاب - الرصد",'[data-t="at"],[data-t="log"],#stBtn'],["anlB","anl","تحليل المستوى وتقييمه",'[data-t="an"],[data-t="rp"],[data-t="plan"]']],first=n.firstChild;
 function set(c){G.forEach(function(g){var on=g[1]===c;n.classList.toggle(g[1],on);document.getElementById(g[0]).setAttribute("aria-expanded",on)})}
@@ -3325,6 +3332,10 @@ b.addEventListener("click",function(){set(n.classList.contains(g[1])?"":g[1])})}
 var br=document.createElement("span");br.className="grpBr";n.insertBefore(br,first);
 /* بعد الاختيار تُغلق المجموعة، و«عودة» تفتحها من جديد. بيانات الطلاب نافذة فوقها فتبقى */
 n.addEventListener("click",function(e){if(e.target.closest("[data-t]"))set("")});
+/* المسودة تُراجَع في «أوراق العمل»، ثم تُستورد من سجل الدرجات. لا تدعم الأحياء والكيمياء بعد */
+if(!window.SEC){var d=document.createElement("a");d.className="btn";d.id="rsdB";d.textContent="مسودة الرصد";
+var go=function(){var c="";try{c=localStorage.getItem("bousla_cls")||""}catch(e){}d.href="../awraq/?"+(window.AR4?"s=ar4&":"")+"from=sijil"+(c?"&c="+encodeURIComponent(c):"")+"#rasd"};
+go();d.addEventListener("click",go);var after=n.querySelector('[data-t="log"]');n.insertBefore(d,after.nextSibling)}
 var k=document.createElement("button");k.type="button";k.id="grpBack";k.textContent="عودة";document.body.appendChild(k);
 k.addEventListener("click",function(){var on=n.querySelector(":scope>.on");if(!on){set("");window.scrollTo(0,0);return}
 var g=G.filter(function(x){return on.matches(x[3])})[0];document.getElementById("bkBtn").click();if(g)set(g[1])})})()</script>
