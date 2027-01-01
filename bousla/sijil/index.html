@@ -1502,7 +1502,7 @@ if(e.isTrusted&&e.detail&&tb.classList.contains("on")&&!e.target.closest(".tbk")
 if(!ALLM&&e.isTrusted&&tb.classList.contains("on")){wClose();return}
 if(ALLM&&e.isTrusted&&tb.classList.contains("on")){["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.add("hide")});tb.classList.remove("on");document.body.classList.remove("blm");return}
 if(!ALLM&&t=="bl"){window.__gt=0;document.body.classList.remove("gating");document.getElementById("gate").classList.add("hide")}
-if(!ALLM&&t!="bl"&&(e.isTrusted||window.__gt)){window.__gt=0;if(t=="at"){var gl=null;try{gl=JSON.parse(localStorage.getItem("bousla_gate_last")||"null")}catch(x){}if(gl&&gl.s&&gl.p&&gl.e){gApply({c:CLS,s:gl.s,p:gl.p,e:gl.e},t);return}}wGate(t);return}
+if(!ALLM&&t!="bl"&&(e.isTrusted||window.__gt)){window.__gt=0;if(t=="at"){var gl=null;try{gl=JSON.parse(localStorage.getItem("bousla_gate_last")||"null")}catch(x){}if(MYC.length<2&&gl&&gl.s&&gl.p&&gl.e){gApply({c:CLS,s:gl.s,p:gl.p,e:gl.e},t);return}}wGate(t);return}
 if(!ALLM){if(document.body.classList.contains("home")){var bn=document.querySelector(".ban");bn.classList.add("rv");setTimeout(function(){bn.classList.remove("rv")},1400)}document.body.classList.remove("home");document.getElementById("wel").classList.add("hide");WLAST=t;try{localStorage.setItem("bousla_last_tab",t)}catch(x){}}
 ["log","an","rp","plan","ls","bl","at","md"].forEach(function(k){document.getElementById(k).classList.toggle("hide",k!=t)});
 Array.prototype.forEach.call(this.children,function(b){b.classList.toggle("on",b.getAttribute("data-t")==t)});
@@ -3244,6 +3244,10 @@ body:has(nav#nav:is(.trk,.anl)) :is(#wel,main>.sub){display:none!important}
 :is(body:has(nav#nav:is(.trk,.anl)),body:has(nav#nav>.on)) :is(.homeback,#bkRow){display:none!important}
 :is(body:has(nav#nav:is(.trk,.anl)),body:has(nav#nav>.on)) main{padding-bottom:96px}
 nav#nav>.btn.on>.tbk{display:none!important}
+/* داخل القسم: شعار بوصلة ثم القسم فقط، بلا عنوان اللوحة ولا القوائم المنسدلة */
+html body:not(.allmode):has(nav#nav>.on) header.ban.ban.ban{display:flex!important;justify-content:center;align-items:center}
+html body:not(.allmode):has(nav#nav>.on) header.ban.ban.ban>:not(img){display:none!important}
+html body:not(.allmode):has(nav#nav>.on) #hdr{display:none!important}
 @media print{.grpB,#grpBack{display:none!important}}</style>
 <script>(function(){var n=document.getElementById("nav"),G=[["trkB","trk","متابعة الطلاب - الرصد",'[data-t="at"],[data-t="log"],#stBtn'],["anlB","anl","تحليل المستوى وتقييمه",'[data-t="an"],[data-t="rp"],[data-t="plan"]']],first=n.firstChild;
 function set(c){G.forEach(function(g){var on=g[1]===c;n.classList.toggle(g[1],on);document.getElementById(g[0]).setAttribute("aria-expanded",on)})}
