@@ -125,12 +125,17 @@ html body #home>a.tile .tile-desc{margin:0!important}}
 /* أسماء الصفوف والمواد في وسط بطاقاتها */
 html body .folder b{grid-column:1/-1;justify-self:stretch;width:100%;text-align:center!important}
 /* اختيار المادة: بطاقات بمقاس واحد في كل الصفوف، والمتاحة يميّزها لونها. ٢ في الجوال، و٤ ثم ٣ ثم ٤ لثالث متوسط في الكمبيوتر */
+/* المسافات بنظام ٨ نقاط */
+html body :is(#g3,#g4,#h2) .ph>.crest{margin-bottom:0!important}
+html body :is(#g3,#g4,#h2) .ph>h2{margin:16px 0 0!important}
+html body :is(#g3,#g4,#h2)>p.wel{margin:16px 0 0!important}
+html body :is(#g3,#g4,#h2)>.shelf.subj{margin-top:48px!important}
 html body .shelf.subj{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 8px}
-html body .shelf.subj>.folder{flex:0 0 calc((100% - 8px)/2)!important;width:auto;box-sizing:border-box;min-height:56px!important;height:auto!important;padding:8px!important;justify-content:center}
+html body .shelf.subj>.folder{flex:0 0 calc((100% - 8px)/2)!important;width:auto;box-sizing:border-box;min-height:56px!important;height:56px!important;margin:0!important;padding:8px!important;justify-content:center}
 html body .shelf.subj>.folder:before{height:16px}
-html body .shelf.subj>.folder b{font-size:15px!important;line-height:1.4}
+html body .shelf.subj>.folder b{font-size:16px!important;line-height:1.5}
 @media (min-width:701px){
-html body .shelf.subj>.folder{flex:0 0 136px!important;width:136px}
+html body .shelf.subj>.folder{flex:0 0 136px!important;width:136px;height:80px!important}
 html body #g3 .shelf.subj{display:grid!important;grid-template-columns:repeat(8,64px)!important;justify-content:center}
 html body #g3 .shelf.subj>.folder{grid-column:span 2!important;width:auto!important;min-width:0;margin:0!important}
 html body #g3 .shelf.subj>.folder:nth-child(5){grid-column:2/span 2!important}
