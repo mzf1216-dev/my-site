@@ -124,6 +124,25 @@
     return !!((r.att && r.att.length) || (r.cs && r.cs.length) || r.st.some(function (x) { return !x.ex && (filled(x.s) || (x.ps && (filled(x.ps["1"]) || filled(x.ps["2"])))); }));
   }
 
+  /* كلمة سر اختيارية: AES-GCM بمفتاح مشتق من الكلمة. لا تُحفظ، ولا تُستعاد إن نُسيت */
+  function b64(a) { var u = new Uint8Array(a), t = "", i; for (i = 0; i < u.length; i += 32768) t += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(t); }
+  function unb64(t) { var b = atob(t), u = new Uint8Array(b.length), i; for (i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function key(pass, salt, iter) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]).then(function (m) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" }, m, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  function seal(text, pass) {
+    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 250000;
+    return key(pass, salt, iter).then(function (k) { return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(text)); }).then(function (c) {
+      return JSON.stringify({ app: APP, version: VER, encrypted: true, iter: iter, salt: b64(salt), iv: b64(iv), box: b64(c) });
+    });
+  }
+  function unseal(f, pass) {
+    var iter = Math.min(+f.iter || 0, 1000000);
+    return key(pass, unb64(f.salt), iter).then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(f.iv) }, k, unb64(f.box)); }).then(function (a) { return parse(new TextDecoder().decode(a)); });
+  }
+
   /* ===== الشاشة ===== */
   var SRC = document.currentScript.src, box, body, fp = "";
   var css = document.createElement("style");
@@ -140,6 +159,9 @@
     "#bkpS table{width:100%!important;min-width:0!important;table-layout:fixed;border-collapse:collapse;margin:0;background:var(--bkb)!important}" +
     "#bkpS th,#bkpS td{border:1px solid var(--bkt)!important;padding:4px 6px!important;white-space:normal!important;min-width:0!important;position:static!important;text-align:center!important;font:700 1rem/1.7 Cairo,sans-serif!important;background:var(--bkb)!important;color:var(--bkt)!important}" +
     "#bkpS th{background:var(--bkt)!important;color:var(--bkb)!important}" +
+    "#bkpS label{display:block;color:var(--bkt)!important;font:700 1rem/1.8 Cairo,sans-serif!important;text-align:right}#bkpS label.chk{display:flex;gap:8px;align-items:center;justify-content:center}" +
+    "#bkpS input[type=password],#bkpS input[type=text]{width:100%;box-sizing:border-box;min-height:48px;border-radius:14px!important;border:2px solid var(--bkt)!important;background:var(--bkb)!important;color:var(--bkt)!important;font:700 1.1rem Cairo,sans-serif!important;text-align:center;padding:6px 12px;margin:0}" +
+    "#bkpS input[type=checkbox]{width:22px;height:22px;margin:0}" +
     "#bkpS p.bkbad{color:var(--bke)!important;border-color:var(--bke)}#bkpS p.bkgood{color:var(--bkg)!important;border-color:var(--bkg)}";
   document.head.appendChild(css);
 
@@ -197,24 +219,52 @@
     }
     autoGet().then(show, function () { show(null); });
   }
+  function field(id, label) { return '<label for="' + id + '">' + label + '</label><input id="' + id + '" type="password" autocomplete="new-password" dir="ltr">'; }
+  function showBox() {
+    var c = body.querySelector("#bkpShow");
+    c.onchange = function () { [].forEach.call(body.querySelectorAll("#bkpP1,#bkpP2"), function (i) { i.type = c.checked ? "text" : "password"; }); };
+  }
+  var SHOW = '<label class="chk"><input id="bkpShow" type="checkbox">إظهار كلمة السر</label>';
   function warn() {
-    screen('<p class="bkcard bkbad">الملف غير مشفّر، وفيه أسماء الطلاب ودرجاتهم وأرقام أولياء أمورهم. احفظه في مكان خاص، ولا ترسله لأحد.</p><p>ملاحظات الحالات المكتوبة لا تدخل الملف.</p>', [["تنزيل الملف", save]]);
+    screen('<p class="bkcard bkbad">الملف فيه أسماء الطلاب ودرجاتهم وأرقام أولياء أمورهم. احفظه في مكان خاص، ولا ترسله لأحد.</p><p>ملاحظات الحالات المكتوبة لا تدخل الملف.</p>' +
+      field("bkpP1", "كلمة سر للملف (اختيارية)") + field("bkpP2", "أعد كتابتها") + SHOW +
+      "<p>بلا كلمة سر يفتح الملفَّ كلُّ من يحصل عليه. وإن وضعتها ثم نسيتها ضاعت النسخة، ولا يمكن استعادتها.</p>", [["تنزيل الملف", save]]);
+    showBox();
   }
   function save() {
+    var p1 = body.querySelector("#bkpP1").value, p2 = body.querySelector("#bkpP2").value;
+    if ((p1 || p2) && p1 !== p2) return say("كلمتا السر غير متطابقتين.");
+    if (p1 && p1.length < 6) return say("اجعل كلمة السر ستة أحرف أو أرقام على الأقل، أو اترك الخانتين فارغتين.");
     var data = local();
     CLASSES.forEach(function (k) { if (data[k] != null) { if (record(data[k])) data[k] = noNotes(data[k]); else delete data[k]; } });
     var c = count(data);
     if (!c.classes) return say("لا توجد بيانات فصول لتصديرها.");
     var now = new Date(), f = { app: APP, version: VER, account: fp, teacher: teacher(), subject: SUB, date: now.toISOString(), counts: c, data: data };
+    var plain = JSON.stringify(f);
+    if (!p1) return download(plain, now, "");
+    say("جارٍ تشفير الملف…", "good");
+    seal(plain, p1).then(function (t) { download(t, now, "-locked"); }, function () { say("تعذّر التشفير في هذا المتصفح. لم يُنزَّل شيء."); });
+  }
+  function download(text, now, mark) {
     try {
-      var u = URL.createObjectURL(new Blob([JSON.stringify(f)], { type: "application/json" })), a = document.createElement("a");
-      a.href = u; a.download = "bousla-backup-" + SUB + "-" + day(now) + ".json"; document.body.appendChild(a); a.click(); a.remove();
+      var u = URL.createObjectURL(new Blob([text], { type: "application/json" })), a = document.createElement("a");
+      a.href = u; a.download = "bousla-backup-" + SUB + "-" + day(now) + mark + ".json"; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
       localStorage.setItem(OWNER, fp); localStorage.setItem(LAST, String(now.getTime())); localStorage.setItem("bousla_bk_at", String(now.getTime()));
     } catch (e) { return say("تعذّر تنزيل الملف في هذا المتصفح."); }
     home("طُلب تنزيل الملف " + a.download + ". تأكد أنه ظهر في التنزيلات، واحتفظ به في مكان خاص.");
   }
+  function unlock(f) {
+    screen('<p class="bkcard">هذا الملف محمي بكلمة سر.</p>' + field("bkpP1", "كلمة السر") + SHOW, [["فتح الملف", function () {
+      var p = body.querySelector("#bkpP1").value;
+      if (!p) return say("اكتب كلمة السر.");
+      say("جارٍ الفتح…", "good");
+      unseal(f, p).then(review, function () { say("كلمة السر غير صحيحة، أو الملف تالف. لم يتغير شيء."); });
+    }]]);
+    showBox();
+  }
   function review(f) {
+    if (f && f.app === APP && f.encrypted) return unlock(f);
     var old = f && typeof f === "object" && f.app !== APP ? legacy(f) : "";
     if (typeof old === "object") f = old;
     var why = typeof old === "object" ? "" : old || check(f, fp);

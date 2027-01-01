@@ -3215,7 +3215,7 @@ window.BOUSLA_SIJIL={state:function(){return S},clearStudents:function(){S.st=[]
 <script src="names-import.js"></script>
 <script src="students.js"></script>
 <script>/* روابط الصفحات الأخرى: بجانب «بيانات الطلاب»، وتغيب مع بقية الأيقونات عند فتح قسم */(function(){var n=document.getElementById("nav"),q=window.AR4?"?s=ar4&from=sijil":"?from=sijil",b=document.createElement("span");b.className="nbr";n.insertBefore(b,document.getElementById("stBtn"));[["../jadwal/","جدولي"]].concat(window.AR4?[["../mahara/","مهارات طلابي"],["../fahm/","ورشة الفهم القرائي"]]:[],[["../shahada/","الشهادات"],["../injaz/","إنجازي"],["../rihla/","رحلتي"]]).forEach(function(x,i){var a=document.createElement("a");a.className="btn pgl"+(i?" pg2":"");a.href=x[0]+q;a.textContent=x[1];if(i==1)n.appendChild(b.cloneNode());n.appendChild(a)})})()</script>
-<script src="backup.js?v=1"></script>
+<script src="backup.js?v=2"></script>
 
 <script>
 (function(){var CONT=!SUBJ.final,e=document.getElementById("exm");if(e&&CONT){e.value="";Array.prototype.forEach.call(e.options,function(o){if(o.value){o.disabled=true;o.textContent+=" (غير متاح لهذه المادة)"}})}var _x=e,n=document.getElementById("exmN"),log=document.getElementById("log");if(!e)return;
