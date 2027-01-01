@@ -38,7 +38,7 @@ details summary{cursor:pointer;font-weight:800;margin:6px 0}
 <link rel="stylesheet" href="../calm.css"></head>
 <body>
 <main>
-<nav class="rj"><a href="../awraq/" data-to="awraq">→ أوراق العمل</a><a href="../sijil/" data-to="sijil">→ لوحة المعلّم</a><a href="../" data-to="">الرئيسية</a></nav>
+<nav class="rj"><a href="../awraq/" data-to="awraq">أوراق العمل</a><a href="../sijil/" data-to="sijil">لوحة المعلّم</a><a href="../" data-to="">الرئيسية</a></nav>
 <h1>شهادات الشكر</h1>
 <div class="pn">
 <div class="g2">
@@ -193,5 +193,8 @@ var Q=new URLSearchParams(location.search);if(Q.get("m")==="g")$("md").value="g"
 [].forEach.call(document.querySelectorAll("a[href]"),function(a){var h=a.getAttribute("href");
 if(/^\.\.\/#p[12]$/.test(h))a.setAttribute("href","../thanawi/?s="+s);else if(/^\.\.\/(rihla|injaz|shahada|sijil|awraq|jadwal)\/(#[\w-]*)?$/.test(h))a.setAttribute("href",h.replace(/\/(#|$)/,"/?s="+s+"$1"))})})();
 </script>
+<style>/* الوزنية: لا يبقى فراغ في جهة واحدة */
+@media screen{html body main :is(.bt,.em,#em){justify-content:center!important;text-align:center!important}
+html body main .em{display:flex!important;flex-wrap:wrap}html body main .em>button{flex:0 0 56px}}</style>
 </body>
 </html>

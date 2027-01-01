@@ -122,6 +122,8 @@ button.hi{cursor:default}
 @media (max-width:700px){html body #home>a.tile{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px;min-height:128px}
 html body #home>a.tile>div{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none;width:100%;text-align:center}
 html body #home>a.tile .tile-desc{margin:0!important}}
+/* أسماء الصفوف والمواد في وسط بطاقاتها */
+html body .folder b{grid-column:1/-1;justify-self:stretch;width:100%;text-align:center!important}
 /* لا أسهم في البطاقات: البطاقة كلها زر */
 body .go,body .arw,.grid .tile-desc:empty{display:none!important}
 #nmi{font:700 18px/1.6 inherit;padding:4px 16px;border-radius:99px;border:2px solid var(--ac);background:var(--card);color:var(--tx);text-align:center;width:min(280px,90%)}

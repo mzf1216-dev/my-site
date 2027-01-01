@@ -87,7 +87,7 @@ html body main #plan select{color:#2a4170!important;background-color:#fff6e8!imp
 <details class="help" id="plan" style="display:none"><summary>توزيعي للدروس على الأسابيع</summary><div id="planb"></div></details>
 <div class="days" id="days"></div>
 <dialog class="full" id="fullD" aria-label="الجدول الشامل"><img class="mk" src="../logo.svg" alt="بوصلة"><span class="tag">الشامل</span><div id="grid2" style="overflow-x:auto"></div><div id="chk"></div><button type="button" class="shutb" id="shut">عودة</button></dialog>
-<a class="homeback bkx bk-flow" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة للملف الرئيسي</span></a>
+<a class="homeback bkx bk-flow" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>الرئيسية</span></a>
 </main>
 <script src="../plan.js?v=2"></script>
 <script>
@@ -228,4 +228,7 @@ fetch(SEC?"../manhaj/tawzee-"+SEC+"-f2-1448.json":AR4?"../manhaj/tawzee-ar4-f2.j
 })();
 </script><script src="../contrast.js"></script>
 <script src="../gate.js?v=14"></script>
-<script src="../from-panel.js"></script></body></html>
+<script src="../from-panel.js"></script><style>/* الوزنية: لا يبقى فراغ في جهة واحدة */
+@media screen{html body main a.homeback.bkx.bk-flow{display:flex!important;width:max-content;margin-inline:auto!important}
+.menu.grid7>button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;min-width:50%}}</style>
+</body></html>

@@ -142,5 +142,11 @@ html[data-theme="dark"] body a.homeback.bkx,html[data-theme="dark"] body .ph a.b
   html:not(.bk-scrolling) body .bkx:not(.bk-flow){animation:bkPing 1.3s ease-out 3}
   html.bk-scrolling body .homeback.bkx:not(.bk-flow),html.bk-scrolling body .ph a.back.bkx,html.bk-scrolling body #bkRow .bkx{opacity:0;pointer-events:none;transform:translateY(16px) scale(.6)}
 }
+/* زر الرئيسية: العلامة وتحتها «الرئيسية» في الجوال أيضًا */
+@media (max-width:700px){
+  html body a.homeback.bkx.bkx.bkx:not(.bk-flow){flex-direction:column!important;width:72px!important;height:64px!important;border-radius:20px!important;font-size:12px!important;line-height:1.3}
+  html body a.homeback.bkx.bkx.bkx:not(.bk-flow)>span:not(.bkc){display:block!important}
+  html body a.homeback.bkx.bkx.bkx:not(.bk-flow) .bkc{width:28px;height:28px}
+}
 @keyframes bkPing{0%{outline:0 solid rgba(99,129,197,.95);outline-offset:0}100%{outline:5px solid rgba(99,129,197,0);outline-offset:13px}}
 @media (prefers-reduced-motion:reduce){html body .bkx{animation:none!important}}
