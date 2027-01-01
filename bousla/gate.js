@@ -190,9 +190,9 @@
           A.signInWithPopup(auth, new A.GoogleAuthProvider()).then(function (r) { if (r && r.user) return check(r.user); }).catch(function (e) { var p = document.getElementById("tger"); if (p) p.textContent = "تعذّر الدخول، أعد المحاولة. (" + e.code + ")"; }); };
       var go = box.querySelector("#tgin");
       if (go) go.onclick = function () {
-        if (!HOME) return signIn();
+        if (!HOME) { asked = true; return signIn(); }
         if (!ready()) { document.getElementById("tger").textContent = missing(); return; }
-        review(signIn);
+        review(function () { asked = true; signIn(); });
       };
       var old = box.querySelector("#tgold"); if (old) old.onclick = signIn; /* المعتمد سابقًا لا يحتاج إعادة كتابة بياناته */
       tourBtn();
@@ -205,7 +205,7 @@
       document.getElementById("tgout").onclick = function () { A.signOut(auth); };
       tourBtn();
     }
-    var busy = false;
+    var busy = false, asked = false; /* لا يُرسل طلب انضمام إلا بضغطة من المعلم */
     async function check(u) {
       if (busy) return; busy = true;
       try { await verify(u); } finally { busy = false; }
@@ -226,7 +226,7 @@
         var ref = D.doc(db, "teachers", u.uid), t = await D.getDoc(ref);
         if (!t.exists()) {
           set(LOCK, "");
-          if (!ready()) { set(OK, ""); return signBtn("<p>أكمل بياناتك، ثم اضغط الدخول.</p>"); }
+          if (!asked || !ready()) { set(OK, ""); return signBtn("<p>أكمل بياناتك، ثم اضغط الدخول.</p>"); }
           var rec = {name: HOME ? request() : String(u.displayName || "").slice(0, 40) + (REQ[S] || ""), email: String(u.email || "").slice(0, 120), status: "pending", subjects: [], createdAt: D.serverTimestamp()};
           await D.setDoc(ref, rec);
           if (HOME) set(LOCK, myName() + "|" + mySchool());
