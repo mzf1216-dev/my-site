@@ -3232,19 +3232,28 @@ n.style.display="block";n.textContent=CONT?"مادة "+SN+" تُقوَّم با�
 nav#nav:not(.trk)>:is([data-t="at"],[data-t="log"],#stBtn):not(.on){display:none!important}
 nav#nav.trk:not(:has(>.on))>:not(#trkB):not([data-t="at"]):not([data-t="log"]):not(#stBtn){display:none!important}
 html body nav#nav.trk:not(:has(>.on))>:is([data-t="at"],[data-t="log"],#stBtn){flex:1 0 100%!important;width:100%;min-height:64px;font-size:1.125rem;animation-delay:0s!important}
-nav#nav.trk #trkB::after{content:"عودة";font-size:.875rem;border:2px solid currentColor;border-radius:999px;padding:0 16px}
 nav#nav:not(.anl)>:is([data-t="an"],[data-t="rp"],[data-t="plan"]):not(.on){display:none!important}
 nav#nav.anl:not(:has(>.on))>:not(#anlB):not([data-t="an"]):not([data-t="rp"]):not([data-t="plan"]){display:none!important}
 html body nav#nav.anl:not(:has(>.on))>:is([data-t="an"],[data-t="rp"],[data-t="plan"]){flex:1 0 100%!important;width:100%;min-height:64px;font-size:1.125rem;animation-delay:0s!important}
-nav#nav.anl #anlB::after{content:"عودة";font-size:.875rem;border:2px solid currentColor;border-radius:999px;padding:0 16px}
 html body nav#nav .grpB{flex:1 0 100%;width:100%;grid-column:1/-1;font-size:1.25rem;min-height:64px}
-@media print{.grpB{display:none!important}}</style>
+/* داخل المجموعة: رأس اللوحة والأيقونات فقط، دون الترحيب والعبارات */
+body:has(nav#nav:is(.trk,.anl)) :is(#wel,main>.sub){display:none!important}
+/* «عودة» واحدة في الزاوية السفلية، ترجع خطوة خطوة */
+#grpBack{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-width:112px;min-height:56px;padding:8px 32px;align-items:center;justify-content:center;border-radius:999px;border:2px solid #ffe6c2;background:#2a4170!important;color:#fff9f0!important;-webkit-text-fill-color:#fff9f0;font:800 1.25rem Cairo,sans-serif;cursor:pointer}
+:is(body:has(nav#nav:is(.trk,.anl)),body:has(nav#nav>.on)) #grpBack{display:flex}
+:is(body:has(nav#nav:is(.trk,.anl)),body:has(nav#nav>.on)) :is(.homeback,#bkRow){display:none!important}
+:is(body:has(nav#nav:is(.trk,.anl)),body:has(nav#nav>.on)) main{padding-bottom:96px}
+nav#nav>.btn.on>.tbk{display:none!important}
+@media print{.grpB,#grpBack{display:none!important}}</style>
 <script>(function(){var n=document.getElementById("nav"),G=[["trkB","trk","متابعة الطلاب - الرصد",'[data-t="at"],[data-t="log"],#stBtn'],["anlB","anl","تحليل المستوى وتقييمه",'[data-t="an"],[data-t="rp"],[data-t="plan"]']],first=n.firstChild;
 function set(c){G.forEach(function(g){var on=g[1]===c;n.classList.toggle(g[1],on);document.getElementById(g[0]).setAttribute("aria-expanded",on)})}
 G.forEach(function(g){var b=document.createElement("button");b.type="button";b.className="btn grpB";b.id=g[0];b.textContent=g[2];b.setAttribute("aria-expanded","false");n.insertBefore(b,first);
 b.addEventListener("click",function(){set(n.classList.contains(g[1])?"":g[1])})});
-/* بعد الاختيار تُغلق المجموعة، فتعود اللوحة كما كانت عند «عودة» */
-n.addEventListener("click",function(e){if(G.some(function(g){return e.target.closest(g[3])}))set("")})})()</script>
+/* بعد الاختيار تُغلق المجموعة، و«عودة» تفتحها من جديد. بيانات الطلاب نافذة فوقها فتبقى */
+n.addEventListener("click",function(e){if(e.target.closest("[data-t]"))set("")});
+var k=document.createElement("button");k.type="button";k.id="grpBack";k.textContent="عودة";document.body.appendChild(k);
+k.addEventListener("click",function(){var on=n.querySelector(":scope>.on");if(!on){set("");window.scrollTo(0,0);return}
+var g=G.filter(function(x){return on.matches(x[3])})[0];document.getElementById("bkBtn").click();if(g)set(g[1])})})()</script>
 <script src="../contrast.js"></script>
 <script>/* فتح قسم مباشرة من صفحة «رحلتي»: #bl أو #plan */addEventListener("load",function(){var h=location.hash.slice(1);if(h==="bl"||h==="plan"){var b=document.querySelector('nav .btn[data-t="'+h+'"]');if(b)setTimeout(function(){b.click();b.scrollIntoView({block:"start"})},300)}})</script>
 <script>
