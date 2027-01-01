@@ -10,38 +10,38 @@
 <script src="../theme.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.8 var(--font)}
-main{max-width:720px;margin:0 auto;padding:0 12px 28px}
-.hero{background:linear-gradient(var(--brand),var(--brand));color:#fff9f0;margin:0 -12px 14px;padding:22px 18px 26px;border-radius:0 0 24px 24px;text-align:center}
-.hero small{display:block;opacity:.85;font-size:.85rem;letter-spacing:.3px}
-.hero h1{font-size:1.45rem;margin:6px 0 2px;line-height:1.5}
-.hero .ls{opacity:.92;font-size:.95rem}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.8 var(--font)}
+main{max-width:720px;margin:0 auto;padding:0 12px 32px}
+.hero{background:linear-gradient(var(--brand),var(--brand));color:#fff9f0;margin:0 -12px 16px;padding:24px 16px 24px;border-radius:0 0 24px 24px;text-align:center}
+.hero small{display:block;opacity:.85;font-size:.875rem;letter-spacing:.3px}
+.hero h1{font-size:1.5rem;margin:8px 0 2px;line-height:1.5}
+.hero .ls{opacity:.92;font-size:1rem}
 .hero .chips{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.hero .chips span{background:#ffffff26;border-radius:var(--r-pill);padding:3px 13px;font-size:.85rem}
-h1{font-size:1.35rem;margin:0 0 4px}
-.nmc label{font-weight:700;display:block;margin-bottom:6px}
-.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 2px 10px;margin:0 -2px 6px}
-.prog .t{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+.hero .chips span{background:#ffffff26;border-radius:var(--r-pill);padding:4px 12px;font-size:.875rem}
+h1{font-size:1.25rem;margin:0 0 4px}
+.nmc label{font-weight:700;display:block;margin-bottom:8px}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 2px 8px;margin:0 -2px 8px}
+.prog .t{display:flex;justify-content:space-between;font-size:.875rem;color:var(--mut);margin-bottom:4px}
 .prog .bar{height:9px;background:var(--bd);border-radius:var(--r-pill);overflow:hidden}
 .prog .bar i{display:block;height:100%;width:0;background:linear-gradient(var(--ac2),var(--ac2));border-radius:var(--r-pill);transition:width .25s}
-.q .qh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.q .qh{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
 /* ثالث متوسط: رقم السؤال داخل حرف الباء (من components.css)؛ الدائرة تبقى لرابع ابتدائي */
-html:not(.g3) .q .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--ac-ink);font-weight:700;display:grid;place-items:center;font-size:.95rem;margin-top:2px}
+html:not(.g3) .q .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--ac-ink);font-weight:700;display:grid;place-items:center;font-size:1rem;margin-top:2px}
 .q .qt{font-weight:700;line-height:1.75}
-label.opt{display:flex;gap:11px;align-items:center;padding:12px 13px;border:2px solid var(--bd);border-radius:var(--r-md);margin:8px 0;cursor:pointer;background:var(--card);transition:.15s}
+label.opt{display:flex;gap:12px;align-items:center;padding:12px 12px;border:2px solid var(--bd);border-radius:var(--r-md);margin:8px 0;cursor:pointer;background:var(--card);transition:.15s}
 label.opt:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
-label.opt .b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--bd2);display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--mut)}
+label.opt .b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--bd2);display:grid;place-items:center;font-size:.875rem;font-weight:700;color:var(--mut)}
 label.opt input{position:absolute;opacity:0;pointer-events:none}
 label.opt:has(input:checked){border-color:var(--ac);background:var(--soft)}
 label.opt:has(input:checked) .b{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
 label.opt:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--ac) 33%,transparent)}
 .row .btn{flex:1;min-width:130px}
-.thx{text-align:center;padding:30px 18px}
-.thx .ck{width:76px;height:76px;border-radius:50%;background:var(--ok);color:var(--ac-ink);font-size:42px;display:grid;place-items:center;margin:0 auto 14px}
-.row{margin-top:10px}
-.secs{display:flex;flex-direction:column;gap:6px;margin-top:10px;align-items:center}
-.sc{background:#ffffff26;border-radius:var(--r-md);padding:3px 12px;font-size:.88rem;line-height:1.6}
-.sc b{background:#fff9f0;color:var(--uc);border-radius:var(--r-pill);padding:0 10px;margin-inline-end:4px;font-weight:700}
+.thx{text-align:center;padding:32px 16px}
+.thx .ck{width:76px;height:76px;border-radius:50%;background:var(--ok);color:var(--ac-ink);font-size:40px;display:grid;place-items:center;margin:0 auto 16px}
+.row{margin-top:8px}
+.secs{display:flex;flex-direction:column;gap:8px;margin-top:8px;align-items:center}
+.sc{background:#ffffff26;border-radius:var(--r-md);padding:4px 12px;font-size:.875rem;line-height:1.6}
+.sc b{background:#fff9f0;color:var(--uc);border-radius:var(--r-pill);padding:0 8px;margin-inline-end:4px;font-weight:700}
 .tm{font-weight:700;color:var(--ac)} .tm.low{color:var(--bad);animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.4}}
 body.secure{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -49,23 +49,23 @@ body.secure input,body.secure textarea{-webkit-user-select:text;user-select:text
 .wm{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.1}
 @media print{main,.wm{display:none!important}body::before{content:"لا يمكن طباعة هذه الصفحة";display:block;padding:40px;font-size:24px}}
 textarea.field{min-height:110px}
-.gm-t{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0;padding:8px 16px;border-radius:999px;background:#ffe6c2;color:#2a4170;font-weight:800;font-size:1.15rem}
-.gm-n{display:flex;justify-content:space-between;gap:10px;margin:12px 0}.gm-n button{flex:1}.gm-n [hidden],.card[hidden]{display:none!important}
+.gm-t{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0;padding:8px 16px;border-radius:999px;background:#ffe6c2;color:#2a4170;font-weight:800;font-size:1.125rem}
+.gm-n{display:flex;justify-content:space-between;gap:8px;margin:12px 0}.gm-n button{flex:1}.gm-n [hidden],.card[hidden]{display:none!important}
 .mz{display:flex;flex-direction:column;gap:8px;margin-top:8px}.mz-h{font-weight:800;color:var(--ac)}
-.mz-a,.mz-b{display:flex;gap:8px;align-items:center;padding:8px 10px;border:2px solid var(--bd);border-radius:14px;background:var(--card)}
+.mz-a,.mz-b{display:flex;gap:8px;align-items:center;padding:8px 8px;border:2px solid var(--bd);border-radius:14px;background:var(--card)}
 .mz-a>b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2a4170;color:#fff9f0}
 .mz-b{flex-wrap:wrap}.mz-b>span:nth-child(2){flex:1;font-weight:700}
-.mz-box{flex:none;width:48px;height:48px;border-radius:12px;border:3px dashed #2a4170;background:#fff9f0;color:#2a4170;font:800 1.4rem Cairo,sans-serif;cursor:pointer}
+.mz-box{flex:none;width:48px;height:48px;border-radius:12px;border:3px dashed #2a4170;background:#fff9f0;color:#2a4170;font:800 1.5rem Cairo,sans-serif;cursor:pointer}
 .mz-box:not([data-v="0"]){border-style:solid;border-color:#2a4170;background:#fff3e0}
-.mz-n{display:flex;gap:10px;justify-content:center;width:100%}.mz-n[hidden]{display:none}
-.mz-n button{width:56px;height:46px;border-radius:12px;border:2px solid #2a4170;background:#2a4170;color:#fff9f0;font:800 1.3rem Cairo,sans-serif;cursor:pointer}
-.rk-a{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:8px;border:3px dashed #2a4170;border-radius:16px;margin-bottom:10px}
+.mz-n{display:flex;gap:8px;justify-content:center;width:100%}.mz-n[hidden]{display:none}
+.mz-n button{width:56px;height:46px;border-radius:12px;border:2px solid #2a4170;background:#2a4170;color:#fff9f0;font:800 1.25rem Cairo,sans-serif;cursor:pointer}
+.rk-a{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:8px;border:3px dashed #2a4170;border-radius:16px;margin-bottom:8px}
 .rk-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-html body .rk .rk-w{font:800 1.2rem/1.6 Cairo,sans-serif;min-height:44px;padding:4px 18px;border:2px solid #2a4170;border-radius:14px;background:#ffe6c2!important;color:#2a4170!important;cursor:pointer;animation:rkP .35s ease}
+html body .rk .rk-w{font:800 1.25rem/1.6 Cairo,sans-serif;min-height:44px;padding:4px 16px;border:2px solid #2a4170;border-radius:14px;background:#ffe6c2!important;color:#2a4170!important;cursor:pointer;animation:rkP .35s ease}
 .rk-w[hidden]{display:none}
 .rk-f{margin-top:8px;font-weight:800;text-align:center;border-radius:12px}
-.rk-f.ok{background:#e4efe9;color:#2e6a5a;padding:6px;animation:rkP .5s ease}
-.rk-f.no{background:#fff2dd;color:#2a4170;padding:6px}
+.rk-f.ok{background:#e4efe9;color:#2e6a5a;padding:8px;animation:rkP .5s ease}
+.rk-f.no{background:#fff2dd;color:#2a4170;padding:8px}
 @keyframes rkP{0%{transform:scale(.7)}65%{transform:scale(1.08)}100%{transform:none}}
 </style>
 <link rel="stylesheet" href="../calm.css"></head>
@@ -151,11 +151,11 @@ async function writeDone(subRef, uid, sub, reason) {
 
 function done(ws, sub) {
   if (sub && sub.locked) {
-    show('<div class="card card-lg thx"><div class="ck" style="background:var(--bad)">🔒</div><h1>أُقفل الرابط</h1><p class="mut" style="margin:4px 0 10px">'+esc(ws.title)+'</p>'
+    show('<div class="card card-lg thx"><div class="ck" style="background:var(--bad)">🔒</div><h1>أُقفل الرابط</h1><p class="mut" style="margin:4px 0 8px">'+esc(ws.title)+'</p>'
       +'<div class="msg msg-err">'+esc(REASON[sub.reason]||"أُقفلت الورقة")+'. أُرسلت إجاباتك كما هي إلى معلمك، ولا يمكن فتح هذا الرابط مرة أخرى.</div></div>');
     return;
   }
-  show('<div class="card card-lg thx"><div class="ck">✓</div><h1>تم إرسال إجاباتك</h1><p class="mut" style="margin:4px 0 10px">'+esc(ws.title)+'</p><div class="msg msg-ok">شكرًا يا '+esc((sub&&sub.name)||"")+'، استلم معلمك إجاباتك ولا يمكن تعديلها.</div></div>');
+  show('<div class="card card-lg thx"><div class="ck">✓</div><h1>تم إرسال إجاباتك</h1><p class="mut" style="margin:4px 0 8px">'+esc(ws.title)+'</p><div class="msg msg-ok">شكرًا يا '+esc((sub&&sub.name)||"")+'، استلم معلمك إجاباتك ولا يمكن تعديلها.</div></div>');
 }
 
 function intro(ws, subRef, uid) {
@@ -166,7 +166,7 @@ function intro(ws, subRef, uid) {
   rules += '<li>بعد «إنهاء وإرسال» لا يمكنك التعديل.</li>';
   show(hero(ws, nq)
     +'<div class="card card-lg nmc"><label for="nm">اسمك الثلاثي</label><input type="text" class="field field-lg" id="nm" maxlength="60" placeholder="اكتب اسمك كما في كشف المدرسة">'+clsBox(ws)+'</div>'
-    +'<div class="card card-lg"><b>تعليمات</b><ul style="margin:6px 18px 0;padding:0">'+rules+'</ul><div id="st"></div><div class="row"><button class="btn btn-lg btn-primary" id="go">ابدأ الحل</button></div></div>');
+    +'<div class="card card-lg"><b>تعليمات</b><ul style="margin:8px 16px 0;padding:0">'+rules+'</ul><div id="st"></div><div class="row"><button class="btn btn-lg btn-primary" id="go">ابدأ الحل</button></div></div>');
   const st = (t, c) => document.getElementById("st").innerHTML = '<div class="msg msg-'+c+'">'+esc(t)+'</div>';
   document.getElementById("go").onclick = async () => {
     const name = document.getElementById("nm").value.trim();
@@ -198,8 +198,8 @@ function render(ws, sub, subRef, uid, skew) {
   document.documentElement.classList.toggle("g3", !(ws.classes||[]).some(c=>String(c).startsWith("رابع")));
   (ws.questions||[]).forEach((q, i) => {
     const k = "q"+i;
-    if (q.sec && q.sec !== (i ? ws.questions[i-1].sec : "")) h += '<h3 class="secH" style="margin:18px 0 6px;color:'+(UCOL[q.sec]||"var(--ac)")+';border-bottom:2px solid '+(UCOL[q.sec]||"var(--ac)")+';padding-bottom:4px">قسم '+esc(q.sec)+'</h3>';
-    h += '<div class="card card-lg q"><div class="qh"><span class="no">'+(i+1)+'</span><div class="qt">'+esc(q.q)+'</div>'+(q.pts!=null&&q.pts!==""?'<span class="mut" style="flex:none;font-size:.8rem;border:1px solid var(--bd);border-radius:99px;padding:0 10px;align-self:flex-start">'+esc(String(q.pts).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]}))+' درجة</span>':"")+'</div>';
+    if (q.sec && q.sec !== (i ? ws.questions[i-1].sec : "")) h += '<h3 class="secH" style="margin:16px 0 8px;color:'+(UCOL[q.sec]||"var(--ac)")+';border-bottom:2px solid '+(UCOL[q.sec]||"var(--ac)")+';padding-bottom:4px">قسم '+esc(q.sec)+'</h3>';
+    h += '<div class="card card-lg q"><div class="qh"><span class="no">'+(i+1)+'</span><div class="qt">'+esc(q.q)+'</div>'+(q.pts!=null&&q.pts!==""?'<span class="mut" style="flex:none;font-size:.875rem;border:1px solid var(--bd);border-radius:99px;padding:0 8px;align-self:flex-start">'+esc(String(q.pts).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]}))+' درجة</span>':"")+'</div>';
     if (q.t === "mcq") {
       (q.opts||[]).forEach((o, j) => {
         h += '<label class="opt"><input type="radio" name="'+k+'" value="'+j+'"'+(saved[k]===j?" checked":"")+'><span class="b">'+(LET[j]||j+1)+'</span><span>'+esc(o)+'</span></label>';
@@ -219,7 +219,7 @@ function render(ws, sub, subRef, uid, skew) {
     h += '</div>';
   });
   h += '<div class="card card-lg card-lg"><div class="row">'+(secure?"":'<button class="btn btn-lg" id="sv">حفظ</button>')+'<button class="btn btn-lg btn-primary" id="fn">إنهاء وإرسال</button></div><div id="st"></div>'
-    +'<p class="mut" style="margin:10px 0 0">'+(secure?"لا تغادر هذه الصفحة حتى تنتهي. بعد «إنهاء وإرسال» لا يمكنك التعديل.":"«حفظ» يحتفظ بإجاباتك لتكمل لاحقًا من نفس الجهاز. بعد «إنهاء وإرسال» لا يمكنك التعديل.")+'</p></div>';
+    +'<p class="mut" style="margin:8px 0 0">'+(secure?"لا تغادر هذه الصفحة حتى تنتهي. بعد «إنهاء وإرسال» لا يمكنك التعديل.":"«حفظ» يحتفظ بإجاباتك لتكمل لاحقًا من نفس الجهاز. بعد «إنهاء وإرسال» لا يمكنك التعديل.")+'</p></div>';
   show(h);
   const st = (t, c) => document.getElementById("st").innerHTML = '<div class="msg msg-'+c+'">'+esc(t)+'</div>';
   const collect = () => {

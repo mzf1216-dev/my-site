@@ -101,3 +101,15 @@ main section,main .card{background:color-mix(in srgb,var(--card) var(--cardA),tr
   }
 }
 @media screen{main section,main .card,.tile{color:var(--tx)}}
+
+/* ===== نظام التصميم ===== */
+:root{
+  /* شبكة ٨، ومعها نصف خطوة ٤ */
+  --s-1:4px;--s-2:8px;--s-3:16px;--s-4:24px;--s-5:32px;--s-6:48px;
+  /* سلّم الخط */
+  --t-sm:.875rem;--t-body:1rem;--t-lead:1.125rem;--t-h3:1.25rem;--t-h2:1.5rem;--t-h1:2rem;--t-display:2.5rem;
+  /* طبقات السطح: الأساس بلا ظل، ثم البطاقة بحدّها، ثم المرفوع، ثم النافذة */
+  --sh-1:0 2px 8px rgba(28,42,73,.12);--sh-2:0 8px 24px rgba(28,42,73,.20);
+}
+:root[data-theme="dark"]{--sh-1:0 2px 8px rgba(0,0,0,.28);--sh-2:0 8px 24px rgba(0,0,0,.40)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh-1:0 2px 8px rgba(0,0,0,.28);--sh-2:0 8px 24px rgba(0,0,0,.40)}}

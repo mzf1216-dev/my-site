@@ -2,7 +2,7 @@
 (function(){
 var host=document.getElementById("log");if(!host||!window.BOUSLA_SIJIL)return;
 var sec=document.createElement("section");sec.id="nmimp";
-sec.innerHTML='<details><summary><b>إدخال أسماء الطلاب (للشعبة المفتوحة)</b></summary><div style="margin-top:10px">'
+sec.innerHTML='<details><summary><b>إدخال أسماء الطلاب (للشعبة المفتوحة)</b></summary><div style="margin-top:8px">'
 +'<p class="sub" style="text-align:right">الصق الأسماء، اسم في كل سطر. تُحذف الأسماء المثالية. إن كان الاسم موجودًا (مع اختلاف في الهمزات أو «بن»)، يُحدَّث ولا يتكرر، وتبقى درجاته. الأسماء تُحفظ في متصفحك فقط على هذا الجهاز.</p>'
 +'<textarea id="nmt" rows="8" style="width:100%;box-sizing:border-box" placeholder="اسم الطالب الأول&#10;اسم الطالب الثاني"></textarea>'
 +'<div class="row"><button class="pri" id="nmb">إضافة الأسماء</button></div><div id="nmm"></div></div></details>';
@@ -21,7 +21,7 @@ var CLS=(function(){var A=[G+" 1",G+" 2",G+" 3",G+" 4",G+" 5"];try{var m=JSON.pa
 function keyOf(c){return KB+(c==G+" 2"?"_c2":c==G+" 3"?"_c3":c==G+" 4"?"_c4":c==G+" 5"?"_c5":"")}
 function nk(x){return String(x).replace(/[ً-ٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^ء-ي ]/g," ").split(/\s+/).filter(function(w){return w&&w!="بن"&&w!="ابن"}).join(" ")}
 var mv=document.createElement("section");mv.id="mvst";
-mv.innerHTML='<details><summary><b>نقل طلاب الشعبة المفتوحة إلى شعبة أخرى</b></summary><div style="margin-top:10px">'
+mv.innerHTML='<details><summary><b>نقل طلاب الشعبة المفتوحة إلى شعبة أخرى</b></summary><div style="margin-top:8px">'
 +'<p class="sub" style="text-align:right">للتصحيح عند إدخال طلاب في شعبة خاطئة. تُنقل أسماؤهم ودرجاتهم، ويُتجاهل من كان اسمه موجودًا في الشعبة الهدف. ثم تُفرَّغ الشعبة الحالية من الطلاب. نزّل نسخة احتياطية قبل النقل.</p>'
 +'<label>انقل إلى <select id="mvt"></select></label>'
 +'<div class="row"><button class="pri" id="mvb">نقل جميع طلاب هذه الشعبة</button> <button id="mvd" style="border-color:#9a3b4a;color:#9a3b4a">حذف جميع طلاب هذه الشعبة</button> <button id="mvu">تراجع عن آخر نقل أو حذف</button></div><div id="mvm"></div></div></details>';

@@ -76,20 +76,20 @@
 
   /* ---------- الواجهة ---------- */
   var css = document.createElement("style");
-  css.textContent = "#nav .stbtn{grid-column:1/-1;flex:1 0 100%;width:100%;font-size:17px;font-weight:800}"
+  css.textContent = "#nav .stbtn{grid-column:1/-1;flex:1 0 100%;width:100%;font-size:18px;font-weight:800}"
     + "#nav .btn.stbtn::before{width:30px;height:30px}"
     + "body.allmode #nav .stbtn{display:none}"
-    + "#stp{position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg);color:var(--tx);padding:14px 12px 90px;text-align:right}"
+    + "#stp{position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg);color:var(--tx);padding:16px 12px 88px;text-align:right}"
     + "#stp .in{max-width:640px;margin:0 auto}#stp h2{margin:4px 0 12px;text-align:center}"
-    + "#stp .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}"
-    + "#stp button{font:inherit;font-weight:800;border-radius:12px;border:2px solid #2a4170;padding:9px 16px;background:var(--card);color:var(--tx);cursor:pointer}"
+    + "#stp .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}"
+    + "#stp button{font:inherit;font-weight:800;border-radius:12px;border:2px solid #2a4170;padding:8px 16px;background:var(--card);color:var(--tx);cursor:pointer}"
     + "#stp button[aria-pressed=true],#stp .go{background:#2a4170;color:#fff9f0}#stp button:disabled{opacity:.4;cursor:not-allowed}"
     + "#stp .row1{display:flex;gap:12px;align-items:center;width:100%;margin:0 0 8px;text-align:right}"
-    + (window.AR4 ? "#stp .no{flex:none;min-width:60px;font-size:20px;line-height:1.7;text-align:center;border-radius:14px;background:#2a4170;color:#fff9f0;padding:4px 10px;font-variant-numeric:tabular-nums}" : "#stp .no{flex:none;min-width:60px;font-size:20px;text-align:center}")
-    + "#stp .msg{border:2px solid #2a4170;border-radius:12px;padding:10px;margin:0 0 12px;font-weight:800;text-align:center}"
-    + "#stp .card1{border:2px solid #2a4170;border-radius:16px;padding:18px;text-align:center}#stp .card1 h3{margin:10px 0 4px;font-size:24px}"
+    + (window.AR4 ? "#stp .no{flex:none;min-width:60px;font-size:20px;line-height:1.7;text-align:center;border-radius:14px;background:#2a4170;color:#fff9f0;padding:4px 8px;font-variant-numeric:tabular-nums}" : "#stp .no{flex:none;min-width:60px;font-size:20px;text-align:center}")
+    + "#stp .msg{border:2px solid #2a4170;border-radius:12px;padding:8px;margin:0 0 12px;font-weight:800;text-align:center}"
+    + "#stp .card1{border:2px solid #2a4170;border-radius:16px;padding:16px;text-align:center}#stp .card1 h3{margin:8px 0 4px;font-size:24px}"
     + "#stp select{font:inherit;padding:8px;border-radius:10px;margin:0 8px}"
-    + "#stp .when{border:2px solid #2a4170;border-radius:12px;padding:10px 14px;margin:0 0 14px;background:var(--card)}#stp .when summary{cursor:pointer;font-weight:800;font-size:17px}#stp .when ul{margin:8px 0 0;padding-inline-start:20px;font-weight:700;line-height:2}"
+    + "#stp .when{border:2px solid #2a4170;border-radius:12px;padding:8px 16px;margin:0 0 16px;background:var(--card)}#stp .when summary{cursor:pointer;font-weight:800;font-size:18px}#stp .when ul{margin:8px 0 0;padding-inline-start:24px;font-weight:700;line-height:2}"
     + "@media print{#stp{display:none}}";
   document.head.appendChild(css);
 

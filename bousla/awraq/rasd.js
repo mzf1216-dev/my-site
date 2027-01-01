@@ -89,7 +89,7 @@ function drawGrid() {
 /* لوحة «مسميات الخانات وتوزيع الدرجات» */
 function colsUI(box) {
   if ($("colb")) return;
-  box.insertAdjacentHTML("beforebegin", '<button type="button" class="btn btn-primary" id="colb" style="margin-top:10px;width:100%">مسميات الخانات وتوزيع الدرجات</button><div id="colp" hidden></div>');
+  box.insertAdjacentHTML("beforebegin", '<button type="button" class="btn btn-primary" id="colb" style="margin-top:8px;width:100%">مسميات الخانات وتوزيع الدرجات</button><div id="colp" hidden></div>');
   $("colb").onclick = () => $("colp").hidden ? openCols() : ($("colp").hidden = true);
   box.addEventListener("click", e => { const b = e.target.closest(".colh"); if (b) openCols(b.dataset.col); });
 }
@@ -101,7 +101,7 @@ function openCols(focus) {
     return '<div class="colr" data-k="' + k + '" data-g="' + f[2] + '"><select class="field colsel" aria-label="اختر مسمى"><option value="">اختر مسمى جاهزًا…</option>' + list.map(x => '<option>' + esc(x) + '</option>').join("") + '</select>'
       + '<div class="colr2"><input type="text" class="field colnm" maxlength="25" value="' + esc(n) + '" aria-label="اسم الخانة"><input type="text" inputmode="decimal" class="field colmx" value="' + (+mx[k] > 0 ? esc(mx[k]) : "") + '" placeholder="—" aria-label="درجة الخانة"></div></div>'; };
   const grp = (g, title) => '<h4>' + title + ' <span class="colsum" data-g="' + g + '"></span></h4>' + FIELDS.filter(f => f[2] === g).map(row).join("");
-  box.innerHTML = '<style>.colh{background:none;border:1px solid currentColor;border-radius:10px;color:inherit;font:inherit;padding:2px 8px;max-width:110px;white-space:normal;cursor:pointer}#colp{margin-top:8px}.colr{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:12px}.colr select{width:100%}.colr2{display:flex;gap:6px;margin-top:6px}.colr2 .colnm{flex:1;min-width:0}.colr2 .colmx{width:72px;text-align:center}.colr.off{opacity:.65;border-style:dashed}.colsum.bad{background:#9a3b4a;color:#fff9f0;border-radius:8px;padding:0 8px}</style>'
+  box.innerHTML = '<style>.colh{background:none;border:1px solid currentColor;border-radius:10px;color:inherit;font:inherit;padding:2px 8px;max-width:110px;white-space:normal;cursor:pointer}#colp{margin-top:8px}.colr{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:12px}.colr select{width:100%}.colr2{display:flex;gap:8px;margin-top:8px}.colr2 .colnm{flex:1;min-width:0}.colr2 .colmx{width:72px;text-align:center}.colr.off{opacity:.65;border-style:dashed}.colsum.bad{background:#9a3b4a;color:#fff9f0;border-radius:8px;padding:0 8px}</style>'
     + '<div class="mut">التوزيع الظاهر مقترح وليس إلزاميًا: سمِّ كل خانة ووزّع درجاتها كما تشاء، واترك درجة أي خانة لا تحتاجها فارغة فلا تظهر في المسودة. المطلوب المجموع فقط: ' + T_NAME + ' ' + ar(TARGET.t) + ' والمهام الأدائية ' + ar(TARGET.p) + '. يُطبَّق على كل فصولك وينعكس في لوحة المعلّم.' + (window.AR4 ? ' أما اختبار نهاية الفترة (' + ar(finMax()) + ') فيُكتب في لوحة المعلّم.' : '') + '</div>'
     + grp("t", T_NAME) + grp("p", "المهام الأدائية")
     + '<div id="colm"></div><div class="row"><button type="button" class="btn btn-primary" id="cols">حفظ</button><button type="button" class="btn" id="cold">التوزيع المقترح</button><button type="button" class="btn" id="colx">إغلاق</button></div>';
