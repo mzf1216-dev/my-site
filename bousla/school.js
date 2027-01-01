@@ -38,9 +38,6 @@
   function fill(el) {
     el.innerHTML = "<span></span>";
     el.firstChild.textContent = full();
-    /* داخل أقسام لوحة المعلّم يظهر اسمه تحت اسم المدرسة بخط الرقعة */
-    var n = teacher();
-    if (n && el.closest("#at,#log,#an,#rp,#plan")) { var p = document.createElement("p"); p.className = "schT"; p.textContent = n; p.style.cssText = "margin:8px 0 0;font:700 1.5rem/1.8 " + FONT; el.appendChild(p); }
   }
   /* بعد تعديل الاسم: من تبويب آخر، أو بالرجوع إلى صفحة محفوظة */
   function refresh() { paint(); [].forEach.call(document.querySelectorAll(".schbox"), fill); }
@@ -52,7 +49,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     paint();
     /* لوحة المعلّم: سجل الدرجات، والتحليل والرسم البياني، والتقارير، والخطة العلاجية */
-    ["at", "log", "an", "rp", "plan"].forEach(function (id) { var sec = document.getElementById(id); if (sec && !sec.querySelector(".schbox")) sec.insertAdjacentHTML("afterbegin", '<div class="schbox"></div>'); });
+    ["log", "an", "rp", "plan"].forEach(function (id) { var sec = document.getElementById(id); if (sec && !sec.querySelector(".schbox")) sec.insertAdjacentHTML("afterbegin", '<div class="schbox"></div>'); });
     scan();
   });
 })();

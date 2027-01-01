@@ -3288,12 +3288,12 @@ n.addEventListener("click",function(e){if(e.target.closest("[data-t]"))set("")})
 var k=document.createElement("button");k.type="button";k.id="grpBack";k.textContent="عودة";document.body.appendChild(k);
 k.addEventListener("click",function(){var on=n.querySelector(":scope>.on");if(!on){set("");window.scrollTo(0,0);return}
 var g=G.filter(function(x){return on.matches(x[3])})[0];document.getElementById("bkBtn").click();if(g)set(g[1])})})()</script>
-<script>/* خانة اسم مدير المدرسة في «التقارير»: يكتبها المعلّم مرة واحدة */
-document.addEventListener("DOMContentLoaded",function(){var box=document.querySelector("#rp>.schbox");if(!box)return;
+<script>/* خانة اسم مدير المدرسة في آخر «التقارير»: يكتبها المعلّم مرة واحدة */
+document.addEventListener("DOMContentLoaded",function(){var box=document.getElementById("rp");if(!box)return;
 var l=document.createElement("label");l.className="mgrL";l.textContent="اسم مدير المدرسة";var i=document.createElement("input");i.id="mgr";i.maxLength=60;i.placeholder="اكتب اسم المدير";
 try{i.value=localStorage.getItem("bousla_mgr_ar4")||""}catch(e){}
 i.addEventListener("input",function(){try{localStorage.setItem("bousla_mgr_ar4",i.value.replace(/[<>"'&`\\]/g,""))}catch(e){}if(window.SCHOOL)SCHOOL.refresh()});
-l.appendChild(i);box.after(l)});</script>
+l.appendChild(i);box.appendChild(l)});</script>
 <style>.mgrL{display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px auto 16px;max-width:376px;font-weight:800}.mgrL input{width:100%;box-sizing:border-box;text-align:center;padding:8px 16px;border:2px solid #2a4170;border-radius:999px;background:#fff9f0;color:#2a4170;font:700 1.25rem/1.8 'Aref Ruqaa','El Messiri',serif}@media print{.mgrL{display:none!important}}</style>
 <script src="../contrast.js"></script>
 <script>/* فتح قسم مباشرة من صفحة «رحلتي»: #bl أو #plan */addEventListener("load",function(){var h=location.hash.slice(1);if(h==="bl"||h==="plan"){var b=document.querySelector('nav .btn[data-t="'+h+'"]');if(b)setTimeout(function(){b.click();b.scrollIntoView({block:"start"})},300)}})</script>
