@@ -297,7 +297,7 @@ setTimeout(function(){var a=document.getElementById("auth");if(a&&!a.innerHTML.t
 <script>/* الأحياء والكيمياء: بلا رصد في المسودة ولا ألعاب، فيُخفى مدخلاهما */
 if(window.SEC){var sx=document.createElement("style");sx.textContent='html.sec .door.d2,html.sec #awc a{display:none!important}';document.head.appendChild(sx);
 [].forEach.call(document.querySelectorAll("li,li b"),function(x){if(x.textContent.indexOf("المسودة")>-1){var li=x.closest("li");if(li.closest("details.help"))li.textContent="من «النتائج والرابط» تتابع إجابات طلابك.";else li.hidden=true}});
-var d1=document.querySelector(".door.d1");d1.setAttribute("aria-label","أوراق العمل والاختبارات");[].forEach.call(d1.querySelectorAll(".tx b"),function(b){if(b.textContent=="العبها صح")b.remove()})}</script>
+}</script>
 <script src="../plan.js?v=2"></script>
 <script type="module" src="rasd.js?v=mz2"></script>
 <script type="module">
@@ -389,7 +389,7 @@ function resetSheets() {
   if (GIFT) { $("types").insertBefore(GIFT, $("types").children[2] || null); $("types").style.gridTemplateColumns = "repeat(2,1fr)"; GIFT.style.cssText = "grid-column:1/-1;margin:0"; }
   markType();
   /* زر ظاهر للتحدي بين أنواع الأوراق */
-  if (window.RAKIB && !SEC && !$("rkGo")) {
+  if (window.RAKIB && !$("rkGo")) {
     const cards = (AR4 ? [["imla","✍️","أملِها صح","التاء والهمزات"],["jumal","🧩","ركّبها صح","رتّب الجملة"],["shakl","<span class=\"hrk\">بُ</span>","شكّلها صح","اضبط آخر الكلمة"]] : [["jumal","🧩","ركّبها صح","رتّب الجملة"]]);
     $("types").insertAdjacentHTML("beforebegin", '<button type="button" id="rkGo" aria-expanded="false">العبها صح<small>اضغط واختر اللعبة</small></button><div id="rkMenu" hidden>'+cards.map((c,i) => '<button type="button" data-k="'+c[0]+'" style="--i:'+i+'"><i aria-hidden="true">'+c[1]+'</i><b>'+c[2]+'</b><small>'+c[3]+'</small></button>').join("")+'</div>');
     $("rkGo").onclick = () => { const m = $("rkMenu"); m.hidden = !m.hidden; $("rkGo").setAttribute("aria-expanded", !m.hidden); };
@@ -672,7 +672,7 @@ document.addEventListener("click", async e => {
     st.msg = "تغيّر الهدف "+hdg(st.k+1)+" وجاءت أسئلته من بنك درسه."; oeDraw(box, st);
   }
 });
-const rkKey = () => AR4 ? "bousla_rakib_ar4" : "bousla_rakib";
+const rkKey = () => SEC ? "bousla_rakib" : AR4 ? "bousla_rakib_ar4" : "bousla_rakib";
 function rkMine() { try { return JSON.parse(localStorage.getItem(rkKey())) || {}; } catch (e) { return {}; } }
 function rkSave() {
   sync(); const n = $("rk").value; if (!n) return;
@@ -687,7 +687,7 @@ function rkReset() {
 /* شاشة التحدي المستقلة: ثلاث خطوات لا غير */
 let rkKind = "jumal";
 const RKN = {imla:"أملِها صح", jumal:"ركّبها صح", shakl:"شكّلها صح"};
-const rkSet = k => k === "imla" ? window.IMLA : k === "shakl" ? window.SHAKL : AR4 ? window.RAKIB : window.RAKIB9;
+const rkSet = k => k === "imla" ? window.IMLA : k === "shakl" ? window.SHAKL : SEC ? (window.RAKIB_SEC||{})[SEC] : AR4 ? window.RAKIB : window.RAKIB9;
 function rkScreen(kind) {
   rkKind = kind; newSheet("ws");
   const e = $("edit"), w = document.createElement("div"), sel = $("rk"), row = $("rkb"), msg = $("rkm"), old = sel.closest(".pbx");
@@ -935,6 +935,7 @@ async function results(w) {
 </script>
 <div id="shBox"></div>
 <script src="rakib.js"></script>
+<script src="rakib-sec.js"></script>
 <script src="imla.js?v=1"></script>
 <script src="shakl.js?v=2"></script>
 <script src="match.js?v=2"></script>
