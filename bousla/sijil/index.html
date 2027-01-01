@@ -801,7 +801,7 @@ html body nav#nav .btn:nth-child(9){animation-delay:1.14s}
 html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
 @media(prefers-reduced-motion:reduce){html body nav#nav .btn{animation:none}}
 </style>
-<header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><h1>لوحة المعلّم</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
+<header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><h1>لوحة المعلّم</h1><p class="hname" id="hName" hidden></p><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
 <section class="cfg" id="hdr"><label>الشعبة<select id="cls"><option>الكل</option><option>ثالث 1</option><option>ثالث 2</option><option>ثالث 3</option></select></label><label>الفترة الدراسية<input id="sem" type="text" list="semL" placeholder="اكتب أو اختر" autocomplete="off"><datalist id="semL"><option value="الأولى"><option value="الثانية"></datalist></label><label>الفترة<select id="per"><option value="1">الفترة الأولى</option><option value="2" disabled>الفترة الثانية (مغلقة)</option></select></label><label class="wlb"><span>تقويم الطالب</span><select id="exm"><option value="">تقويم مستمر</option><option value="1">اختبار نهاية الفترة الدراسية الأولى</option><option value="2">اختبار نهاية الفترة الدراسية الثانية</option></select></label></section><div id="exmN" class="box" style="display:none;margin:8px 0;text-align:center"></div>
 <div id="al" class="hide"></div>
@@ -3275,6 +3275,9 @@ html body nav#nav:not(:has(>.on))>[data-t="plan"][data-t="plan"]::before{content
 /* التكرار مرفوض: لا سطر يعيد الأسبوع تحت «الحصة»، ولا عنوان ثانٍ للحضور، ولا «تابع» يكرر الأيقونات */
 @media screen{html body #atWd,html body #at>section>h2,html body main #wel #wGo{display:none!important}}
 body.sec :is(nav#nav>[data-t="ls"],nav#nav>[data-t="bl"],nav#nav>[data-t="md"],#goRasd,#drGo,#drN){display:none!important}
+/* لا لوحة ترحيب ولا تسجيل اسم داخل اللوحة: الاسم مسجّل عند الدخول، ويظهر في رأسها */
+html body main #wel{display:none!important}
+html body header.ban .hname{margin:8px 0;font:700 1.5rem/1.8 'Aref Ruqaa','El Messiri',serif;color:inherit}
 @media print{.grpB,#grpBack{display:none!important}}</style>
 <script>(function(){var n=document.getElementById("nav"),G=[["trkB","trk","متابعة الطلاب - الرصد",'[data-t="at"],[data-t="log"],#stBtn'],["anlB","anl","تحليل المستوى وتقييمه",'[data-t="an"],[data-t="rp"],[data-t="plan"]']],first=n.firstChild;
 function set(c){G.forEach(function(g){var on=g[1]===c;n.classList.toggle(g[1],on);document.getElementById(g[0]).setAttribute("aria-expanded",on)})}
@@ -3286,6 +3289,8 @@ n.addEventListener("click",function(e){if(e.target.closest("[data-t]"))set("")})
 var k=document.createElement("button");k.type="button";k.id="grpBack";k.textContent="عودة";document.body.appendChild(k);
 k.addEventListener("click",function(){var on=n.querySelector(":scope>.on");if(!on){set("");window.scrollTo(0,0);return}
 var g=G.filter(function(x){return on.matches(x[3])})[0];document.getElementById("bkBtn").click();if(g)set(g[1])})})()</script>
+<script>/* اسم المعلّم كما سجّله عند الدخول، للعرض فقط */
+(function(){function show(){var e=document.getElementById("hName"),n="";try{n=(localStorage.getItem("bousla_tname")||"").trim()}catch(x){}e.textContent=n?"أ. "+n:"";e.hidden=!n}show();addEventListener("load",show);addEventListener("pageshow",show)})()</script>
 <script src="../contrast.js"></script>
 <script>/* فتح قسم مباشرة من صفحة «رحلتي»: #bl أو #plan */addEventListener("load",function(){var h=location.hash.slice(1);if(h==="bl"||h==="plan"){var b=document.querySelector('nav .btn[data-t="'+h+'"]');if(b)setTimeout(function(){b.click();b.scrollIntoView({block:"start"})},300)}})</script>
 <script>
