@@ -3397,6 +3397,11 @@ html body main #md#md #mdV>*{text-align:center}
 html body main #md#md #mdV .btn{min-width:96px}
 /* شاشة الاختيار قبل الدخول: أزرار متساوية */
 html body main #gate#gate .gq>div{display:grid!important;grid-template-columns:repeat(2,1fr);gap:8px}
+/* التكرار مرفوض: شعار بوصلة في رأس الصفحة وحده، فلا يعاد بجانب «قبل أن تبدأ» */
+html body main #gate#gate h2::before{content:none!important;display:none!important}
+/* على الشاشة العريضة: المجموعات الأربع في صفين، لتظهر الشاشة كاملة مع زر «ابدأ» دون تمرير */
+@media screen and (min-width:900px){html body main #gate#gate .gg{display:grid!important;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;width:100%;max-width:800px;margin-inline:auto}
+html body main #gate#gate .gg>.gq{max-width:none;height:100%!important;justify-content:center}}
 /* ثلاثة أعمدة حين يكون العدد ٣ أو ٥ فأكثر، فلا يبقى زر وحده ولا صف ناقص من أربعة */
 html body main #gate#gate .gq>div:is(:has(>:nth-child(3):last-child),:has(>:nth-child(5))){grid-template-columns:repeat(3,1fr)}
 html body main #gate#gate .gq{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}
