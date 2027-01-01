@@ -3336,6 +3336,8 @@ n.addEventListener("click",function(e){if(e.target.closest("[data-t]"))set("")})
 if(!window.SEC){var d=document.createElement("a");d.className="btn";d.id="rsdB";d.textContent="مسودة الرصد";
 var go=function(){var c="";try{c=localStorage.getItem("bousla_cls")||""}catch(e){}d.href="../awraq/?"+(window.AR4?"s=ar4&":"")+"from=sijil"+(c?"&c="+encodeURIComponent(c):"")+"#rasd"};
 go();d.addEventListener("click",go);var after=n.querySelector('[data-t="log"]');n.insertBefore(d,after.nextSibling)}
+/* الرجوع من المسودة يفتح «متابعة الطلاب» كما كانت */
+if(location.hash==="#trk"){set("trk");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 var k=document.createElement("button");k.type="button";k.id="grpBack";k.textContent="عودة";document.body.appendChild(k);
 k.addEventListener("click",function(){var on=n.querySelector(":scope>.on");if(!on){set("");window.scrollTo(0,0);return}
 var g=G.filter(function(x){return on.matches(x[3])})[0];document.getElementById("bkBtn").click();if(g)set(g[1])})})()</script>
