@@ -154,6 +154,8 @@
     "#bkpS .w{max-width:640px;margin:auto;display:flex;flex-direction:column;gap:12px}#bkpS p{margin:0;color:var(--bkt)!important}" +
     "#bkpS h2{font:400 2rem/1.5 Lalezar,Cairo,sans-serif!important;margin:0;color:var(--bkt)!important;background:none!important;border:0!important;padding:0!important}" +
     "#bkpS button,#bkpS a.b,#nav#nav .bkpb{font:800 1.125rem Cairo,sans-serif!important;min-height:52px;border-radius:999px!important;border:2px solid var(--bkt)!important;background:var(--bkt)!important;color:var(--bkb)!important;cursor:pointer;width:100%;padding:8px 16px;text-decoration:none;box-sizing:border-box;margin:0}" +
+    "#nav#nav .bkst{flex:1 1 100%;width:100%;min-height:48px;margin-top:8px;padding:8px 16px;border-radius:999px!important;border:2px solid #fff9f0!important;outline:2px solid #9a3b4a;background:#9a3b4a!important;color:#fff9f0!important;-webkit-text-fill-color:#fff9f0;font:800 1rem Cairo,sans-serif!important;cursor:pointer}" +
+    "#nav#nav .bkst.ok{background:#2e6a5a!important;outline-color:#2e6a5a}" +
     "#nav#nav .bkpb{flex:1 1 100%;margin-top:8px}#bkpS button.bkalt{background:var(--bkb)!important;color:var(--bkt)!important}#bkpS button:disabled{opacity:.6;cursor:default}" +
     "#bkpS .bkcard{background:var(--bkc)!important;color:var(--bkt);border:2px solid var(--bkt);border-radius:16px;padding:8px 16px}" +
     "#bkpS table{width:100%!important;min-width:0!important;table-layout:fixed;border-collapse:collapse;margin:0;background:var(--bkb)!important}" +
@@ -251,6 +253,7 @@
       a.href = u; a.download = "bousla-backup-" + SUB + "-" + day(now) + mark + ".json"; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
       localStorage.setItem(OWNER, fp); localStorage.setItem(LAST, String(now.getTime())); localStorage.setItem("bousla_bk_at", String(now.getTime()));
+      mark();
     } catch (e) { return say("تعذّر تنزيل الملف في هذا المتصفح."); }
     home("طُلب تنزيل الملف " + a.download + ". تأكد أنه ظهر في التنزيلات، واحتفظ به في مكان خاص.");
   }
@@ -316,11 +319,21 @@
   /* تُعاد الصفحة لتقرأ البيانات الجديدة، ثم تظهر النتيجة */
   function done(msg) { try { sessionStorage.setItem(FLASH, msg); } catch (e) {} location.reload(); }
 
+  function mark() {
+    var el = document.querySelector("#nav .bkst"); if (!el) return;
+    var t = +get("bousla_bk_at") || 0, ok = t > 0 && Date.now() - t < 864e5;
+    el.classList.toggle("ok", ok);
+    el.textContent = ok ? "✓ نسختك الاحتياطية محفوظة" : "! اعتمد نسخة احتياطية الآن";
+  }
   var nav = document.getElementById("nav");
   if (!nav) return;
   var btn = document.createElement("button");
   btn.type = "button"; btn.className = "btn pgl bkpb"; btn.textContent = "النسخة الاحتياطية"; btn.onclick = function (e) { e.stopPropagation(); open(); };
   nav.appendChild(btn);
+  /* حالة النسخة فوق الزر: خضراء ٢٤ ساعة من آخر تنزيل، ثم حمراء تنبّه */
+  var st = document.createElement("button");
+  st.type = "button"; st.className = "btn bkst"; st.onclick = btn.onclick; nav.insertBefore(st, btn);
+  mark(); setInterval(mark, 60000); document.addEventListener("visibilitychange", mark);
   var msg = ""; try { msg = sessionStorage.getItem(FLASH) || ""; sessionStorage.removeItem(FLASH); } catch (e) {}
   if (msg) { screen("<p>جارٍ التحقق من الحساب…</p>"); account().then(function (id) { fp = id; home(msg); }, function () { screen('<p class="bkcard bkgood">' + esc(msg) + "</p>"); }); }
 })();
