@@ -361,4 +361,9 @@ mood();
 $("more").onclick=function(){var o=$("top").hidden;$("top").hidden=!o;this.setAttribute("aria-expanded",o);this.textContent=o?"✕ أخفِ المزيد":"المزيد متى أردت"};
 window.grow_=grow;
 </script>
-<script src="hub.js?v=7"></script><script src="../from-panel.js"></script></body></html>
+<script src="hub.js?v=7"></script><script src="../from-panel.js"></script><script>/* الأحياء والكيمياء: العودة إلى ملف المادة، ويبقى رمز المادة في التنقل */
+(function(){var s=(location.search.match(/[?&]s=(bio2|chm2)(&|$)/)||[])[1];if(!s)return;
+[].forEach.call(document.querySelectorAll("a[href]"),function(a){var h=a.getAttribute("href");
+if(/^\.\.\/#p[12]$/.test(h))a.setAttribute("href","../thanawi/?s="+s);else if(/^\.\.\/(rihla|injaz|shahada|sijil)\/$/.test(h))a.setAttribute("href",h+"?s="+s)})})();
+</script>
+</body></html>
