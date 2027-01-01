@@ -3294,6 +3294,13 @@ html body nav#nav:not(:has(>.on))>[data-t="plan"][data-t="plan"]::before{content
 body.sec :is(nav#nav>[data-t="ls"],nav#nav>[data-t="bl"],nav#nav>[data-t="md"],#goRasd,#drGo,#drN){display:none!important}
 /* لا تسجيل اسم داخل اللوحة: الاسم مسجّل عند الدخول، ويظهر أعلى لوحة الترحيب */
 html body main #wel .wcta{display:none!important}
+/* خانة الأسبوع أصغر وأضغط، ورقم الأسبوع أبرز من تاريخه */
+html body main #wel#wel .wst span.wk2{gap:0;padding:8px 16px;border-radius:12px;line-height:1.6}
+html body main #wel#wel .wst span.wk2 b{font-size:1rem;font-weight:800}
+html body main #wel#wel .wst span.wk2 i{font-size:.75rem}
+/* «رضا المستفيد» زر واضح */
+html body main #wel#wel .wfb>summary{display:flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 auto;height:auto;min-height:44px;line-height:1.5;list-style:none;padding:4px 24px!important;border:2px solid #2a4170;outline:2px solid #ffe6c2;border-radius:999px;background:#ffe6c2!important;color:#2a4170!important;-webkit-text-fill-color:#2a4170;font-size:1rem;font-weight:800;opacity:1;cursor:pointer}
+html body main #wel#wel .wfb>summary::-webkit-details-marker{display:none}html body main #wel#wel .wfb>summary::before{content:none}
 html body main #wel #wG{font:700 1.75rem/1.8 'Aref Ruqaa','El Messiri',serif}
 /* التحليل: خلاصة في نقاط ورسم واحد بلونين، دون تعدد الألوان */
 #an>*:not(#anSum):not(.anCols):not(.schbox){display:none!important}
