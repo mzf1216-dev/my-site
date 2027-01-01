@@ -329,10 +329,9 @@
   if (!nav) return;
   var btn = document.createElement("button");
   btn.type = "button"; btn.className = "btn pgl bkpb"; btn.textContent = "النسخة الاحتياطية"; btn.onclick = function (e) { e.stopPropagation(); open(); };
-  nav.appendChild(btn);
   /* حالة النسخة فوق الزر: خضراء ٢٤ ساعة من آخر تنزيل، ثم حمراء تنبّه */
   var st = document.createElement("button");
-  st.type = "button"; st.className = "btn bkst"; st.onclick = btn.onclick; nav.insertBefore(st, btn);
+  st.type = "button"; st.className = "btn bkst"; st.onclick = btn.onclick; nav.appendChild(st);   /* زر واحد للنسخ: حالته ومدخله معًا */
   mark(); setInterval(mark, 60000); document.addEventListener("visibilitychange", mark);
   var msg = ""; try { msg = sessionStorage.getItem(FLASH) || ""; sessionStorage.removeItem(FLASH); } catch (e) {}
   if (msg) { screen("<p>جارٍ التحقق من الحساب…</p>"); account().then(function (id) { fp = id; home(msg); }, function () { screen('<p class="bkcard bkgood">' + esc(msg) + "</p>"); }); }
