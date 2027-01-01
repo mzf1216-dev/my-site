@@ -74,8 +74,8 @@ import { auth, db, esc } from "../firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const app = document.getElementById("app");
-const SUBS = {g9:"الدراسات الإسلامية · ثالث متوسط", ar4:"لغتي · رابع ابتدائي", chm2:"الكيمياء ٢ · ثاني ثانوي"};
-const SHORT = {g9:"إسلامية · ثالث", ar4:"لغتي · رابع", chm2:"كيمياء · ثاني ثانوي"};
+const SUBS = {g9:"الدراسات الإسلامية · ثالث متوسط", ar4:"لغتي · رابع ابتدائي", bio2:"الأحياء ٢ · ثاني ثانوي", chm2:"الكيمياء ٢ · ثاني ثانوي"};
+const SHORT = {g9:"إسلامية · ثالث", ar4:"لغتي · رابع", bio2:"أحياء · ثاني ثانوي", chm2:"كيمياء · ثاني ثانوي"};
 const I = {
   inbox:'<svg viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg>',
   people:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1"/><path d="M16 11l2 2 4-4"/></svg>',
@@ -112,8 +112,8 @@ async function load(quiet) {
 }
 // الاسم يصل هكذا: «الاسم · المدرسة · المادة»
 function parts(t) {
-  const b = String(t.name || "").split(" · "), req = b.length > 1 && /^(لغتي|إسلامية)$/.test(b[b.length - 1]) ? b.pop() : "";
-  return {name:b[0] || "بلا اسم", school:b.slice(1).join(" · "), req:req === "لغتي" ? "ar4" : req ? "g9" : ""};
+  const b = String(t.name || "").split(" · "), req = b.length > 1 && /^(لغتي|إسلامية|أحياء|كيمياء)$/.test(b[b.length - 1]) ? b.pop() : "";
+  return {name:b[0] || "بلا اسم", school:b.slice(1).join(" · "), req:{"لغتي":"ar4", "إسلامية":"g9", "أحياء":"bio2", "كيمياء":"chm2"}[req] || ""};
 }
 function subjectsOf(t) { if (t.picks) return t.picks; if ((t.subjects || []).length) return t.subjects; const r = parts(t).req; return t.status === "pending" && r ? [r] : []; }
 const fmt = (ms, o, cal) => new Intl.DateTimeFormat("ar-SA-u-ca-" + cal, o).format(ms);

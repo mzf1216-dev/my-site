@@ -7,11 +7,11 @@
   var HOME = document.currentScript.hasAttribute("data-home");
   function want() { return !HOME || /^#(stages|elem|middle|g3|g4|cls4?|p[12])$/.test(location.hash); }
   function vis() { if (box) box.style.display = want() ? "flex" : "none"; }
-  var REQ = {g9: " · إسلامية", ar4: " · لغتي"}, pick = "";
+  var REQ = {g9: " · إسلامية", ar4: " · لغتي", bio2: " · أحياء", chm2: " · كيمياء"}, pick = "";
   try { pick = localStorage.getItem("bousla_gate_pick_ar4") || ""; } catch (e) {}
   /* الصف مجمّعًا حسب المرحلة، ثم مواد ذلك الصف. المتاح له مفتاح، وغيره «قريبًا» */
-  var GR = [["المرحلة الابتدائية", [["g4", "الصف الرابع"], ["", "الصف الخامس"], ["", "الصف السادس"]]], ["المرحلة المتوسطة", [["", "الأول المتوسط"], ["", "الثاني المتوسط"], ["m3", "الثالث المتوسط"]]]];
-  var SB = {g4: [["ar4", "لغتي الجميلة"], ["", "الدراسات الإسلامية"], ["", "الرياضيات"], ["", "العلوم"], ["", "اللغة الإنجليزية"]], m3: [["g9", "الدراسات الإسلامية"], ["", "لغتي الخالدة"], ["", "الرياضيات"], ["", "العلوم"], ["", "اللغة الإنجليزية"]]};
+  var GR = [["المرحلة الابتدائية", [["g4", "الصف الرابع"], ["", "الصف الخامس"], ["", "الصف السادس"]]], ["المرحلة المتوسطة", [["", "الأول المتوسط"], ["", "الثاني المتوسط"], ["m3", "الثالث المتوسط"]]], ["المرحلة الثانوية", [["s2", "الثاني الثانوي"]]]];
+  var SB = {g4: [["ar4", "لغتي الجميلة"], ["", "الدراسات الإسلامية"], ["", "الرياضيات"], ["", "العلوم"], ["", "اللغة الإنجليزية"]], m3: [["g9", "الدراسات الإسلامية"], ["", "لغتي الخالدة"], ["", "الرياضيات"], ["", "العلوم"], ["", "اللغة الإنجليزية"]], s2: [["bio2", "الأحياء ٢"], ["chm2", "الكيمياء ٢"]]};
   function opt(v, t) { return v ? '<option value="' + v + '">' + t + "</option>" : "<option disabled>" + t + " · قريبًا</option>"; }
   function lists() {
     var st = box.querySelector("#tgst"), g = box.querySelector("#tgg"), m = box.querySelector("#tgm2");
@@ -19,9 +19,10 @@
     function fill(el, first, list) { el.innerHTML = '<option value="">' + first + "</option>" + list.map(function (x) { return opt(x[0], x[1]); }).join(""); }
     function grades() { fill(g, "اختر صفك", st.value ? GR[st.value - 1][1] : []); g.disabled = !st.value; }
     function subs() { fill(m, "اختر مادتك", SB[g.value] || []); m.disabled = !g.value; }
-    st.innerHTML = '<option value="">اختر مرحلتك</option>' + GR.map(function (x, i) { return opt(i + 1, x[0]); }).join("") + opt("", "المرحلة الثانوية");
-    st.value = pick === "ar4" ? "1" : pick === "g9" ? "2" : ""; grades();
-    g.value = pick === "ar4" ? "g4" : pick === "g9" ? "m3" : ""; subs(); m.value = pick;
+    st.innerHTML = '<option value="">اختر مرحلتك</option>' + GR.map(function (x, i) { return opt(i + 1, x[0]); }).join("");
+    var sec = pick === "bio2" || pick === "chm2";
+    st.value = pick === "ar4" ? "1" : pick === "g9" ? "2" : sec ? "3" : ""; grades();
+    g.value = pick === "ar4" ? "g4" : pick === "g9" ? "m3" : sec ? "s2" : ""; subs(); m.value = pick;
     function keep() { pick = m.value; set("bousla_gate_pick_ar4", pick); box.querySelector("#tger").textContent = ""; }
     st.onchange = function () { grades(); subs(); keep(); };
     g.onchange = function () { subs(); keep(); };
@@ -62,10 +63,10 @@
   function fence() {
     if (!HOME || get(ON) !== "1") return;
     var o = get(OK), h = location.hash;
-    /* معلم الكيمياء: المراحل تفتح صفحته، والرجوع منها إلى الرئيسية */
-    if (o === "chm2") {
+    /* معلم الأحياء أو الكيمياء: المراحل تفتح صفحته، والرجوع منها إلى الرئيسية */
+    if (o === "chm2" || o === "bio2") {
       if (h === "#high" || h === "#h2") location.replace("#");
-      else if (want()) location.replace(home + "thanawi/?s=chm2");
+      else if (want()) location.replace(home + "thanawi/" + (o === "chm2" ? "?s=chm2" : ""));
       return;
     }
     if (!want()) return;
@@ -77,9 +78,10 @@
     if (mySchool()) location.replace(file);
   }
   if (HOME) addEventListener("hashchange", function () { vis(); fence(); });
-  if (d.indexOf("bio2-") === 0 || d.indexOf("chm2-") === 0) return; /* الأحياء والكيمياء خارج البوابة */
-  var S = d.indexOf("ar4/") === 0 || /[?&]s=ar4(&|$)/.test(location.search) ? "ar4" : "g9";
-  var NAMES = {g9: "الدراسات الإسلامية · ثالث متوسط", ar4: "لغتي · رابع ابتدائي"};
+  /* الأحياء والكيمياء: العرض من اسمه، وصفحة الثانوية من معامل الرابط */
+  var sec = d.indexOf("bio2-") === 0 ? "bio2" : d.indexOf("chm2-") === 0 ? "chm2" : location.pathname.indexOf("/thanawi/") > -1 ? (/[?&]s=chm2(&|$)/.test(location.search) ? "chm2" : "bio2") : "";
+  var S = sec || (d.indexOf("ar4/") === 0 || /[?&]s=ar4(&|$)/.test(location.search) ? "ar4" : "g9");
+  var NAMES = {g9: "الدراسات الإسلامية · ثالث متوسط", ar4: "لغتي · رابع ابتدائي", bio2: "الأحياء ٢ · ثاني ثانوي", chm2: "الكيمياء ٢ · ثاني ثانوي"};
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
   /* المفتاح ينتهي بـ _ar4 حتى لا يفصله ar4.js بين المادتين */
@@ -140,7 +142,9 @@
     t.querySelector(".tgx").onclick = function () { if (last) t.remove(); else tour(i + 1); };
   }
   function tourBtn() {
-    var b = box.querySelector("#tgtour"); if (b) b.onclick = function () { tour(0); };
+    var b = box.querySelector("#tgtour"); if (!b) return;
+    if (sec) b.remove(); /* لا صور للجولة في الأحياء والكيمياء بعد */
+    else b.onclick = function () { tour(0); };
   }
   function open() { if (box) { box.remove(); box = null; } }
   function allowed() { return HOME ? get(OK) !== "" : get(OK).split(",").indexOf(S) > -1; }
@@ -190,7 +194,7 @@
     async function verify(u) {
       if (!u || u.isAnonymous) { set(OK, ""); return signBtn(HOME ? "<p>حتى تتابع إلى الأدوات، فعّل حسابك.</p>" : "<p>ادخل بحسابك ليفتح لك المشرف مادتك.</p>"); }
       try {
-        if ((await D.getDoc(D.doc(db, "admins", u.uid))).exists()) { set(OK, "g9,ar4"); set(LOCK, ""); return open(); }
+        if ((await D.getDoc(D.doc(db, "admins", u.uid))).exists()) { set(OK, "g9,ar4,bio2,chm2"); set(LOCK, ""); return open(); }
         var ref = D.doc(db, "teachers", u.uid), t = await D.getDoc(ref);
         if (!t.exists()) {
           set(LOCK, "");
