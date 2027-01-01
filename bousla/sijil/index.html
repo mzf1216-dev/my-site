@@ -3398,6 +3398,20 @@ html body main #log#log #fch button,html body main #log#log #fch a{white-space:n
 #stp .in .chips button:has(.bnum){font-size:0!important;min-height:64px;display:flex;align-items:center;justify-content:center;margin:0}
 #stp .in .chips button .bnum{font-size:1.5rem;width:44px;height:44px;margin:0}
 }
+/* صفحات الدروس: قائمة واحدة للأقسام، و«عودة» واحدة في الأسفل، والمحتوى في الوسط */
+@media screen{
+html body main #lsl#lsl details[open]>summary [data-pn]{display:none!important}
+html body main #lsl#lsl .lbk[data-lbk],html body main #lsl#lsl [data-brx]{display:none!important}
+html body main #lsl#lsl summary{justify-content:center!important;text-align:center!important}
+html body main #lsl#lsl summary.lph{gap:8px}
+/* عند فتح فرع تختفي الإحصاءات وتوزيع الأسابيع، ويبقى الفرع وحده */
+html body main #ls#ls:has(#lsl [data-brx])>section{display:none!important}
+html body main #lsl#lsl .lpb{text-align:center}
+html body main #lsl#lsl .lpb :is(h3,h4,.sxh,.ov,p,.sub){text-align:center!important}
+html body main #lsl#lsl .lpb :is(li,.rct p){text-align:right!important}
+html body main #lsl#lsl .lpb .btn{margin-inline:auto}
+html body main #lsl#lsl .lpb .row{justify-content:center}
+}
 @media print{.grpB,#grpBack{display:none!important}}</style>
 <script>(function(){var n=document.getElementById("nav"),G=[["trkB","trk","متابعة الطلاب - الرصد",'[data-t="at"],[data-t="log"],#stBtn'],["anlB","anl","تقييم المستوى وتحليله وتقويمه",'[data-t="an"],[data-t="rp"],[data-t="plan"]']],first=n.firstChild;
 function set(c){G.forEach(function(g){var on=g[1]===c;n.classList.toggle(g[1],on);document.getElementById(g[0]).setAttribute("aria-expanded",on)})}
@@ -3413,7 +3427,9 @@ go();d.addEventListener("click",go);var after=n.querySelector('[data-t="log"]');
 /* الرجوع من المسودة يفتح «متابعة الطلاب» كما كانت */
 if(location.hash==="#trk"){set("trk");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 var k=document.createElement("button");k.type="button";k.id="grpBack";k.textContent="عودة";document.body.appendChild(k);
-k.addEventListener("click",function(){var on=n.querySelector(":scope>.on");if(!on){set("");window.scrollTo(0,0);return}
+k.addEventListener("click",function(){var on=n.querySelector(":scope>.on");
+/* داخل «المنهج»: ترجع من القسم إلى الدرس، ثم إلى قائمة الدروس، ثم إلى الفروع، ثم إلى اللوحة */
+if(on&&on.getAttribute("data-t")==="ls"){var L=document.getElementById("lsl"),x=L.querySelector("details.lpn[open]>summary .lbk")||L.querySelector("details[open]:not(.lpn)>summary .lbk[data-lbk]")||L.querySelector("[data-brx]");if(x){x.click();return}}if(!on){set("");window.scrollTo(0,0);return}
 var g=G.filter(function(x){return on.matches(x[3])})[0];document.getElementById("bkBtn").click();if(g)set(g[1])})})()</script>
 <script>/* خانة اسم مدير المدرسة في آخر «التقارير»: يكتبها المعلّم مرة واحدة */
 document.addEventListener("DOMContentLoaded",function(){var box=document.getElementById("rp");if(!box)return;
