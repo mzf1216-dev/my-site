@@ -112,10 +112,14 @@ async function load(quiet) {
 }
 // الاسم يصل هكذا: «الاسم · المدرسة · المادة»
 function parts(t) {
-  const b = String(t.name || "").split(" · "), req = b.length > 1 && /^(لغتي|إسلامية|أحياء|كيمياء)$/.test(b[b.length - 1]) ? b.pop() : "";
-  return {name:b[0] || "بلا اسم", school:b.slice(1).join(" · "), req:{"لغتي":"ar4", "إسلامية":"g9", "أحياء":"bio2", "كيمياء":"chm2"}[req] || ""};
+  const b = String(t.name || "").split(" · "), last = b.length > 1 ? b[b.length - 1] : "", AR = {"لغتي":"ar4", "إسلامية":"g9", "أحياء":"bio2", "كيمياء":"chm2"};
+  let reqs = [];
+  if (AR[last]) reqs = [AR[last]];
+  else if (/^(g9|ar4|bio2|chm2)(\+(g9|ar4|bio2|chm2))+$/.test(last)) reqs = last.split("+");
+  if (reqs.length) b.pop();
+  return {name:b[0] || "بلا اسم", school:b.slice(1).join(" · "), reqs};
 }
-function subjectsOf(t) { if (t.picks) return t.picks; if ((t.subjects || []).length) return t.subjects; const r = parts(t).req; return t.status === "pending" && r ? [r] : []; }
+function subjectsOf(t) { if (t.picks) return t.picks; if ((t.subjects || []).length) return t.subjects; return t.status === "pending" ? parts(t).reqs : []; }
 const fmt = (ms, o, cal) => new Intl.DateTimeFormat("ar-SA-u-ca-" + cal, o).format(ms);
 function when(ms) {
   if (!ms) return "بلا تاريخ";
