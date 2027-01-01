@@ -2,7 +2,7 @@
    ينقلب تلقائيًا إلى اللون المعاكس. للشاشة فقط. */
 (function(){
 var NAVY="--bg:#2a4170;--card:#2a4170;--tx:#fff3e0;--mut:#ffecce;--bd:#2a4170;--bd2:#6381c5;--ac:#ffe6c2;--soft:#2a4170;--ac-ink:#2a4170;--c-blue:#ffd898;--c-navy:#ffd898;--c-teal:#ffe6c2;--c-orange:#6381c5;--c-purple:#ffd898;--c-green:#ffd898;--c-red:#e7a0a8;--ok:#8fc7b2;--bad:#e7a0a8;--bad-soft:#4a2a3c;--on-ac:#1c2b4b;--th-bg:#2a4170;--field:#2a4170;--field-bd:#6381c5;color-scheme:dark;";
-var CREAM="--bg:#fff6e8;--card:#fff6e8;--tx:#2a4170;--mut:#2a4170;--bd:#ffdba1;--bd2:#6381c5;--ac:#2a4170;--soft:#ffeac8;--ac-ink:#fff;--c-blue:#2a4170;--c-navy:#2a4170;--c-teal:#2a4170;--c-orange:#2a4170;--c-purple:#2a4170;--c-green:#2a4170;--c-red:#9a3b4a;--ok:#2e6a5a;--bad:#9a3b4a;--bad-soft:#f6e7e4;--on-ac:#fff;--th-bg:#ffe4b8;--field:#fffefb;--field-bd:#6381c5;color-scheme:light;";
+var CREAM="--bg:#fff6e8;--card:#fff6e8;--tx:#2a4170;--mut:#2a4170;--bd:#ffdba1;--bd2:#6381c5;--ac:#2a4170;--soft:#ffeac8;--ac-ink:#fff9f0;--c-blue:#2a4170;--c-navy:#2a4170;--c-teal:#2a4170;--c-orange:#2a4170;--c-purple:#2a4170;--c-green:#2a4170;--c-red:#9a3b4a;--ok:#2e6a5a;--bad:#9a3b4a;--bad-soft:#f6e7e4;--on-ac:#fff9f0;--th-bg:#ffe4b8;--field:#fffefb;--field-bd:#6381c5;color-scheme:light;";
 var F='html body [data-flip][data-flip]',css="@media screen{"+
 F+'[data-flip="navy"]{'+NAVY+'background:#2a4170!important;color:#fff3e0!important;border-color:#6381c5!important}'+
 F+'[data-flip="cream"]{'+CREAM+'background:#fff3e0!important;color:#2a4170!important;border-color:#6381c5!important}'+

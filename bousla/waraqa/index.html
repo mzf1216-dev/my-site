@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.8 var(--font)}
 main{max-width:720px;margin:0 auto;padding:0 12px 28px}
-.hero{background:linear-gradient(135deg,var(--brand),var(--ac2) 60%,var(--c-blue));color:#fff;margin:0 -12px 14px;padding:22px 18px 26px;border-radius:0 0 24px 24px;text-align:center}
+.hero{background:linear-gradient(var(--brand),var(--brand));color:#fff9f0;margin:0 -12px 14px;padding:22px 18px 26px;border-radius:0 0 24px 24px;text-align:center}
 .hero small{display:block;opacity:.85;font-size:.85rem;letter-spacing:.3px}
 .hero h1{font-size:1.45rem;margin:6px 0 2px;line-height:1.5}
 .hero .ls{opacity:.92;font-size:.95rem}
@@ -23,7 +23,7 @@ h1{font-size:1.35rem;margin:0 0 4px}
 .prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 2px 10px;margin:0 -2px 6px}
 .prog .t{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:4px}
 .prog .bar{height:9px;background:var(--bd);border-radius:var(--r-pill);overflow:hidden}
-.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:var(--r-pill);transition:width .25s}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(var(--ac2),var(--ac2));border-radius:var(--r-pill);transition:width .25s}
 .q .qh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
 /* ثالث متوسط: رقم السؤال داخل حرف الباء (من components.css)؛ الدائرة تبقى لرابع ابتدائي */
 html:not(.g3) .q .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--ac-ink);font-weight:700;display:grid;place-items:center;font-size:.95rem;margin-top:2px}
@@ -41,7 +41,7 @@ label.opt:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--ac)
 .row{margin-top:10px}
 .secs{display:flex;flex-direction:column;gap:6px;margin-top:10px;align-items:center}
 .sc{background:#ffffff26;border-radius:var(--r-md);padding:3px 12px;font-size:.88rem;line-height:1.6}
-.sc b{background:#fff;color:var(--uc);border-radius:var(--r-pill);padding:0 10px;margin-inline-end:4px;font-weight:700}
+.sc b{background:#fff9f0;color:var(--uc);border-radius:var(--r-pill);padding:0 10px;margin-inline-end:4px;font-weight:700}
 .tm{font-weight:700;color:var(--ac)} .tm.low{color:var(--bad);animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.4}}
 body.secure{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -53,12 +53,12 @@ textarea.field{min-height:110px}
 .gm-n{display:flex;justify-content:space-between;gap:10px;margin:12px 0}.gm-n button{flex:1}.gm-n [hidden],.card[hidden]{display:none!important}
 .mz{display:flex;flex-direction:column;gap:8px;margin-top:8px}.mz-h{font-weight:800;color:var(--ac)}
 .mz-a,.mz-b{display:flex;gap:8px;align-items:center;padding:8px 10px;border:2px solid var(--bd);border-radius:14px;background:var(--card)}
-.mz-a>b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2a4170;color:#fff}
+.mz-a>b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2a4170;color:#fff9f0}
 .mz-b{flex-wrap:wrap}.mz-b>span:nth-child(2){flex:1;font-weight:700}
-.mz-box{flex:none;width:48px;height:48px;border-radius:12px;border:3px dashed #2a4170;background:#fff;color:#2a4170;font:800 1.4rem Cairo,sans-serif;cursor:pointer}
+.mz-box{flex:none;width:48px;height:48px;border-radius:12px;border:3px dashed #2a4170;background:#fff9f0;color:#2a4170;font:800 1.4rem Cairo,sans-serif;cursor:pointer}
 .mz-box:not([data-v="0"]){border-style:solid;border-color:#2a4170;background:#fff3e0}
 .mz-n{display:flex;gap:10px;justify-content:center;width:100%}.mz-n[hidden]{display:none}
-.mz-n button{width:56px;height:46px;border-radius:12px;border:2px solid #2a4170;background:#2a4170;color:#fff;font:800 1.3rem Cairo,sans-serif;cursor:pointer}
+.mz-n button{width:56px;height:46px;border-radius:12px;border:2px solid #2a4170;background:#2a4170;color:#fff9f0;font:800 1.3rem Cairo,sans-serif;cursor:pointer}
 .rk-a{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:8px;border:3px dashed #2a4170;border-radius:16px;margin-bottom:10px}
 .rk-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 html body .rk .rk-w{font:800 1.2rem/1.6 Cairo,sans-serif;min-height:44px;padding:4px 18px;border:2px solid #2a4170;border-radius:14px;background:#ffe6c2!important;color:#2a4170!important;cursor:pointer;animation:rkP .35s ease}

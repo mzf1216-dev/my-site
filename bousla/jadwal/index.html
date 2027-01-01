@@ -25,18 +25,18 @@ td .field{width:100%;margin:1px 0;font-size:12px;padding:5px;border-radius:var(-
 .day{width:calc(50% - 8px);min-width:0;box-sizing:border-box;padding:0 12px 12px;scroll-margin:12px}
 .day .open-b{min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .ph1{font:700 23px/1.5 "El Messiri",var(--font)}.sum{font-size:16px}.now{font-style:normal;font-size:15px;font-weight:800;color:#2a4170}.open-b .bnum{--bnum:#2a4170}
-.open-b small.tap{display:inline-block;margin-top:auto;font-size:13px;padding:1px 14px;border-radius:99px;background:#2a4170;color:#fff;opacity:1;animation:tap 1.8s ease-in-out infinite}
+.open-b small.tap{display:inline-block;margin-top:auto;font-size:13px;padding:1px 14px;border-radius:99px;background:#2a4170;color:#fff9f0;opacity:1;animation:tap 1.8s ease-in-out infinite}
 @keyframes tap{50%{transform:scale(1.1)}}@media (prefers-reduced-motion:reduce){.open-b small.tap{animation:none}}
 .full[open]{position:fixed;inset:0;margin:auto;width:min(820px,94vw);max-width:94vw;max-height:94vh;box-sizing:border-box;overflow:auto;cursor:pointer}
 .full::backdrop{background:rgba(11,17,31,.75)}
 .full table{width:100%}.mk{position:absolute;top:8px;right:14px;width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #2a4170}@media (max-width:700px){.mk{width:34px;height:34px;right:10px}}.full[open] td{height:clamp(38px,6.5vh,56px)}
 .full #chk{margin-top:6px}.full #chk .warn,.full #chk .ok{color:var(--bg)!important}
-.shutb{display:block;margin:10px auto 0 0;margin-right:0;margin-left:auto;font:800 20px "El Messiri",var(--font);padding:8px 40px;border-radius:99px;border:3px solid #fff;background:#2a4170;color:#fff;cursor:pointer}
+.shutb{display:block;margin:10px auto 0 0;margin-right:0;margin-left:auto;font:800 20px "El Messiri",var(--font);padding:8px 40px;border-radius:99px;border:3px solid #fff9f0;background:#2a4170;color:#fff9f0;cursor:pointer}
 .ln .les em{font-style:normal;color:var(--ac)}.ln label.les{display:flex;align-items:center;gap:8px}.ln label.les>span{white-space:nowrap}.ln label.les select{flex:1;min-width:0;font:800 16px var(--font);padding:8px;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--tx);cursor:pointer}
 .back-o{display:block;width:100%;margin-top:8px;font:800 18px var(--font);padding:10px;border-radius:14px;border:3px solid #2a4170;background:var(--bg);color:var(--tx);cursor:pointer}
 .keep{border:0;background:none;color:inherit;font:700 14px var(--font);text-decoration:underline;margin-top:6px;cursor:pointer}
 .day.today{box-shadow:0 0 0 6px rgba(42,65,112,.35),0 10px 24px rgba(0,0,0,.2)}
-.tag{display:inline-block;margin:-2px 0 6px;padding:3px 34px;border-radius:0 0 18px 18px;background:#2a4170;color:#fff;font:700 24px/1.5 "El Messiri",var(--font)}
+.tag{display:inline-block;margin:-2px 0 6px;padding:3px 34px;border-radius:0 0 18px 18px;background:#2a4170;color:#fff9f0;font:700 24px/1.5 "El Messiri",var(--font)}
 .open-b{display:block;width:100%;border:0;background:none;color:inherit;font:800 18px/1.6 var(--font);cursor:pointer;padding:6px}
 .open-b small{display:block;font-size:15px;font-weight:700;opacity:.85}
 .ln{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;align-items:center;background:var(--bg);color:var(--tx);border-radius:14px;padding:8px 10px;margin-top:8px;text-align:right}
@@ -51,7 +51,7 @@ td .field{width:100%;margin:1px 0;font-size:12px;padding:5px;border-radius:var(-
 .menu button:disabled{cursor:not-allowed;background:var(--soft);color:var(--mut);box-shadow:inset 0 0 12px rgba(0,0,0,.18)}
 .addp{margin-top:10px}.addp>summary{background:none!important;color:inherit!important;border:2px dashed currentColor!important;font-size:17px!important;padding:10px!important}
 .addp>summary:after{content:""}.grid7[class]{position:static;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
-.acts{display:flex;gap:8px;margin-top:10px}.acts button{flex:1;font:800 18px var(--font);padding:10px;border-radius:14px;border:2px solid #fff;background:#2a4170;color:#fff;cursor:pointer}.acts button.x{flex:0 0 auto;background:none;color:inherit;border-color:currentColor;padding-inline:18px}
+.acts{display:flex;gap:8px;margin-top:10px}.acts button{flex:1;font:800 18px var(--font);padding:10px;border-radius:14px;border:2px solid #fff9f0;background:#2a4170;color:#fff9f0;cursor:pointer}.acts button.x{flex:0 0 auto;background:none;color:inherit;border-color:currentColor;padding-inline:18px}
 .msg{font-weight:800;margin-top:8px}.msg:empty{display:none}
 .full{padding:0 12px 12px;text-align:center}.full table{border-collapse:separate;border-spacing:4px}
 .full th{background:none;border:0;color:inherit;font-size:16px}.full th .bnum{color:#2a4170;--bnum:#2a4170}
@@ -69,7 +69,7 @@ html body main #chk .warn{color:var(--bad)}
 .day .now,.day .open-b .bnum,.day .add,.day .msg{--ob:color-mix(in srgb,var(--bg) 55%,#2a4170)}.day .now{color:var(--ob)}.day .open-b .bnum{--bnum:var(--ob);color:var(--bg)}
 /* الجوال: «عودة» في آخر الصفحة لا تطفو فوق البطاقات */
 @media screen and (max-width:899px){html body main a.homeback.bkx.bkx{position:static!important;width:max-content;max-width:100%;margin:20px auto 0}html body:has(.bkx) main{padding-bottom:80px}}
-.qsm{display:inline-grid;vertical-align:middle;text-align:center;padding:2px 20px;border-radius:50%/50%;background:#2a4170;color:#fff;border:2px solid #ffe6c2;line-height:1.7}
+.qsm{display:inline-grid;vertical-align:middle;text-align:center;padding:2px 20px;border-radius:50%/50%;background:#2a4170;color:#fff9f0;border:2px solid #ffe6c2;line-height:1.7}
 .qsm span{grid-area:1/1;white-space:nowrap;animation:qsm 5.4s ease-in-out infinite}.qsm span:nth-child(2){animation-delay:-3.6s}.qsm span:nth-child(3){animation-delay:-1.8s}
 @keyframes qsm{0%{opacity:0;transform:translateY(9px) scale(.8)}6%,29%{opacity:1;transform:none}35%,100%{opacity:0;transform:translateY(-9px) scale(.8)}}
 @media (prefers-reduced-motion:reduce){.qsm{display:inline-block}.qsm span{animation:none}.qsm span+span::before{content:" "}}

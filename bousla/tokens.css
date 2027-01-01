@@ -2,16 +2,16 @@
 :root{
   color-scheme:light;
   /* ألوان */
-  --bg:#fff6e8; --card:#fff; --tx:#2a4170; --mut:#5d6579;
+  --bg:#fff6e8; --card:#fff9f0; --tx:#2a4170; --mut:#4b5d85;
   --bd:#ffe2b3; --bd2:#6381c5;
   --ac:#2a4170; --ac2:#2a4170; --soft:#fff1da; --field:#fffefb; --field-bd:#6381c5;
   --ok:#2e6a5a; --bad:#9a3b4a; --bad-soft:#f6e7e4;
   /* مستويات الطالب (من الأضعف 1 إلى الأقوى 5) */
   --l5:#2e6a5a; --l4:#4a6a92; --l3:#8a6a24; --l2:#96563f; --l1:#9a3b4a;
   /* ثابتة غير متأثرة بالوضع الداكن */
-  --brand:#2a4170; --on-ac:#fff; --on-brand:#fff; --th-bg:#2a4170;
+  --brand:#2a4170; --on-ac:#fff9f0; --on-brand:#fff9f0; --th-bg:#2a4170;
   /* نص فوق لون التمييز: أبيض في الفاتح، وتعيد الصفحات الداكنة تعريفه */
-  --ac-ink:#fff;
+  --ac-ink:#fff9f0;
   /* ألوان التصنيفات في الرسوم والبطاقات */
   --c-blue:#2a4170; --c-teal:#2a4170; --c-orange:#2a4170; --c-purple:#2a4170;
   --c-red:#9a3b4a; --c-cyan:#2a4170; --c-gold:#2a4170; --c-navy:#2a4170;
@@ -43,13 +43,13 @@
 }
 
 /* خلفية هادئة: توهج لوني وحلقات رفيعة، بلا نقوش */
-:root{--pat:none;--glow1:rgba(42,65,112,.10);--glow2:rgba(42,65,112,.07)}
-:root[data-theme="dark"]{--pat:none;--glow1:rgba(255,230,194,.10);--glow2:rgba(99,129,197,.08)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pat:none;--glow1:rgba(255,230,194,.10);--glow2:rgba(99,129,197,.08)}}
+:root{--pat:none;--glow1:transparent;--glow2:transparent}
+:root[data-theme="dark"]{--pat:none;--glow1:transparent;--glow2:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pat:none;--glow1:transparent;--glow2:transparent}}
 /* حلقات بوصلة في الزاوية، وبطاقات شبه شفافة ليظهر النقش من خلفها في كل الصفحات */
-:root{--ring:rgba(42,65,112,.16);--mark:rgba(42,65,112,.05);--cardA:92%}
-:root[data-theme="dark"]{--ring:rgba(255,230,194,.14);--mark:rgba(255,239,212,.05);--cardA:90%}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ring:rgba(255,230,194,.14);--mark:rgba(255,239,212,.05);--cardA:90%}}
+:root{--ring:transparent;--mark:transparent;--cardA:100%}
+:root[data-theme="dark"]{--ring:transparent;--mark:transparent;--cardA:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ring:transparent;--mark:transparent;--cardA:100%}}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
  
  radial-gradient(900px 500px at 100% 0,var(--glow1),transparent 70%),radial-gradient(800px 500px at 0 100%,var(--glow2),transparent 70%),var(--pat);}
@@ -74,10 +74,10 @@ main section,main .card{background:color-mix(in srgb,var(--card) var(--cardA),tr
   :root[data-theme="dark"] main section,
   :root[data-theme="dark"] main .card,
   :root[data-theme="dark"] .tile{
-    --bg:#fff6e8; --card:#fff6e8; --tx:#2a4170; --mut:#5d6579; --bd:#ffdba1; --bd2:#6381c5; --ac:#2a4170; --soft:#fff1da; --ac-ink:#fff;
+    --bg:#fff6e8; --card:#fff6e8; --tx:#2a4170; --mut:#4b5d85; --bd:#ffdba1; --bd2:#6381c5; --ac:#2a4170; --soft:#fff1da; --ac-ink:#fff9f0;
     --c-blue:#2a4170; --c-navy:#2a4170; --c-teal:#2a4170; --c-orange:#2a4170; --c-purple:#2a4170; --c-green:#2a4170; --c-red:#9a3b4a;
     --ok:#2e6a5a; --bad:#9a3b4a; --bad-soft:#f6e7e4; --l5:#2e6a5a; --l4:#4a6a92; --l3:#8a6a24; --l2:#96563f; --l1:#9a3b4a;
-    color-scheme:light; --on-ac:#fff; --th-bg:#2a4170; --field:#fffefb; --field-bd:#6381c5;
+    color-scheme:light; --on-ac:#fff9f0; --th-bg:#2a4170; --field:#fffefb; --field-bd:#6381c5;
   }
 }
 @media screen and (not (prefers-color-scheme:dark)){
@@ -94,10 +94,10 @@ main section,main .card{background:color-mix(in srgb,var(--card) var(--cardA),tr
   :root:not([data-theme]) main section,
   :root:not([data-theme]) main .card,
   :root:not([data-theme]) .tile{
-    --bg:#fff6e8; --card:#fff6e8; --tx:#2a4170; --mut:#5d6579; --bd:#ffdba1; --bd2:#6381c5; --ac:#2a4170; --soft:#fff1da; --ac-ink:#fff;
+    --bg:#fff6e8; --card:#fff6e8; --tx:#2a4170; --mut:#4b5d85; --bd:#ffdba1; --bd2:#6381c5; --ac:#2a4170; --soft:#fff1da; --ac-ink:#fff9f0;
     --c-blue:#2a4170; --c-navy:#2a4170; --c-teal:#2a4170; --c-orange:#2a4170; --c-purple:#2a4170; --c-green:#2a4170; --c-red:#9a3b4a;
     --ok:#2e6a5a; --bad:#9a3b4a; --bad-soft:#f6e7e4; --l5:#2e6a5a; --l4:#4a6a92; --l3:#8a6a24; --l2:#96563f; --l1:#9a3b4a;
-    color-scheme:light; --on-ac:#fff; --th-bg:#2a4170; --field:#fffefb; --field-bd:#6381c5;
+    color-scheme:light; --on-ac:#fff9f0; --th-bg:#2a4170; --field:#fffefb; --field-bd:#6381c5;
   }
 }
 @media screen{main section,main .card,.tile{color:var(--tx)}}
