@@ -19,8 +19,36 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(88px +
 .wk ul{list-style:none;margin:8px 0 0;padding:0}.wk li{border-top:1px solid #ffe0af;padding:8px 0}.wk li small{display:block;color:#2a4170;font-size:.875rem}
 .note{margin:8px 0 0;background:#ffe6c2;color:#2a4170;border-radius:10px;padding:4px 8px}
 .brk{background:#2a4170;color:#fff9f0;border-radius:16px;padding:8px;margin:0 0 8px}
-@media print{a.back,a.back.ret,body::after{display:none}.wk,.brk{break-inside:avoid}}
-</style><link rel="stylesheet" href="../calm.css"></head><body><main>
+.theme-toggle{display:none}
+/* المحتوى في الوسط كما في لوحة المعلم */
+.wk,.wk li{text-align:center}
+.wk header{justify-content:center;gap:16px}
+.wk li a.back{min-width:132px}
+/* الوضع الداكن بألوان معكوسة */
+html[data-theme="dark"] body{background:#2a4170;color:#fff3e0}
+html[data-theme="dark"] .sub, html[data-theme="dark"] .dt, html[data-theme="dark"] .wk li small{color:#fff3e0}
+html[data-theme="dark"] h1{color:#fff3e0}
+html[data-theme="dark"] .wk{background:#fff3e0;color:#2a4170;border-color:#ffe6c2}
+html[data-theme="dark"] .wk .dt, html[data-theme="dark"] .wk li small{color:#2a4170}
+html[data-theme="dark"] a.back{background:#ffe6c2;color:#2a4170!important;-webkit-text-fill-color:#2a4170}
+html[data-theme="dark"] .wk a.back{background:#2a4170;color:#fff3e0!important;-webkit-text-fill-color:#fff3e0}
+html[data-theme="dark"] a.back.ret{border-color:#2a4170}
+html[data-theme="dark"] .ch, html[data-theme="dark"] .brk, html[data-theme="dark"] .note{background:#ffe6c2;color:#2a4170}
+html[data-theme="dark"] body::after{background:#2a4170;border-top-color:#ffe6c2}
+@media (prefers-color-scheme:dark){
+html:not([data-theme="light"]) body{background:#2a4170;color:#fff3e0}
+html:not([data-theme="light"]) .sub, html:not([data-theme="light"]) .dt, html:not([data-theme="light"]) .wk li small{color:#fff3e0}
+html:not([data-theme="light"]) h1{color:#fff3e0}
+html:not([data-theme="light"]) .wk{background:#fff3e0;color:#2a4170;border-color:#ffe6c2}
+html:not([data-theme="light"]) .wk .dt, html:not([data-theme="light"]) .wk li small{color:#2a4170}
+html:not([data-theme="light"]) a.back{background:#ffe6c2;color:#2a4170!important;-webkit-text-fill-color:#2a4170}
+html:not([data-theme="light"]) .wk a.back{background:#2a4170;color:#fff3e0!important;-webkit-text-fill-color:#fff3e0}
+html:not([data-theme="light"]) a.back.ret{border-color:#2a4170}
+html:not([data-theme="light"]) .ch, html:not([data-theme="light"]) .brk, html:not([data-theme="light"]) .note{background:#ffe6c2;color:#2a4170}
+html:not([data-theme="light"]) body::after{background:#2a4170;border-top-color:#ffe6c2}
+}
+@media print{a.back,a.back.ret,body::after,.theme-toggle{display:none}.wk,.brk{break-inside:avoid}}
+</style><link rel="stylesheet" href="../calm.css"><script src="../theme.js"></script></head><body><main>
 <a class="back ret" href="../#h2">عودة</a>
 <h1>الأحياء ٢</h1><p class="sub">الثاني الثانوي · الفترة الدراسية الثانية ١٤٤٨هـ</p>
 <p><a class="back" id="loha" href="../sijil/?s=bio2">لوحة المعلّم</a></p>
