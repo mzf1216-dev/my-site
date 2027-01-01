@@ -298,7 +298,7 @@ setTimeout(function(){var a=document.getElementById("auth");if(a&&!a.innerHTML.t
 if(window.SEC){var sx=document.createElement("style");sx.textContent='html.sec .door.d2,html.sec #awc a{display:none!important}';document.head.appendChild(sx);
 [].forEach.call(document.querySelectorAll("li,li b"),function(x){if(x.textContent.indexOf("المسودة")>-1){var li=x.closest("li");if(li.closest("details.help"))li.textContent="من «النتائج والرابط» تتابع إجابات طلابك.";else li.hidden=true}});
 var d1=document.querySelector(".door.d1");d1.setAttribute("aria-label","أوراق العمل والاختبارات");[].forEach.call(d1.querySelectorAll(".tx b"),function(b){if(b.textContent=="العبها صح")b.remove()})}</script>
-<script src="../plan.js"></script>
+<script src="../plan.js?v=2"></script>
 <script type="module" src="rasd.js?v=mz2"></script>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";

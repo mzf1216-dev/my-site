@@ -56,7 +56,7 @@ main{padding-bottom:104px!important}
 <script src="zad.js?v=6"></script>
 <script src="ruh.js?v=6"></script>
 <script>
-var AR4=/[?&]s=ar4(&|$)/.test(location.search), Q4=AR4?"?s=ar4":"";
+var AR4=/[?&]s=ar4(&|$)/.test(location.search), SEC=(location.search.match(/[?&]s=(bio2|chm2)(&|$)/)||[])[1]||"", Q4=AR4?"?s=ar4":SEC?"?s="+SEC:"", BANK=AR4?"bank-ar4-f2/":SEC?"bank-"+SEC+"-f2/":"bank-f2/";
 var AR="٠١٢٣٤٥", CAT=["الموهوبون","ذوو الإعاقة","المتعثرون"];
 var G="https://www.moe.gov.sa/media/uploads/dd/dd3e4abe4ba3942d6c1786e98265e6d88d63833b1b7c457c9f9300bdd9ea0a2a.pdf";
 /* 0 رمز · 1 المحطة · 2 العنوان · 3 لك أولًا · 4 خطوة صغيرة · 5 [الاستراتيجية، نصها من الدليل، الصفحة] · 6 الفئات */
@@ -335,10 +335,10 @@ function later(){$("today").innerHTML='<h2>يومك</h2><p>ضع جدولك مر�
 function show(list,bank){
  var h='<h2>يومك</h2>';
  list.forEach(function(x){var b=bank.filter(function(z){return z.title===x.t})[0];
-  h+='<div class="ind"><b>'+esc(x.t)+'</b><br>'+esc(nd(x.c.join("، ")))+(b?'<p data-obj="'+b.file+'"></p><a class="btn" style="display:block" href="../awraq/?'+(AR4?"s=ar4&":"")+'ls='+encodeURIComponent(b.file)+'#sheets">ورقة الدرس جاهزة</a>':"")+'</div>'});
+  h+='<div class="ind"><b>'+esc(x.t)+'</b><br>'+esc(nd(x.c.join("، ")))+(b?'<p data-obj="'+b.file+'"></p><a class="btn" style="display:block" href="../awraq/?'+(AR4?"s=ar4&":SEC?"s="+SEC+"&":"")+'ls='+encodeURIComponent(b.file)+'#sheets">ورقة الدرس جاهزة</a>':"")+'</div>'});
  $("today").innerHTML=h;
  window.TODAY=list.map(function(x){return x.t});document.dispatchEvent(new Event("today"));
- [].forEach.call($("today").querySelectorAll("[data-obj]"),function(el){fetch("../manhaj/"+(AR4?"bank-ar4-f2/":"bank-f2/")+el.dataset.obj).then(function(r){return r.json()}).then(function(j){var o=j.objectives&&j.objectives[0];if(o)el.textContent="هدفه: أن "+o.text.replace(/^أن\s+/,"")}).catch(function(){})})}
+ [].forEach.call($("today").querySelectorAll("[data-obj]"),function(el){fetch("../manhaj/"+BANK+el.dataset.obj).then(function(r){return r.json()}).then(function(j){var o=j.objectives&&j.objectives[0];if(o)el.textContent="هدفه: أن "+o.text.replace(/^أن\s+/,"")}).catch(function(){})})}
 (function(){
  var g=new Date().getDay();if(g>4){$("today").innerHTML="<h2>يومك</h2><p>إجازة طيبة. لا شيء مطلوب منك اليوم.</p>";return}
  var f=document.createElement("iframe");f.hidden=true;f.title="جدولي";f.src=url("jadwal/");var n=0,done=false;
@@ -347,9 +347,9 @@ function show(list,bank){
   try{var rows=w.todayLessons();
    if(!rows){if(n++<30)return setTimeout(wait,200);stop();return later()}
    if(!rows.length){stop();return later()}
-   var m={},list=[];rows.forEach(function(r){var t=r.title;if(!t)return;var c=r.cls+(AR4?"":" · "+r.sub);if(!m[t]){m[t]={t:t,c:[]};list.push(m[t])}m[t].c.push(c)});
+   var m={},list=[];rows.forEach(function(r){var t=r.title;if(!t)return;var c=r.cls+(AR4||SEC?"":" · "+r.sub);if(!m[t]){m[t]={t:t,c:[]};list.push(m[t])}m[t].c.push(c)});
    stop();if(!list.length){$("today").innerHTML="<h2>يومك</h2><p>لا درس جديدًا في جدولك اليوم.</p>";return}
-   fetch("../manhaj/"+(AR4?"bank-ar4-f2/":"bank-f2/")+"index.json").then(function(r){return r.json()}).then(function(b){show(list,b)}).catch(function(){show(list,[])})
+   fetch("../manhaj/"+BANK+"index.json").then(function(r){return r.json()}).then(function(b){show(list,b)}).catch(function(){show(list,[])})
   }catch(e){if(n++<30)setTimeout(wait,200);else{stop();later()}}})()};
  document.body.appendChild(f)})();
 var SAY=["يوم ثقيل، ووقوفك فيه وحده كثير. استرح الليلة بلا لوم.","ليس كل يوم سواء. غدًا فرصة جديدة.","يوم طيب. خذ منه ما أعجبك.","ما أجمله من يوم! احتفظ بهذا الشعور."];
