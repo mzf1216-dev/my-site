@@ -48,6 +48,21 @@ service cloud.firestore {
       allow read, write: if isAdmin() && u == request.auth.uid;
     }
 
+    // العروض المحمية: يقرؤها المشرف أو المعلم المعتمد لمادتها، ويكتبها المشرف وحده
+    function teaches(s) {
+      return isAdmin() || (isTeacher()
+        && get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.status == 'approved'
+        && s in get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.subjects);
+    }
+    match /decks/{d} {
+      allow get: if teaches(resource.data.subject);
+      allow write: if isAdmin();
+      match /img/{n} {
+        allow get: if teaches(resource.data.subject);
+        allow write: if isAdmin();
+      }
+    }
+
     match /worksheets/{w} {
       // الطالب يقرأ الورقة (الأسئلة فقط، والمفتاح في مستند منفصل)
       allow get: if true;
