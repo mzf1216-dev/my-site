@@ -4,44 +4,45 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Lalezar&family=Aref+Ruqaa:wght@700&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff3e0;color:#2a4170;font:700 1rem/1.7 Cairo,sans-serif}
-main{max-width:760px;margin:auto;padding:16px 12px 96px;text-align:center}
-h1{font:400 2.5rem/1.4 Lalezar,Cairo,sans-serif;margin:8px 0 0}.sub{margin:0 0 8px;color:#2a4170}
-a.back{display:inline-block;background:#2a4170;color:#fff3e0;border-radius:99px;padding:8px 24px;text-decoration:none}
-.schbox{margin:8px 0}
-a.back.ret{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-width:112px;min-height:56px;display:flex;align-items:center;justify-content:center;border:2px solid #ffe6c2;font:800 1.25rem Cairo,sans-serif}
-.wk li a.back{margin:4px 0 0 4px}
+main{max-width:720px;margin:auto;padding:16px 16px 112px;text-align:center}
+h1,h2{font:400 2.5rem/1.4 Lalezar,Cairo,sans-serif;margin:8px 0}h2{font-size:1.75rem}.sub{margin:0 0 16px;color:#2a4170}
+a.back{display:flex;align-items:center;justify-content:center;flex-direction:column;background:#2a4170;color:#fff3e0;border-radius:16px;padding:8px 16px;text-decoration:none;min-height:56px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:16px 0}
+.grid a.back{min-height:128px;font-size:1.125rem;line-height:1.6}
+.grid a.back b{font:400 1.75rem/1.4 Lalezar,Cairo,sans-serif}
+.crest{display:block;width:112px;height:112px;margin:0 auto 8px}
+#top h1{display:inline-block;font:800 1rem/1.7 Cairo,sans-serif;background:#2a4170;color:#fff3e0;border-radius:99px;padding:4px 16px;margin:0}
+#file a.back{gap:8px;min-height:140px}#file i{display:flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:8px;background:#fff3e0;color:#2a4170}#file i svg{width:20px;height:20px}
+#file b{font:800 1rem/1.5 Cairo,sans-serif}#file small{background:#ffe6c2;color:#2a4170;border-radius:99px;padding:0 8px;font-size:.75rem}
+a.back.ret{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-width:112px;border:2px solid #ffe6c2;border-radius:99px;font:800 1.25rem Cairo,sans-serif}
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(88px + env(safe-area-inset-bottom,0px));background:#fff3e0;border-top:2px solid #ffe6c2;z-index:50}
-.ch{background:#ffe6c2;color:#2a4170;border-radius:10px;padding:4px 12px;margin:16px 0 8px;font-size:1rem;font-weight:800}
-.wk{background:#fff9f0;color:#2a4170;border:2px solid #2a4170;border-radius:16px;padding:8px 12px;margin:0 0 8px;text-align:start}
-.wk header{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.n{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#ffe6c2;border:2px solid #2a4170;color:#2a4170;flex:none}.n i{font-style:normal;font-weight:800;font-size:1.125rem;line-height:1}
-.dt{font-size:1rem;color:#2a4170}
-.wk ul{list-style:none;margin:8px 0 0;padding:0}.wk li{border-top:1px solid #ffe0af;padding:8px 0}.wk li small{display:block;color:#2a4170;font-size:.875rem}
-.note{margin:8px 0 0;background:#ffe6c2;color:#2a4170;border-radius:10px;padding:4px 8px}
-.brk{background:#2a4170;color:#fff9f0;border-radius:16px;padding:8px;margin:0 0 8px}
-@media print{a.back,a.back.ret,body::after{display:none}.wk,.brk{break-inside:avoid}}
-</style><link rel="stylesheet" href="../calm.css"></head><body><main>
-<a class="back ret" href="../#h2">عودة</a>
-<h1>الأحياء ٢</h1><p class="sub">الثاني الثانوي · الفترة الدراسية الثانية ١٤٤٨هـ</p>
-<p><a class="back" id="loha" href="../sijil/?s=bio2">لوحة المعلّم</a></p>
-<div id="list">جارٍ التحميل…</div>
+[hidden]{display:none!important}
+.theme-toggle{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61;width:48px;height:48px;border-radius:50%;border:0;background:#2a4170;color:#fff3e0;font-size:1.25rem}
+html[data-theme="dark"] body{background:#2a4170;color:#fff3e0}
+html[data-theme="dark"] .sub, html[data-theme="dark"] h1, html[data-theme="dark"] h2{color:#fff3e0}
+html[data-theme="dark"] a.back{background:#ffe6c2;color:#2a4170!important;-webkit-text-fill-color:#2a4170}
+html[data-theme="dark"] a.back.ret{border-color:#2a4170}
+html[data-theme="dark"] body::after{background:#2a4170;border-top-color:#ffe6c2}
+@media (prefers-color-scheme:dark){
+html:not([data-theme="light"]) body{background:#2a4170;color:#fff3e0}
+html:not([data-theme="light"]) .sub, html:not([data-theme="light"]) h1, html:not([data-theme="light"]) h2{color:#fff3e0}
+html:not([data-theme="light"]) a.back{background:#ffe6c2;color:#2a4170!important;-webkit-text-fill-color:#2a4170}
+html:not([data-theme="light"]) a.back.ret{border-color:#2a4170}
+html:not([data-theme="light"]) body::after{background:#2a4170;border-top-color:#ffe6c2}
+}
+html[data-theme="dark"] #top h1,html[data-theme="dark"] .theme-toggle{background:#ffe6c2;color:#2a4170}html[data-theme="dark"] .crest{content:url(../logo-inv.svg)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) #top h1,html:not([data-theme="light"]) .theme-toggle{background:#ffe6c2;color:#2a4170}}
+@media print{a.back,body::after,.theme-toggle{display:none}}
+</style><link rel="stylesheet" href="../calm.css"><script src="../theme.js"></script></head><body><main>
+<a class="back ret" id="ret" href="../#h2">عودة</a>
+<div id="top"><img class="crest" src="../logo.svg" alt="شعار بوصلة"><h1>ملف الأحياء ٢ · ثاني ثانوي</h1></div>
+<div id="file" class="grid"><a class="back" id="t-sijil" href="../sijil/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 20v-8M12 20V4M17 20v-5"/></svg></i><b>لوحة المعلّم</b><small>الحضور والغياب</small></a><a class="back" id="t-rihla" href="../rihla/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg></i><b>رحلتي</b><small>لك أنت أولًا، ثم لطلابك</small></a><a class="back" id="t-injaz" href="../injaz/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3zM9 14l2 2 4-4"/></svg></i><b>ملف إنجازي</b><small>ما صنعته حتى الآن</small></a><a class="back" id="t-shahada" href="../shahada/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 100 12 6 6 0 000-12zM9 14l-2 7 5-3 5 3-2-7"/></svg></i><b>الشهادات</b><small>شكر وتميّز لطلابك</small></a></div>
 </main>
 <script>
 (function(){
-function hd(s){return String(s).replace(/[0-9]/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[c]})}
-function md(s){var a=s.split("/");return hd(a[1]+"/"+a[0])}
-var box=document.getElementById("list");
-var C=new URLSearchParams(location.search).get("s")=="chm2",P=C?"tawzee-chm2-f2-1448":"tawzee-bio2-f2-1448";
-if(C){document.getElementById("loha").href="../sijil/?s=chm2";document.title="الكيمياء ٢ · الثاني الثانوي";document.querySelector("h1").textContent="الكيمياء ٢"}
-fetch("../manhaj/"+P+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-var last="";function chap(l){var t="الفصل "+hd(l.chapter)+" · "+l.unit;if(t==last)return"";last=t;return'<h2 class="ch">'+t+"</h2>"}
-box.innerHTML=j.weeks.map(function(w){
-if(w.break)return'<div class="brk">'+w.break+" · من "+md(w.start)+" إلى "+md(w.end)+"</div>";
-var head=w.title||!w.lessons.length?"":chap(w.lessons[0]);
-return head+'<section class="wk"><header><span class="n"><i>'+hd(w.week)+'</i></span><span class="dt">من '+md(w.start)+" إلى "+md(w.end)+"</span></header>"
-+(w.title?'<p class="note">'+w.title+"</p>":"<ul>"+w.lessons.map(function(l){return"<li>"+chap(l)+l.title+(l.page?" · ص "+hd(l.page):"")+(l.slides?'<br><a class="back" href="../slides/play.html?d='+l.slides+'">عرض الدرس</a> <a class="back" href="../slides/play.html?review=1&d='+l.slides+'">راجعه وعدّله</a>':"")+(l.test?' <a class="back" href="../slides/play.html?d='+l.test+'">اختبار مقنن للفصل</a> <a class="back" href="../slides/play.html?review=1&d='+l.test+'">عدّل الاختبار</a>':"")+"</li>"}).join("")+"</ul>")
-+(w.review?'<p class="note">'+w.review+"</p>":"")+(w.note?'<p class="note">'+w.note+"</p>":"")+"</section>"}).join("")
-}).catch(function(){box.textContent="تعذّر تحميل التوزيع، أعد المحاولة."})})();
+if(new URLSearchParams(location.search).get("s")!="chm2")return;
+document.title="الكيمياء ٢ · الثاني الثانوي";document.querySelector("h1").textContent="ملف الكيمياء ٢ · ثاني ثانوي";
+[].forEach.call(document.querySelectorAll("#file a"),function(a){a.href=a.getAttribute("href").replace("bio2","chm2")})})();
 </script>
 <script src="../contrast.js"></script>
 <script src="../gate.js?v=14"></script>

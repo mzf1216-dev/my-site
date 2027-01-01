@@ -749,7 +749,9 @@ body:not(.home) #bkRow .bkx>span:not(.bkc){position:absolute;width:1px;height:1p
 nav#nav .btn{transition:transform .35s,box-shadow .35s}
 nav#nav .btn.wlit{transform:none;box-shadow:0 0 0 3px color-mix(in srgb,#2a4170 45%,transparent)}
 @media (prefers-reduced-motion:reduce){#wel .wgo,nav#nav .btn{transition:none}#wel .wgo.swap{opacity:1;transform:none}}
-@media print{nav#nav .btn.wlit{box-shadow:none;transform:none}}
+@media print{nav#nav .btn.wlit{box-shadow:none;transform:none}.secl{display:none!important}}
+.secl{justify-content:center;gap:8px;margin:8px 0}.secl a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:144px}
+html body #lsl details.lc:has(>.lcb>details.lpn[open]) .secl{display:none!important}
 /* وضوح فوق الأزرق */
 html body #wFc#wFc{color:#2a4170!important;background:#fff6e8!important}
 :root[data-theme="dark"] body #wS span{color:#ffe6c2!important}
@@ -920,6 +922,7 @@ html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
 <script src="mm-bank.js"></script>
 <script src="rc-bank.js"></script>
 <script src="rc-f2.js"></script>
+<script>if(window.SEC)document.write('<script src="sec-'+window.SEC+'.js?v=1"><\/script>')</script>
 <script>if(window.AR4)ar4Text()</script>
 <script>/* نصوص الأحياء والكيمياء، وإخفاء ما لا محتوى له بعد: الدروس والأهداف والوسائط ورصد المسودة */
 (function(){var S=window.SEC;if(!S)return;document.body.classList.add("sec");document.title="لوحة المعلّم: "+SN+"، "+GN;
@@ -1654,10 +1657,12 @@ var SPG={};
 if(window.AR4)ar4Guide(BLOOM,SL);
 function sxDom(l){var o=l.obj||"",dm={};BL.forEach(function(g){g[1].split(",").forEach(function(v){if(o.indexOf(v)>-1)dm[g[0].split(" – ")[0]]=1})});return dm}
 function sxRank(l){var dm=sxDom(l),tt=l.type=="تفسير"?["تفسير","قرآن وتجويد","حديث"]:[l.type];
-var r=SL.map(function(x,i){var sc=0;if(l.type&&tt.some(function(y){return x.t.indexOf(y)>-1}))sc+=3;var hit=x.m.filter(function(m){return dm[m]});sc+=hit.length*2;if(x.k=="حديثة")sc+=.5;
+/* الأحياء والكيمياء: «نوع الدرس» فيهما هو الفصل، فتُقترح لهما الاستراتيجيات العامة (t:ALLT) */
+var gen=function(x){return window.SECB?x.t===ALLT:tt.some(function(y){return x.t.indexOf(y)>-1})};
+var r=SL.map(function(x,i){var sc=0;if(l.type&&gen(x))sc+=3;var hit=x.m.filter(function(m){return dm[m]});sc+=hit.length*2;if(x.k=="حديثة")sc+=.5;
 var h=0,q=String(l.id)+i;for(var j=0;j<q.length;j++)h=(h*31+q.charCodeAt(j))%97;return{x:x,i:i,sc:sc+h/1000}}).sort(function(a,b){return b.sc-a.sc});
 /* لا يُعرض إلا ما يوافق نوع الدرس ومجال أهدافه، وما يُنفَّذ داخل الحصة */
-var ds=Object.keys(dm),ty=r.filter(function(o){return o.x.g!="المعلم"&&(!l.type||tt.some(function(y){return o.x.t.indexOf(y)>-1}))}),ok=ds.length?ty.filter(function(o){return o.x.m.some(function(m){return dm[m]})}):ty;
+var ds=Object.keys(dm),ty=r.filter(function(o){return o.x.g!="المعلم"&&(!l.type||gen(o.x))}),ok=ds.length?ty.filter(function(o){return o.x.m.some(function(m){return dm[m]})}):ty;
 return{list:ok.length?ok:ty,dm:dm}}
 /* أهداف الدرس التي تخدمها الاستراتيجية */
 function sxGoals(l,x){return(l.obj||"").split("\n").filter(function(z){return z.trim()&&Object.keys(sxDom({obj:z})).some(function(m){return x.m.indexOf(m)>-1})}).slice(0,2)}
@@ -1670,13 +1675,13 @@ function sxHas(l,n){return(l.str||"").split("\n").some(function(z){return z.repl
 function stmHtml(l){var rk=sxRank(l),nm=lsParts(l)[1]||"هذا الدرس",own=!sxLines(l).length,cur=sxCur(l),names=cur.map(sxName),DC={"معرفي":"var(--c-navy)","وجداني":"var(--c-rose)","نفس حركي":"var(--c-green)"},ds=Object.keys(rk.dm);
 var others=rk.list.filter(function(o){return names.indexOf(o.x.n)<0});
 function pick(attr){return'<div class="sxl">'+others.map(function(o){return'<button type="button" class="sxo" '+attr+' data-to="'+o.i+'"><b>'+esc(o.x.n)+'</b><span>مثاله: '+esc(o.x.ap.replace("{L}",nm))+'</span></button>'}).join("")+'</div>'}
-var why='<div class="sxb"><b>'+(own?"جاهزة لدرسك":"استراتيجيات درسك")+'</b>'+(l.type?'<span class="sxk2">'+esc(l.type)+"</span>":"")+ds.map(function(d){return'<span class="sxk2">هدف '+d+"</span>"}).join("")+"</div>";
+var why='<div class="sxb"><b>'+(own?"جاهزة لدرسك":"استراتيجيات درسك")+'</b>'+(l.type&&!window.SECB?'<span class="sxk2">'+esc(l.type)+"</span>":"")+ds.map(function(d){return'<span class="sxk2">هدف '+d+"</span>"}).join("")+"</div>";
 var cards=cur.map(function(z,n){var name=sxName(z),x=SL.filter(function(y){return y.n==name})[0],c=x&&DC[x.m[0]]||"var(--c-purple)";
 var g=x?sxGoals(l,x):[];var body=x?(g.length?'<p class="sxd"><b>تخدم هدفك:</b> '+g.map(function(t){return esc(t.replace(/^-\s*/,""))}).join("<br>")+'</p>':"")+'<div class="sxm"><i>'+esc(x.w)+"</i><i>"+esc(x.g)+'</i></div><div class="sxa"><b>طبّقها هكذا:</b> '+esc(x.ap.replace("{L}",nm))+'</div><details class="sxs"><summary>خطوات التنفيذ</summary><ol>'+x.s.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+"</ol></details>":'<p class="sxd">'+esc(z.replace(/^-\s*/,""))+"</p>";
 return'<div class="sxc" style="--sc:'+c+'"><div class="sxh"><b>'+esc(x?name:"من إضافتك")+'</b></div>'+body+'<details class="sxs"><summary>⇄ بدّلها بغيرها</summary>'+pick('data-sw="'+n+'"')+'</details><button type="button" class="btn" data-sr="'+n+'">احذفها</button></div>'}).join("");
 return why+'<div class="sxg">'+cards+'</div>'+(cur.length>2?'<p class="sub">هذه ثلاثة اقتراحات من المنصة، ويكفيك واحدة أو اثنتان: احذف ما لا يناسبك، أو بدّل أي واحدة بغيرها.</p>':cur.length<2?'<details class="sxs sxadd"><summary>＋ أضف استراتيجية ثانية</summary>'+pick('data-sa="1"')+'</details>':'<p class="sub">استراتيجيتان تكفيان للحصة. لتغيير إحداهما اضغط «بدّلها».</p>')+(own?"":'<div class="row"><button type="button" class="btn" data-sz="1">العودة إلى ما تقترحه المنصة</button></div>')}
 function lsExtra(l){
-var T=window.AR4?AR4DATA.order:["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
+var T=window.SECB?SECB.units:window.AR4?AR4DATA.order:["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
 var ty='<label class="ta">نوع الدرس<select class="field" data-f="type"><option value="">اختر</option>'+T.map(function(x){return'<option'+(l.type==x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></label>';
 var vs=BL.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].split(",").map(function(v){return"<option>"+v+"</option>"}).join("")+"</optgroup>"}).join("");
 var ob='<div class="box"><b>الأهداف</b><div class="row"><b>مولّد الأهداف:</b><label><input type="checkbox" data-gd="c" checked> معرفي</label><label><input type="checkbox" data-gd="a" checked> وجداني</label><label><input type="checkbox" data-gd="p" checked> نفس حركي</label><button class="btn btn-primary" data-og="'+l.id+'">توليد الأهداف السلوكية</button></div><div class="csg"><label>الفعل السلوكي (تصنيف بلوم)<select class="field" data-ob="v">'+vs+'</select></label><label>المحتوى (مع حرف الجر إن لزم)<input class="field" type="text" data-ob="c" placeholder="مثال: أركان الإسلام الخمسة" autocomplete="off"></label></div><div class="row"><button class="btn" data-oa="'+l.id+'">إضافة هدف سلوكي</button></div><label class="ta">أهداف الدرس (عامة وسلوكية)<textarea class="field" data-f="obj" rows="4">'+esc(l.obj||"")+'</textarea></label></div>';
@@ -1708,7 +1713,7 @@ var WK={"التوحيد":[1,2,4,5,7,8,10,11,13,14,16],"التفسير":[1,2,3,4,
 if(window.AR4){WK={};AR4DATA.order.forEach(function(u){WK[u]=AR4DATA.lessons[u].map(function(x){return x[1]})})}
 lb.onclick=function(){var n=0,wn=0,id=Date.now();CUR.forEach(function(b){b[2].forEach(function(x,i){var t=b[0]+" "+(i+1)+": "+x,w=(WK[b[0]]||[])[i]||0,ex=S.ls.filter(function(l){return l.t==t})[0];if(ex){if(!ex.w&&w){ex.w=String(w);wn++}return}S.ls.push({id:id+n,t:t,w:w?String(w):"",type:b[1],sum:"",q:"",rem:"",obj:window.AR4?AR4DATA.lessons[b[0]][i][2]:"",str:""});n++})});save();renderLs();renderCs();lm.textContent=(n?"أُضيف "+n+" درسًا":"الدروس مضافة مسبقًا")+(wn?"، وحُدّدت أسابيع "+wn+" درسًا":"")};
 /* دروس الفترة الدراسية الثانية تُضاف وحدها مرة واحدة لكل شعبة */
-var lsSeed=function(){if(!window.AR4&&!window.SEC&&!ALLM&&!S.lsT){S.lsT=2;if(!(S.ls||[]).length||S.reseed){delete S.reseed;lb.onclick();lm.textContent=""}else save()}};
+var lsSeed=function(){if(!window.AR4&&!ALLM&&!S.lsT){S.lsT=2;if(!(S.ls||[]).length||S.reseed){delete S.reseed;lb.onclick();lm.textContent=""}else save()}};
 document.getElementById("csT").onchange=function(){var w=document.getElementById("csOw");w.classList.toggle("hide",this.value!="أخرى");if(this.value=="أخرى")document.getElementById("csO").focus()};
 document.getElementById("csA").onclick=function(){var sid=document.getElementById("csS").value,ln=document.getElementById("csL").value.trim(),m=document.getElementById("csM");
 if(!sid||!ln){m.textContent="اختر الطالب واكتب اسم الدرس أولًا.";return}
@@ -1774,6 +1779,7 @@ l.obj=out.join("\n\n");d.querySelector('[data-f="obj"]').value=l.obj;e.target.te
 var LBR=[["قرآن وتجويد","القرآن الكريم","var(--c-cyan)",1],["توحيد","التوحيد","var(--c-navy)",1],["تفسير","التفسير","var(--c-teal)",1],["حديث","الحديث","var(--c-orange)",1],["فقه","الفقه","var(--c-purple)",1],["سيرة","السيرة","var(--c-gold)"],["أخلاق وآداب","الأخلاق والآداب","var(--c-rose)"],["","دروس أخرى","var(--mut)"]];
 var LPN=[["obj","الأهداف","var(--c-blue)"],["str","الاستراتيجيات","var(--c-purple)"],["mm","الخريطة الذهنية","var(--c-cyan)"],["rc","الفهم القرائي","var(--c-teal)"]];
 if(window.AR4)LBR=AR4DATA.order.map(function(u,i){return[u,u,["var(--c-blue)","var(--c-teal)","var(--c-orange)","var(--c-purple)","var(--c-cyan)","var(--c-gold)","var(--c-rose)","var(--c-navy)","var(--c-green)"][i],1]}).concat([["","دروس أخرى","var(--mut)"]]);
+if(window.SECB)LBR=SECB.units.map(function(u,i){return[u,u,["var(--c-blue)","var(--c-teal)","var(--c-orange)","var(--c-purple)","var(--c-cyan)","var(--c-gold)","var(--c-rose)","var(--c-navy)","var(--c-green)"][i%9],1]}).concat([["","دروس أخرى","var(--mut)"]]);
 function brOf(l){return LBR.filter(function(b){return b[0]&&b[0]==l.type})[0]||LBR[LBR.length-1]}
 function lnum(l){var m=(l.t||"").split(":")[0].match(/(\d+)\s*$/);return(l.t||"").indexOf(":")>-1&&m?m[1]:""}
 function cnt(n){return n==1?"درس واحد":n==2?"درسان":n<=10?n+" دروس":n+" درسًا"}
@@ -1787,16 +1793,19 @@ if(!open){h+='<div class="og" style="--gc:var(--c-blue)"><ol>';open=true}
 var t=s.replace(/^\d+\s*[.)-]\s*/,""),v=t.match(/^(أن\s+)(\S+)/);h+='<li>'+(v?esc(v[1])+'<b>'+esc(v[2])+'</b>'+esc(t.slice(v[0].length)):esc(t))+'</li>'});
 if(open)h+="</ol></div>";return h}
 function pnl(p,body){return'<details class="lpn" data-pk="'+p[0]+'" style="--pc:'+p[2]+'"><summary class="lph">'+p[1]+'<button type="button" class="lbk" data-lbk>عودة</button></summary><div class="lpb">'+body+'</div></details>'}
+function secLinks(l){if(!window.SECB)return"";var x=SECB.lessons.filter(function(y){return y.u==l.type&&y.title==lsParts(l)[1]})[0];if(!x)return"";
+var a=function(d,r,t){return'<a class="btn" href="../slides/play.html?'+(r?"review=1&":"")+"d="+d+'">'+t+"</a>"};
+return'<div class="row secl">'+a(x.slides,0,"عرض الدرس")+a(x.slides,1,"راجعه وعدّله")+(x.test?a(x.test,0,"اختبار مقنن للفصل")+a(x.test,1,"عدّل الاختبار"):"")+"</div>"}
 function lcHtml(l){
 var vs=BL.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].split(",").map(function(v){return"<option>"+v+"</option>"}).join("")+"</optgroup>"}).join("");
 var ob='<div class="ogr"><span>ولّد أهداف الدرس من بلوم:</span><label class="ck"><input type="checkbox" data-gd="c" checked> معرفي (3)</label><label class="ck"><input type="checkbox" data-gd="a" checked> وجداني (1)</label><label class="ck"><input type="checkbox" data-gd="p" checked> نفس حركي (1)</label><button class="btn btn-primary" data-og="'+l.id+'">توليد الأهداف</button></div><div class="ov">'+objView(l.obj)+'</div><details class="oed"><summary>تعديل الأهداف أو إضافة هدف بنفسك</summary><div class="csg"><label>الفعل السلوكي (تصنيف بلوم)<select class="field" data-ob="v">'+vs+'</select></label><label>المحتوى (مع حرف الجر إن لزم)<input class="field" type="text" data-ob="c" placeholder="مثال: أركان الإسلام الخمسة" autocomplete="off"></label></div><div class="row"><button class="btn" data-oa="'+l.id+'">إضافة الهدف</button></div><label class="ta">نص الأهداف<textarea class="field" data-f="obj" rows="7">'+esc(l.obj||"")+'</textarea></label></details>';
 var sg='<div class="stm">'+stmHtml(l)+'</div><details class="sxed"><summary>تعديل نص الاستراتيجيات المختارة يدويًا</summary><label class="ta">الاستراتيجيات المختارة<textarea class="field" data-f="str" rows="3">'+esc(l.str||"")+'</textarea></label></details>';
 var ta=function(k,ph,r,cap){return'<label class="ta">'+(cap||"")+'<textarea class="field" data-f="'+k+'" rows="'+r+'" placeholder="'+ph+'">'+esc(l[k]||"")+'</textarea></label>'};
-var T=window.AR4?AR4DATA.order:["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
+var T=window.SECB?SECB.units:window.AR4?AR4DATA.order:["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
 var ed='<details class="led"><summary>بيانات الدرس وحذفه</summary><div class="cfg"><label>اسم الدرس<input type="text" style="width:260px" data-f="nm" value="'+esc(lsParts(l)[1]||"")+'"></label><label>الأسبوع<input type="text" inputmode="numeric" data-f="w" value="'+esc(l.w||"")+'"></label><label>الفرع<select class="field" data-f="type"><option value="">اختر</option>'+T.map(function(x){return'<option'+(l.type==x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></label></div><div class="row"><button class="btn" data-dl="'+l.id+'">حذف الدرس</button></div></details>';
-return'<details class="lc" data-lid="'+l.id+'"><summary>'+lcHead(l)+'</summary><div class="lcb">'+pnl(LPN[0],ob)+pnl(LPN[1],sg)+pnl(LPN[2],'<div class="mmv">'+mmHtml(l)+'</div>')+pnl(LPN[3],rcHtml(l,ta("sum","اكتب ملخص الدرس هنا",5,"ملخص الدرس")+ta("q","سؤال في كل سطر",4,"أسئلة الفهم القرائي (سؤال في كل سطر)")))+ed+'</div></details>'}
+return'<details class="lc" data-lid="'+l.id+'"><summary>'+lcHead(l)+'</summary><div class="lcb">'+secLinks(l)+pnl(LPN[0],ob)+pnl(LPN[1],sg)+pnl(LPN[2],'<div class="mmv">'+mmHtml(l)+'</div>')+pnl(LPN[3],rcHtml(l,ta("sum","اكتب ملخص الدرس هنا",5,"ملخص الدرس")+ta("q","سؤال في كل سطر",4,"أسئلة الفهم القرائي (سؤال في كل سطر)")))+ed+'</div></details>'}
 function renderLsTop(){var k=document.getElementById("lsk");if(!k)return;var n=S.ls.length,f=function(x){return S.ls.filter(function(l){return filled(l,x)}).length},nw=S.ls.filter(function(l){return!l.w}).length,c=function(v,l,s,col){return'<div class="kp" style="border-top-color:'+col+'"><span>'+l+'</span><b>'+v+'</b><small>'+s+'</small></div>'};
-k.innerHTML=n?c(n,"دروس الفترة",LBR.filter(function(b){return S.ls.some(function(l){return brOf(l)==b})}).length+" فروع","var(--c-purple)")+c(f("obj"),"دروس لها أهداف","من "+n,"var(--c-blue)")+c(f("rc"),"دروس لها فهم قرائي","من "+n,"var(--c-teal)")+c(nw,"دروس بلا أسبوع",nw?"حدّد أسابيعها":"كلها محددة","var(--c-orange)"):'<div class="empty">لا توجد دروس بعد. اضغط «تحميل منهج '+(window.AR4?"الرابع":"الثالث المتوسط")+'» أو «إضافة درس».</div>'}
+k.innerHTML=n?c(n,"دروس الفترة",LBR.filter(function(b){return S.ls.some(function(l){return brOf(l)==b})}).length+(window.SECB?" فصول":" فروع"),"var(--c-purple)")+c(f("obj"),"دروس لها أهداف","من "+n,"var(--c-blue)")+c(f("rc"),"دروس لها فهم قرائي","من "+n,"var(--c-teal)")+c(nw,"دروس بلا أسبوع",nw?"حدّد أسابيعها":"كلها محددة","var(--c-orange)"):'<div class="empty">لا توجد دروس بعد. اضغط «تحميل منهج '+(window.SECB?"الثاني الثانوي":window.AR4?"الرابع":"الثالث المتوسط")+'» أو «إضافة درس».</div>'}
 var BR="";
 var MM={"توحيد|الإيمان بالقدر":{src:"كتاب الطالب، الدراسات الإسلامية، الثالث المتوسط، الفصل الأول 1448، ص 14 إلى 16",b:[
 {t:"تعريف القدر",n:[{x:"علم الله تعالى بالأشياء قبل حدوثها، وكتابته لذلك في اللوح المحفوظ، ومشيئته وخلقه لها."}]},
@@ -3137,7 +3146,7 @@ else if(!isQ(b))h+='<div class="empty">لا توجد دروس في هذا الف
 return h+'</section>'}
 function renderLs(){var el=document.getElementById("lsl"),bs=brList();if(BR&&!bs.some(function(b){return b[1]==BR}))BR="";
 var b=bs.filter(function(x){return x[1]==BR})[0];
-el.innerHTML='<div class="btg">'+bs.map(tileHtml).join("")+'</div>'+(b?bvHtml(b):'<div class="bhint">اضغط على أي فرع لتفتح توزيع دروسه وأقسام كل درس.</div>');renderLsTop();renderWk()}
+el.innerHTML='<div class="btg">'+bs.map(tileHtml).join("")+'</div>'+(b?bvHtml(b):'<div class="bhint">اضغط على أي '+(window.SECB?"فصل":"فرع")+' لتفتح توزيع دروسه وأقسام كل درس.</div>');renderLsTop();renderWk()}
 function refreshLc(d){var l=lsById(d.getAttribute("data-lid"));if(!l)return;d.querySelector("summary").innerHTML=lcHead(l);var v=d.querySelector(".ov");if(v)v.innerHTML=objView(l.obj);var r=document.querySelector('#lsl [data-row="'+l.id+'"]');if(r)r.outerHTML=rowHtml(l);var b=brOf(l),t=document.querySelector('#lsl .btl[data-br="'+b[1]+'"]');if(t)t.outerHTML=tileHtml(b);var s=document.querySelector("#lsl .bvh small");if(s&&BR==b[1])s.textContent=brSub(b,lsOf(b));renderLsTop()}
 /* كل دخول يبدأ من أول القسم: عند إغلاق قسم أو درس يُبنى محتواه من جديد من المحفوظ. نموذج الخريطة المفتوح للتعديل يبقى حتى لا يضيع ما كُتب ولم يُحفظ */
 function lsReset(d){var c=d.closest("details.lc"),id=c&&c.getAttribute("data-lid"),l=id&&lsById(id),w=c&&c.getAttribute("data-qw");if(!l&&!w)return;var t=document.createElement("div"),all=d==c,pk=d.getAttribute("data-pk");t.innerHTML=l?lcHtml(l):qCard(w);
@@ -3156,6 +3165,12 @@ if(f=="type"){renderLs();var n=openLc(l.id,1);if(n)n.scrollIntoView({block:"near
 refreshLc(d);if(f=="nm"||f=="w")renderWk()});
 lsl.addEventListener("click",function(e){var t=e.target;var rp=t.closest&&t.closest("[data-rcp]");if(rp){var d0=rp.closest("[data-lid]"),l0=d0&&lsById(d0.getAttribute("data-lid")),r0=l0&&rcOf(l0);if(r0){l0.sum=r0.sum.join("\n");save();refreshLc(d0)}return}if(t.hasAttribute&&(t.hasAttribute("data-oa")||t.hasAttribute("data-og")||t.hasAttribute("data-sa"))){var d=t.closest("[data-lid]");if(d)refreshLc(d)}});
 document.getElementById("addls").onclick=function(){var id=Date.now();S.ls.push({id:id,t:"",w:"",type:"",sum:"",q:"",rem:"",obj:"",str:""});save();renderLs();var n=openLc(id,1);if(n){n.scrollIntoView({behavior:"smooth",block:"center"});var i=n.querySelector('[data-f="nm"]');if(i)i.focus()}};
+/* الأحياء والكيمياء: دروسها وأهدافها وخرائطها وأسئلتها من sec-*.js (منقولة من عروض الدروس) */
+if(window.SECB){Object.assign(RC,SECB.rc);Object.assign(MM,SECB.mm);
+lb.textContent="تحميل منهج الثاني الثانوي (الفترة الدراسية الثانية، 1448)";
+lb.onclick=function(){var n=0,id=Date.now();SECB.lessons.forEach(function(x){var t="ف"+x.c+" "+x.n+": "+x.title;if(S.ls.filter(function(l){return l.type==x.u&&l.t==t})[0])return;S.ls.push({id:id+n,t:t,w:String(x.w),type:x.u,sum:"",q:"",rem:"",obj:x.obj,str:""});n++});save();renderLs();renderCs();lm.textContent=n?"أُضيف "+n+" درسًا":"الدروس مضافة مسبقًا"};
+var sj=document.getElementById("subj");if(sj)sj.options[0].text=SN+" – "+GN;
+var lp=document.querySelector("#ls .lsh p");if(lp)lp.textContent="اضغط على الفصل لتفتح دروسه، ثم اضغط على الدرس واختر القسم الذي تريده."}
 load();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;cfg();lvcfg();all();wInit();lsSeed();gResume();
 window.addEventListener("storage",function(e){if(e.key==="bousla_draft_"+KEY&&!ALLM){drPanel();return}if((e.key===KEY||e.key===AR4_COLS)&&!ALLM){load();cfg();document.getElementById("sem").value=S.sem;document.getElementById("per").value=S.cp;all()}});
 var cs=document.getElementById("cls");cs.value=CLS;cs.addEventListener("change",function(e){e.stopPropagation();localStorage.setItem("bousla_cls",cs.value);location.reload()});
@@ -3291,7 +3306,7 @@ html body nav#nav:not(:has(>.on))>[data-t="rp"][data-t="rp"]::before{content:""!
 html body nav#nav:not(:has(>.on))>[data-t="plan"][data-t="plan"]::before{content:""!important;display:block!important;flex:none;width:32px!important;height:32px!important;background:currentColor!important;border:0;border-radius:0;transform:none!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273.5%27/%3E%3Cpath%20d%3D%27M12%204V2M12%2022v-2M4%2012H2M22%2012h-2%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273.5%27/%3E%3Cpath%20d%3D%27M12%204V2M12%2022v-2M4%2012H2M22%2012h-2%27/%3E%3C/svg%3E") center/contain no-repeat}
 /* التكرار مرفوض: لا سطر يعيد الأسبوع تحت «الحصة»، ولا عنوان ثانٍ للحضور، ولا «تابع» يكرر الأيقونات */
 @media screen{html body #atWd,html body #at>section>h2,html body main #wel #wGo{display:none!important}}
-body.sec :is(nav#nav>[data-t="ls"],nav#nav>[data-t="bl"],nav#nav>[data-t="md"],#goRasd,#drGo,#drN){display:none!important}
+body.sec :is(nav#nav>[data-t="bl"],nav#nav>[data-t="md"],#goRasd,#drGo,#drN){display:none!important}
 /* لا تسجيل اسم داخل اللوحة: الاسم مسجّل عند الدخول، ويظهر أعلى لوحة الترحيب */
 html body main #wel .wcta{display:none!important}
 /* خانة الأسبوع أصغر وأضغط، ورقم الأسبوع أبرز من تاريخه */
@@ -3398,6 +3413,20 @@ html body main #log#log #fch button,html body main #log#log #fch a{white-space:n
 #stp .in .chips button:has(.bnum){font-size:0!important;min-height:64px;display:flex;align-items:center;justify-content:center;margin:0}
 #stp .in .chips button .bnum{font-size:1.5rem;width:44px;height:44px;margin:0}
 }
+/* صفحات الدروس: قائمة واحدة للأقسام، و«عودة» واحدة في الأسفل، والمحتوى في الوسط */
+@media screen{
+html body main #lsl#lsl details[open]>summary [data-pn]{display:none!important}
+html body main #lsl#lsl .lbk[data-lbk],html body main #lsl#lsl [data-brx]{display:none!important}
+html body main #lsl#lsl summary{justify-content:center!important;text-align:center!important}
+html body main #lsl#lsl summary.lph{gap:8px}
+/* عند فتح فرع تختفي الإحصاءات وتوزيع الأسابيع، ويبقى الفرع وحده */
+html body main #ls#ls:has(#lsl [data-brx])>section{display:none!important}
+html body main #lsl#lsl .lpb{text-align:center}
+html body main #lsl#lsl .lpb :is(h3,h4,.sxh,.ov,p,.sub){text-align:center!important}
+html body main #lsl#lsl .lpb :is(li,.rct p){text-align:right!important}
+html body main #lsl#lsl .lpb .btn{margin-inline:auto}
+html body main #lsl#lsl .lpb .row{justify-content:center}
+}
 @media print{.grpB,#grpBack{display:none!important}}</style>
 <script>(function(){var n=document.getElementById("nav"),G=[["trkB","trk","متابعة الطلاب - الرصد",'[data-t="at"],[data-t="log"],#stBtn'],["anlB","anl","تقييم المستوى وتحليله وتقويمه",'[data-t="an"],[data-t="rp"],[data-t="plan"]']],first=n.firstChild;
 function set(c){G.forEach(function(g){var on=g[1]===c;n.classList.toggle(g[1],on);document.getElementById(g[0]).setAttribute("aria-expanded",on)})}
@@ -3413,7 +3442,9 @@ go();d.addEventListener("click",go);var after=n.querySelector('[data-t="log"]');
 /* الرجوع من المسودة يفتح «متابعة الطلاب» كما كانت */
 if(location.hash==="#trk"){set("trk");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 var k=document.createElement("button");k.type="button";k.id="grpBack";k.textContent="عودة";document.body.appendChild(k);
-k.addEventListener("click",function(){var on=n.querySelector(":scope>.on");if(!on){set("");window.scrollTo(0,0);return}
+k.addEventListener("click",function(){var on=n.querySelector(":scope>.on");
+/* داخل «المنهج»: ترجع من القسم إلى الدرس، ثم إلى قائمة الدروس، ثم إلى الفروع، ثم إلى اللوحة */
+if(on&&on.getAttribute("data-t")==="ls"){var L=document.getElementById("lsl"),x=L.querySelector("details.lpn[open]>summary .lbk")||L.querySelector("details[open]:not(.lpn)>summary .lbk[data-lbk]")||L.querySelector("[data-brx]");if(x){x.click();return}}if(!on){set("");window.scrollTo(0,0);return}
 var g=G.filter(function(x){return on.matches(x[3])})[0];document.getElementById("bkBtn").click();if(g)set(g[1])})})()</script>
 <script>/* خانة اسم مدير المدرسة في آخر «التقارير»: يكتبها المعلّم مرة واحدة */
 document.addEventListener("DOMContentLoaded",function(){var box=document.getElementById("rp");if(!box)return;
