@@ -1787,31 +1787,66 @@ var GB={"توحيد":{c:[["يعرّف","مفهوم «T»"],["يذكر","الأد
 "فقه":{c:[["يعرّف","مفهوم «T»"],["يذكر","الأدلة الشرعية المتعلقة بـ«T»"],["يوضّح","الأحكام الفقهية المتعلقة بـ«T»"],["يفرّق","بين الأحكام المتشابهة في «T»"],["يطبّق","أحكام «T» على أمثلة ومواقف عملية"],["يحكم","على مسائل من الواقع متصلة بـ«T» في ضوء ما تعلّمه"]],a:[["يلتزم","بأحكام «T» في حياته"],["يقدّر","يسر الشريعة وحكمتها في «T»"],["يحرص","على السؤال عن أحكام «T» قبل العمل"]],p:[["يؤدي","التطبيق العملي لأحكام «T» بصورة صحيحة"]]}};
 var LIM={c:3,a:1,p:1},PK={"توحيد":{c:[0,2,4],a:[0]},"تفسير":{c:[0,1,2],a:[1]},"حديث":{c:[0,1,2],a:[1]},"فقه":{c:[0,2,4],a:[0]},"":{c:[0,1,2],a:[2],p:[3]}};
 /* صيغة الهدف: الطالب أو الطالبة. يُصرَّف الفعل وما يعود على الطالب من ضمائر، وما بين «» يبقى */
-var GPR=[["بأسلوبه","بأسلوبها"],["تعلّمه","تعلّمته"],["وسلوكياته","وسلوكياتها"],["سلوكه","سلوكها"],["حياته","حياتها"],["أداءه","أداءها"],["عقيدته","عقيدتها"],["أقواله","أقوالها"],["وأفعاله","وأفعالها"],["أدواته","أدواتها"],["يعرض فيه","تعرض فيه"]];
+var GPR=[["بأسلوبه","بأسلوبها"],["تعلّمه","تعلّمته"],["وسلوكياته","وسلوكياتها"],["سلوكه","سلوكها"],["حياته","حياتها"],["أداءه","أداءها"],["عقيدته","عقيدتها"],["أقواله","أقوالها"],["وأفعاله","وأفعالها"],["أدواته","أدواتها"],["يعرض فيه","تعرض فيه"],["تعلمه","تعلمته"],["غذائه","غذائها"],["جسمه","جسمها"],["معرفته","معرفتها"],["دماغه","دماغها"],["عضلاته","عضلاتها"],["رأسه","رأسها"],["وحبله","وحبلها"],["وصحته","وصحتها"],["صحته","صحتها"],["من حوله","من حولها"],["جهازه","جهازها"],["كليتيه","كليتيها"],["نفسه","نفسها"],["تعاطفه","تعاطفها"],["ونشاطه","ونشاطها"],["اهتمامه","اهتمامها"],["غيره","غيرها"]];
 function isF(){try{return localStorage.getItem("bousla_tgender")=="f"}catch(e){return false}}
 function gz(text){var f=isF(),re=f?/أن ي(\S+) الطالب(ُ?)(?![\u0621-\u0652])/:/أن ت(\S+) الطالبة(ُ?)(?![\u0621-\u0652])/;
 return String(text||"").split("\n").map(function(line){if(!re.test(line))return line;
-return line.replace(re,function(m,v,u){return f?"أن ت"+v+" الطالبة"+u:"أن ي"+v+" الطالب"+u}).split(/(«[^»]*»)/).map(function(part,i){if(i%2)return part;
+return withVerbs(line.replace(re,function(m,v,u){return f?"أن ت"+v+" الطالبة"+u:"أن ي"+v+" الطالب"+u}),f?"ي":"ت",function(w){return(f?"ت":"ي")+w.slice(1)}).split(/(«[^»]*»)/).map(function(part,i){if(i%2)return part;
 GPR.forEach(function(w){part=part.replace(new RegExp("(^|\\s)"+w[f?0:1]+"(?![\\u0621-\\u0652])","g"),"$1"+w[f?1:0])});return part}).join("")}).join("\n")}
 /* off=0 المختارة لنوع الدرس، وما بعدها بدائل من بقية أفعال بلوم */
 function pickOb(type,key,off){var src=GB[type]&&GB[type][key],a=src||GEN[key][1],pk=(PK[src?type:""]||{})[key],base=(pk?pk.map(function(i){return a[i]}):a).filter(Boolean).slice(0,LIM[key]);
 if(!off)return base;var all=base.slice();a.concat(GEN[key][1]).forEach(function(x){if(all.indexOf(x)<0)all.push(x)});
 var out=[];for(var i=0;i<LIM[key]&&i<all.length;i++)out.push(all[(off*LIM[key]+i)%all.length]);return out}
 var OBJALT={};
+/* الأصل عناوين عامة بلا فعل سلوكي: الفعل المكتوب مسبقًا يُعرض مصدرًا، وعند التوليد «أن … الطالب» */
+var MSD={"ذكر":"ذكر","فسر":"تفسير","طبق":"تطبيق","حلل":"تحليل","قدر":"تقدير","حمي":"حماية","قارن":"مقارنة","حرص":"الحرص","ربط":"ربط","رسم":"رسم","ميز":"تمييز","هتم":"الاهتمام","تخذ":"اتخاذ","تمثل":"تمثّل","تتبع":"تتبّع","بادر":"المبادرة","حدد":"تحديد","صف":"وصف","لتزم":"الالتزام","وضح":"توضيح","تبنى":"تبنّي","ستشعر":"استشعار","ناقش":"مناقشة","درك":"إدراك","لخص":"تلخيص","شرح":"شرح","تأمل":"تأمّل","دعم":"دعم","توقع":"توقّع","نشئ":"إنشاء","حترم":"احترام","بدي":"إبداء","شارك":"المشاركة","قوم":"تقويم","تقبل":"تقبّل","حسب":"حساب","كتب":"كتابة","حذر":"الحذر","عين":"تعيين","فرق":"التفريق","سمي":"تسمية","جنب":"تجنّب","تجنب":"تجنّب","نبه":"التنبّه","تعرف":"تعرّف","عطي":"إعطاء","صنف":"تصنيف","ستعمل":"استعمال","عتدل":"الاعتدال","ختار":"اختيار","ستعيد":"استعادة","ستخرج":"استخراج","عرب":"إعراب","بين":"بيان","تحدث":"التحدّث","حفظ":"حفظ","فهم":"فهم","قرأ":"قراءة","ستمع":"الاستماع","رتب":"ترتيب","ستنتج":"استنتاج","سرد":"سرد","جيب":"الإجابة","عتني":"العناية","علل":"تعليل","عرف":"تعريف","حول":"تحويل","عتز":"الاعتزاز","ضبط":"ضبط","نشد":"إنشاد","كمل":"إكمال","راعي":"مراعاة","مثل":"تمثيل","ستعين":"الاستعانة","ضع":"وضع","قسم":"تقسيم","جمع":"جمع","ملأ":"ملء","ربطها":"ربطها","ستعملها":"استعمالها"},MYOU=[["معرفتك","المعرفة","معرفته"],["حياتك","الحياة","حياته"],["غذائك","الغذاء","غذائه"],["جسمك","الجسم","جسمه"],["دماغك","الدماغ","دماغه"],["جسمها","الجسم","جسمه"],["عضلاتها","العضلات","عضلاته"],["رأسها","الرأس","رأسه"],["وحبلها","والحبل","وحبله"],["دماغها","الدماغ","دماغه"],["وصحتها","والصحة","وصحته"],["صحتها","الصحة","صحته"],["من حولها","الآخرين","من حوله"],["جهازها","الجهاز","جهازه"],["كليتيها","الكليتين","كليتيه"],["نفسها","النفس","نفسه"],["تعاطفها","التعاطف","تعاطفه"],["غذائها","الغذاء","غذائه"],["ونشاطها","والنشاط","ونشاطه"],["اهتمامها","الاهتمام","اهتمامه"],["غيرها","الآخرين","غيره"],["ما تعلمه","ما سبق تعلّمه","ما تعلمه"]];
+function isBeh(o){return/(^|\n)\s*(\d+\s*[.)-]\s*)?أن [يت]\S+ الطالب/.test(o||"")}
+function isSeed(l){var o=String(l.obj||"").trim(),x;if(!o)return false;
+if(window.SECB){x=SECB.lessons.filter(function(y){return y.u==l.type&&y.title==lsParts(l)[1]})[0];return!!x&&(o==x.obj.trim()||o==x.obj0.trim())}
+if(window.AR4)return Object.keys(AR4DATA.lessons).some(function(u){return AR4DATA.lessons[u].some(function(r){return String(r[2]||"").trim()==o})});return false}
+function stem(w){return w.replace(/[\u064B-\u0652]/g,"").slice(1)}
+function eachLine(text,fn){return String(text).split("\n").map(function(line){var m=line.match(/^(\s*(?:\d+\s*[.)-]\s*)?)([يت][\u0621-\u0652]+)(\s.*)$/);return m&&MSD[stem(m[2])]?fn(m[1],m[2],m[3]):line}).join("\n")}
+/* ما بعد «الذي» لا يعود على الطالب، و«تجنّب» المعطوفة مصدر */
+function withVerbs(rest,pre,fn){var at=rest.indexOf(" الذي "),head=at<0?rest:rest.slice(0,at),tail=at<0?"":rest.slice(at);
+return head.replace(/(\s)و([يت][\u0621-\u0652]+)(?![\u0621-\u0652])/g,function(m,sp,w){return w.charAt(0)==pre&&stem(w)!="جنب"&&MSD[stem(w)]?sp+"و"+fn(w):m})+tail}
+function swapWord(t,a,b){return t.replace(new RegExp("(^|\\s)"+a+"(?![\\u0621-\\u0652])","g"),"$1"+b)}
+/* المصدر لا يقبل المنوّن بعده مباشرة */
+var MFIX=[["رسم مخططًا","رسم مخطط"],["اتخاذ قرارًا واعيًا","اتخاذ قرار واعٍ"],["تبنّي غذاءً متوازنًا","تبنّي غذاء متوازن"],["وضع عنوانًا مناسبًا","وضع عنوان مناسب"],["كتابة موضوعًا","كتابة موضوع"],["كتابة كلمات وجملًا","كتابة كلمات وجمل"],["كتابة أفعالًا منتهية","كتابة أفعال منتهية"],["استخراج من النص أفعالًا ماضية ومضارعة وأمرًا","استخراج أفعال ماضية ومضارعة وأمر من النص"]];
+function generalOf(text){return eachLine(text,function(num,v,rest){var n=MSD[stem(v)];if(/^\s+(بين|على|إلى|عن)\s/.test(rest)&&n.indexOf("ال")!=0)n="ال"+n;
+rest=withVerbs(rest,v.charAt(0),function(w){return MSD[stem(w)]});MYOU.forEach(function(w){rest=swapWord(rest,w[0],w[1])});var out=num+n+rest;MFIX.forEach(function(x){out=out.replace(x[0],x[1])});return out})}
+function behOf(text){return eachLine(text,function(num,v,rest){rest=withVerbs(rest,v.charAt(0),function(w){return"ي"+w.slice(1)});MYOU.forEach(function(w){rest=swapWord(rest,w[0],w[2])});return num+"أن ي"+v.slice(1)+" الطالب"+rest})}
+function topicPoints(l){var T=topicOf(l),type=GB[l.type]?l.type:"",c=GB[type]?GB[type].c:GEN.c[1],pk={"توحيد":[0,2,4],"تفسير":[0,1,2],"حديث":[0,1,2],"فقه":[0,2,1],"":[0,1,3]}[type];
+return"أولًا: أهداف عامة\n"+pk.map(function(i,n){return(n+1)+". "+c[i][1].replace(" بأسلوبه","").replace(/T/g,T)}).join("\n")}
+function shownObj(l){var o=String(l.obj||"").trim();return!o?topicPoints(l):isSeed(l)?generalOf(o):o}
+function paintObj(d,l){var v=d.querySelector(".ov"),t=d.querySelector('[data-f="obj"]'),beh=isBeh(l.obj);if(v)v.innerHTML=objView(shownObj(l));if(t)t.value=l.obj?shownObj(l):"";
+[].forEach.call(d.querySelectorAll("[data-gg]"),function(x){x.setAttribute("aria-pressed",beh&&x.getAttribute("data-gg")==(isF()?"f":"m"))});
+var w=d.querySelector("[data-swap]");if(w)w.hidden=!beh}
+function keepGroups(d,text){var on=function(k){var c=d.querySelector('[data-gd="'+k+'"]');return!c||c.checked},key="c";
+return text.split("\n").filter(function(line){if(/^\s*(أولًا|ثانيًا|ثالثًا)\s*:/.test(line))key=line.indexOf("وجداني")>-1?"a":line.indexOf("النفس")>-1?"p":"c";return on(key)}).join("\n").trim()}
 function topicOf(l){var T=(lsParts(l)[1]||"الدرس").replace(/\s*\(\d+\)\s*$/,"");if(l.type=="تفسير")T=T.replace(/^تفسير\s+/,"");return T}
-document.getElementById("lsl").addEventListener("click",function(e){var og=e.target.getAttribute("data-og");if(!og)return;var d=e.target.closest("[data-lid]"),l=lsById(og);if(!l||!d)return;if(l.obj&&l.obj.trim()&&e.target.getAttribute("data-sure")!="1"){e.target.textContent="اضغط مرة أخرى لاستبدال الأهداف الحالية";e.target.setAttribute("data-sure","1");return}
+document.getElementById("lsl").addEventListener("click",function(e){var t=e.target.closest("[data-og]");if(!t)return;var d=t.closest("[data-lid]"),l=lsById(t.getAttribute("data-og"));if(!l||!d)return;
+var g=t.getAttribute("data-gg"),swap=!g,sure=t.getAttribute("data-sure")=="1",o=String(l.obj||"").trim();
+var ask=function(x){t.textContent=x;t.setAttribute("data-sure","1")},done=function(){t.removeAttribute("data-sure");t.textContent=t.getAttribute("data-lb");save();paintObj(d,l)};
+if(g){try{localStorage.setItem("bousla_tgender",g)}catch(x){}
+(S.ls||[]).forEach(function(x){if(x.obj)x.obj=gz(x.obj)});
+/* المولَّد يتحول إلى الصيغة المختارة كما هو */
+if(isBeh(l.obj)){done();return}
+/* المكتوب مسبقًا يُصاغ سلوكيًا من نصه، وما كتبه المعلم لا يُستبدل إلا بتأكيد */
+if(o&&isSeed(l)){var k=keepGroups(d,o);if(!k)return;l.obj=gz(behOf(k));done();return}
+if(o&&!sure){ask("اضغط مرة أخرى لاستبدال نصك");return}}
+else if(!sure){ask("اضغط مرة أخرى للتبديل");return}
 var T=topicOf(l),ord=["أولًا","ثانيًا","ثالثًا"],build=function(off){var out=[],k=0;
 ["c","a","p"].forEach(function(key){var cb=d.querySelector('[data-gd="'+key+'"]');if(!cb||!cb.checked)return;
 out.push(ord[k++]+": "+GEN[key][0]+"\n"+pickOb(l.type,key,off).map(function(x,i){return(i+1)+". "+gz("أن "+x[0]+" الطالب "+x[1].replace(/T/g,T)+".")}).join("\n"))});return out};
 /* الاستبدال يأتي بأهداف غير الحالية */
-var off=l.obj&&l.obj.trim()?OBJALT[l.id]||0:0,out=build(off);for(var n=0;n<8&&out.length&&out.join("\n\n")===l.obj;n++)out=build(++off);OBJALT[l.id]=off;
+var off=swap?OBJALT[l.id]||1:0,out=build(off);for(var n=0;n<8&&out.length&&out.join("\n\n")===l.obj;n++)out=build(++off);OBJALT[l.id]=off;
 if(!out.length)return;
-l.obj=out.join("\n\n");d.querySelector('[data-f="obj"]').value=l.obj;e.target.textContent="توليد الأهداف";e.target.removeAttribute("data-sure");save()});
-document.getElementById("lsl").addEventListener("click",function(e){var b=e.target.closest("[data-gen]");if(!b)return;
-try{localStorage.setItem("bousla_tgender",b.getAttribute("data-gen"))}catch(x){}
-(S.ls||[]).forEach(function(l){if(l.obj)l.obj=gz(l.obj)});save();
-[].forEach.call(document.querySelectorAll("#lsl details.lc[data-lid]"),function(d){var l=lsById(d.getAttribute("data-lid")),v=d.querySelector(".ov"),t=d.querySelector('[data-f="obj"]');if(!l)return;if(v)v.innerHTML=objView(l.obj);if(t)t.value=l.obj||""});
-[].forEach.call(document.querySelectorAll("#lsl [data-gen]"),function(x){x.setAttribute("aria-pressed",x.getAttribute("data-gen")==(isF()?"f":"m"))})});
+OBJALT[l.id]=off+1;l.obj=out.join("\n\n");done()});
+/* المغلق لا يعود مفتوحًا: إغلاق القسم أو الدرس، أو مغادرة «المنهج»، يطوي ما بداخله */
+function lsShut(root,all){[].forEach.call(root.querySelectorAll(all?"details.lc,details.lc details":"details"),function(x){x.open=false});
+[].forEach.call(root.querySelectorAll("[data-og][data-sure]"),function(b){b.removeAttribute("data-sure");b.textContent=b.getAttribute("data-lb")})}
+document.getElementById("lsl").addEventListener("toggle",function(e){var d=e.target;if(!d.matches||!d.matches("details.lpn,details.lc"))return;if(!d.open)lsShut(d)},true);
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#nav [data-t],#bkBtn"))lsShut(document.getElementById("lsl"),1)},true);
 var LBR=[["قرآن وتجويد","القرآن الكريم","var(--c-cyan)",1],["توحيد","التوحيد","var(--c-navy)",1],["تفسير","التفسير","var(--c-teal)",1],["حديث","الحديث","var(--c-orange)",1],["فقه","الفقه","var(--c-purple)",1],["سيرة","السيرة","var(--c-gold)"],["أخلاق وآداب","الأخلاق والآداب","var(--c-rose)"],["","دروس أخرى","var(--mut)"]];
 var LPN=[["obj","الأهداف","var(--c-blue)"],["str","الاستراتيجيات","var(--c-purple)"],["mm","الخريطة الذهنية","var(--c-cyan)"],["rc","الفهم القرائي","var(--c-teal)"]];
 if(window.AR4)LBR=AR4DATA.order.map(function(u,i){return[u,u,["var(--c-blue)","var(--c-teal)","var(--c-orange)","var(--c-purple)","var(--c-cyan)","var(--c-gold)","var(--c-rose)","var(--c-navy)","var(--c-green)"][i],1]}).concat([["","دروس أخرى","var(--mut)"]]);
@@ -1834,7 +1869,8 @@ var a=function(d,r,t){return'<a class="btn" href="../slides/play.html?'+(r?"revi
 return'<div class="row secl">'+a(x.slides,0,"عرض الدرس")+a(x.slides,1,"راجعه وعدّله")+(x.test?a(x.test,0,"اختبار مقنن للفصل")+a(x.test,1,"عدّل الاختبار"):"")+"</div>"}
 function lcHtml(l){
 var vs=BL.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].split(",").map(function(v){return"<option>"+v+"</option>"}).join("")+"</optgroup>"}).join("");
-var ob='<div class="gsw" role="group" aria-label="صيغة الأهداف"><button type="button" class="gsb" data-gen="m" aria-pressed="'+!isF()+'">الطالب</button><button type="button" class="gsb" data-gen="f" aria-pressed="'+isF()+'">الطالبة</button></div><div class="ogr"><span>ولّد أهداف الدرس من بلوم:</span><label class="ck"><input type="checkbox" data-gd="c" checked> معرفي (3)</label><label class="ck"><input type="checkbox" data-gd="a" checked> وجداني (1)</label><label class="ck"><input type="checkbox" data-gd="p" checked> نفس حركي (1)</label><button class="btn btn-primary" data-og="'+l.id+'">توليد الأهداف</button></div><div class="ov">'+objView(l.obj)+'</div><details class="oed"><summary>تعديل الأهداف أو إضافة هدف بنفسك</summary><div class="csg"><label>الفعل السلوكي (تصنيف بلوم)<select class="field" data-ob="v">'+vs+'</select></label><label>المحتوى (مع حرف الجر إن لزم)<input class="field" type="text" data-ob="c" placeholder="مثال: أركان الإسلام الخمسة" autocomplete="off"></label></div><div class="row"><button class="btn" data-oa="'+l.id+'">إضافة الهدف</button></div><label class="ta">نص الأهداف<textarea class="field" data-f="obj" rows="7">'+esc(l.obj||"")+'</textarea></label></details>';
+var beh=isBeh(l.obj),gb=function(v,x){return'<button type="button" class="gsb" data-og="'+l.id+'" data-gg="'+v+'" data-lb="'+x+'" aria-pressed="'+(beh&&(v=="f")==isF())+'">'+x+'</button>'};
+var ob='<div class="gsw" role="group" aria-label="توليد الأهداف"><b>توليد الأهداف</b>'+gb("m","للطالب")+gb("f","للطالبة")+'</div><div class="ogr"><label class="ck"><input type="checkbox" data-gd="c" checked> معرفي</label><label class="ck"><input type="checkbox" data-gd="a" checked> وجداني</label><label class="ck"><input type="checkbox" data-gd="p" checked> نفس حركي</label><button type="button" class="btn" data-og="'+l.id+'" data-swap data-lb="تبديل الأهداف"'+(beh?"":" hidden")+'>تبديل الأهداف</button></div><div class="ov">'+objView(shownObj(l))+'</div><details class="oed"><summary>تعديل الأهداف أو إضافة هدف بنفسك</summary><div class="csg"><label>الفعل السلوكي (تصنيف بلوم)<select class="field" data-ob="v">'+vs+'</select></label><label>المحتوى (مع حرف الجر إن لزم)<input class="field" type="text" data-ob="c" placeholder="مثال: أركان الإسلام الخمسة" autocomplete="off"></label></div><div class="row"><button class="btn" data-oa="'+l.id+'">إضافة الهدف</button></div><label class="ta">نص الأهداف<textarea class="field" data-f="obj" rows="7">'+esc(l.obj?shownObj(l):"")+'</textarea></label></details>';
 var sg='<div class="stm">'+stmHtml(l)+'</div><details class="sxed"><summary>تعديل نص الاستراتيجيات المختارة يدويًا</summary><label class="ta">الاستراتيجيات المختارة<textarea class="field" data-f="str" rows="3">'+esc(l.str||"")+'</textarea></label></details>';
 var ta=function(k,ph,r,cap){return'<label class="ta">'+(cap||"")+'<textarea class="field" data-f="'+k+'" rows="'+r+'" placeholder="'+ph+'">'+esc(l[k]||"")+'</textarea></label>'};
 var T=window.SECB?SECB.units:window.AR4?AR4DATA.order:["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
@@ -3487,7 +3523,9 @@ html body main #lsl#lsl .lpb .row{justify-content:center}
 html body main #lsl#lsl details.lpn[open]>summary.lph{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;padding:8px;background:#ffe6c2!important;color:#2a4170!important;-webkit-text-fill-color:#2a4170!important;border-radius:16px}
 html body main #lsl#lsl details.lpn[open]>summary.lph .lbk.lbk[data-lbk]{display:inline-flex!important;margin:0;min-height:48px;padding:0 24px;background:#2a4170!important;color:#fff3e0!important;-webkit-text-fill-color:#fff3e0!important;border:2px solid #2a4170!important}
 body:has(#lsl details.lpn[open]) #grpBack#grpBack{display:none!important}
-html body main #lsl#lsl .gsw{display:flex;justify-content:center;gap:8px;margin:0 0 16px;padding:8px;border-radius:999px;background:#ffe6c2!important}
+html body main #lsl#lsl [data-swap][hidden]{display:none!important}
+html body main #lsl#lsl .gsw{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px;padding:16px 8px;border-radius:24px;background:#ffe6c2!important}
+html body main #lsl#lsl .gsw b{flex:1 0 100%;text-align:center;color:#2a4170!important;-webkit-text-fill-color:#2a4170!important}
 html body main #lsl#lsl .lpb .gsw button.gsb{margin:0;min-height:48px;min-width:120px;padding:0 24px;border-radius:999px;border:2px solid #2a4170!important;background:#fff9f0!important;color:#2a4170!important;-webkit-text-fill-color:#2a4170!important;font:800 1rem Cairo,sans-serif;cursor:pointer;box-shadow:none!important}
 html body main #lsl#lsl .lpb .gsw button.gsb[aria-pressed="true"]{background:#2a4170!important;color:#fff3e0!important;-webkit-text-fill-color:#fff3e0!important}
 }
