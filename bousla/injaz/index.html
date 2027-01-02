@@ -107,7 +107,7 @@ function allLog(){var o=[],ar=function(k){var a=get(k,[]);return Array.isArray(a
  (ar("bousla_act_v1").concat(AR4?ar("ar4:bousla_act_v1"):[])).forEach(function(x){if(x&&x.t&&x.l)o.push({t:x.t,k:x.k==="عرض"?"عرض درس":"علاج وإثراء",l:x.l})});
  ar("bousla_jar_v1").forEach(function(m){if(!m||!m.id||!m.t)return;var sp=/^جرّبت:/.test(m.t);o.push({t:m.id,k:sp?"شرارة":"لحظة أفتخر بها",l:m.t.replace(/^جرّبت:\s*/,"")})});
  o.sort(function(a,b){return b.t-a.t});return o}
-function wkText(s){var a=hj(dt(s)),e=new Date(dt(s).getTime()+4*864e5),b=hj(e),num=0;if(a)WKS.forEach(function(x){var p=x.start.split("/");if(hkey(+p[0],+p[1])<=hkey(a.month,a.day))num=x.week});
+function wkText(s){var a=hj(dt(s)),e=new Date(dt(s).getTime()+4*864e5),b=hj(e),num=0;if(a)WKS.forEach(function(x){var p=x.start.split("/");if(x.week&&hkey(+p[0],+p[1])<=hkey(a.month,a.day))num=x.week});
  return(num?"الأسبوع "+nd(num)+" · ":"")+(a&&b?"من "+nd(a.day)+(a.month!==b.month?" "+HM[a.month-1]:"")+" إلى "+nd(b.day)+" "+HM[b.month-1]:s)}
 var DN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 function renderLog(){var all=allLog(),box=$("lg");
@@ -140,7 +140,7 @@ function render(){
   if(d5===5)complete++;
   tried+=days.filter(function(k){return T.days[k].did==="y"}).length+(sw.did==="y"?1:0);
   var a=hj(dt(s)),e=new Date(dt(s).getTime()+4*864e5),b=hj(e),num=0;
-  if(a)WKS.forEach(function(x){var p=x.start.split("/");if(hkey(+p[0],+p[1])<=hkey(a.month,a.day))num=x.week});
+  if(a)WKS.forEach(function(x){var p=x.start.split("/");if(x.week&&hkey(+p[0],+p[1])<=hkey(a.month,a.day))num=x.week});
   var rng=a&&b?"من "+nd(a.day)+(a.month!==b.month?" "+HM[a.month-1]:"")+" إلى "+nd(b.day)+" "+HM[b.month-1]+" "+nd(b.year)+" هـ":s;
   var av={};days.forEach(function(k){Object.keys(T.days[k].r).forEach(function(i){if(i!=="day"&&nameOf(i))(av[i]=av[i]||[]).push(T.days[k].r[i])})});
   var best=Object.keys(av).sort(function(x,y){return mean(av[y])-mean(av[x])})[0],up=Object.keys(av).filter(function(i){return av[i].length>1&&av[i][av[i].length-1]>av[i][0]});
