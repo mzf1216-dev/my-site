@@ -188,7 +188,7 @@ function render(){
  var story=p.map(function(x,i){return i?"و"+x:x}).join("، ");
  $("story").innerHTML='<h2>ما صنعتَه حتى الآن</h2><p class="story">'+(p.length?esc(story)+".":"ملفك يبدأ بأول يوم تدوّنه في «طوِّر نفسك»، أو أول ورقة عمل ترسلها لطلابك. لا تكتب فيه شيئًا، فهو يتجمّع من عملك.")+'</p>'}
 render();renderLog();
-fetch("../manhaj/"+(AR4?"tawzee-ar4-f2.json":"tawzee-f2-1448.json")).then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];render();renderLog()}).catch(function(){});
+fetch("../manhaj/"+(AR4?"tawzee-ar4-f2.json":/[?&]s=(bio2|chm2)(&|$)/.test(location.search)?"tawzee-"+location.search.match(/[?&]s=(bio2|chm2)(&|$)/)[1]+"-f2-1448.json":"tawzee-f2-1448.json")).then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];render();renderLog()}).catch(function(){});
 </script><script src="files.js?v=5"></script>
 <script type="module" src="cloud.js?v=3"></script>
 <script src="hub.js?v=3"></script>

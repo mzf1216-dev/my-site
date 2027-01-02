@@ -258,10 +258,22 @@ html body main #rasd select#rp{display:block!important;width:100%!important;max-
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <script src="../jur.js"></script>
 <style>
-html body main :is(#pubc,#awc,#clp,#mnc,#rcb) .chip-b.chip-b.chip-b.on{background:#2e6a5a!important;border-color:#2e6a5a!important;color:#fff9f0!important;-webkit-text-fill-color:#fff9f0;outline:4px solid #ffd898!important;outline-offset:1px}
+html body main :is(#pubc,#awc,#clp,#mnc,#rcb) .chip-b.chip-b.chip-b.on{background:#2e6a5a!important;border-color:#2e6a5a!important;color:#fff9f0!important;-webkit-text-fill-color:#fff9f0;outline:0!important;box-shadow:none!important}
 html body main :is(#pubc,#awc,#clp,#mnc,#rcb) .chip-b.chip-b.chip-b.on *{color:#fff9f0!important;-webkit-text-fill-color:#fff9f0}
 html body main :is(#pubc,#clp,#mnc) .chip-b.chip-b.chip-b.on::before{content:"✓";margin-inline-end:8px;font-weight:800}
 html body main :is(#pubc,#awc,#clp,#rcb) .chip-b.chip-b:disabled{opacity:.35;border-style:dashed!important;cursor:not-allowed}
+/* اختيار الفصل عند الإرسال وفي النتائج: شريط صغير واحد مقسوم، والمختار وحده مملوء */
+html body main :is(#pubc,#clp)#pubc,html body main :is(#pubc,#clp)#clp{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:0!important;row-gap:8px!important}
+html body main #clp#clp>b{flex:1 0 100%;text-align:center;margin:0}
+html body main :is(#pubc#pubc,#clp#clp) .chip-b.chip-b.chip-b{display:inline-flex;align-items:center;justify-content:center;gap:0;flex:0 0 auto;width:40px;min-width:40px;height:40px;min-height:40px;margin:0;padding:0;border:0!important;border-block:2px solid #2a4170!important;border-inline-end:1px solid #2a4170!important;border-radius:0!important;background:#fff9f0!important;color:#2a4170!important;-webkit-text-fill-color:#2a4170;font:800 1rem Cairo,sans-serif;outline:0!important;box-shadow:none!important;transform:none!important}
+html body main :is(#pubc#pubc,#clp#clp) .chip-b.chip-b.chip-b:first-of-type{border-inline-start:2px solid #2a4170!important;border-start-start-radius:12px!important;border-end-start-radius:12px!important}
+html body main :is(#pubc#pubc,#clp#clp) .chip-b.chip-b.chip-b:last-of-type{border-inline-end:2px solid #2a4170!important;border-start-end-radius:12px!important;border-end-end-radius:12px!important}
+html body main :is(#pubc#pubc,#clp#clp) .chip-b.chip-b.chip-b:is([data-c="*"],[data-c=""]){width:auto;padding:0 16px;font-size:.875rem}
+html body main :is(#pubc#pubc,#clp#clp) .chip-b.chip-b.chip-b::before{content:none!important}
+html body main :is(#pubc#pubc,#clp#clp) .chip-b.chip-b.chip-b.on{background:#2e6a5a!important;color:#fff9f0!important;-webkit-text-fill-color:#fff9f0;border-block-color:#2e6a5a!important;border-inline-end-color:#fff9f0!important}
+html body main :is(#pubc#pubc,#clp#clp) .chip-b.chip-b.chip-b .bnum{width:auto;height:auto;margin:0;border:0!important;background:none!important;color:inherit!important;-webkit-text-fill-color:inherit;font:inherit}
+html body main :is(#pubc#pubc,#clp#clp) .chip-b.chip-b.chip-b .bnum::after{content:none!important}
+html body main :is(#pubc#pubc,#clp#clp) .chip-b.chip-b.chip-b:disabled{opacity:.35}
 #types.focus{position:sticky;top:0;z-index:20}
 html body main .obx.shut>:not(.obh){display:none!important}
 .obx>.obh{cursor:pointer;min-height:48px}.obx>.obh::after{content:"✕ إغلاق";margin-inline-start:8px;font-weight:800}.obx.shut>.obh::after{content:"▾ عرض"}
@@ -337,6 +349,7 @@ const ALL5 = [1,2,3,4,5].map(n => G+" "+n);
 const clsName = c => c.replace(/^(?:ثاني|ثالث|رابع) (\d)$/, (m,n) => "الفصل "+"١٢٣٤٥"[n-1]);
 /* قاعدة ثابتة: فصول المعلم التي اختارها من مادته هي المعتمدة. غيرها مظلل ومعطل، و«الكل» لفصوله فقط */
 const MY = (() => { try { const m = JSON.parse(localStorage.getItem(AR4 ? "bousla_my_cls_ar4" : "bousla_my_cls")), r = ALL5.filter(c => m.includes(c)); if (r.length) return r; } catch {} return ALL5; })();
+const clsNum = c => "١٢٣٤٥"[c.slice(-1) - 1] || c;
 const off = v => ALL5.includes(v) && !MY.includes(v);
 const chips = (list, on) => list.map(([v,t]) => '<button type="button" class="chip-b'+(on(v)?" on":"")+'" data-c="'+esc(v)+'" aria-pressed="'+on(v)+'"'+(off(v)?' disabled title="ليس من فصولك"':"")+'>'+esc(t)+'</button>').join("");
 const AWK = AR4 ? "bousla_aw_cls_ar4" : "bousla_aw_cls";
@@ -352,7 +365,8 @@ $("awc").onclick = e => {
 };
 paintAwc();
 function paintPub() {
-  $("pubc").innerHTML = chips(ALL5.map(c => [c, clsName(c)]), v => pubSel.has(v)) + chips([["*","الكل"]], () => pubSel.size === MY.length);
+  setTimeout(() => $("pubc") && [...$("pubc").querySelectorAll("button")].forEach(b => { if (ALL5.includes(b.dataset.c)) b.setAttribute("aria-label", clsName(b.dataset.c)); }), 0);
+  $("pubc").innerHTML = chips(ALL5.map(c => [c, clsNum(c)]), v => pubSel.has(v)) + chips([["*","الكل"]], () => pubSel.size === MY.length);
 }
 function link(id) { return new URL("../waraqa/?w="+id, location.href).href; }
 
@@ -532,13 +546,13 @@ function newSheet(m) {
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.shield+'</span><div><b>وضع الاختبار الآمن</b><small>يُقفل الرابط إذا غادر الطالب الصفحة</small></div></div><span class="sw"><input type="checkbox" id="sc"'+(d.sc?" checked":"")+'><i></i></span></label>'
     +'<label class="stg-c stg-sw"><div class="stg-t"><span class="ci">'+IC.user+'</span><div><b>منع الدخول بنفس الاسم</b><small>من جهاز آخر</small></div></div><span class="sw"><input type="checkbox" id="uq"'+(d.uq?" checked":"")+'><i></i></span></label>'
     +'</div><details class="help"><summary>ⓘ ما معنى وضع الاختبار الآمن ومنع الاسم؟</summary><ol><li><b>الاختبار الآمن:</b> إذا غادر الطالب الصفحة أو بدّل التطبيق أو حاول التصوير يُقفل الرابط فورًا، وتُرسل إجاباته، ولا يُفتح مرة أخرى.</li><li><b>منع الاسم المكرر:</b> يمنع الدخول بالاسم نفسه من جهاز آخر، ويتطلب تحديث قواعد Firebase أولًا.</li></ol></details></details>'
-    +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aqm" type="button">+ مزاوجة (من أسئلتي)</button><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button><button class="btn" id="aq3">+ تركيب جملة</button></div>'+(window.RAKIB?'<div class="pbx"><b>تحدّي «ركّبها صح» الجاهز</b><select class="field" id="rk" aria-label="درس التحدي"><option value="">— اختر الدرس —</option>'+(AR4&&window.IMLA?'<optgroup label="الإملاء: نموذج لكل أسبوع">'+Object.keys(IMLA).map(n=>'<option>'+n+'</option>').join("")+'</optgroup><optgroup label="تركيب الجمل حسب الدرس">':"")+Object.keys(AR4?RAKIB:RAKIB9).map(function(k){return"<option>"+esc(k)+"</option>"}).join("")+(AR4&&window.IMLA?'</optgroup>':"")+'</select><div class="row" id="rkb" hidden><button type="button" class="btn btn-primary" id="rks">احفظ تعديلي</button><button type="button" class="btn" id="rkr">العودة للأصل</button></div><small class="mut" id="rkm" role="status"></small><small class="mut">عدّل أي جملة أو كلمة أدناه ثم احفظ، فتجدها في المرة القادمة. ثلاث جمل تُركَّب وحتى خمسة أسئلة اختيار، ويرى الطالب الصواب فورًا.</small></div>':"")+''
+    +'<div class="pbx" id="ptsb"></div><div id="qs"></div><div class="addq"><button class="btn" id="aqm" type="button">+ مزاوجة (من أسئلتي)</button><button class="btn" id="aq1">+ سؤال اختيار من متعدد</button><button class="btn" id="aq2">+ سؤال مقالي</button><button class="btn" id="aq3">+ تركيب جملة</button></div>'+(window.RAKIB?'<div class="pbx"><b>تحدّي «ركّبها صح» الجاهز</b><select class="field" id="rk" aria-label="درس التحدي"><option value="">— اختر الدرس —</option>'+(AR4&&window.IMLA?'<optgroup label="الإملاء: نموذج لكل أسبوع">'+Object.keys(IMLA).map(n=>'<option>'+n+'</option>').join("")+'</optgroup><optgroup label="تركيب الجمل حسب الدرس">':"")+Object.keys((AR4?RAKIB:SEC?(window.RAKIB_SEC||{})[SEC]:RAKIB9)||{}).map(function(k){return"<option>"+esc(k)+"</option>"}).join("")+(AR4&&window.IMLA?'</optgroup>':"")+'</select><div class="row" id="rkb" hidden><button type="button" class="btn btn-primary" id="rks">احفظ تعديلي</button><button type="button" class="btn" id="rkr">العودة للأصل</button></div><small class="mut" id="rkm" role="status"></small><small class="mut">عدّل أي جملة أو كلمة أدناه ثم احفظ، فتجدها في المرة القادمة. ثلاث جمل تُركَّب وحتى خمسة أسئلة اختيار، ويرى الطالب الصواب فورًا.</small></div>':"")+''
     +'<div class="pbx"><b>أرسلها إلى أي فصل؟</b><div class="chp" id="pubc"></div></div>'
     +'<div class="pubw"><button class="btn btn-primary" id="pub">نشر وإنشاء الرابط</button></div><div id="em"></div>';
   $("aq1").onclick = () => { sync(); qs.push({t:"mcq", q:"", opts:["",""], a:0}); drawQs(); };
   $("aq2").onclick = () => { sync(); qs.push({t:"text", q:""}); drawQs(); };
   $("aq3").onclick = () => { sync(); qs.push({t:"order", q:""}); drawQs(); };
-  if ($("rk")) { $("rk").onchange = e => rkLoad(e.target.value); $("rks").onclick = rkSave; $("rkr").onclick = rkReset; }
+  if ($("rk")) { $("rk").onchange = e => { if (!$("edit").classList.contains("rkmode")) rkKind = AR4 && window.IMLA && e.target.value in IMLA ? "imla" : "jumal"; rkLoad(e.target.value); }; $("rks").onclick = rkSave; $("rkr").onclick = rkReset; }
   $("pub").onclick = publish; $("aqm").onclick = () => { sync();
     if (mzAdd && qs.includes(mzAdd.m)) { const rest = qs.filter(q => q !== mzAdd.m); mzAdd.used.forEach(([i, q]) => rest.splice(i, 0, q)); qs = rest; mzAdd = null; drawQs(); return; }
     /* إن كان في الورقة ثلاثة أسئلة اختيار مكتملة تحوّلت إلى مزاوجة، وإلا فسؤال فارغ */
@@ -924,7 +938,7 @@ async function results(w) {
   // أزرار الفصل أعلى النتائج: من ١ إلى ٥ والكل
   const pickCls = () => {
     const list = [...new Set(ALL5.concat(classes))].sort();
-    $("clp").innerHTML = '<b>اختر الفصل</b>' + chips(list.map(c => [c, clsName(c)]).concat([["","الكل"]]), v => v === fc);
+    $("clp").innerHTML = '<b>اختر الفصل</b>' + chips(list.map(c => [c, clsNum(c)]).concat([["","الكل"]]), v => v === fc);
   };
   $("clp").onclick = e => { const b = e.target.closest("button"); if (!b) return; fc = b.dataset.c; if (last) draw(last); else pickCls(); };
   // ينقل إلى المسودة والورقة والفصل مختاران، دون أن يبحث المعلم عن الاستيراد
