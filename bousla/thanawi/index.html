@@ -1,25 +1,27 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* الفصول تُختار من شاشة الصف (index.html). replace حتى لا يعلق زر الرجوع */
+(function(){var s=/[?&]s=chm2(&|$)/.test(location.search)?"chm2":"bio2",a=[];try{a=JSON.parse(localStorage.getItem(s+":bousla_my_cls"))||[]}catch(e){}
+if(location.hash=="#cls"||!a.some(function(c){return/^ثاني [1-5]$/.test(c)}))location.replace("../#cls-"+s)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>الأحياء ٢ · الثاني الثانوي</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@700&display=swap">
 <link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:var(--sugar);color:var(--brand);font:700 1rem/1.7 var(--font)}
 main{max-width:792px;margin:auto;padding:16px 16px 112px;text-align:center}
 h1,h2{font:800 2.5rem/1.4 var(--font);margin:8px 0}h2{font-size:1.75rem}.sub{margin:0 0 16px;color:var(--brand)}
-a.back{display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--brand);color:var(--sugar);border-radius:var(--r-lg);padding:8px 16px;text-decoration:none;min-height:56px}
+#file a.back{display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--brand);color:var(--sugar);border-radius:var(--r-lg);padding:8px 16px;text-decoration:none;min-height:56px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:16px 0}
 .grid a.back{min-height:128px;font-size:1.125rem;line-height:1.6}
 .grid a.back b{font:400 1.75rem/1.4 Lalezar,var(--font)}
-.crest{display:block;width:112px;height:112px;margin:0 auto 8px}
 #top h1{display:inline-block;font:800 1rem/1.7 var(--font);background:var(--brand);color:var(--sugar);border-radius:var(--r-pill);padding:4px 16px;margin:0}
-a.back.ret{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-width:112px;border:2px solid var(--sugar-2);border-radius:var(--r-pill);font:800 1.25rem var(--font)}
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(88px + env(safe-area-inset-bottom,0px));background:var(--sugar);border-top:2px solid var(--sugar-2);z-index:50}
 /* خانات الملف بشكل خانات ثالث متوسط (index.html ‎.p1 .grid): الألوان تنعكس بين الفاتح والداكن */
 html body #file{--tb:var(--brand);--tbd:var(--brand);--tt:var(--sugar-2);--ib:var(--sugar);--ic:var(--brand);--bb:var(--sugar);--bc:var(--brand);--ring:rgba(255,230,194,.28);--tsh:0 2px 8px rgba(28,42,73,.12);grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:16px;max-width:760px;margin:8px auto}
 html[data-theme="dark"] body #file{--tb:#fff6e8;--tbd:#ffdba1;--tt:var(--brand);--ib:var(--brand);--ic:var(--sugar);--bb:var(--brand);--bc:var(--sugar);--ring:rgba(42,65,112,.28);--tsh:0 2px 8px rgba(0,0,0,.28)}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body #file{--tb:#fff6e8;--tbd:#ffdba1;--tt:var(--brand);--ib:var(--brand);--ic:var(--sugar);--bb:var(--brand);--bc:var(--sugar);--ring:rgba(42,65,112,.28);--tsh:0 2px 8px rgba(0,0,0,.28)}}
-html body #file>a.back{justify-content:flex-start;gap:8px;min-height:202px;padding:24px 8px 16px;border:1px solid var(--tbd);border-radius:12px;background:var(--tb)!important;box-shadow:var(--tsh);transition:transform .25s,box-shadow .25s}
+html body #file>a.back{justify-content:flex-start;gap:8px;padding:24px 8px 16px;border:1px solid var(--tbd);border-radius:12px;background:var(--tb)!important;box-shadow:var(--tsh);transition:transform .25s,box-shadow .25s}
 html body #file>a.back:hover{transform:translateY(-3px)}
 html body #file>a.back i{display:flex;flex:none;width:42px;height:42px;align-items:center;justify-content:center;border-radius:12px;background:var(--ib);color:var(--ic)}
 html body #file>a.back i svg{width:24px;height:24px}
@@ -27,90 +29,91 @@ html body #file>a.back b{font:700 1.125rem/1.5 var(--font);color:var(--tt)!impor
 html body #file>a.back small{display:flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;margin:8px auto 0;padding:4px 12px;border-radius:16px;font:600 .875rem/1.6 var(--font);background:var(--bb);color:var(--bc)!important;-webkit-text-fill-color:var(--bc);box-shadow:inset 0 0 0 1px var(--ring);opacity:.9}
 @media (max-width:700px){main{padding-inline:8px}html body #file{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 @media (prefers-reduced-motion:reduce){html body #file>a.back{transition:none}}
-/* «اختر فصولك» بشكل ثالث متوسط (index.html ‎#clsp) بلا حركة */
-.mine{display:flex;gap:8px;width:fit-content;margin:16px auto 0;padding:8px 24px;border-radius:99px;border:2px solid #ffe6c2;background:var(--brand);color:var(--sugar);font:800 1.125rem/1.7 var(--font);text-decoration:none}
-.mine u{color:inherit}
-#clsp .ph h2{display:table;margin:16px auto 0;padding:8px 24px;border-radius:99px;background:var(--brand);color:var(--sugar);font:700 1.5rem/1.4 var(--font)}
-#clsp .crest{position:relative}
-#clsp .crest{width:160px;height:160px}
-#clsp .crest svg{position:absolute;inset:0;width:100%;height:100%;color:var(--brand)}
-#clsp .crest img{position:absolute;top:13%;left:13%;width:74%;height:74%}
-.wel{display:table;margin:16px auto;padding:8px 24px;border-radius:99px;background:var(--brand);color:#fff9f0;border:3px solid #fff9f0;font:700 1.5rem/1.5 var(--font)}
-.say{margin:0 0 16px;color:var(--brand);opacity:.85;font:600 1.125rem/1.7 var(--font)}
-.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:min(430px,100%);margin:0 auto 16px}
-.pick button,.saveb{min-height:72px;font:800 1.25rem/1.4 var(--font);padding:16px 8px;border-radius:18px;border:3px solid #ffe6c2;background:var(--brand);color:var(--sugar);cursor:pointer;transition:transform .2s}
-.pick button:hover{transform:translateY(-3px)}
-/* حلقة الرقم بـ::after كما في ‎.bnum، كي لا يقلبها contrast.js دائرة مصمتة */
-.pick button b{position:relative;display:inline-block;width:44px;height:44px;line-height:44px;margin-inline-start:8px;vertical-align:middle}
-.pick button b::after{content:"";position:absolute;inset:0;border:2.5px solid currentColor;border-radius:50%}
-.pick button[aria-pressed="true"]{border-color:var(--brand)}.pick button[aria-pressed="true"]:before{content:"✓ "}
-.saveb{display:block;width:min(430px,100%);min-height:56px;margin:0 auto;border-color:#6381c5}.saveb:disabled{opacity:.45;cursor:not-allowed}
-html[data-theme="dark"] .mine,html[data-theme="dark"] #clsp .ph h2,html[data-theme="dark"] .wel,html[data-theme="dark"] .pick button,html[data-theme="dark"] .saveb{background:var(--sugar-2);color:var(--brand)}
-html[data-theme="dark"] .mine,html[data-theme="dark"] .pick button{border-color:var(--brand)}html[data-theme="dark"] .wel{border-color:#6381c5}
-html[data-theme="dark"] .say,html[data-theme="dark"] #clsp .crest svg{color:var(--sugar)}
-html[data-theme="dark"] #clsp .crest img{content:url(../logo-inv.svg)}
-@media (prefers-color-scheme:dark){
-html:not([data-theme="light"]) .mine,html:not([data-theme="light"]) #clsp .ph h2,html:not([data-theme="light"]) .wel,html:not([data-theme="light"]) .pick button,html:not([data-theme="light"]) .saveb{background:var(--sugar-2);color:var(--brand)}
-html:not([data-theme="light"]) .mine,html:not([data-theme="light"]) .pick button{border-color:var(--brand)}html:not([data-theme="light"]) .wel{border-color:#6381c5}
-html:not([data-theme="light"]) .say,html:not([data-theme="light"]) #clsp .crest svg{color:var(--sugar)}
-html:not([data-theme="light"]) #clsp .crest img{content:url(../logo-inv.svg)}
-}
-@media (max-width:700px){.mine{margin-top:8px;padding:4px 16px}#clsp .ph h2{font-size:1.125rem;padding:4px 16px}.wel{font-size:1.25rem;padding:4px 16px}.pick{gap:8px;margin-bottom:8px}.pick button,.saveb{padding:12px 8px}}
-@media print{.mine,#clsp{display:none}}
+/* رأس الصفحة و«زادك اليوم» منقولة من ثالث متوسط (index.html) */
+:root{--disp:Tajawal,"Segoe UI",system-ui,sans-serif}
+@keyframes spin{to{transform:rotate(360deg)}}
+.crest{position:relative;height:clamp(112px,19vh,160px);width:clamp(112px,19vh,160px);margin:0 auto 16px}
+.crest svg.ring{position:absolute;inset:0;width:100%;height:100%;color:var(--brand);animation:spin 9s linear infinite}
+.crest img{position:absolute;top:13%;left:13%;width:74%;height:74%}
+html[data-theme="dark"] .crest svg.ring{color:var(--sugar)}html[data-theme="dark"] .crest img{content:url(../logo-inv.svg)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .crest svg.ring{color:var(--sugar)}html:not([data-theme="light"]) .crest img{content:url(../logo-inv.svg)}}
+#top h1{display:table;margin:0 auto;padding:8px 24px;font:700 1.5rem/1.4 var(--font)}
+.zsh{margin:4px auto 16px;text-align:center}
+.zsh>summary{cursor:pointer;list-style:none;width:104px;height:104px;margin:0 auto;box-sizing:border-box;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 1rem/1.35 var(--disp)}
+.zsh>summary::-webkit-details-marker{display:none}.zsh>summary i{font-style:normal;font-size:1.5rem;line-height:1.2}
+html body .p1 details.zsh>summary{background:#2a4170!important;border:3px solid #ffe6c2!important;color:#ffe6c2!important;outline:3px solid #2a4170;box-shadow:0 0 0 9px rgba(42,65,112,.14),var(--sh-1,0 2px 8px rgba(28,42,73,.12));animation:zsg 2.6s ease-in-out infinite}
+@keyframes zsg{50%{box-shadow:0 0 0 14px rgba(42,65,112,.07),var(--sh-2,0 8px 24px rgba(28,42,73,.20))}}
+.zsh[open]>summary{animation:none}
+.zsh{position:relative}.zbx{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:min(360px,92vw);box-sizing:border-box;z-index:60;padding:16px 16px 12px;border-radius:22px;animation:zsi .35s ease-out}@keyframes zsi{from{opacity:0}}
+html body .p1 details.zsh .zbx{background:#fff3e0!important;border:3px solid #2a4170;box-shadow:var(--sh-2,0 8px 24px rgba(28,42,73,.20))}
+html body .p1 details.zsh .zbx p{margin:0 0 8px;color:#2a4170!important;font-weight:700;line-height:1.8}html body .p1 details.zsh .zbx .zs1{font-size:1.125rem;font-weight:800}html body .p1 details.zsh .zbx .zs3{font-size:.875rem;color:#2a4170!important}
+#file{transition:opacity .25s,visibility .25s}.p1:has(details.zsh[open]) #file{opacity:0;visibility:hidden}
+.zsh .zrow{display:flex;justify-content:center;gap:8px;margin:12px auto 4px}
+html body .p1 details.zsh .zrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-direction:row!important;gap:4px;min-width:0;width:auto;height:38px;box-sizing:border-box;padding:0 12px;border:2px solid;border-radius:999px;font:800 .875rem/1 var(--disp);white-space:nowrap;cursor:pointer;transition:transform .15s,box-shadow .15s}
+html body .p1 details.zsh .zrow button:active{transform:translateY(3px);box-shadow:none}
+.zsh .zrow svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.zsh .zrow span{pointer-events:none;color:inherit!important}
+html body .p1 details.zsh .zrow button.zsn{background:#2a4170!important;color:#ffe6c2!important;border-color:#ffe6c2;box-shadow:0 3px 0 #1a2846}
+html body .p1 details.zsh .zrow button.zsk{background:#ffe6c2!important;color:#2a4170!important;border-color:#2a4170;box-shadow:0 3px 0 #1a2846}
+html body .p1 details.zsh .zrow button.zsp{background:#2a4170!important;color:#ffe6c2!important;border-color:#ffe6c2;box-shadow:0 3px 0 #1a2846}html body .p1 details.zsh .zrow button.zsp:disabled{opacity:.35;cursor:default;box-shadow:none}
+html body .p1 details.zsh .zrow button.zsk.done{background:#ffe6c2!important;color:#2a4170!important;border-color:#2a4170;box-shadow:0 4px 0 #2a4170}.zsh .zsk.done svg{fill:#2a4170;stroke:#2a4170}
+@media (min-width:701px){.crest{zoom:.78}.zsh{margin:0 auto 8px}.zsh>summary{width:86px;height:86px;font-size:1rem}.zsh>summary i{font-size:1.25rem}}
+/* المسافات وارتفاع السطر كصفحة المتوسط */
+html body main.p1{padding-top:24px;padding-inline:16px;padding-bottom:104px}
+html body main.p1 #file{margin:0 auto}html body main.p1 #file>a.back{line-height:normal}html body main.p1 #file>a.back small{margin-top:0}
+.crest{margin-bottom:12px}#top h1{margin-bottom:16px}
+@media (max-width:700px){html body main.p1{padding:12px 8px 16px}#top h1{margin-bottom:8px}#top h1{font-size:1.125rem;line-height:1.5;padding:4px 16px}}
+@media (prefers-reduced-motion:reduce){.crest svg.ring,.zsh *{animation:none!important}}
+@media print{.zsh{display:none}}
 [hidden]{display:none!important}
 .theme-toggle{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61;width:48px;height:48px;border-radius:50%;border:0;background:var(--brand);color:var(--sugar);font-size:1.25rem}
 html[data-theme="dark"] body{background:var(--brand);color:var(--sugar)}
 html[data-theme="dark"] .sub, html[data-theme="dark"] h1, html[data-theme="dark"] h2{color:var(--sugar)}
-html[data-theme="dark"] a.back{background:var(--sugar-2);color:var(--brand)!important;-webkit-text-fill-color:var(--brand)}
-html[data-theme="dark"] a.back.ret{border-color:var(--brand)}
+html[data-theme="dark"] #file a.back{background:var(--sugar-2);color:var(--brand)!important;-webkit-text-fill-color:var(--brand)}
 html[data-theme="dark"] body::after{background:var(--brand);border-top-color:var(--sugar-2)}
 @media (prefers-color-scheme:dark){
 html:not([data-theme="light"]) body{background:var(--brand);color:var(--sugar)}
 html:not([data-theme="light"]) .sub, html:not([data-theme="light"]) h1, html:not([data-theme="light"]) h2{color:var(--sugar)}
-html:not([data-theme="light"]) a.back{background:var(--sugar-2);color:var(--brand)!important;-webkit-text-fill-color:var(--brand)}
-html:not([data-theme="light"]) a.back.ret{border-color:var(--brand)}
+html:not([data-theme="light"]) #file a.back{background:var(--sugar-2);color:var(--brand)!important;-webkit-text-fill-color:var(--brand)}
 html:not([data-theme="light"]) body::after{background:var(--brand);border-top-color:var(--sugar-2)}
 }
-html[data-theme="dark"] #top h1,html[data-theme="dark"] .theme-toggle{background:var(--sugar-2);color:var(--brand)}html[data-theme="dark"] .crest{content:url(../logo-inv.svg)}
+html[data-theme="dark"] #top h1,html[data-theme="dark"] .theme-toggle{background:var(--sugar-2);color:var(--brand)}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) #top h1,html:not([data-theme="light"]) .theme-toggle{background:var(--sugar-2);color:var(--brand)}}
-@media print{a.back,body::after,.theme-toggle{display:none}}
+@media print{#file a.back,#ret,body::after,.theme-toggle{display:none}}
 /* tokens.css فيه قاعدتان على body::after للزخرفة، وهو هنا الشريط السفلي، فيُعزل عنهما */
 @media screen{html body::after{width:auto!important;left:0!important;bottom:0!important;filter:none!important;opacity:1!important;height:calc(88px + env(safe-area-inset-bottom,0px))!important}}
-</style><link rel="stylesheet" href="../calm.css"><script src="../theme.js"></script></head><body><main>
-<a class="back ret" id="ret" href="../#h2">عودة</a>
-<div id="top"><img class="crest" src="../logo.svg" alt="شعار بوصلة"><h1>ملف الأحياء ٢ · ثاني ثانوي</h1><a class="mine" id="mine" href="#cls"><u>اختر فصولك</u></a></div>
-<div id="file" class="grid"><a class="back" id="t-sijil" href="../sijil/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i><b>لوحة المعلّم</b><small>الحضور والغياب</small></a><a class="back" id="t-jadwal" href="../jadwal/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></i><b>جدولي</b><small>حصصك اليوم بالترتيب</small></a><a class="back" id="t-awraq" href="../awraq/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i><b>التقويم التفاعلي</b><small>أوراق واختبارات</small></a><a class="back" id="t-rihla" href="../rihla/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></i><b>رحلتي</b><small>لك أنت أولًا، ثم لطلابك</small></a><a class="back" id="t-injaz" href="../injaz/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8.5 13.2l2.4 2.4 4.6-4.6"/></svg></i><b>ملف إنجازي</b><small>ما صنعته حتى الآن</small></a><a class="back" id="t-shahada" href="../shahada/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-2.5L17 21l-1.5-7"/></svg></i><b>الشهادات</b><small>شهادات شكر وتميّز لطلابك</small></a></div>
-<div id="clsp" hidden><div class="ph"><div class="crest"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1.5 6.8"/><path d="M56 0l6 13H50z" fill="currentColor"/><circle cx="56" cy="109" r="3.5" fill="currentColor"/></svg><img src="../logo.svg" alt="شعار بوصلة"></div><h2>الأحياء ٢ · ثاني ثانوي</h2></div><p class="wel">اختر فصولك</p><p class="say">تظهر لك في السجل والرصد والاختبارات</p><div class="pick" id="pick"><button type="button" data-n="1">الفصل <b>١</b></button><button type="button" data-n="2">الفصل <b>٢</b></button><button type="button" data-n="3">الفصل <b>٣</b></button><button type="button" data-n="4">الفصل <b>٤</b></button><button type="button" data-n="5">الفصل <b>٥</b></button><button type="button" id="allb">الكل</button></div><button type="button" class="saveb" id="saveb">حفظ والدخول ←</button></div>
+</style><link rel="stylesheet" href="../calm.css"><script src="../theme.js"></script></head><body><main class="p1">
+<div class="ph"><a class="back bkx" id="ret" href="../#h2"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>عودة</span></a></div>
+<div id="top"><div class="crest"><svg class="ring" viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1.5 6.8"/><path d="M56 0l6 13H50z" fill="currentColor"/><circle cx="56" cy="109" r="3.5" fill="currentColor"/></svg><img src="../logo.svg" alt="شعار بوصلة"></div><h1>ملف الأحياء ٢ · ثاني ثانوي</h1><details class="zsh"><summary><i><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 1l4 11H8z" fill="#2a4170"/><path d="M12 23L8 12h8z" fill="#ffe6c2" stroke="#2a4170" stroke-width="1.2"/><circle cx="12" cy="12" r="1.6" fill="#2a4170"/></svg></i>زادك<br>اليوم</summary><div class="zbx"><div class="zst"></div><div class="zrow"><button type="button" class="zsn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300M18 2.500v4.500h-4.500"/></svg><span>فكرة أخرى</span></button><button type="button" class="zsk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.500 3 8.500c0-5.500 7-6.500 9-1.500 2-5 9-4 9 1.500C21 14.500 12 20 12 20z"/></svg><span>احفظها</span></button><button type="button" class="zsp" disabled aria-label="الفكرة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12a7.500 7.500 0 1 0 2.200-5.300M6 2.500v4.500h4.500"/></svg><span>السابقة</span></button></div></div></details></div>
+<div id="file" class="grid"><a class="back" id="t-sijil" href="../sijil/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i><b>لوحة المعلّم</b><small>الحضور والغياب، رصد الدرجات، التحليل، الخطة العلاجية، المنهج والتوزيع</small></a><a class="back" id="t-jadwal" href="../jadwal/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></i><b>جدولي</b><small>حصصك اليوم والدرس المطابق من التوزيع</small></a><a class="back" id="t-awraq" href="../awraq/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i><b>التقويم التفاعلي</b><small class="tile-desc" data-r="أوراق عمل|اختبار أسبوعي|اختبار فترة|بنك الأسئلة">أوراق عمل</small></a><a class="back" id="t-rihla" href="../rihla/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></i><b>رحلتي</b><small>لك أنت أولًا، ثم لطلابك</small></a><a class="back" id="t-injaz" href="../injaz/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8.5 13.2l2.4 2.4 4.6-4.6"/></svg></i><b>ملف إنجازي</b><small>يتجمّع وحده: كل ورقة واختبار ودرس بتاريخه</small></a><a class="back" id="t-shahada" href="../shahada/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-2.5L17 21l-1.5-7"/></svg></i><b>الشهادات</b><small>شهادات شكر وتميّز لطلابك</small></a></div>
 </main>
+<script src="../rihla/zad.js?v=5"></script>
 <script>
-(function(){
-if(new URLSearchParams(location.search).get("s")!="chm2")return;
-document.title="الكيمياء ٢ · الثاني الثانوي";document.querySelector("h1").textContent="ملف الكيمياء ٢ · ثاني ثانوي";
-[].forEach.call(document.querySelectorAll("#file a"),function(a){a.href=a.getAttribute("href").replace("bio2","chm2")})})();
-/* فصول المادة: لكل مادة مفتاحها. أوراق العمل ولوحة المعلم وجدولي تقرأ bio2:bousla_my_cls («ثاني ١»)، والعرض يقرأ bousla_my_cls_bio («ثاني ثانوي ١») */
-(function(){var chm=new URLSearchParams(location.search).get("s")=="chm2",S=chm?"chm2":"bio2",KEY=S+":bousla_my_cls",SHOW="bousla_my_cls_"+(chm?"chm":"bio");
-function q(i){return document.getElementById(i)}
-var B=[].slice.call(q("pick").querySelectorAll("[data-n]"));
-function on(b){return b.getAttribute("aria-pressed")=="true"}
-function set(b,v){b.setAttribute("aria-pressed",v)}
-function sync(){set(q("allb"),B.every(on));q("saveb").disabled=!B.some(on)}
-function saved(){try{var a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?B.map(function(b){return b.getAttribute("data-n")}).filter(function(n){return a.indexOf("ثاني "+n)>-1}):[]}catch(e){return[]}}
-function route(){var c=location.hash=="#cls",a=saved();
-if(chm)q("clsp").querySelector("h2").textContent="الكيمياء ٢ · ثاني ثانوي";
-q("top").hidden=q("file").hidden=c;q("clsp").hidden=!c;q("ret").setAttribute("href",c?"#":"../#h2");
-q("mine").innerHTML=a.length?"فصولي: "+a.map(function(n){return"١٢٣٤٥"[n-1]}).join("، ")+" <u>تعديل</u>":"<u>اختر فصولك</u>";
-if(c){B.forEach(function(b){set(b,a.indexOf(b.getAttribute("data-n"))>-1)});sync()}scrollTo(0,0);if(window.thFit)thFit()}
-q("pick").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.id=="allb"){var v=!B.every(on);B.forEach(function(x){set(x,v)})}else set(b,!on(b));sync()});
-q("saveb").addEventListener("click",function(){var n=B.filter(on).map(function(b){return b.getAttribute("data-n")});
-try{localStorage.setItem(KEY,JSON.stringify(n.map(function(x){return"ثاني "+x})));localStorage.setItem(SHOW,JSON.stringify(n.map(function(x){return"ثاني ثانوي "+x})))}catch(e){alert("تعذّر الحفظ في هذا المتصفح.");return}location.hash=""});
-addEventListener("hashchange",route);route()})();
+/* «زادك اليوم» فوق خانات المرحلة: فكرة تتغير كل يوم */
+(function(){var Z=window.ZADBANK,a=document.querySelectorAll(".zsh");if(!Z){[].forEach.call(a,function(d){d.hidden=true});return}
+var k=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%Z.length;
+var H=[];function show(){var z=Z[k];[].forEach.call(a,function(d){d.querySelector(".zsp").disabled=!H.length;d.querySelector(".zsk span").textContent="احفظها";d.querySelector(".zsk").classList.remove("done");var t=d.querySelector(".zst");t.textContent="";[["zs1",z[1]],["zs2",z[2]],["zs3",z[0]+" · "+z[3]]].forEach(function(r){var p=document.createElement("p");p.className=r[0];p.textContent=r[1];t.appendChild(p)})})}
+[].forEach.call(a,function(d){d.querySelector(".zsn").onclick=function(){H.push(k);if(H.length>30)H.shift();k=(k+1)%Z.length;show()};d.querySelector(".zsp").onclick=function(){if(H.length){k=H.pop();show()}};
+/* تُحفظ في «دفتري» داخل «رحلتي»، على هذا الجهاز */
+d.querySelector(".zsk").onclick=function(){var t=Z[k][1]+" — "+Z[k][3],n;try{n=JSON.parse(localStorage.getItem("bousla_daftar_v1"));if(!Array.isArray(n))n=[];if(!n.some(function(x){return x.t===t}))n.unshift({id:Date.now(),t:t});localStorage.setItem("bousla_daftar_v1",JSON.stringify(n));this.querySelector("span").textContent="في دفترك";this.classList.add("done")}catch(e){this.querySelector("span").textContent="تعذّر الحفظ"}}});show();
+/* تُقفل أيضًا بالضغط خارجها */
+document.addEventListener("click",function(e){[].forEach.call(a,function(d){if(d.open&&!d.contains(e.target))d.open=false})})})();
 </script>
-<script>/* كشاشة المتوسط: إن كانت أطول من النافذة تُصغَّر قليلًا، وهنا الخانات وحدها دون الشعار والعنوان و«عودة».
-R ارتفاع «اختر فصولك» و«زادك اليوم» في المتوسط، ليتساوى مقاس الخانات، ويُطرح منه زر الفصول هنا. وشاشة الاختيار تُصغَّر كلها */
-(function(){var M=document.querySelector("main"),F=document.getElementById("file"),T;
-function fit(){var C=document.getElementById("clsp"),P=document.getElementById("mine"),E=C.hidden?F:C;F.style.zoom=C.style.zoom="";var R=C.hidden?(innerWidth<=700?345:189)-P.offsetHeight-parseFloat(getComputedStyle(P).marginTop):0,H=M.getBoundingClientRect().height+R,z=Math.min(1,Math.max(.72,innerHeight/H-.005));if(z<1)E.style.zoom=z}
-window.thFit=fit;
-addEventListener("resize",function(){clearTimeout(T);T=setTimeout(fit,60)});addEventListener("load",fit);if(document.fonts)document.fonts.ready.then(fit);fit();setTimeout(fit,900)})();
+<script>
+/* دورة الوصف في البطاقات: ميزة واحدة تظهر ثم تختفي وتأتي التالية (تتوقف عند المرور بالمؤشر) */
+(function(){var ds=[].slice.call(document.querySelectorAll(".tile-desc[data-r]"));if(!ds.length)return;
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm)return;
+ds.forEach(function(d,n){var L=d.getAttribute("data-r").split("|"),i=0,hov=false,tile=d.closest(".tile");
+var h=0;L.forEach(function(t){d.textContent=t;h=Math.max(h,d.offsetHeight)});d.textContent=L[0];var wr=document.createElement("span");wr.style.cssText="display:block;min-height:"+(h+8)+"px";d.parentNode.insertBefore(wr,d);wr.appendChild(d);
+if(tile){tile.addEventListener("mouseenter",function(){hov=true});tile.addEventListener("mouseleave",function(){hov=false})}
+function step(){if(hov||document.hidden)return;d.classList.add("out");setTimeout(function(){i=(i+1)%L.length;d.textContent=L[i];d.classList.remove("out")},450)}
+/* بطاقة التقويم وحدها تتوالى أسماؤها */
+if(tile&&/^\.\.\/awraq\//.test(tile.getAttribute("href")||""))setInterval(step,2500);
+})})();
+</script>
+<script>/* كالمتوسط: إن كانت الصفحة أطول من النافذة تُصغَّر قليلًا لتظهر كلها */
+(function(){var M=document.querySelector("main"),T;
+function fit(){M.style.zoom="";for(var i=0,z=1;i<4;i++){var over=document.documentElement.scrollHeight-innerHeight;if(over<=0||z<=.72)break;var H=M.getBoundingClientRect().height;z=Math.max(.72,z*(H-over)/H-.005);M.style.zoom=z}}
+window.thFit=fit;addEventListener("resize",function(){clearTimeout(T);T=setTimeout(fit,60)});addEventListener("load",fit);if(document.fonts)document.fonts.ready.then(fit);fit();setTimeout(fit,900)})();
 </script>
 <script src="../contrast.js"></script>
 <script src="../gate.js?v=18"></script>
