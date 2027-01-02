@@ -62,7 +62,11 @@ html body::after{width:auto!important;left:0!important;bottom:0!important;filter
 html:root:root{color-scheme:light}
 /* الطباعة: لا إطار لقسم مخفي فارغ */
 @media print{html body main section[hidden]:empty{display:none!important}}
-</style><link rel="stylesheet" href="../calm.css"></head><body><main>
+</style><link rel="stylesheet" href="../calm.css"><style>
+/* الوضع الداكن كبقية الصفحات: ينعكس الكحلي والكريمي (للشاشة فقط، والطباعة فاتحة) */
+@media screen{html[data-theme="dark"]:root:root,html[data-theme="dark"]:root:root main :is(section,.card){--brand:#fff3e0;--sugar:#2a4170;--sugar-2:#2a4170;--on-brand:#2a4170;--tx:#fff3e0;--bd:#6381c5;color-scheme:dark}html[data-theme="dark"] body :is(.box,.swc,#cloud,#att){background:#2a4170!important;color:#fff3e0}html[data-theme="dark"] body :is(.tl,.door,.st){box-shadow:none}html[data-theme="dark"] body :is(.me h2,.me b,.zad a,.zad .zs){color:#2a4170}html[data-theme="dark"] body .msg{color:#8fc7b2}html[data-theme="dark"] body .aw{color:#ffd0d6}}
+@media screen and (prefers-color-scheme:dark){html:not([data-theme="light"]):root:root,html:not([data-theme="light"]):root:root main :is(section,.card){--brand:#fff3e0;--sugar:#2a4170;--sugar-2:#2a4170;--on-brand:#2a4170;--tx:#fff3e0;--bd:#6381c5;color-scheme:dark}html:not([data-theme="light"]) body :is(.box,.swc,#cloud,#att){background:#2a4170!important;color:#fff3e0}html:not([data-theme="light"]) body :is(.tl,.door,.st){box-shadow:none}html:not([data-theme="light"]) body :is(.me h2,.me b,.zad a,.zad .zs){color:#2a4170}html:not([data-theme="light"]) body .msg{color:#8fc7b2}html:not([data-theme="light"]) body .aw{color:#ffd0d6}}
+</style></head><body><main>
 <a class="back" id="back" href="../rihla/">‹ رحلتي</a>
 <h1>ملف إنجازي</h1><p class="sub">يتجمّع وحده من عملك في المنصة</p>
 <section class="box" id="cloud" hidden></section>
