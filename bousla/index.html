@@ -362,7 +362,7 @@ function sync(){set(all,B.every(on));sv.disabled=!B.some(on)}
 function sub(id){return subs().filter(function(x){return x.id==id})[0]}
 function paint(){q(screen).classList.toggle("picking",open);var L=subs();many=L.length>1;
 pl.innerHTML=L.filter(function(x){return saved(x.key)}).map(function(x){return'<button type="button" class="gedit" data-s="'+x.id+'" aria-expanded="'+(open&&target==x.id)+'">تعديل'+(many?" "+x.name:"")+"</button>"}).join("");
-var t=target&&sub(target);pt.hidden=!(open&&t&&many);pt.textContent=t?"فصول "+t.name:"";pk.hidden=!open}
+var t=target&&sub(target);pt.hidden=!(open&&t&&many);pt.textContent=t?"فصول "+t.name:"";pk.hidden=!open;pl.hidden=open}
 function show(o){open=!!o;target=typeof o=="string"?o:null;
 if(open){var v=(target&&sub(target)&&saved(sub(target).key))||[];B.forEach(function(b){set(b,v.indexOf(b.getAttribute("data-c"))>-1)});sync()}paint();later();if(open)setTimeout(function(){sv.scrollIntoView({block:"nearest"})},80)}
 pk.querySelector(".pick").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b==all){var v=!B.every(on);B.forEach(function(x){set(x,v)})}else set(b,!on(b));sync()});
