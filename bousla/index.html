@@ -98,6 +98,8 @@ html body .gshelf>.folder::before,html body .gshelf>.folder::after{content:none!
 #mid>.wel,#elem>.wel,#high>.wel{display:none!important}
 html body .gshelf>.folder.lk{order:-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px!important;padding:8px!important;border:2px dashed #6381c5!important;background:transparent!important;color:var(--tx)!important;text-align:center;opacity:.55}
 html body .gshelf>.folder.lk>svg{display:none}
+/* الابتدائي خمسة صفوف مقفلة: ثلاثة في الصف حتى لا يبتعد «حفظ» */
+html body #elem .shelf.gshelf{grid-template-columns:repeat(6,minmax(0,1fr))!important}html body #elem .gshelf>.folder.lk{grid-column:span 2}
 html body .gshelf>.folder.lk>:is(b,span){color:inherit!important;font-size:1rem!important;line-height:1.5;margin:0!important;position:static!important}
 html body .gshelf>a.folder.gcard{grid-column:1/-1;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px;width:100%;min-height:96px!important;height:auto;padding:16px!important;border:2px solid #9a3b4a!important;background:#ffe6c2!important;color:#9a3b4a!important;-webkit-text-fill-color:currentColor;text-align:right;text-decoration:none}
 html body .gshelf>a.folder.gcard.ok{border-color:#2a4170!important;background:#2a4170!important;color:#fff3e0!important}
@@ -111,14 +113,13 @@ html body .gshelf>a.gcard b{font-size:1.25rem!important;font-weight:800;line-hei
 html body .gshelf>a.gcard small{font-size:1rem!important;font-weight:700;line-height:1.5}
 html body .gshelf>a.gcard>.ggo{box-sizing:border-box;padding:0 16px;flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#9a3b4a!important;color:#fff3e0!important;-webkit-text-fill-color:#fff3e0;font-size:1.125rem;font-weight:800}
 html body .gshelf>.gcls{order:1;grid-column:1/-1}.gshelf .gcls .gpl{width:100%}
-/* اختيار الفصول في إطار واحد تحت بطاقة الصف: ١–٥ في صف، ثم «الكل»، ثم «حفظ». المختار كحلي وغيره كريمي */
+/* اختيار الفصول في إطار واحد تحت بطاقة الصف: ١ ٢ ٣، وتحتها ٤ ٥ «الكل»، ثم «حفظ». المختار كحلي وغيره كريمي */
 /* .gpk مكررة لتتقدّم على قلب contrast.js للإطار */
 html body .gshelf .gcls .gpk.gpk.gpk{box-sizing:border-box;width:100%;margin:0;padding:16px 8px;border:2px solid #ffe6c2!important;border-radius:16px;background:#ffe6c2!important}
-html body .gshelf .gcls .pick{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;margin:0 0 16px}
+html body .gshelf .gcls .pick{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin:0 0 16px}
 html body .gshelf .gcls .gpk .pick button[aria-pressed]{min-width:44px;min-height:56px!important;padding:0!important;margin:0;border:2px solid #2a4170!important;border-radius:16px!important;background:#fff3e0!important;color:#2a4170!important;-webkit-text-fill-color:currentColor;transform:none!important;transition:none;box-shadow:none!important}
 html body .gshelf .gcls .gpk .pick button[aria-pressed="true"]{background:#2a4170!important;color:#fff3e0!important}
 html body .gshelf .gcls .gpk .pick button[aria-pressed]:before{content:none}
-html body .gshelf .gcls .gpk .pick button.allb{grid-column:1/-1}
 html body .gshelf .gcls .gpk .pick button .bnum{background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;width:auto;height:auto;min-width:0;margin:0;padding:0;font-size:1.5rem}
 html body .gshelf .gcls .gpk .pick button .bnum::after,html body .gshelf .gcls .gpk .pick button .bnum::before{content:none!important}
 html body .gshelf .gcls .gpk .saveb{display:block;width:100%;margin:0;border:2px solid #2a4170!important;background:#2a4170!important;color:#fff3e0!important;-webkit-text-fill-color:currentColor}
