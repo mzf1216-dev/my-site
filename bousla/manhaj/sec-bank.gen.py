@@ -139,6 +139,46 @@ def spread(groups, n):
     return out
 
 
+# مزاوجة كل درس: ثلاثة أزواج ومشتّتان، منسوخة من شرائح الدرس حرفيًا
+MATCHES = load('manhaj/sec-match.json')
+
+
+MARKS = '[\u2060\u2066-\u2069\u200e\u200f]'
+
+
+def plain(s):
+    return re.sub(r'\s+', ' ', re.sub(MARKS, '', s)).strip()
+
+
+def matching(deck):
+    d = load('slides/web/%s.json' % deck)
+    raw = ' '.join(t[0] for s in (d['slides'] if isinstance(d, dict) else d) for b in s for t in b['t'] if isinstance(t[0], str))
+    # نص بلا رموز الاتجاه للمطابقة، ومواضعه في الأصل ليُنقل برموزه كما في العرض
+    body, at = '', []
+    for i, c in enumerate(raw):
+        if re.match(MARKS, c):
+            continue
+        c = ' ' if c.isspace() else c
+        if c == ' ' and body.endswith(' '):
+            continue
+        body += c
+        at.append(i)
+
+    def orig(s):
+        i = body.find(plain(s))
+        assert i >= 0, (deck, 'ليس في العرض', s)
+        a, b = at[i], at[i + len(plain(s)) - 1] + 1
+        while a and re.match(MARKS, raw[a - 1]):
+            a -= 1
+        while b < len(raw) and re.match(MARKS, raw[b]):
+            b += 1
+        return re.sub(r'\s+', ' ', raw[a:b]).strip()
+    m = MATCHES[deck]
+    p, x = [[orig(c) for c in r] for r in m['p']], [orig(c) for c in m['x']]
+    assert len(set([r[1] for r in p] + x)) == 5, (deck, 'خيار مكرر')
+    return {'p': p, 'x': x}
+
+
 for sub, name in (('bio2', 'الأحياء ٢'), ('chm2', 'الكيمياء ٢')):
     taw = load('manhaj/tawzee-%s-f2-1448.json' % sub)
     sec = json.loads(open('sijil/sec-%s.js' % sub, encoding='utf-8').read().split('window.SECB=', 1)[1].rstrip().rstrip(';'))
@@ -165,7 +205,8 @@ for sub, name in (('bio2', 'الأحياء ٢'), ('chm2', 'الكيمياء ٢')
         f = x['slides'] + '.json'
         info[x['title']] = {'x': x, 'page': page, 'end': end, 'objs': objs, 'qs': qs, 'file': f}
         dump(bank + '/' + f, dict(GRADE, id=x['slides'], title=x['title'], unit=x['u'],
-                                  book={'lesson': None, 'pages': [page, end]}, objectives=objs, questions=qs))
+                                  book={'lesson': None, 'pages': [page, end]}, objectives=objs, questions=qs,
+                                  match=matching(x['slides'])))
         index.append({'file': f, 'title': x['title'], 'unit': x['u'], 'page': page, 'end': end})
     dump(bank + '/index.json', index)
 

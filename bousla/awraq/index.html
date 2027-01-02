@@ -596,6 +596,8 @@ async function pickBank(file, dir, label, sid) {
   if (b.kind) { $("ti").value = b.kind === "exam" ? b.title : "اختبار "+b.title; $("ls").value = b.kind === "exam" ? (AR4 ? b.questions.length+" سؤالًا من دروس المادة" : (SEC ? b.questions.length+" سؤالًا من دروس الفترة" : "30 سؤالًا من الأقسام الأربعة")) : (secsOf(b)||[]).map(s => s.unit+": "+s.lessons.join("، ")).join(" - ").slice(0,100); }
   else { $("ti").value = b.title+": تقويم الدرس"; $("ls").value = b.title+" (ص "+b.book.pages[0]+")"; }
   const mz = MATCH.make(b.questions, b.kind === "exam" ? 3 : b.kind ? 2 : 1);
+  /* دروس الأحياء والكيمياء: مزاوجتها جاهزة في بنك الدرس، من نص عرضه */
+  if (b.match && !mz.out.length) mz.out.push({t:"match", q:"زاوج: ضع رقم العبارة من العمود (أ) أمام ما يناسبها في العمود (ب)", p:b.match.p.map(r => r.slice()), x:b.match.x.slice(), pts:3});
   qs = mz.out.concat(b.questions.filter(q => !mz.used.has(q)).map(q => {
     if (q.t === "mcq") { const idx = shuffle(q.opts.map((_,i)=>i)); return {t:"mcq", q:q.q, opts:idx.map(i=>q.opts[i]), a:idx.indexOf(q.a), obj:q.obj, bloom:q.bloom, sec:q.unit}; }
     return {t:"text", q:q.q, obj:q.obj, bloom:q.bloom, m:q.m, sec:q.unit};
