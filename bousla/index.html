@@ -96,12 +96,12 @@ html body .gshelf>.folder{animation:none!important;transition:none!important;tra
 html body .gshelf>.folder::before,html body .gshelf>.folder::after{content:none!important}
 /* الكل ظاهر: صف المعلم بارز، وبقية الصفوف خانات مظللة فوقه. دون «اختر الصف» */
 #mid>.wel,#elem>.wel,#high>.wel{display:none!important}
-html body .gshelf>.folder.lk{order:-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px!important;padding:8px!important;border:2px dashed #6381c5!important;background:transparent!important;color:var(--tx)!important;text-align:center;opacity:.55}
+html body .gshelf>.folder.lk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px!important;padding:8px!important;border:2px dashed #6381c5!important;background:transparent!important;color:var(--tx)!important;text-align:center;opacity:.55}
 html body .gshelf>.folder.lk>svg{display:none}
-/* الابتدائي خمسة صفوف مقفلة: ثلاثة في الصف حتى لا يبتعد «حفظ» */
-html body #elem .shelf.gshelf{grid-template-columns:repeat(6,minmax(0,1fr))!important}html body #elem .gshelf>.folder.lk{grid-column:span 2}
+/* الصفوف بترتيبها: اثنان في السطر (الأول يمين)، والمفرد الأخير بعرض السطر */
+html body .gshelf>.wide{grid-column:1/-1!important}
 html body .gshelf>.folder.lk>:is(b,span){color:inherit!important;font-size:1rem!important;line-height:1.5;margin:0!important;position:static!important}
-html body .gshelf>a.folder.gcard{grid-column:1/-1;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px;width:100%;min-height:96px!important;height:auto;padding:16px!important;border:2px solid #2a4170!important;background:#2a4170!important;color:#fff3e0!important;-webkit-text-fill-color:currentColor;text-align:right;text-decoration:none}
+html body .gshelf>a.folder.gcard{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px;width:100%;min-height:96px!important;height:auto;padding:16px!important;border:2px solid #2a4170!important;background:#2a4170!important;color:#fff3e0!important;-webkit-text-fill-color:currentColor;text-align:right;text-decoration:none}
 html[data-theme="dark"] body .gshelf>a.folder.gcard{border-color:#ffe6c2!important}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .gshelf>a.folder.gcard{border-color:#ffe6c2!important}}
 html body .gshelf>a.gcard>.gtx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;color:inherit!important}
@@ -113,7 +113,7 @@ html body .gshelf>a.gcard :is(b,small){color:inherit!important;margin:0!importan
 html body .gshelf>a.gcard b{font-size:1.25rem!important;font-weight:800;line-height:1.5}
 html body .gshelf>a.gcard small{font-size:1rem!important;font-weight:700;line-height:1.5}
 html body .gshelf>a.gcard>.ggo{box-sizing:border-box;padding:0 16px;flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#fff3e0!important;color:#2a4170!important;-webkit-text-fill-color:#2a4170;font-size:1.125rem;font-weight:800}
-html body .gshelf>.gcls{order:1;grid-column:1/-1}.gshelf .gcls .gpl{width:100%}
+html body .gshelf>.gcls{grid-column:1/-1}.gshelf .gcls .gpl{width:100%}
 /* اختيار الفصول في إطار واحد تحت بطاقة الصف: ١ ٢ ٣، وتحتها ٤ ٥ «الكل»، ثم «حفظ». المختار كحلي وغيره كريمي */
 /* .gpk مكررة لتتقدّم على قلب contrast.js للإطار */
 html body .gshelf .gcls .gpk.gpk.gpk{box-sizing:border-box;width:100%;margin:0;padding:16px 8px;border:2px solid #ffe6c2!important;border-radius:16px;background:#ffe6c2!important}
@@ -396,7 +396,9 @@ function gradeCls(screen,to,g,home,next,subs){
 var a=document.querySelector("#"+screen+' a.folder[href="'+to+'"]'),box=document.createElement("div"),B,open=false,edit=false,nums="١٢٣٤٥";
 box.className="gcls";
 box.innerHTML='<div class="gpk" hidden><p class="gpt" hidden></p><div class="pick">'+[1,2,3,4,5].map(function(n){return'<button type="button" data-c="'+g+" "+n+'" aria-pressed="false" aria-label="الفصل '+nums[n-1]+'">'+nums[n-1]+'</button>'}).join("")+'<button type="button" class="allb" aria-pressed="false">الكل</button></div><div class="gpl"></div><button type="button" class="saveb">حفظ</button></div>';
-a.parentNode.appendChild(box);
+/* المنسدلة تنزل تحت سطر الصف نفسه، فلا يختل ترتيب الصفوف */
+var F=[].slice.call(a.parentNode.children).filter(function(x){return x.classList.contains("folder")}),at=F.indexOf(a);
+(F[at|1]||a).after(box);if(F.length%2)F[F.length-1].classList.add("wide");
 a.parentNode.classList.add("gshelf");a.classList.add("gcard");
 var title=a.querySelector("b").textContent;
 /* صفحة الصف لا تذكر المواد: فصول الصف واحدة، وهي مجموع ما حُفظ لمواد المعلم */
