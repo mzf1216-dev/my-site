@@ -90,7 +90,7 @@ html body .folder span.arw{font-size:24px;line-height:1.3}
 .pick button:hover{transform:translateY(-3px)}.pick button[aria-pressed="true"]{background:var(--pn);color:var(--pt)}.pick button[aria-pressed="true"]:before{content:"✓ ";color:var(--pa)}
 .saveb{width:min(430px,100%);background:var(--pa);color:var(--pn)}.saveb:disabled{opacity:.45;cursor:not-allowed}
 .mine{display:inline-flex;gap:8px;align-items:center;margin:0 auto 16px;padding:8px 24px;border-radius:99px;border:2px solid var(--pa);background:var(--card);color:var(--tx);font-weight:800;text-decoration:none}.mine u{color:var(--ac)}
-/* بطاقة الصف بشكل بطاقة النسخة: كحلية حين تُحفظ فصوله، وسكرية بحد أحمر قبل اختيارها. والصفوف المقفلة خانتان صغيرتان فوقها */
+/* بطاقة الصف: كحلية حين تُحفظ فصوله، وسكرية بحد أحمر قبل اختيارها. والصفوف المقفلة خانتان صغيرتان فوقها */
 html body .shelf.gshelf{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:min(430px,100%);margin:0 auto!important}
 html body .gshelf>.folder{animation:none!important;transition:none!important;transform:none!important;box-shadow:none!important;margin:0!important;border-radius:16px!important;box-sizing:border-box}
 html body .gshelf>.folder::before,html body .gshelf>.folder::after{content:none!important}
@@ -101,15 +101,26 @@ html body .gshelf>a.folder.gcard{grid-column:1/-1;display:flex!important;flex-di
 html body .gshelf>a.folder.gcard.ok{border-color:#2a4170!important;background:#2a4170!important;color:#fff3e0!important}
 html[data-theme="dark"] body .gshelf>a.folder.gcard.ok{border-color:#ffe6c2!important}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .gshelf>a.folder.gcard.ok{border-color:#ffe6c2!important}}
-html body .gshelf>a.gcard>svg{position:static!important;flex:none;width:56px!important;height:56px!important;margin:0!important;color:inherit!important;opacity:1}
 html body .gshelf>a.gcard>.gtx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;color:inherit!important}
 html body .gshelf>a.gcard>.gtx,html body .gshelf>a.gcard>.gtx>:is(b,small){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important;width:auto!important}
 html body .mid.picking .gshelf>a.gcard>.ggo{display:none}
-html body .gshelf>a.gcard :is(b,small){color:inherit!important;margin:0!important;position:static!important;text-align:right!important;align-self:stretch}
+html body .gshelf>a.gcard :is(b,small){color:inherit!important;margin:0!important;position:static!important;text-align:center!important;align-self:stretch}
 html body .gshelf>a.gcard b{font-size:1.25rem!important;font-weight:800;line-height:1.5}
 html body .gshelf>a.gcard small{font-size:1rem!important;font-weight:700;line-height:1.5}
 html body .gshelf>a.gcard>.ggo{box-sizing:border-box;padding:0 16px;flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#9a3b4a!important;color:#fff3e0!important;-webkit-text-fill-color:#fff3e0;font-size:1.125rem;font-weight:800}
 html body .gshelf>.gcls{order:1;grid-column:1/-1}.gshelf .gcls .gpl{width:100%}
+/* اختيار الفصول في إطار واحد تحت بطاقة الصف: ١–٥ في صف، ثم «الكل»، ثم «حفظ». المختار كحلي وغيره كريمي */
+/* .gpk مكررة لتتقدّم على قلب contrast.js للإطار */
+html body .gshelf .gcls .gpk.gpk.gpk{box-sizing:border-box;width:100%;margin:0;padding:16px 8px;border:2px solid #ffe6c2!important;border-radius:16px;background:#ffe6c2!important}
+html body .gshelf .gcls .pick{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;margin:0 0 16px}
+html body .gshelf .gcls .gpk .pick button[aria-pressed]{min-width:44px;min-height:56px!important;padding:0!important;margin:0;border:2px solid #2a4170!important;border-radius:16px!important;background:#fff3e0!important;color:#2a4170!important;-webkit-text-fill-color:currentColor;transform:none!important;transition:none;box-shadow:none!important}
+html body .gshelf .gcls .gpk .pick button[aria-pressed="true"]{background:#2a4170!important;color:#fff3e0!important}
+html body .gshelf .gcls .gpk .pick button[aria-pressed]:before{content:none}
+html body .gshelf .gcls .gpk .pick button.allb{grid-column:1/-1}
+html body .gshelf .gcls .gpk .pick button .bnum{background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;width:auto;height:auto;min-width:0;margin:0;padding:0;font-size:1.5rem}
+html body .gshelf .gcls .gpk .pick button .bnum::after,html body .gshelf .gcls .gpk .pick button .bnum::before{content:none!important}
+html body .gshelf .gcls .gpk .saveb{display:block;width:100%;margin:0;border:2px solid #2a4170!important;background:#2a4170!important;color:#fff3e0!important;-webkit-text-fill-color:currentColor}
+html body .gshelf .gcls .gpk .gpt{margin:0 0 16px;text-align:center;font:800 1.25rem/1.5 var(--disp);color:#2a4170!important;background:none!important;border:0!important;padding:0!important}
 /* صفحة المواد بعد الصف: تظهر مادة المعلم المعتمدة وحدها */
 html body :is(#g3,#g4,#h2) .shelf>:is(a.tg-off,.folder.lk){display:none!important}
 .gcls{grid-column:1/-1;text-align:center}.gcls .gpk{margin-top:0}.gcls [hidden]{display:none!important}.shelf:has(>a.tg-off) .gcls{display:none}
@@ -121,9 +132,6 @@ html body .gcls .pick button:before{margin:0}html body .gcls .pick button .bnum{
 .gcls .gedit{flex:1;min-height:calc(56px / var(--z,1));font:800 20px/1.4 var(--disp);border-radius:18px;border:3px solid var(--pa);background:var(--card);color:var(--tx);cursor:pointer}
 /* والأزرار مفتوحة: الصفوف المقفلة تُطوى حتى يظهر «حفظ» دون سحب */
 .mid.picking .folder.lk,.mid.picking>.wel{display:none}.mid.picking .shelf{grid-template-columns:minmax(0,460px);justify-content:center}.gcls .saveb{scroll-margin-bottom:104px}
-/* المختار واضح في الوضع الداكن أيضًا: كحلي بحد سكري */
-html[data-theme="dark"] body .gcls .pick button[aria-pressed="true"][aria-pressed]{background:#2a4170!important;color:#fff3e0!important;border-color:#ffe6c2!important}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .gcls .pick button[aria-pressed="true"][aria-pressed]{background:#2a4170!important;color:#fff3e0!important;border-color:#ffe6c2!important}}
 html body .gcls .pick button[aria-pressed="true"] .bnum,html body .gcls .pick button[aria-pressed="true"]:before{color:inherit!important;--bnum:currentColor}
 /* رجوع: في الزاوية العليا، بلون معاكس للخلفية */
 .ph .back{position:absolute;top:14px;right:14px;z-index:5}
@@ -377,14 +385,13 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.folder")
 function gradeCls(screen,to,g,home,next,subs){
 var a=document.querySelector("#"+screen+' a.folder[href="'+to+'"]'),box=document.createElement("div"),B,open=false,target=null,nums="١٢٣٤٥",many=false;
 box.className="gcls";
-box.innerHTML='<div class="gpk" hidden><p class="gpt" hidden></p><div class="pick">'+[1,2,3,4,5].map(function(n){return'<button type="button" data-c="'+g+" "+n+'" aria-pressed="false">الفصل '+nums[n-1]+'</button>'}).join("")+'<button type="button" class="allb" aria-pressed="false">الكل</button></div><button type="button" class="saveb">حفظ</button></div><div class="gpl"></div>';
+box.innerHTML='<div class="gpk" hidden><p class="gpt" hidden></p><div class="pick">'+[1,2,3,4,5].map(function(n){return'<button type="button" data-c="'+g+" "+n+'" aria-pressed="false" aria-label="الفصل '+nums[n-1]+'">'+nums[n-1]+'</button>'}).join("")+'<button type="button" class="allb" aria-pressed="false">الكل</button></div><button type="button" class="saveb">حفظ</button></div><div class="gpl"></div>';
 a.parentNode.appendChild(box);
 a.parentNode.classList.add("gshelf");a.classList.add("gcard");
 var title=a.querySelector("b").textContent;
-/* الإبرة للأعلى حين تُحفظ الفصول، ومائلة قبلها */
 function card(L){var have=L.filter(function(x){return saved(x.key)}),ok=have.length>0,txt=have.map(function(x){return(L.length>1?x.name+": ":"فصولك: ")+saved(x.key).map(function(c){return nums[c.slice(-1)-1]}).join("، ")});
 a.classList.toggle("ok",ok);
-a.innerHTML='<svg viewBox="0 0 112 112" aria-hidden="true" fill="currentColor"><circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="2 9.1"/><path d="M56 0l8 16H48z"/><circle cx="56" cy="108" r="4"/><g'+(ok?"":' transform="rotate(55 56 56)"')+'><path d="M56 18l12 38H44z"/><path d="M46 57h20l-10 33z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></g></svg><span class="gtx"><b>'+title+"</b>"+(ok?txt.map(function(t){return"<small>"+t+"</small>"}).join(""):"")+"</span>"+(ok?"":'<span class="ggo">اختر فصولك</span>')}
+a.innerHTML='<span class="gtx"><b>'+title+"</b>"+(ok?txt.map(function(t){return"<small>"+t+"</small>"}).join(""):"")+"</span>"+(ok?"":'<span class="ggo">اختر فصولك</span>')}
 var pl=box.querySelector(".gpl"),pk=box.querySelector(".gpk"),pt=box.querySelector(".gpt"),sv=box.querySelector(".saveb"),all=box.querySelector(".allb");B=[].slice.call(box.querySelectorAll("[data-c]"));
 function on(b){return b.getAttribute("aria-pressed")=="true"}
 function set(b,v){b.setAttribute("aria-pressed",v)}
@@ -392,7 +399,7 @@ function sync(){set(all,B.every(on));sv.disabled=!B.some(on)}
 function sub(id){return subs().filter(function(x){return x.id==id})[0]}
 function paint(){q(screen).classList.toggle("picking",open);var L=subs();many=L.length>1;card(L);
 pl.innerHTML=L.filter(function(x){return saved(x.key)}).map(function(x){return'<button type="button" class="gedit" data-s="'+x.id+'" aria-expanded="'+(open&&target==x.id)+'">تعديل'+(many?" "+x.name:"")+"</button>"}).join("");
-var t=target&&sub(target);pt.hidden=!(open&&t&&many);pt.textContent=t?"فصول "+t.name:"";pk.hidden=!open;pl.hidden=open}
+var t=target&&sub(target);pt.hidden=!open;pt.textContent=t&&many?"اختر فصولك في "+t.name:"اختر فصولك";pk.hidden=!open;pl.hidden=open}
 function show(o){open=!!o;target=typeof o=="string"?o:null;
 if(open){var v=(target&&sub(target)&&saved(sub(target).key))||[];B.forEach(function(b){set(b,v.indexOf(b.getAttribute("data-c"))>-1)});sync()}paint();later();if(open)setTimeout(function(){sv.scrollIntoView({block:"nearest"})},80)}
 pk.querySelector(".pick").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b==all){var v=!B.every(on);B.forEach(function(x){set(x,v)})}else set(b,!on(b));sync()});
