@@ -1,86 +1,119 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>if(top!==self){document.documentElement.style.display="none";top.location=self.location.href}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>لوحة التحكم</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="../tokens.css">
 <style>
+/* لوحة المشرف: كحلي وكريمي، ألوان مصمتة، ومسافات بنظام ٨ */
+:root{--n:#2a4170;--c:#fff3e0;--c2:#ffe6c2;--page:#fff3e0;--ink:#2a4170;--side:#2a4170;--card:#fffaf2;--bar:#2a4170;--bar-ink:#fff3e0;--line:#2a417033}
+:root[data-theme="dark"]{--page:#2a4170;--ink:#fff3e0;--side:#1c2b4b;--card:#fff3e0;--bar:#fff3e0;--bar-ink:#2a4170}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#2a4170;--ink:#fff3e0;--side:#1c2b4b;--card:#fff3e0;--bar:#fff3e0;--bar-ink:#2a4170}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--sugar);color:var(--brand);font:700 .98rem/1.7 var(--font)}
-button{font:800 .92rem var(--font);border:2px solid var(--brand);border-radius:var(--r-md);min-height:40px;padding:2px 16px;background:var(--brand);color:var(--sugar);cursor:pointer}
-button.line{background:transparent;color:var(--brand)}
+html body{margin:0;background:var(--page);color:var(--ink);font:700 1rem/1.7 var(--font)}
+button,.go{font:800 1rem/1.5 var(--font);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 24px;border:2px solid var(--n);border-radius:12px;background:var(--n);color:var(--c);cursor:pointer;text-decoration:none}
+button.line,.go{background:transparent;color:var(--n)}
 button.bad{background:transparent;color:#9a3b4a;border-color:#9a3b4a}
-button:focus-visible,input:focus-visible{outline:3px solid #c9a44c;outline-offset:2px}
-svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,.go:focus-visible{outline:3px solid #6381c5;outline-offset:2px}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #app{min-height:100vh;display:flex}
-.msg{margin:auto;max-width:420px;padding:20px;text-align:center}
-code{display:block;direction:ltr;background:var(--sugar-2);border-radius:10px;padding:8px;user-select:all;overflow-wrap:anywhere}
-/* العمود الجانبي */
-nav{width:88px;background:var(--brand);color:var(--sugar);display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;position:sticky;top:0;height:100vh;flex:none}
-nav .logo{width:46px;height:46px;margin-bottom:10px;background:var(--sugar);border-radius:50%}
-nav button{width:100%;flex-direction:column;display:flex;align-items:center;gap:2px;padding:10px 2px;background:transparent;border-color:transparent;color:var(--sugar);position:relative;font-size:.74rem}
-nav button.on{background:var(--sugar);color:var(--brand)}
-nav .n{position:absolute;top:-4px;left:-2px;min-width:22px;height:22px;border-radius:99px;background:#c9a44c;color:var(--brand);font-size:.74rem;display:grid;place-items:center;padding:0 5px}
-nav .end{margin-top:auto;width:100%;display:flex;flex-direction:column;gap:8px}
-main{flex:1;min-width:0;max-width:980px;margin:0 auto;padding:18px 16px 90px}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
-h1{font:800 2rem/1.4 var(--font);margin:0}
-.gate{display:flex;align-items:center;gap:8px;border:2px solid var(--brand);border-radius:99px;padding:3px 4px 3px 14px;background:#fff;font-size:.85rem}
-.gate i{width:10px;height:10px;border-radius:50%;background:#9a3b4a}.gate.on i{background:#2e6a5a}
-.gate button{min-height:32px;padding:0 14px;border-radius:99px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.tools input{flex:1 1 100%;min-width:0;line-height:1.9;font:700 .95rem var(--font);color:var(--brand);background:#fff;border:2px solid var(--brand);border-radius:var(--r-md);padding:6px 14px}
-.chip{background:#fff;color:var(--brand);border-radius:99px}.chip.on{background:var(--brand);color:var(--sugar)}
-/* الصفوف */
-.row{display:grid;grid-template-columns:28px 40px minmax(0,1.5fr) minmax(0,1.3fr) 130px auto;gap:12px;align-items:center;background:#fff;border:1.5px solid #2a417033;border-radius:14px;padding:10px 12px;margin-bottom:8px}
-.row.marked{border-color:#c9a44c;box-shadow:inset -5px 0 0 #c9a44c}
-.row input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand);margin:0}
-.star{width:40px;padding:0;display:grid;place-items:center;background:transparent;border-color:transparent;color:#2a417066}
-.marked .star{color:#8a6a24}.marked .star svg{fill:#c9a44c}
-.who b{display:block;font-size:1.02rem}.who small{display:block;opacity:.75;font-size:.8rem}
-.tag{display:inline-block;background:var(--sugar-2);border-radius:99px;padding:0 10px;font-size:.76rem}
-.tag.ok{background:#e4efe9;color:#2e6a5a}.tag.off{background:#f6e7e4;color:#9a3b4a}
-.mail{direction:ltr;text-align:right;overflow-wrap:anywhere;font-size:.86rem;background:none;border:0;color:var(--brand);padding:0;min-height:0;font-weight:700}
-.date{font-size:.8rem;line-height:1.5}.date small{display:block;opacity:.7}
-.acts{display:flex;gap:6px;justify-content:flex-end}
-.more{grid-column:1/-1;border-top:1.5px dashed #2a417033;padding-top:8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:.86rem}
-.more label{display:flex;gap:6px;align-items:center}
-.deck{background:#fff;border:1.5px solid #2a417033;border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:8px}.deck .tools{margin:8px 0 0}.deck p{margin:0}.deck p:empty{display:none}
-.deck .tools>*{flex:0 1 264px;justify-content:center}
-.deck .go{display:inline-flex;align-items:center;font-size:.92rem;font-weight:800;border:2px solid var(--brand);border-radius:var(--r-md);min-height:40px;padding:2px 16px;color:var(--brand);text-decoration:none}
-.empty{text-align:center;padding:40px 10px;border:2px dashed #2a417055;border-radius:var(--r-lg)}
-#bulk{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:var(--brand);color:var(--sugar);border-radius:99px;padding:6px 8px 6px 18px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px #0004;white-space:nowrap}
-#bulk button{background:var(--sugar);color:var(--brand);border-radius:99px}
+.msg{margin:auto;max-width:420px;padding:24px;text-align:center}
+.msg button{border-color:var(--c2)}.msg button.line{color:var(--ink);border-color:var(--ink)}
+#csv{background:var(--bar);color:var(--bar-ink);border-color:var(--bar);min-height:48px;border-radius:99px}
+code{display:block;direction:ltr;background:#ffe6c2;color:#2a4170;border-radius:8px;padding:8px;user-select:all;overflow-wrap:anywhere}
+/* القائمة الجانبية */
+nav{width:232px;flex:none;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:32px;padding:24px 16px;background:var(--side);color:var(--c)}
+.brand{display:flex;align-items:center;gap:8px;padding:0 8px;font:800 1.125rem/1.4 var(--font)}
+.brand .logo{width:48px;height:48px;border-radius:50%}
+.tabs,.end{display:flex;flex-direction:column;gap:8px}
+.end{margin-top:auto;border-top:1px solid #fff3e033;padding-top:16px}
+nav button{justify-content:flex-start;width:100%;min-height:48px;padding:8px 16px;background:transparent;border-color:transparent;color:var(--c)}
+nav button.on{background:var(--c);color:var(--n)}
+nav button span{white-space:nowrap}
+nav .n{margin-inline-start:auto;min-width:32px;height:24px;padding:0 8px;border-radius:99px;background:var(--c2);color:var(--n);font:800 .875rem/24px var(--font);text-align:center}
+nav button.on .n{background:var(--n);color:var(--c)}
+/* الرأس */
+main{flex:1;min-width:0;max-width:1040px;margin:0 auto;padding:32px 24px 112px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:24px}
+h1{font:800 1.75rem/1.4 var(--font);margin:0}
+.gate{display:flex;align-items:center;gap:16px;padding:8px 8px 8px 8px;padding-inline-start:16px;background:var(--card);color:var(--n);border:1px solid #ffe6c2;border-radius:16px}
+.gate i{width:12px;height:12px;flex:none;border-radius:50%;background:#9a3b4a}.gate.on i{background:#2e6a5a}
+.gate div{display:flex;flex-direction:column;line-height:1.4}.gate small{font-size:.875rem;font-weight:500}.gate b{font-size:1.125rem;font-weight:800}
+.gate button{margin-inline-start:auto;min-width:96px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tools input{flex:1 1 240px;min-width:0;min-height:48px;font:700 1rem var(--font);color:var(--n);background:var(--card);border:2px solid var(--n);border-radius:12px;padding:8px 16px}
+.tools input::placeholder{color:#2a4170;opacity:.65}
+.chip{background:var(--card);color:var(--n);border-radius:99px;min-height:48px;padding:8px 16px}.chip.on{background:var(--n);color:var(--c);border-color:var(--c2)}
+.chip svg{width:20px;height:20px}
+/* بطاقة الطلب */
+.row{display:grid;grid-template-columns:44px minmax(0,2fr) minmax(0,1fr) 128px auto;gap:8px 16px;align-items:center;background:var(--card);color:var(--n);border:1px solid #ffe6c2;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px #1c2b4b14}
+.row.marked{border-color:#8a6a24;box-shadow:inset -4px 0 0 #8a6a24}
+.pick{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.row input[type=checkbox]{width:24px;height:24px;accent-color:var(--n);margin:0;cursor:pointer}
+.who b{display:block;font-size:1.125rem;font-weight:800;line-height:1.5}.who small{display:block;font-size:.875rem;font-weight:500}
+.mail{direction:ltr;justify-content:flex-start;max-width:100%;text-align:left;overflow-wrap:anywhere;font-size:.875rem;font-weight:700;background:none;border:0;border-radius:8px;color:var(--n);padding:0;text-decoration:underline;text-underline-offset:4px}
+.subj{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-block;background:#ffe6c2;color:#2a4170;border-radius:99px;padding:0 8px;font-size:.875rem;font-weight:700;white-space:nowrap}
+.tag.ok{background:#e4efe9;color:#2e6a5a}.tag.off{background:#f6e7e4;color:#9a3b4a}.tag.soon{background:#f4e9cf;color:#8a6a24}
+.date{font-size:.875rem;line-height:1.5}.date small{display:block;font-weight:500}
+.acts{display:flex;gap:8px;justify-content:flex-end}
+.acts .ok{min-width:104px}
+.star{width:44px;padding:0;background:transparent;border-color:transparent;color:#2a417099}
+.marked .star{color:#8a6a24}.marked .star svg{fill:#8a6a24}
+.more{grid-column:1/-1;display:flex;flex-direction:column;gap:16px;border-top:1px solid #2a417033;padding-top:16px;margin-top:8px}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp>b{flex:0 0 112px;font-size:.875rem;font-weight:800}
+.more label{display:flex;gap:8px;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #2a417055;border-radius:12px;font-size:.875rem;cursor:pointer}
+.more label:has(:checked){background:#ffe6c2;border-color:#2a4170}
+.hist{margin:0;padding:0;list-style:none;font-size:.875rem;font-weight:500}
+.empty{text-align:center;padding:48px 16px;border:2px dashed var(--line);border-radius:16px;border-color:currentColor}
+/* شريط القبول الجماعي */
+#bulk{position:fixed;bottom:0;left:0;right:232px;display:flex;gap:16px;align-items:center;justify-content:center;padding:16px;background:var(--bar);color:var(--bar-ink);box-shadow:0 -2px 8px #1c2b4b33;z-index:4}
+#bulk button{background:var(--bar-ink);color:var(--bar);border-color:var(--bar-ink);min-width:160px}
 #bulk[hidden],.more[hidden]{display:none}
+/* العروض */
+.deck{background:var(--card);color:var(--n);border:1px solid #ffe6c2;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.deck b{font-size:1.125rem;font-weight:800}.deck .tools{margin:16px 0 0}.deck p{margin:0}.deck p:empty{display:none}
+/* السجل */
+.sheet{overflow-x:auto;padding:0;border:1px solid #ffe6c2;border-radius:16px;background:var(--card);color:var(--n)}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:.875rem}
+th{background:var(--n);color:var(--c);font-weight:800;text-align:right;padding:8px 4px}th small{display:block;font-weight:500}
+td{padding:8px 4px;border-top:1px solid #2a417022;vertical-align:top}
+td:nth-child(3),td:nth-child(4),td:nth-child(7),td:nth-child(8),td .tag{white-space:nowrap}
+tr.month td{background:#ffe6c2;font:800 1.125rem/1.6 var(--font)}
+td b{display:block}td small{display:block;font-weight:500}
+td label.term{display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;min-height:44px}td label.term input{width:24px;height:24px;accent-color:var(--n);margin:0}
 /* التحديث: لفة واحدة ثم سطر بالنتيجة */
 #re.turn svg{animation:turn .7s ease-in-out}@keyframes turn{to{transform:rotate(360deg)}}
-#note{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--brand);color:var(--sugar);border-radius:99px;padding:6px 20px;box-shadow:0 8px 24px #0004;white-space:nowrap;z-index:5}
-#note:empty{display:none}
 @media(prefers-reduced-motion:reduce){#re.turn svg{animation:none}}
-.hist{flex-basis:100%;margin:0;padding:0;list-style:none;font-size:.8rem;opacity:.85}
-/* السجل */
-.sheet{overflow-x:auto;border:1.5px solid #2a417033;border-radius:14px;background:#fff}
-table{width:100%;border-collapse:collapse;min-width:760px;font-size:.84rem}
-th{background:var(--brand);color:var(--sugar);font-weight:800;text-align:right;padding:8px 10px;white-space:nowrap}
-td{padding:8px 10px;border-top:1px solid #2a417022;vertical-align:top}
-td:nth-child(3),td:nth-child(4),td:nth-child(7),td:nth-child(8),td .tag{white-space:nowrap}
-tr.month td{background:var(--sugar-2);font:800 1.15rem/1.6 var(--font)}
-td b{display:block}td small{display:block;opacity:.7}
-td label.term{display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;min-height:40px}td label.term input{width:22px;height:22px;accent-color:var(--brand);margin:0}
-.tag.soon{background:#f4e9cf;color:#8a6a24}
+#note{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--bar);color:var(--bar-ink);border-radius:99px;padding:8px 24px;box-shadow:0 8px 24px #0004;white-space:nowrap;z-index:6}
+#note:empty{display:none}
+/* زر الوضع داخل القائمة الجانبية، فلا يغطي المحتوى */
+html body .theme-toggle{position:fixed;left:auto;right:168px;top:24px;bottom:auto;z-index:5;width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;border:2px solid var(--c2);background:var(--n);color:var(--c);font-size:1.25rem}
 @media(max-width:700px){
-nav{width:64px;padding:10px 4px}nav .logo{width:38px;height:38px}
-main{padding:12px 8px 90px}h1{font-size:1.6rem}
-.row{grid-template-columns:26px minmax(0,1fr) 36px;gap:6px 8px}
-.row>input{grid-column:1;grid-row:1}.who{grid-column:2;grid-row:1}.star{grid-column:3;grid-row:1;width:36px}
-.row>.em,.row>.date,.row>.acts{grid-column:2/4}.date small{display:inline;margin-inline-start:8px}.acts{justify-content:flex-start}}
-/* ارتفاع الأزرار كما كان قبل تغيير الخط (Tajawal أقصر سطرًا)، ولا يقل عن ٤٤ */
-html body #app nav button{min-height:70px}
-html body #app .tools input{min-height:45px}
-/* أزرار وقوائم قديمة كانت دون ٤٤ بكسل (الشاشة فقط، دون الطباعة) */
-@media screen{html body :is(#app .gate>button#sw,#app .tools>button,#app .tools>a.go){min-height:44px}}
-/* tokens.css: قاعدة body::after الزخرفية القديمة معزولة (تُحذف من tokens.css بعد ربط الصفحات كلها). ونمط الألوان على الافتراضي كما كان */
+#app{flex-direction:column}
+nav{display:contents}
+.brand{display:none}
+.end{order:-1;flex-direction:row;justify-content:flex-start;margin:0;border:0;padding:16px 16px 0 72px}
+.end button{width:auto;border-color:var(--ink);color:var(--ink);font-size:.875rem;padding:8px 16px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;flex-direction:row;gap:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--side)}
+.tabs button{flex:1;flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:64px;padding:4px;font-size:.875rem;position:relative;color:var(--c)}
+.tabs .n{position:absolute;top:0;inset-inline-start:50%;margin:0}
+main{width:100%;padding:16px 16px 192px}
+h1{font-size:1.5rem}
+.gate{width:100%}
+.row{grid-template-columns:44px minmax(0,1fr);gap:8px}
+.pick{align-self:start}
+.row>.subj,.row>.date,.row>.acts,.row>.more{grid-column:1/-1}
+.date small{display:inline;margin-inline-start:8px}
+.acts .ok{flex:1}.acts [data-a="more"]{flex:0 0 auto}
+.grp>b{flex-basis:100%}
+#bulk{right:0;bottom:calc(80px + env(safe-area-inset-bottom,0px));padding:8px 16px;justify-content:space-between}
+html body .theme-toggle{position:absolute;top:16px;left:16px;right:auto}
+}
+/* tokens.css وcalm.css يرسمان على html::after وbody::after شريطًا زخرفيًا يغطي شريط التبويبات، فيُعزل. ونمط الألوان على الافتراضي كما كان */
 html:root:root{color-scheme:normal}
-@media screen{html body::after{width:auto!important;left:0!important;bottom:0!important;filter:none!important;opacity:1!important}}
-</style><link rel="stylesheet" href="../calm.css"></head><body><div id="app"><div class="msg">جارٍ التحميل…</div></div><div id="note" role="status"></div>
+@media screen{html body::after,html:root::after{content:none!important;display:none!important}}
+</style><link rel="stylesheet" href="../calm.css"><script src="../theme.js"></script></head><body><div id="app"><div class="msg">جارٍ التحميل…</div></div><div id="note" role="status"></div>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -175,17 +208,19 @@ function shown() {
 function row(t) {
   const p = parts(t), id = esc(t.id), subs = subjectsOf(t), pend = t.status === "pending";
   return '<article class="row' + (t.flag ? " marked" : "") + '" data-id="' + id + '">'
-    + '<input type="checkbox" data-pick aria-label="تحديد ' + esc(p.name) + '"' + (picked.has(t.id) ? " checked" : "") + (pend ? "" : ' style="visibility:hidden" disabled') + '>'
-    + '<button class="star" data-a="flag" aria-pressed="' + !!t.flag + '" aria-label="علامة على ' + esc(p.name) + '">' + I.star + '</button>'
-    + '<div class="who"><b>' + esc(p.name) + '</b><small>' + esc(p.school) + '</small>' + subs.map(k => '<span class="tag">' + (SHORT[k] || esc(k)) + '</span> ').join("")
+    + '<label class="pick"' + (pend ? "" : ' style="visibility:hidden"') + '><input type="checkbox" data-pick aria-label="تحديد ' + esc(p.name) + '"' + (picked.has(t.id) ? " checked" : "") + (pend ? "" : " disabled") + '></label>'
+    + '<div class="who"><b>' + esc(p.name) + '</b><small>' + esc(p.school) + '</small><button class="mail" data-a="copy" title="اضغط للنسخ">' + esc(t.email) + '</button></div>'
+    + '<div class="subj">' + subs.map(k => '<span class="tag">' + (SHORT[k] || esc(k)) + '</span>').join("")
     + (pend ? "" : '<span class="tag ' + (t.status === "approved" ? "ok" : "off") + '">' + (t.status === "approved" ? "معتمد" : "موقوف") + '</span>') + '</div>'
-    + '<div class="em"><button class="mail" data-a="copy" title="اضغط للنسخ">' + esc(t.email) + '</button></div>'
     + '<div class="date">' + when(t.ms) + '</div>'
-    + '<div class="acts">' + (t.status === "approved" ? "" : '<button data-a="approved">قبول</button>') + '<button class="line" data-a="more" aria-expanded="' + open.has(t.id) + '">المزيد</button></div>'
-    + '<div class="more"' + (open.has(t.id) ? "" : " hidden") + '>' + Object.entries(SUBS).map(([k, v]) => '<label><input type="checkbox" data-sub="' + k + '"' + (subs.includes(k) ? " checked" : "") + '>' + v + '</label>').join("")
-    + '<span>الأجهزة: ' + num((t.devices || []).length) + ' من ٢</span>'
-    + (t.status === "approved" ? '<button class="line" data-a="approved">حفظ المواد</button>' : "")
-    + '<button class="line" data-a="dev">تصفير الأجهزة</button>' + (t.status === "blocked" ? "" : '<button class="bad" data-a="blocked">إيقاف</button>') + (pend ? '<button class="bad" data-a="del">حذف الطلب</button>' : '<button class="bad" data-a="del">حذف نهائي</button>' + history(t)) + '</div></article>';
+    + '<div class="acts">' + (t.status === "approved" ? "" : '<button class="ok" data-a="approved">قبول</button>') + '<button class="line" data-a="more" aria-expanded="' + open.has(t.id) + '">المزيد</button>'
+    + '<button class="star" data-a="flag" aria-pressed="' + !!t.flag + '" aria-label="علامة على ' + esc(p.name) + '">' + I.star + '</button></div>'
+    + '<div class="more"' + (open.has(t.id) ? "" : " hidden") + '>'
+    + '<div class="grp"><b>المواد</b>' + Object.entries(SUBS).map(([k, v]) => '<label><input type="checkbox" data-sub="' + k + '"' + (subs.includes(k) ? " checked" : "") + '>' + v + '</label>').join("")
+    + (t.status === "approved" ? '<button class="line" data-a="approved">حفظ المواد</button>' : "") + '</div>'
+    + '<div class="grp"><b>الأجهزة: ' + num((t.devices || []).length) + ' من ٢</b><button class="line" data-a="dev">تصفير الأجهزة</button></div>'
+    + '<div class="grp"><b>' + (pend ? "الطلب" : "الحساب") + '</b>' + (t.status === "blocked" ? "" : '<button class="bad" data-a="blocked">إيقاف</button>') + '<button class="bad" data-a="del">' + (pend ? "حذف الطلب" : "حذف نهائي") + '</button></div>'
+    + (pend ? "" : history(t)) + '</div></article>';
 }
 // السجل: كل من قُبل أو أُوقف، مرتبين بتاريخ طلبهم
 function book() {
@@ -254,12 +289,12 @@ async function upload() {
 }
 function draw() {
   const count = s => list.filter(s).length, pend = count(t => t.status === "pending");
-  const tabBtn = (k, icon, label, n) => '<button data-tab="' + k + '" class="' + (tab === k ? "on" : "") + '">' + icon + label + (n ? '<span class="n">' + num(n) + '</span>' : "") + '</button>';
-  app.innerHTML = '<nav aria-label="أقسام اللوحة"><img class="logo" src="../logo.svg" alt="بوصلة">'
+  const tabBtn = (k, icon, label, n) => '<button data-tab="' + k + '" class="' + (tab === k ? "on" : "") + '"' + (tab === k ? ' aria-current="page"' : "") + '>' + icon + '<span>' + label + '</span>' + (n ? '<span class="n">' + num(n) + '</span>' : "") + '</button>';
+  app.innerHTML = '<nav aria-label="أقسام اللوحة"><div class="brand"><img class="logo" src="../logo-inv.svg" alt="">بوصلة</div><div class="tabs">'
     + tabBtn("req", I.inbox, "الطلبات", pend) + tabBtn("all", I.people, "المعلمون", 0) + tabBtn("book", I.book, "السجل", 0) + tabBtn("decks", I.slides, "العروض", 0)
-    + '<div class="end"><button id="re">' + I.again + 'تحديث</button><button id="out">' + I.out + 'خروج</button></div></nav>'
-    + '<main><header><h1>' + (tab === "decks" ? "العروض المحمية" : tab === "req" ? "طلبات الانضمام" : tab === "book" ? "سجل المعلمين" : "المعلمون") + '</h1><div class="gate' + (gateOn ? " on" : "") + '"><i></i>التحكم في الدخول: ' + (gateOn ? "يعمل" : "متوقف") + '<button class="line" id="sw">' + (gateOn ? "إيقافه" : "تشغيله") + '</button></div></header>'
-    + (tab === "decks" ? "" : '<div class="tools"><input id="q" type="search" placeholder="ابحث بالاسم أو الإيميل" value="' + esc(find) + '" aria-label="بحث"><button class="chip' + (onlyMarked ? " on" : "") + '" id="mk">المميَّزة بنجمة: ' + num(count(t => t.flag && (tab === "req") === (t.status === "pending"))) + '</button>'
+    + '</div><div class="end"><button id="re">' + I.again + 'تحديث</button><button id="out">' + I.out + 'خروج</button></div></nav>'
+    + '<main><header><h1>' + (tab === "decks" ? "العروض المحمية" : tab === "req" ? "طلبات الانضمام" : tab === "book" ? "سجل المعلمين" : "المعلمون") + '</h1><div class="gate' + (gateOn ? " on" : "") + '"><i></i><div><small>التحكم في الدخول</small><b>' + (gateOn ? "يعمل" : "متوقف") + '</b></div><button class="line" id="sw">' + (gateOn ? "إيقافه" : "تشغيله") + '</button></div></header>'
+    + (tab === "decks" ? "" : '<div class="tools"><input id="q" type="search" placeholder="ابحث بالاسم أو الإيميل" value="' + esc(find) + '" aria-label="بحث"><button class="chip' + (onlyMarked ? " on" : "") + '" id="mk" aria-pressed="' + onlyMarked + '">' + I.star + 'المميَّزة بنجمة: ' + num(count(t => t.flag && (tab === "req") === (t.status === "pending"))) + '</button>'
     + (tab === "book" ? Object.entries(STATES).map(([k, v]) => '<button class="chip' + (state === k ? " on" : "") + '" data-state="' + k + '">' + v + ": " + num(count(t => t.status !== "pending" && subState(t) === k)) + '</button>').join("") + '<button id="csv">تصدير السجل</button>' : "") + '</div>')
     + '<div id="rows"></div></main><div id="bulk" hidden><span></span><button id="ok">قبول المحدد</button></div>';
   rows();
