@@ -267,6 +267,11 @@ html body main :is(#pubc,#awc,#clp,#mnc,#rcb) .chip-b.chip-b.chip-b.on{backgroun
 html body main :is(#pubc,#awc,#clp,#mnc,#rcb) .chip-b.chip-b.chip-b.on *{color:#fff9f0!important;-webkit-text-fill-color:#fff9f0}
 html body main :is(#pubc,#clp,#mnc) .chip-b.chip-b.chip-b.on::before{content:"✓";margin-inline-end:8px;font-weight:800}
 html body main :is(#pubc,#awc,#clp,#rcb) .chip-b.chip-b:disabled{opacity:.35;border-style:dashed!important;cursor:not-allowed}
+/* أزرار «الفصل» بأي عدد: متوازنة في الوسط. ثلاثة في السطر، والاثنان والأربعة مناصفة */
+html body main #rcb#rcb,html body main #awc#awc{display:flex!important;flex-wrap:wrap;justify-content:center}
+html body main #awc#awc>b,html body main #awc#awc>a,html body main #rcb#rcb::before{flex:0 0 100%;text-align:center}
+html body main :is(#rcb#rcb,#awc#awc)>.chip-b{flex:0 0 calc((100% - 16px)/3)}
+html body main :is(#rcb#rcb,#awc#awc):has(>.chip-b:nth-of-type(2):last-of-type)>.chip-b,html body main :is(#rcb#rcb,#awc#awc):has(>.chip-b:nth-of-type(4):last-of-type)>.chip-b{flex-basis:calc((100% - 8px)/2)}
 /* اختيار الفصل عند الإرسال وفي النتائج: شريط صغير واحد مقسوم، والمختار وحده مملوء */
 html body main :is(#pubc,#clp)#pubc,html body main :is(#pubc,#clp)#clp{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:0!important;row-gap:8px!important}
 html body main #clp#clp>b{flex:1 0 100%;text-align:center;margin:0}
@@ -321,7 +326,7 @@ view()})();
 setTimeout(function(){var a=document.getElementById("auth");if(a&&!a.innerHTML.trim())a.innerHTML='<div class="msg msg-err"><b>تعذّر تحميل خدمة Firebase.</b><br>غالبًا الشبكة الحالية (مثل شبكة المدرسة) تحجب موقع www.gstatic.com أو googleapis.com. جرّب شبكة بيانات الجوال (هوت سبوت) ثم حدّث الصفحة.</div>'},5000);
 </script>
 <script src="../plan.js?v=2"></script>
-<script type="module" src="rasd.js?v=mz4"></script>
+<script type="module" src="rasd.js?v=mz5"></script>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -348,7 +353,7 @@ const AR4 = /[?&]s=ar4(&|$)/.test(location.search), SEC = window.SEC || "", G = 
 document.documentElement.classList.toggle("ar4", AR4);
 const ALL5 = [1,2,3,4,5].map(n => G+" "+n);
 const clsName = c => c.replace(/^(?:ثاني|ثالث|رابع) (\d)$/, (m,n) => "الفصل "+"١٢٣٤٥"[n-1]);
-/* قاعدة ثابتة: فصول المعلم التي اختارها من مادته هي المعتمدة. غيرها مظلل ومعطل، و«الكل» لفصوله فقط */
+/* قاعدة ثابتة: فصول المعلم التي اختارها من مادته هي المعتمدة. غيرها لا يظهر، و«الكل» لفصوله فقط. وإن لم يختر بعد فالخمسة */
 const MY = (() => { try { const m = JSON.parse(localStorage.getItem(AR4 ? "bousla_my_cls_ar4" : "bousla_my_cls")), r = ALL5.filter(c => m.includes(c)); if (r.length) return r; } catch {} return ALL5; })();
 const clsNum = c => "١٢٣٤٥"[c.slice(-1) - 1] || c;
 const off = v => ALL5.includes(v) && !MY.includes(v);
@@ -357,7 +362,7 @@ const AWK = AR4 ? "bousla_aw_cls_ar4" : "bousla_aw_cls";
 let awc = ""; try { awc = localStorage.getItem(AWK) || ""; } catch {}
 if (!MY.includes(awc)) awc = "";
 let pubSel = new Set();
-function paintAwc() { $("awc").innerHTML = '<b>الفصل</b>' + chips(ALL5.map(c => [c, clsName(c)]).concat([["","الكل"]]), v => v === awc) + '<a href="'+(SEC?"../thanawi/?s="+SEC+"#cls":"../#cls"+(AR4?"4":""))+'">تعديل فصولي</a>'; }
+function paintAwc() { $("awc").innerHTML = '<b>الفصل</b>' + chips(MY.map(c => [c, clsName(c)]).concat([["","الكل"]]), v => v === awc) + '<a href="'+(SEC?"../thanawi/?s="+SEC+"#cls":"../#cls"+(AR4?"4":""))+'">تعديل فصولي</a>'; }
 $("awc").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   awc = b.dataset.c; try { localStorage.setItem(AWK, awc); } catch {}
@@ -367,7 +372,7 @@ $("awc").onclick = e => {
 paintAwc();
 function paintPub() {
   setTimeout(() => $("pubc") && [...$("pubc").querySelectorAll("button")].forEach(b => { if (ALL5.includes(b.dataset.c)) b.setAttribute("aria-label", clsName(b.dataset.c)); }), 0);
-  $("pubc").innerHTML = chips(ALL5.map(c => [c, clsNum(c)]), v => pubSel.has(v)) + chips([["*","الكل"]], () => pubSel.size === MY.length);
+  $("pubc").innerHTML = chips(MY.map(c => [c, clsNum(c)]), v => pubSel.has(v)) + chips([["*","الكل"]], () => pubSel.size === MY.length);
 }
 function link(id) { return new URL("../waraqa/?w="+id, location.href).href; }
 
@@ -394,6 +399,8 @@ async function editSheet(w, btn) {
     if (w.closeAt) $("ca").value = new Date(w.closeAt - new Date(w.closeAt).getTimezoneOffset()*60000).toISOString().slice(0, 16);
     qs = w.questions.map((q, i) => toEdit(q, i, k.data().key)); drawQs();
     pubSel = new Set((w.classes || []).filter(c => MY.includes(c))); paintPub();
+    const kept = (w.classes || []).filter(off);
+    if (kept.length) $("pubc").insertAdjacentHTML("afterend", '<div class="mut">هذه الورقة مرسلة أيضًا إلى: '+esc(kept.map(clsName).join("، "))+' (ليس من فصولك الآن).</div>');
     $("pub").textContent = "حفظ التعديل";
     /* «ابدأ من درس جاهز» يستبدل الأسئلة، فلا يظهر عند التعديل */
     $("edit").firstElementChild.classList.add("hide");
@@ -884,6 +891,8 @@ async function publish() {
       const answered = (await getDocs(collection(db, "worksheets", id, "subs"))).docs.length;
       if (answered && !confirm("وصلت إجابات من طلابك على هذه الورقة. يُحفظ التعديل ورقةً جديدة برابط جديد، وتبقى الأولى بنتائجها. متابعة؟")) return;
       if (answered) Object.assign(data, {open:true, createdAt:serverTimestamp()});
+      /* التعديل في الورقة نفسها لا يسقط فصلًا أُرسلت إليه ولو خرج من فصولك */
+      else data.classes = [...new Set([...pubSel, ...(base.classes || []).filter(off)])].sort();
       ref = answered ? await addDoc(collection(db, "worksheets"), data) : doc(db, "worksheets", id);
       if (!answered) await setDoc(ref, data);
       saved = data;
@@ -984,9 +993,9 @@ async function results(w) {
   try { const k = await getDoc(doc(db,"worksheets",w.id,"keys","answer")); key = k.exists() ? k.data().key : {}; } catch {}
   const nM = Math.round(w.questions.reduce((a, q, i) => a + (q.t!=="text" && key["q"+i]!==undefined ? (q.pts==null?1:+q.pts) : 0), 0)*100)/100;
   let fc = awc, last = null, classes = [];
-  // أزرار الفصل أعلى النتائج: من ١ إلى ٥ والكل
+  // أزرار الفصل أعلى النتائج: فصول المعلم والكل
   const pickCls = () => {
-    const list = [...new Set(ALL5.concat(classes))].sort();
+    const list = [...new Set(MY.concat(classes))].sort();
     $("clp").innerHTML = '<b>اختر الفصل</b>' + chips(list.map(c => [c, clsNum(c)]).concat([["","الكل"]]), v => v === fc);
   };
   $("clp").onclick = e => { const b = e.target.closest("button"); if (!b) return; fc = b.dataset.c; if (last) draw(last); else pickCls(); };
