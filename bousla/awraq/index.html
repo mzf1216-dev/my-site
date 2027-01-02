@@ -257,6 +257,15 @@ html body main #rasd select#rp{display:block!important;width:100%!important;max-
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <script src="../jur.js"></script>
+<style>
+html body main :is(#pubc,#awc,#clp,#mnc,#rcb) .chip-b.chip-b.chip-b.on{background:#2e6a5a!important;border-color:#2e6a5a!important;color:#fff9f0!important;-webkit-text-fill-color:#fff9f0;outline:4px solid #ffd898!important;outline-offset:1px}
+html body main :is(#pubc,#awc,#clp,#mnc,#rcb) .chip-b.chip-b.chip-b.on *{color:#fff9f0!important;-webkit-text-fill-color:#fff9f0}
+html body main :is(#pubc,#clp,#mnc) .chip-b.chip-b.chip-b.on::before{content:"✓";margin-inline-end:8px;font-weight:800}
+html body main :is(#pubc,#awc,#clp,#rcb) .chip-b.chip-b:disabled{opacity:.35;border-style:dashed!important;cursor:not-allowed}
+#types.focus{position:sticky;top:0;z-index:20}
+html body main .obx.shut>:not(.obh){display:none!important}
+.obx>.obh{cursor:pointer;min-height:48px}.obx>.obh::after{content:"✕ إغلاق";margin-inline-start:8px;font-weight:800}.obx.shut>.obh::after{content:"▾ عرض"}
+</style>
 <link rel="stylesheet" href="../calm.css"></head>
 <body>
 <main>
@@ -398,10 +407,24 @@ function resetSheets() {
   if (GIFT && !GIFT.dataset.w && (GIFT.dataset.w = 1)) GIFT.querySelector(".gb").addEventListener("click", () => { if (GIFT.classList.contains("open")) { $("edit").classList.add("hide"); $("res").classList.add("hide"); markType(); } });
   $("types").onclick = e => { const b = e.target.closest(".type"); if (!b) return;
     const bx = document.querySelector("#shBox.open .gb"); if (bx) bx.click(); /* فتح أيقونة يطوي الصندوق */
-    if (b.dataset.m !== shown) return newSheet(b.dataset.m);
-    /* زر «إغلاق» وحده (أو لوحة المفاتيح) يطوي كل شيء، وتبقى الكتابة محفوظة حتى تعود إليها */
-    const hide = !$("edit").classList.contains("hide"); if (hide && e.detail && !e.target.closest(".tbk")) return; $("edit").classList.toggle("hide", hide); if (hide) $("res").classList.add("hide"); markType(); };
+    if (b.dataset.m !== shown || $("edit").classList.contains("hide")) return newSheet(b.dataset.m);
+    /* زر «إغلاق» وحده (أو لوحة المفاتيح) يغلق ويمسح، فتُفتح المرة القادمة من أولها */
+    if (e.detail && !e.target.closest(".tbk")) return;
+    if (typed && !confirm("ستُمسح الأسئلة التي كتبتها ولم تنشرها. إغلاق؟")) return;
+    closeSheet(); };
 }
+function closeSheet() {
+  shown = null; typed = false; mzAdd = null; bank = null; curOb = null; qs = [];
+  const e = $("edit"); e.innerHTML = ""; e.classList.remove("rkmode","rkwait"); e.classList.add("hide"); $("res").classList.add("hide"); $("types").classList.remove("rkoff");
+  if ($("rkMenu")) { $("rkMenu").hidden = true; $("rkGo").setAttribute("aria-expanded","false"); }
+  markType();
+}
+let typed = false, mzAdd = null;
+/* مغادرة الأوراق دون كتابة تعيدها إلى أولها */
+addEventListener("hashchange", () => { if (location.hash !== "#sheets" && shown && !typed) closeSheet(); });
+$("edit").addEventListener("input", e => { if (e.target.matches("textarea,input[type=text]")) typed = true; });
+/* «أهداف الدرس» مطوية، تُفتح وتُغلق من عنوانها */
+$("edit").addEventListener("click", e => { const h = e.target.closest(".obx>.obh"); if (!h) return; const x = h.parentNode; x.classList.toggle("shut"); h.setAttribute("aria-expanded", !x.classList.contains("shut")); });
 function ddHtml(id, ph) { return '<div class="dd"><button type="button" class="field dd-b" id="'+id+'b"><span id="'+id+'t">'+ph+'</span><span class="dd-ar">▾</span></button><div class="dd-p hide" id="'+id+'p"></div></div>'; }
 function bindDD(id, items, onPick) {
   const pn = $(id+"p"), bt = $(id+"b"); if (!pn) return;
@@ -482,6 +505,7 @@ const IC = {
 };
 function newSheet(m) {
   if (m) mode = m;
+  typed = false; mzAdd = null;
   qs = [{t:"mcq", q:"", opts:["",""], a:0}]; bank = null;
   const e = $("edit");
   e.classList.remove("rkmode","rkwait"); $("types").classList.remove("rkoff");
@@ -516,10 +540,11 @@ function newSheet(m) {
   $("aq3").onclick = () => { sync(); qs.push({t:"order", q:""}); drawQs(); };
   if ($("rk")) { $("rk").onchange = e => rkLoad(e.target.value); $("rks").onclick = rkSave; $("rkr").onclick = rkReset; }
   $("pub").onclick = publish; $("aqm").onclick = () => { sync();
+    if (mzAdd && qs.includes(mzAdd.m)) { const rest = qs.filter(q => q !== mzAdd.m); mzAdd.used.forEach(([i, q]) => rest.splice(i, 0, q)); qs = rest; mzAdd = null; drawQs(); return; }
     /* إن كان في الورقة ثلاثة أسئلة اختيار مكتملة تحوّلت إلى مزاوجة، وإلا فسؤال فارغ */
     const full = qs.filter(q => q.t === "mcq" && q.q.trim() && q.opts.every(o => o.trim())), mz = MATCH.make(full, 1);
-    if (mz.out.length) { const m = mz.out[0]; m.pts = Math.round([...mz.used].reduce((a, q) => a + ptsOf(q), 0)*100)/100; qs = [m].concat(qs.filter(q => !mz.used.has(q))); drawQs(); return; }
-    qs.push({t:"match", q:"زاوج: ضع رقم العبارة من العمود (أ) أمام ما يناسبها في العمود (ب)", p:[["",""],["",""],["",""]], x:["",""], pts:3}); drawQs(); }; drawQs();
+    if (mz.out.length) { const m = mz.out[0]; m.pts = Math.round([...mz.used].reduce((a, q) => a + ptsOf(q), 0)*100)/100; mzAdd = {m, used: qs.map((q, i) => [i, q]).filter(x => mz.used.has(x[1]))}; qs = [m].concat(qs.filter(q => !mz.used.has(q))); drawQs(); return; }
+    const m = {t:"match", q:"زاوج: ضع رقم العبارة من العمود (أ) أمام ما يناسبها في العمود (ب)", p:[["",""],["",""],["",""]], x:["",""], pts:3}; mzAdd = {m, used: []}; qs.push(m); drawQs(); }; drawQs();
   pubSel = new Set(awc ? [awc] : []); paintPub();
   $("pubc").onclick = e => { const b = e.target.closest("button"); if (!b) return; const c = b.dataset.c;
     if (c === "*") pubSel = new Set(pubSel.size === MY.length ? [] : MY); else if (!pubSel.delete(c)) pubSel.add(c);
@@ -578,11 +603,11 @@ async function pickBank(file, dir, label, sid) {
   oeApply(b, dir, file);
   const DC = {"معرفي":"var(--c-blue)","وجداني":"var(--c-purple)","مهاري":"var(--c-green)"};
   if (b.kind) {
-    $("ob").innerHTML = '<div class="obx" style="--uc:var(--c-teal)"><div class="obh"><span>أهداف '+esc(b.title)+'</span><span class="obm"><span class="obu">'+(b.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="obpg">'+b.questions.length+' سؤالًا</span></span></div><ol class="obl">'
+    $("ob").innerHTML = '<div class="obx shut" style="--uc:var(--c-teal)"><div class="obh" role="button" tabindex="0" aria-expanded="false"><span>أهداف '+esc(b.title)+'</span><span class="obm"><span class="obu">'+(b.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="obpg">'+b.questions.length+' سؤالًا</span></span></div><ol class="obl">'
       + b.objectives.map((o,i) => '<li data-o="'+esc(o.id)+'"><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(o.unit||"")+' · '+esc(o.level)+'</span>'+obT(o)+'</li>').join("") + '</ol>'+oeBox()+'<div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
   } else {
     const uc = UC[b.unit] || (b.unit && !(b.unit in UC) ? UC["الحديث"] : "var(--c-blue)");
-    $("ob").innerHTML = '<div class="obx" style="--uc:'+uc+'"><div class="obh"><span>أهداف الدرس</span><span class="obm"><span class="obu">'+esc(SEC||UC[b.unit]?b.unit:"الحديث")+'</span><span class="obpg">ص '+b.book.pages[0]+(b.book.pages[1]!==b.book.pages[0]?"–"+b.book.pages[1]:"")+'</span></span></div><ol class="obl">'
+    $("ob").innerHTML = '<div class="obx shut" style="--uc:'+uc+'"><div class="obh" role="button" tabindex="0" aria-expanded="false"><span>أهداف الدرس</span><span class="obm"><span class="obu">'+esc(SEC||UC[b.unit]?b.unit:"الحديث")+'</span><span class="obpg">ص '+b.book.pages[0]+(b.book.pages[1]!==b.book.pages[0]?"–"+b.book.pages[1]:"")+'</span></span></div><ol class="obl">'
       + b.objectives.map((o,i) => '<li data-o="'+esc(o.id)+'"><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(o.domain)+' · '+esc(o.level)+'</span>'+obT(o)+'</li>').join("") + '</ol>'+oeBox()
       + '<div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
   }
@@ -735,6 +760,7 @@ function drawQs() {
   $("qs").querySelectorAll("[data-ao]").forEach(b => b.onclick = () => { sync(); const q = qs[+b.dataset.ao]; if (q.opts.length<6) q.opts.push(""); drawQs(); });
   $("qs").oninput = e => { if (e.target.dataset && e.target.dataset.f === "pts") { sync(); const t = qs.reduce((a, q) => a + ptsOf(q), 0); const el = $("ptsum"); if (el) el.textContent = Math.round(t*100)/100; } };
   updPts(); updBloom();
+  if ($("aqm")) { const on = !!mzAdd && qs.includes(mzAdd.m); $("aqm").textContent = on ? "✕ إغلاق المزاوجة" : "+ مزاوجة (من أسئلتي)"; $("aqm").setAttribute("aria-pressed", on); }
 }
 /* ميزان المستويات: توزيع أسئلة الورقة على مستويات بلوم (لأسئلة بنك الدروس) */
 function updBloom() {
@@ -804,7 +830,7 @@ async function publish() {
     await loadList();
     window.bLog && bLog(mode === "exam" ? "اختبار فترة" : mode === "weekly" ? "اختبار أسبوعي" : "ورقة عمل", title + (lsn ? " — " + lsn : ""));
     /* تُطوى الورقة بعد النشر، فتظهر النتائج والرابط أمام المعلم مباشرة */
-    $("edit").classList.add("hide"); $("edit").classList.remove("rkmode","rkwait"); $("types").classList.remove("rkoff"); shown = null; markType();
+    typed = false; $("edit").classList.add("hide"); $("edit").classList.remove("rkmode","rkwait"); $("types").classList.remove("rkoff"); shown = null; markType();
     results({id:ref.id, title, lesson:lsn, questions, open:true, objs, ...(bk ? {bank:bk} : {}), ...settings});
   } catch (e) { bad("تعذّر النشر ("+(e.code||e.message)+")"); }
 }
