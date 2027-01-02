@@ -2,37 +2,40 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>الأحياء ٢ · الثاني الثانوي</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&family=Aref+Ruqaa:wght@700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff3e0;color:#2a4170;font:700 1rem/1.7 var(--font,Tajawal),sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--sugar);color:var(--brand);font:700 1rem/1.7 var(--font)}
 main{max-width:720px;margin:auto;padding:16px 16px 112px;text-align:center}
-h1,h2{font:800 2.5rem/1.4 var(--font,Tajawal),sans-serif;margin:8px 0}h2{font-size:1.75rem}.sub{margin:0 0 16px;color:#2a4170}
-a.back{display:flex;align-items:center;justify-content:center;flex-direction:column;background:#2a4170;color:#fff3e0;border-radius:16px;padding:8px 16px;text-decoration:none;min-height:56px}
+h1,h2{font:800 2.5rem/1.4 var(--font);margin:8px 0}h2{font-size:1.75rem}.sub{margin:0 0 16px;color:var(--brand)}
+a.back{display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--brand);color:var(--sugar);border-radius:var(--r-lg);padding:8px 16px;text-decoration:none;min-height:56px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:16px 0}
 .grid a.back{min-height:128px;font-size:1.125rem;line-height:1.6}
-.grid a.back b{font:400 1.75rem/1.4 Lalezar,var(--font,Tajawal),sans-serif}
+.grid a.back b{font:400 1.75rem/1.4 Lalezar,var(--font)}
 .crest{display:block;width:112px;height:112px;margin:0 auto 8px}
-#top h1{display:inline-block;font:800 1rem/1.7 var(--font,Tajawal),sans-serif;background:#2a4170;color:#fff3e0;border-radius:99px;padding:4px 16px;margin:0}
-#file a.back{gap:8px;min-height:140px}#file i{display:flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:8px;background:#fff3e0;color:#2a4170}#file i svg{width:20px;height:20px}
-#file b{font:800 1rem/1.5 var(--font,Tajawal),sans-serif}#file small{-webkit-text-fill-color:currentColor;background:#ffe6c2;color:#2a4170;border-radius:99px;padding:0 8px;font-size:.75rem}
-a.back.ret{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-width:112px;border:2px solid #ffe6c2;border-radius:99px;font:800 1.25rem var(--font,Tajawal),sans-serif}
-body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(88px + env(safe-area-inset-bottom,0px));background:#fff3e0;border-top:2px solid #ffe6c2;z-index:50}
+#top h1{display:inline-block;font:800 1rem/1.7 var(--font);background:var(--brand);color:var(--sugar);border-radius:var(--r-pill);padding:4px 16px;margin:0}
+#file a.back{gap:8px;min-height:140px}#file i{display:flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:var(--r-sm);background:var(--sugar);color:var(--brand)}#file i svg{width:20px;height:20px}
+#file b{font:800 1rem/1.5 var(--font)}#file small{-webkit-text-fill-color:currentColor;background:var(--sugar-2);color:var(--brand);border-radius:var(--r-pill);padding:0 8px;font-size:.75rem}
+a.back.ret{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;min-width:112px;border:2px solid var(--sugar-2);border-radius:var(--r-pill);font:800 1.25rem var(--font)}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(88px + env(safe-area-inset-bottom,0px));background:var(--sugar);border-top:2px solid var(--sugar-2);z-index:50}
 [hidden]{display:none!important}
-.theme-toggle{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61;width:48px;height:48px;border-radius:50%;border:0;background:#2a4170;color:#fff3e0;font-size:1.25rem}
-html[data-theme="dark"] body{background:#2a4170;color:#fff3e0}
-html[data-theme="dark"] .sub, html[data-theme="dark"] h1, html[data-theme="dark"] h2{color:#fff3e0}
-html[data-theme="dark"] a.back{background:#ffe6c2;color:#2a4170!important;-webkit-text-fill-color:#2a4170}
-html[data-theme="dark"] a.back.ret{border-color:#2a4170}
-html[data-theme="dark"] body::after{background:#2a4170;border-top-color:#ffe6c2}
+.theme-toggle{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61;width:48px;height:48px;border-radius:50%;border:0;background:var(--brand);color:var(--sugar);font-size:1.25rem}
+html[data-theme="dark"] body{background:var(--brand);color:var(--sugar)}
+html[data-theme="dark"] .sub, html[data-theme="dark"] h1, html[data-theme="dark"] h2{color:var(--sugar)}
+html[data-theme="dark"] a.back{background:var(--sugar-2);color:var(--brand)!important;-webkit-text-fill-color:var(--brand)}
+html[data-theme="dark"] a.back.ret{border-color:var(--brand)}
+html[data-theme="dark"] body::after{background:var(--brand);border-top-color:var(--sugar-2)}
 @media (prefers-color-scheme:dark){
-html:not([data-theme="light"]) body{background:#2a4170;color:#fff3e0}
-html:not([data-theme="light"]) .sub, html:not([data-theme="light"]) h1, html:not([data-theme="light"]) h2{color:#fff3e0}
-html:not([data-theme="light"]) a.back{background:#ffe6c2;color:#2a4170!important;-webkit-text-fill-color:#2a4170}
-html:not([data-theme="light"]) a.back.ret{border-color:#2a4170}
-html:not([data-theme="light"]) body::after{background:#2a4170;border-top-color:#ffe6c2}
+html:not([data-theme="light"]) body{background:var(--brand);color:var(--sugar)}
+html:not([data-theme="light"]) .sub, html:not([data-theme="light"]) h1, html:not([data-theme="light"]) h2{color:var(--sugar)}
+html:not([data-theme="light"]) a.back{background:var(--sugar-2);color:var(--brand)!important;-webkit-text-fill-color:var(--brand)}
+html:not([data-theme="light"]) a.back.ret{border-color:var(--brand)}
+html:not([data-theme="light"]) body::after{background:var(--brand);border-top-color:var(--sugar-2)}
 }
-html[data-theme="dark"] #top h1,html[data-theme="dark"] .theme-toggle{background:#ffe6c2;color:#2a4170}html[data-theme="dark"] .crest{content:url(../logo-inv.svg)}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) #top h1,html:not([data-theme="light"]) .theme-toggle{background:#ffe6c2;color:#2a4170}}
+html[data-theme="dark"] #top h1,html[data-theme="dark"] .theme-toggle{background:var(--sugar-2);color:var(--brand)}html[data-theme="dark"] .crest{content:url(../logo-inv.svg)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) #top h1,html:not([data-theme="light"]) .theme-toggle{background:var(--sugar-2);color:var(--brand)}}
 @media print{a.back,body::after,.theme-toggle{display:none}}
+/* tokens.css فيه قاعدتان على body::after للزخرفة، وهو هنا الشريط السفلي، فيُعزل عنهما */
+@media screen{html body::after{width:auto!important;left:0!important;bottom:0!important;filter:none!important;opacity:1!important;height:calc(88px + env(safe-area-inset-bottom,0px))!important}}
 </style><link rel="stylesheet" href="../calm.css"><script src="../theme.js"></script></head><body><main>
 <a class="back ret" id="ret" href="../#h2">عودة</a>
 <div id="top"><img class="crest" src="../logo.svg" alt="شعار بوصلة"><h1>ملف الأحياء ٢ · ثاني ثانوي</h1></div>
