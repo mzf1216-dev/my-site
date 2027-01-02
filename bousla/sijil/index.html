@@ -939,10 +939,9 @@ html body nav#nav{margin-top:24px!important;margin-bottom:16px!important}
 <script src="rc-f2.js"></script>
 <script>if(window.SEC)document.write('<script src="sec-'+window.SEC+'.js?v=2"><\/script>')</script>
 <script>if(window.AR4)ar4Text()</script>
-<script>/* نصوص الأحياء والكيمياء، وإخفاء ما لا محتوى له بعد: الدروس والأهداف والوسائط ورصد المسودة */
+<script>/* نصوص الأحياء والكيمياء، وإخفاء ما لا محتوى له بعد: الدروس والأهداف والوسائط */
 (function(){var S=window.SEC;if(!S)return;document.body.classList.add("sec");document.title="لوحة المعلّم: "+SN+"، "+GN;
 var c=document.querySelectorAll("header.ban .chips span");if(c.length>1){c[0].textContent=SN;c[1].textContent="الصف "+GN}
-[].forEach.call(document.querySelectorAll("p.sub"),function(x){if(x.textContent.indexOf("مسودة الرصد")>-1)x.innerHTML="الغياب عن اختبار: <b>غ</b> للغائب بدون عذر فتُحسب الخانة صفرًا، و<b>ع</b> للغائب بعذر فلا تدخل الخانة في الحساب حتى يُعاد له الاختبار."});
 var h=document.querySelector(".homeback");if(h)h.href="../thanawi/"+(S=="chm2"?"?s=chm2":"");
 [].forEach.call(document.querySelectorAll(".box"),function(b){if(b.textContent.indexOf("مرجع: لائحة تقويم الطالب")!==0)return;b.innerHTML="<b>مرجع: دليل توزيع درجات المواد الدراسية 2025، نموذج (7) تقويم ختامي</b><ul><li>من 100 درجة لكل فترة دراسية: المهام الأدائية والمشاركة والتفاعل 40، والتقويمات التحريرية والتطبيقات العملية 20، واختبار نهاية الفترة 40.</li><li>تُرصد التقويمات التحريرية مرتين على الأقل في الفترة.</li><li>النسبة الشرطية 20% من درجة اختبار نهاية الفترة، أي 8 من 40.</li><li>في الدور الثاني يحتفظ الطالب بدرجة المهام والمشاركة (40)، ويُختبر من 60: تطبيقات عملية 20 واختبار تحريري 40.</li><li>تقسيم الأربعين والعشرين على الخانات مقترح تعدّله.</li></ul>"})})()</script>
 <script>
@@ -3424,7 +3423,7 @@ html body nav#nav:not(:has(>.on))>[data-t="rp"][data-t="rp"]::before{content:""!
 html body nav#nav:not(:has(>.on))>[data-t="plan"][data-t="plan"]::before{content:""!important;display:block!important;flex:none;width:32px!important;height:32px!important;background:currentColor!important;border:0;border-radius:0;transform:none!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273.5%27/%3E%3Cpath%20d%3D%27M12%204V2M12%2022v-2M4%2012H2M22%2012h-2%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273.5%27/%3E%3Cpath%20d%3D%27M12%204V2M12%2022v-2M4%2012H2M22%2012h-2%27/%3E%3C/svg%3E") center/contain no-repeat}
 /* التكرار مرفوض: لا سطر يعيد الأسبوع تحت «الحصة»، ولا عنوان ثانٍ للحضور، ولا «تابع» يكرر الأيقونات */
 @media screen{html body #atWd,html body #at>section>h2,html body main #wel #wGo{display:none!important}}
-body.sec :is(#goRasd,#drGo,#drN){display:none!important}
+
 /* لا تسجيل اسم داخل اللوحة: الاسم مسجّل عند الدخول، ويظهر أعلى لوحة الترحيب */
 html body main #wel .wcta{display:none!important}
 /* خانة الأسبوع أصغر وأضغط، ورقم الأسبوع أبرز من تاريخه */
@@ -3586,9 +3585,9 @@ b.addEventListener("click",function(){set(n.classList.contains(g[1])?"":g[1])})}
 var br=document.createElement("span");br.className="grpBr";n.insertBefore(br,first);
 /* بعد الاختيار تُغلق المجموعة، و«عودة» تفتحها من جديد. بيانات الطلاب نافذة فوقها فتبقى */
 n.addEventListener("click",function(e){if(e.target.closest("[data-t]"))set("")});
-/* المسودة تُراجَع في «أوراق العمل»، ثم تُستورد من سجل الدرجات. لا تدعم الأحياء والكيمياء بعد */
-if(!window.SEC){var d=document.createElement("a");d.className="btn";d.id="rsdB";d.textContent="مسودة الرصد";
-var go=function(){var c="";try{c=localStorage.getItem("bousla_cls")||""}catch(e){}d.href="../awraq/?"+(window.AR4?"s=ar4&":"")+"from=sijil"+(c?"&c="+encodeURIComponent(c):"")+"#rasd"};
+/* المسودة تُراجَع في «أوراق العمل»، ثم تُستورد من سجل الدرجات */
+{var d=document.createElement("a");d.className="btn";d.id="rsdB";d.textContent="مسودة الرصد";
+var go=function(){var c="";try{c=localStorage.getItem("bousla_cls")||""}catch(e){}d.href="../awraq/?"+(window.AR4?"s=ar4&":window.SEC?"s="+window.SEC+"&":"")+"from=sijil"+(c?"&c="+encodeURIComponent(c):"")+"#rasd"};
 go();d.addEventListener("click",go);var after=n.querySelector('[data-t="log"]');n.insertBefore(d,after.nextSibling)}
 /* الرجوع من المسودة يفتح «متابعة الطلاب» كما كانت */
 if(location.hash==="#trk"){set("trk");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}

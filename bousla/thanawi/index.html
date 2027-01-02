@@ -27,6 +27,36 @@ html body #file>a.back b{font:700 1.125rem/1.5 var(--font);color:var(--tt)!impor
 html body #file>a.back small{display:flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;margin:8px auto 0;padding:4px 12px;border-radius:16px;font:600 .875rem/1.6 var(--font);background:var(--bb);color:var(--bc)!important;-webkit-text-fill-color:var(--bc);box-shadow:inset 0 0 0 1px var(--ring);opacity:.9}
 @media (max-width:700px){main{padding-inline:8px}html body #file{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 @media (prefers-reduced-motion:reduce){html body #file>a.back{transition:none}}
+/* «اختر فصولك» بشكل ثالث متوسط (index.html ‎#clsp) بلا حركة */
+.mine{display:flex;gap:8px;width:fit-content;margin:16px auto 0;padding:8px 24px;border-radius:99px;border:2px solid #ffe6c2;background:var(--brand);color:var(--sugar);font:800 1.125rem/1.7 var(--font);text-decoration:none}
+.mine u{color:inherit}
+#clsp .ph h2{display:table;margin:16px auto 0;padding:8px 24px;border-radius:99px;background:var(--brand);color:var(--sugar);font:700 1.5rem/1.4 var(--font)}
+#clsp .crest{position:relative}
+#clsp .crest{width:160px;height:160px}
+#clsp .crest svg{position:absolute;inset:0;width:100%;height:100%;color:var(--brand)}
+#clsp .crest img{position:absolute;top:13%;left:13%;width:74%;height:74%}
+.wel{display:table;margin:16px auto;padding:8px 24px;border-radius:99px;background:var(--brand);color:#fff9f0;border:3px solid #fff9f0;font:700 1.5rem/1.5 var(--font)}
+.say{margin:0 0 16px;color:var(--brand);opacity:.85;font:600 1.125rem/1.7 var(--font)}
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:min(430px,100%);margin:0 auto 16px}
+.pick button,.saveb{min-height:72px;font:800 1.25rem/1.4 var(--font);padding:16px 8px;border-radius:18px;border:3px solid #ffe6c2;background:var(--brand);color:var(--sugar);cursor:pointer;transition:transform .2s}
+.pick button:hover{transform:translateY(-3px)}
+/* حلقة الرقم بـ::after كما في ‎.bnum، كي لا يقلبها contrast.js دائرة مصمتة */
+.pick button b{position:relative;display:inline-block;width:44px;height:44px;line-height:44px;margin-inline-start:8px;vertical-align:middle}
+.pick button b::after{content:"";position:absolute;inset:0;border:2.5px solid currentColor;border-radius:50%}
+.pick button[aria-pressed="true"]{border-color:var(--brand)}.pick button[aria-pressed="true"]:before{content:"✓ "}
+.saveb{display:block;width:min(430px,100%);min-height:56px;margin:0 auto;border-color:#6381c5}.saveb:disabled{opacity:.45;cursor:not-allowed}
+html[data-theme="dark"] .mine,html[data-theme="dark"] #clsp .ph h2,html[data-theme="dark"] .wel,html[data-theme="dark"] .pick button,html[data-theme="dark"] .saveb{background:var(--sugar-2);color:var(--brand)}
+html[data-theme="dark"] .mine,html[data-theme="dark"] .pick button{border-color:var(--brand)}html[data-theme="dark"] .wel{border-color:#6381c5}
+html[data-theme="dark"] .say,html[data-theme="dark"] #clsp .crest svg{color:var(--sugar)}
+html[data-theme="dark"] #clsp .crest img{content:url(../logo-inv.svg)}
+@media (prefers-color-scheme:dark){
+html:not([data-theme="light"]) .mine,html:not([data-theme="light"]) #clsp .ph h2,html:not([data-theme="light"]) .wel,html:not([data-theme="light"]) .pick button,html:not([data-theme="light"]) .saveb{background:var(--sugar-2);color:var(--brand)}
+html:not([data-theme="light"]) .mine,html:not([data-theme="light"]) .pick button{border-color:var(--brand)}html:not([data-theme="light"]) .wel{border-color:#6381c5}
+html:not([data-theme="light"]) .say,html:not([data-theme="light"]) #clsp .crest svg{color:var(--sugar)}
+html:not([data-theme="light"]) #clsp .crest img{content:url(../logo-inv.svg)}
+}
+@media (max-width:700px){.mine{margin-top:8px;padding:4px 16px}#clsp .ph h2{font-size:1.125rem;padding:4px 16px}.wel{font-size:1.25rem;padding:4px 16px}.pick{gap:8px;margin-bottom:8px}.pick button,.saveb{padding:12px 8px}}
+@media print{.mine,#clsp{display:none}}
 [hidden]{display:none!important}
 .theme-toggle{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:61;width:48px;height:48px;border-radius:50%;border:0;background:var(--brand);color:var(--sugar);font-size:1.25rem}
 html[data-theme="dark"] body{background:var(--brand);color:var(--sugar)}
@@ -48,19 +78,38 @@ html[data-theme="dark"] #top h1,html[data-theme="dark"] .theme-toggle{background
 @media screen{html body::after{width:auto!important;left:0!important;bottom:0!important;filter:none!important;opacity:1!important;height:calc(88px + env(safe-area-inset-bottom,0px))!important}}
 </style><link rel="stylesheet" href="../calm.css"><script src="../theme.js"></script></head><body><main>
 <a class="back ret" id="ret" href="../#h2">عودة</a>
-<div id="top"><img class="crest" src="../logo.svg" alt="شعار بوصلة"><h1>ملف الأحياء ٢ · ثاني ثانوي</h1></div>
+<div id="top"><img class="crest" src="../logo.svg" alt="شعار بوصلة"><h1>ملف الأحياء ٢ · ثاني ثانوي</h1><a class="mine" id="mine" href="#cls"><u>اختر فصولك</u></a></div>
 <div id="file" class="grid"><a class="back" id="t-sijil" href="../sijil/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i><b>لوحة المعلّم</b><small>الحضور والغياب</small></a><a class="back" id="t-jadwal" href="../jadwal/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></i><b>جدولي</b><small>حصصك اليوم بالترتيب</small></a><a class="back" id="t-awraq" href="../awraq/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></i><b>التقويم التفاعلي</b><small>أوراق واختبارات</small></a><a class="back" id="t-rihla" href="../rihla/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></i><b>رحلتي</b><small>لك أنت أولًا، ثم لطلابك</small></a><a class="back" id="t-injaz" href="../injaz/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8.5 13.2l2.4 2.4 4.6-4.6"/></svg></i><b>ملف إنجازي</b><small>ما صنعته حتى الآن</small></a><a class="back" id="t-shahada" href="../shahada/?s=bio2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-2.5L17 21l-1.5-7"/></svg></i><b>الشهادات</b><small>شهادات شكر وتميّز لطلابك</small></a></div>
+<div id="clsp" hidden><div class="ph"><div class="crest"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1.5 6.8"/><path d="M56 0l6 13H50z" fill="currentColor"/><circle cx="56" cy="109" r="3.5" fill="currentColor"/></svg><img src="../logo.svg" alt="شعار بوصلة"></div><h2>الأحياء ٢ · ثاني ثانوي</h2></div><p class="wel">اختر فصولك</p><p class="say">تظهر لك في السجل والرصد والاختبارات</p><div class="pick" id="pick"><button type="button" data-n="1">الفصل <b>١</b></button><button type="button" data-n="2">الفصل <b>٢</b></button><button type="button" data-n="3">الفصل <b>٣</b></button><button type="button" data-n="4">الفصل <b>٤</b></button><button type="button" data-n="5">الفصل <b>٥</b></button><button type="button" id="allb">الكل</button></div><button type="button" class="saveb" id="saveb">حفظ والدخول ←</button></div>
 </main>
 <script>
 (function(){
 if(new URLSearchParams(location.search).get("s")!="chm2")return;
 document.title="الكيمياء ٢ · الثاني الثانوي";document.querySelector("h1").textContent="ملف الكيمياء ٢ · ثاني ثانوي";
 [].forEach.call(document.querySelectorAll("#file a"),function(a){a.href=a.getAttribute("href").replace("bio2","chm2")})})();
+/* فصول المادة: لكل مادة مفتاحها. أوراق العمل ولوحة المعلم وجدولي تقرأ bio2:bousla_my_cls («ثاني ١»)، والعرض يقرأ bousla_my_cls_bio («ثاني ثانوي ١») */
+(function(){var chm=new URLSearchParams(location.search).get("s")=="chm2",S=chm?"chm2":"bio2",KEY=S+":bousla_my_cls",SHOW="bousla_my_cls_"+(chm?"chm":"bio");
+function q(i){return document.getElementById(i)}
+var B=[].slice.call(q("pick").querySelectorAll("[data-n]"));
+function on(b){return b.getAttribute("aria-pressed")=="true"}
+function set(b,v){b.setAttribute("aria-pressed",v)}
+function sync(){set(q("allb"),B.every(on));q("saveb").disabled=!B.some(on)}
+function saved(){try{var a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?B.map(function(b){return b.getAttribute("data-n")}).filter(function(n){return a.indexOf("ثاني "+n)>-1}):[]}catch(e){return[]}}
+function route(){var c=location.hash=="#cls",a=saved();
+if(chm)q("clsp").querySelector("h2").textContent="الكيمياء ٢ · ثاني ثانوي";
+q("top").hidden=q("file").hidden=c;q("clsp").hidden=!c;q("ret").setAttribute("href",c?"#":"../#h2");
+q("mine").innerHTML=a.length?"فصولي: "+a.map(function(n){return"١٢٣٤٥"[n-1]}).join("، ")+" <u>تعديل</u>":"<u>اختر فصولك</u>";
+if(c){B.forEach(function(b){set(b,a.indexOf(b.getAttribute("data-n"))>-1)});sync()}scrollTo(0,0);if(window.thFit)thFit()}
+q("pick").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.id=="allb"){var v=!B.every(on);B.forEach(function(x){set(x,v)})}else set(b,!on(b));sync()});
+q("saveb").addEventListener("click",function(){var n=B.filter(on).map(function(b){return b.getAttribute("data-n")});
+try{localStorage.setItem(KEY,JSON.stringify(n.map(function(x){return"ثاني "+x})));localStorage.setItem(SHOW,JSON.stringify(n.map(function(x){return"ثاني ثانوي "+x})))}catch(e){alert("تعذّر الحفظ في هذا المتصفح.");return}location.hash=""});
+addEventListener("hashchange",route);route()})();
 </script>
 <script>/* كشاشة المتوسط: إن كانت أطول من النافذة تُصغَّر قليلًا، وهنا الخانات وحدها دون الشعار والعنوان و«عودة».
-R ارتفاع «اختر فصولك» و«زادك اليوم» في المتوسط، ليتساوى مقاس الخانات */
+R ارتفاع «اختر فصولك» و«زادك اليوم» في المتوسط، ليتساوى مقاس الخانات، ويُطرح منه زر الفصول هنا. وشاشة الاختيار تُصغَّر كلها */
 (function(){var M=document.querySelector("main"),F=document.getElementById("file"),T;
-function fit(){F.style.zoom="";var R=innerWidth<=700?345:189,H=M.getBoundingClientRect().height+R,z=Math.min(1,Math.max(.72,innerHeight/H-.005));if(z<1)F.style.zoom=z}
+function fit(){var C=document.getElementById("clsp"),P=document.getElementById("mine"),E=C.hidden?F:C;F.style.zoom=C.style.zoom="";var R=C.hidden?(innerWidth<=700?345:189)-P.offsetHeight-parseFloat(getComputedStyle(P).marginTop):0,H=M.getBoundingClientRect().height+R,z=Math.min(1,Math.max(.72,innerHeight/H-.005));if(z<1)E.style.zoom=z}
+window.thFit=fit;
 addEventListener("resize",function(){clearTimeout(T);T=setTimeout(fit,60)});addEventListener("load",fit);if(document.fonts)document.fonts.ready.then(fit);fit();setTimeout(fit,900)})();
 </script>
 <script src="../contrast.js"></script>

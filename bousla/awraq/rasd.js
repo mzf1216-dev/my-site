@@ -15,14 +15,17 @@ const KEY = { [G+" 1"]: "is_g9_tracker_v1", [G+" 2"]: "is_g9_tracker_v1_c2", [G+
 const FIELDS = [["t1", "تقويم تحريري 1", "t"], ["t2", "تقويم تحريري 2", "t"], ["t3", "تقويم شفهي", "t"], ["hw", "مهام أدائية وواجبات", "p"], ["beh", "مشاركة وتفاعل", "p"], ["rep", "تقارير ومشروعات", "p"]];
 /* اختبار نهاية الفترة (لغتي) يُكتب في لوحة المعلّم مباشرة، فلا خانة له في المسودة */
 const SHORT = { t1: "تحريري 1", t2: "تحريري 2", t3: "شفهي", fin: "نهائي", hw: "مهام", beh: "مشاركة", rep: "تقارير" };
-const DEFMAX = window.AR4 ? { t1: 7, t2: 7, t3: 6, fin: 40, hw: 20, beh: 10, rep: 10 } : { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
+/* الأحياء والكيمياء كلوحة المعلّم: تحريري وتطبيقات عملية 20، ومهام 40، ونهائي 40 يُكتب في اللوحة */
+if (window.SEC) { FIELDS.splice(0, 3, ["t1", "تقويم تحريري", "t"], ["t2", "تطبيقات عملية", "t"]); Object.assign(SHORT, { t1: "تحريري", t2: "تطبيقات" }); }
+const FINAL = window.AR4 || window.SEC;
+const DEFMAX = window.SEC ? { t1: 10, t2: 10, t3: 0, fin: 40, hw: 20, beh: 10, rep: 10 } : window.AR4 ? { t1: 7, t2: 7, t3: 6, fin: 40, hw: 20, beh: 10, rep: 10 } : { t1: 22.5, t2: 22.5, t3: 15, hw: 15, beh: 10, rep: 15 };
 const AB = { "غ": "غ", "ع": "ع" };
 /* DEFMAX توزيع مقترح لا يُلزم: المعلم يسمي الخانات ويوزع درجاتها ويترك ما لا يحتاجه فارغًا.
    الثابت مجموع كل قسم فقط (دليل توزيع درجات المواد الدراسية): التقويمات 60 (منها النهائي في لغتي) والمهام الأدائية 40 */
 const NAME0 = Object.fromEntries(FIELDS.map(f => [f[0], f[1]])), SHORT0 = { ...SHORT }, TARGET = { t: 60, p: 40 };
-const finMax = () => window.AR4 ? +(window.ar4Cols().max || {}).fin || DEFMAX.fin : 0;
-const T_NAME = window.AR4 ? "التقويمات" : "الاختبارات";
-const PRESETS = !window.AR4 ? { t: ["تقويم تحريري 1", "تقويم تحريري 2", "تقويم شفهي", "تلاوة", "حفظ", "تجويد", "اختبار قصير"], p: ["مهام أدائية وواجبات", "واجبات", "مشاركة وتفاعل", "تقارير ومشروعات", "ملف الإنجاز", "أنشطة صفية", "مشروع"] } : { t: ["تقويم تحريري 1", "تقويم تحريري 2", "تقويم شفهي", "القراءة", "الإملاء", "الخط", "التعبير", "الفهم القرائي", "اختبار قصير", "اختبار نهاية الفترة"], p: ["مهام أدائية وواجبات", "واجبات", "مشاركة وتفاعل", "تقارير ومشروعات", "ملف الإنجاز", "أنشطة صفية", "مشروع"] };
+const finMax = () => FINAL ? +(window.ar4Cols().max || {}).fin || DEFMAX.fin : 0;
+const T_NAME = FINAL ? "التقويمات" : "الاختبارات";
+const PRESETS = window.SEC ? { t: ["تقويم تحريري", "تطبيقات عملية", "اختبار قصير"], p: ["مهام أدائية وواجبات", "واجبات", "مشاركة وتفاعل", "تقارير ومشروعات", "ملف الإنجاز", "أنشطة صفية", "مشروع"] } : !window.AR4 ? { t: ["تقويم تحريري 1", "تقويم تحريري 2", "تقويم شفهي", "تلاوة", "حفظ", "تجويد", "اختبار قصير"], p: ["مهام أدائية وواجبات", "واجبات", "مشاركة وتفاعل", "تقارير ومشروعات", "ملف الإنجاز", "أنشطة صفية", "مشروع"] } : { t: ["تقويم تحريري 1", "تقويم تحريري 2", "تقويم شفهي", "القراءة", "الإملاء", "الخط", "التعبير", "الفهم القرائي", "اختبار قصير", "اختبار نهاية الفترة"], p: ["مهام أدائية وواجبات", "واجبات", "مشاركة وتفاعل", "تقارير ومشروعات", "ملف الإنجاز", "أنشطة صفية", "مشروع"] };
 function applyCols() {
   const c = window.ar4Cols();
   FIELDS.forEach(f => { const k = f[0]; f[1] = c.nm[k] || NAME0[k]; SHORT[k] = c.nm[k] || SHORT0[k]; });
@@ -49,7 +52,7 @@ const DK = c => "bousla_draft_" + KEY[c];
 function load() {
   try { S = JSON.parse(localStorage.getItem(KEY[cls]) || "null"); } catch (_) { S = null; }
   if (!S || !Array.isArray(S.st)) S = { st: [], max: { ...DEFMAX } };
-  if (window.AR4 && S.max && S.max.fin == null) S.max = null;
+  if (FINAL && S.max && S.max.fin == null) S.max = null;
   S.max = { ...DEFMAX, ...(S.max || {}) };
   const c = applyCols(); if (c.max) S.max = { ...c.max };
   TARGET.t = 60 - finMax();
@@ -102,7 +105,7 @@ function openCols(focus) {
       + '<div class="colr2"><input type="text" class="field colnm" maxlength="25" value="' + esc(n) + '" aria-label="اسم الخانة"><input type="text" inputmode="decimal" class="field colmx" value="' + (+mx[k] > 0 ? esc(mx[k]) : "") + '" placeholder="—" aria-label="درجة الخانة"></div></div>'; };
   const grp = (g, title) => '<h4>' + title + ' <span class="colsum" data-g="' + g + '"></span></h4>' + FIELDS.filter(f => f[2] === g).map(row).join("");
   box.innerHTML = '<style>.colh{background:none;border:1px solid currentColor;border-radius:10px;color:inherit;font:inherit;padding:2px 8px;max-width:110px;white-space:normal;cursor:pointer}#colp{margin-top:8px}.colr{margin:8px 0;padding:8px;border:1px solid currentColor;border-radius:12px}.colr select{width:100%}.colr2{display:flex;gap:8px;margin-top:8px}.colr2 .colnm{flex:1;min-width:0}.colr2 .colmx{width:72px;text-align:center}.colr.off{opacity:.65;border-style:dashed}.colsum.bad{background:#9a3b4a;color:#fff9f0;border-radius:8px;padding:0 8px}</style>'
-    + '<div class="mut">التوزيع الظاهر مقترح وليس إلزاميًا: سمِّ كل خانة ووزّع درجاتها كما تشاء، واترك درجة أي خانة لا تحتاجها فارغة فلا تظهر في المسودة. المطلوب المجموع فقط: ' + T_NAME + ' ' + ar(TARGET.t) + ' والمهام الأدائية ' + ar(TARGET.p) + '. يُطبَّق على كل فصولك وينعكس في لوحة المعلّم.' + (window.AR4 ? ' أما اختبار نهاية الفترة (' + ar(finMax()) + ') فيُكتب في لوحة المعلّم.' : '') + '</div>'
+    + '<div class="mut">التوزيع الظاهر مقترح وليس إلزاميًا: سمِّ كل خانة ووزّع درجاتها كما تشاء، واترك درجة أي خانة لا تحتاجها فارغة فلا تظهر في المسودة. المطلوب المجموع فقط: ' + T_NAME + ' ' + ar(TARGET.t) + ' والمهام الأدائية ' + ar(TARGET.p) + '. يُطبَّق على كل فصولك وينعكس في لوحة المعلّم.' + (FINAL ? ' أما اختبار نهاية الفترة (' + ar(finMax()) + ') فيُكتب في لوحة المعلّم.' : '') + '</div>'
     + grp("t", T_NAME) + grp("p", "المهام الأدائية")
     + '<div id="colm"></div><div class="row"><button type="button" class="btn btn-primary" id="cols">حفظ</button><button type="button" class="btn" id="cold">التوزيع المقترح</button><button type="button" class="btn" id="colx">إغلاق</button></div>';
   box.hidden = false;
@@ -121,7 +124,7 @@ function openCols(focus) {
     const v = read(), keys = CLS.map(cl => KEY[cl]), over = v.map(x => window.colBlock(x.k, x.n || NAME0[x.k], x.m, keys)).filter(Boolean);
     if (over.length) { $("colm").innerHTML = msg("لم يُحفظ التوزيع: " + over.join("، ") + "."); return; }
     const data = { nm: Object.fromEntries(v.filter(x => x.n && x.n !== NAME0[x.k]).map(x => [x.k, x.n])), max: Object.fromEntries(v.map(x => [x.k, x.m])) };
-    if (window.AR4) data.max.fin = finMax();
+    if (FINAL) data.max.fin = finMax();
     try {
       localStorage.setItem(window.AR4_COLS, JSON.stringify(data));
       CLS.forEach(cl => { const r = recOf(KEY[cl]); if (r) { r.max = data.max; localStorage.setItem(KEY[cl], JSON.stringify(r)); } });
@@ -222,7 +225,7 @@ function drawImp() {
   }
   body.innerHTML = '<div class="mut">جارٍ تحميل أوراقك…</div>';
   getDocs(query(collection(db, "worksheets"), where("owner", "==", user.uid))).then(s => {
-    sheets = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    sheets = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(w => !window.SEC || w.subject === window.SN).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
     step1(body);
   }).catch(e => body.innerHTML = msg("تعذّر تحميل الأوراق (" + (e.code || e.message) + ")"));
 }
