@@ -164,7 +164,8 @@
     "nav#nav .bkst b{font-size:1.25rem!important;font-weight:800;line-height:1.5;color:inherit!important}" +
     "nav#nav .bkst small{font-size:1rem!important;font-weight:700;line-height:1.5;color:inherit!important;opacity:1}" +
     "html body nav#nav .bkst .bkgo{flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:#9a3b4a!important;color:#fff3e0!important;-webkit-text-fill-color:#fff3e0;font-size:1.125rem;font-weight:800}" +
-    "@media (min-width:600px){html body nav#nav .bkst .bkgo{flex:0 0 auto}}" +
+    /* على الشاشات الواسعة بعرض زري اللوحة الرئيسيين (١٨٠+٨+١٨٠) ومحاذية لهما، وفي الجوال كامل العرض */
+    "@media (min-width:600px){html body nav#nav .bkst{flex:0 0 368px;width:368px;margin-left:calc(50% - 184px);margin-right:calc(50% - 184px)}}" +
     "#nav#nav .bkpb{flex:1 1 100%;margin-top:8px}#bkpS button.bkalt{background:var(--bkb)!important;color:var(--bkt)!important}#bkpS button:disabled{opacity:.6;cursor:default}" +
     "#bkpS .bkcard{background:var(--bkc)!important;color:var(--bkt);border:2px solid var(--bkt);border-radius:16px;padding:8px 16px}" +
     "#bkpS table{width:100%!important;min-width:0!important;table-layout:fixed;border-collapse:collapse;margin:0;background:var(--bkb)!important}" +
