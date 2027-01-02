@@ -76,8 +76,8 @@ function sumView(){var c=cardOf(),h="";
 function weak(sid){var o=[];CARDS.forEach(function(c){c.s.forEach(function(s){if(last(sid,s[0])===1)o.push(s[1])})});return o}
 function stList(){$("stH").textContent="اضغط على الطالب لتقيّم مهاراته. هذه "+round()+".";
  $("stl").innerHTML=TK.st.map(function(x){var w=weak(x.id).length,t=0;CARDS.forEach(function(c){c.s.forEach(function(s){if(last(x.id,s[0]))t++})});
-  return'<button type="button" class="st'+(SEL===x.id?" on":"")+'" data-s="'+esc(x.id)+'"><span>'+esc(x.name)+"</span><small>"+(t?(w?"ضعيف في "+cnt(w,["مهارة واحدة","مهارتين","مهارات","مهارة"]):"لا مهارة ضعيفة"):"لم يُقيَّم بعد")+"</small></button>"}).join("")}
-function one(){var o=$("one");if(!SEL){o.innerHTML="";return}var st=TK.st.filter(function(x){return x.id===SEL})[0],h='<div class="box" style="box-shadow:none;margin-top:8px"><h2>'+esc(st.name)+"</h2>";
+  return'<button type="button" class="st'+(SEL===String(x.id)?" on":"")+'" data-s="'+esc(x.id)+'"><span>'+esc(x.name)+"</span><small>"+(t?(w?"ضعيف في "+cnt(w,["مهارة واحدة","مهارتين","مهارات","مهارة"]):"لا مهارة ضعيفة"):"لم يُقيَّم بعد")+"</small></button>"}).join("")}
+function one(){var o=$("one");if(!SEL){o.innerHTML="";return}var st=TK.st.filter(function(x){return String(x.id)===SEL})[0],h='<div class="box" style="box-shadow:none;margin-top:8px"><h2>'+esc(st.name)+"</h2>";
  CARDS.forEach(function(c){h+="<b>"+esc(c.t)+"</b>";c.s.forEach(function(s){var v=last(SEL,s[0]),nt=(((D[SEL]||{}).n)||{})[s[0]]||"";
   h+='<div class="sk"><div>'+esc(s[1])+'</div><div class="lv">'+[3,2,1].map(function(i){return'<button type="button" class="l'+i+(v===i?" on":"")+'" data-v="'+i+'" data-k="'+s[0]+'">'+LV[i]+"</button>"}).join("")+"</div>"+trend(SEL,s[0])+'<input class="nt" data-n="'+s[0]+'" placeholder="ملحوظة (اختياري)" value="'+esc(nt)+'"></div>'})});
  o.innerHTML=h+"</div>"}
