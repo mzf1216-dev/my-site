@@ -51,14 +51,18 @@ body.secure input,body.secure textarea{-webkit-user-select:text;user-select:text
 textarea.field{min-height:110px}
 .gm-t{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0;padding:8px 16px;border-radius:999px;background:#ffe6c2;color:#2a4170;font-weight:800;font-size:1.125rem}
 .gm-n{display:flex;justify-content:space-between;gap:8px;margin:12px 0}.gm-n button{flex:1}.gm-n [hidden],.card[hidden]{display:none!important}
-.mz{display:flex;flex-direction:column;gap:8px;margin-top:8px}.mz-h{font-weight:800;color:var(--ac)}
-.mz-a,.mz-b{display:flex;gap:8px;align-items:center;padding:8px 8px;border:2px solid var(--bd);border-radius:14px;background:var(--card)}
-.mz-a>b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2a4170;color:#fff9f0}
-.mz-b{flex-wrap:wrap}.mz-b>span:nth-child(2){flex:1;font-weight:700}
-.mz-box{flex:none;width:48px;height:48px;border-radius:12px;border:3px dashed #2a4170;background:#fff9f0;color:#2a4170;font:800 1.5rem Cairo,sans-serif;cursor:pointer}
-.mz-box:not([data-v="0"]){border-style:solid;border-color:#2a4170;background:#fff3e0}
-.mz-n{display:flex;gap:8px;justify-content:center;width:100%}.mz-n[hidden]{display:none}
-.mz-n button{width:56px;height:46px;border-radius:12px;border:2px solid #2a4170;background:#2a4170;color:#fff9f0;font:800 1.25rem Cairo,sans-serif;cursor:pointer}
+.mz{display:flex;flex-direction:column;gap:8px;margin-top:8px}.mz-t{text-align:center;font-weight:700;margin:0}
+.mz-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}.mz-c{display:flex;flex-direction:column;gap:8px}
+.mz-h{font-weight:800;color:var(--ac);text-align:center}
+html body .mz .mz-a,html body .mz .mz-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;min-height:56px;margin:0;padding:8px;border:3px solid #2a4170;border-radius:16px;background:#fff9f0!important;color:#2a4170!important;font:700 1rem/1.7 Cairo,sans-serif;text-align:right;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}
+.mz-a>b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2a4170;color:#fff9f0}
+.mz-a>span,.mz-b>.mz-x{flex:1;min-width:0}
+html body .mz .mz-a[aria-pressed="true"],html body .mz .mz-b.sel{background:#2a4170!important;color:#fff9f0!important;outline:4px solid #ffd898}
+.mz .mz-a[aria-pressed="true"]>b{background:#fff9f0;color:#2a4170}
+.mz-box{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:3px dashed #2a4170;background:#fff9f0;color:#2a4170;font:800 1.25rem Cairo,sans-serif}
+.mz-box:not([data-v="0"]){border-style:solid;background:#ffe6c2}
+.mz-n{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}.mz-n[hidden]{display:none}
+.mz-n button{width:48px;height:48px;border-radius:12px;border:2px solid #ffe6c2;background:#2a4170;color:#fff9f0;font:800 1.25rem Cairo,sans-serif;cursor:pointer}
 .rk-a{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:8px;border:3px dashed #2a4170;border-radius:16px;margin-bottom:8px}
 .rk-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 html body .rk .rk-w{font:800 1.25rem/1.6 Cairo,sans-serif;min-height:44px;padding:4px 16px;border:2px solid #2a4170;border-radius:14px;background:#ffe6c2!important;color:#2a4170!important;cursor:pointer;animation:rkP .35s ease}
@@ -188,6 +192,7 @@ function intro(ws, subRef, uid) {
 }
 
 function rkH(t){var h=5381;String(t).split("").forEach(function(c){h=(h*33+c.charCodeAt(0))>>>0});return h}
+const AD = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 function render(ws, sub, subRef, uid, skew) {
   const saved = (sub && sub.answers) || {};
   const nq = (ws.questions||[]).length, LET = ["أ","ب","ج","د","هـ","و"];
@@ -206,8 +211,9 @@ function render(ws, sub, subRef, uid, skew) {
       });
     } else if (q.t === "match") {
       const got = String(saved[k]||"");
-      h += '<div class="mz" data-k="'+k+'"><div class="mz-h">العمود (أ)</div>'+(q.a||[]).map((s, j) => '<div class="mz-a"><b>'+"١٢٣"[j]+'</b><span>'+esc(s)+'</span></div>').join("")
-        +'<div class="mz-h">العمود (ب): اضغط المربع واختر الرقم</div>'+(q.b||[]).map((s, j) => { const v = +got[j] || 0; return '<div class="mz-b"><button type="button" class="mz-box" data-v="'+v+'" aria-expanded="false" aria-label="رقم ما يناسب: '+esc(s)+'">'+(v?"١٢٣"[v-1]:"")+'</button><span>'+esc(s)+'</span><span class="mz-n" hidden>'+[1,2,3].map(n => '<button type="button" data-n="'+n+'">'+"١٢٣"[n-1]+'</button>').join("")+'</span></div>'; }).join("")+'</div>';
+      h += '<div class="mz" data-k="'+k+'"><p class="mz-t">اضغط عبارة من العمود (أ)، ثم اضغط ما يناسبها من العمود (ب)</p><div class="mz-g"><div class="mz-c"><div class="mz-h">العمود (أ)</div>'
+        +(q.a||[]).map((s, j) => '<button type="button" class="mz-a" data-n="'+(j+1)+'" aria-pressed="false"><b>'+AD(j+1)+'</b><span>'+esc(s)+'</span></button>').join("")
+        +'</div><div class="mz-c"><div class="mz-h">العمود (ب)</div>'+(q.b||[]).map((s, j) => { const v = +got[j] || 0; return '<div class="mz-b" role="button" tabindex="0"><span class="mz-box" data-v="'+v+'">'+(v?AD(v):"")+'</span><span class="mz-x">'+esc(s)+'</span><span class="mz-n" hidden>'+(q.a||[]).map((x, n) => '<button type="button" data-n="'+(n+1)+'">'+AD(n+1)+'</button>').join("")+'</span></div>'; }).join("")+'</div></div></div>';
     } else if (q.t === "order") {
       const got = String(saved[k]||"").split(" ").filter(Boolean), rest = got.slice();
       h += '<div class="rk" data-k="'+k+'"><div class="rk-a" aria-live="polite">'+got.map(w => '<button type="button" class="rk-w">'+esc(w)+'</button>').join("")+'</div><div class="rk-b">'
@@ -235,16 +241,24 @@ function render(ws, sub, subRef, uid, skew) {
   };
   const upd = () => { const c = Object.keys(collect()).length; document.getElementById('pc').textContent = c+' / '+nq; document.getElementById('pb').style.width = (nq?c/nq*100:0)+'%'; document.getElementById('pt').textContent = c===nq?'أجبت عن كل الأسئلة':'لم تكتمل بعد'; };
   app.addEventListener('input', upd); app.addEventListener('change', upd); upd();
+  app.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("mz-b")) { e.preventDefault(); e.target.click(); } };
   /* «ركّبها صح»: ضغطة تنقل الكلمة إلى الجملة، وأخرى تعيدها؛ والتحدي الجاهز يُظهر الصواب فورًا */
   const verdict = (i) => { const q = ws.questions[i], k = "q"+i, el = app.querySelector('.rk-f[data-f="'+k+'"]'); if (!el) return;
     const v = collect()[k], full = q.t === "order" ? v && v.split(" ").length === q.words.length : v !== undefined;
     const ok = full && rkH(v) === q.h; el.textContent = !full ? "" : ok ? "⭐ أحسنت! صحيح" : "حاول مرة أخرى"; el.className = "rk-f" + (full ? (ok ? " ok" : " no") : ""); };
-  const mzSet = (box, v) => { box.dataset.v = v; box.textContent = v ? "١٢٣"[v-1] : ""; };
-  app.onclick = e => { const bx = e.target.closest(".mz-box"), n = e.target.closest(".mz-n button");
-    if (bx || n) { const row = (bx || n).closest(".mz-b"), mz = row.closest(".mz"), pick = row.querySelector(".mz-n"), open = !!bx && pick.hidden;
-      mz.querySelectorAll(".mz-n").forEach(x => x.hidden = true); mz.querySelectorAll(".mz-box").forEach(x => x.setAttribute("aria-expanded","false"));
-      if (bx) { pick.hidden = !open; bx.setAttribute("aria-expanded", open); return; }
-      const v = +n.dataset.n; mz.querySelectorAll(".mz-box").forEach(x => { if (+x.dataset.v === v) mzSet(x, 0); }); mzSet(row.querySelector(".mz-box"), v); upd(); return; }
+  const mzSet = (box, v) => { box.dataset.v = v; box.textContent = v ? AD(v) : ""; };
+  const mzOff = mz => { mz.querySelectorAll(".mz-a").forEach(x => x.setAttribute("aria-pressed","false")); mz.querySelectorAll(".mz-b").forEach(x => { x.classList.remove("sel"); x.querySelector(".mz-n").hidden = true; }); };
+  /* رقم واحد لعبارة واحدة: يُنقل من موضعه السابق */
+  const mzPut = (mz, row, v) => { mz.querySelectorAll(".mz-box").forEach(x => { if (+x.dataset.v === v) mzSet(x, 0); }); mzSet(row.querySelector(".mz-box"), v); mzOff(mz); upd(); };
+  app.onclick = e => { const mz = e.target.closest(".mz");
+    if (mz) { const A = e.target.closest(".mz-a"), n = e.target.closest(".mz-n button"), row = e.target.closest(".mz-b");
+      if (n) return mzPut(mz, row, +n.dataset.n);
+      if (A) { const sel = mz.querySelector(".mz-b.sel"); if (sel) return mzPut(mz, sel, +A.dataset.n); const on = A.getAttribute("aria-pressed") !== "true"; mzOff(mz); A.setAttribute("aria-pressed", on); return; }
+      if (row) { const a = mz.querySelector('.mz-a[aria-pressed="true"]'); if (a) return mzPut(mz, row, +a.dataset.n);
+        const was = row.classList.contains("sel"), box = row.querySelector(".mz-box"); mzOff(mz);
+        if (+box.dataset.v) { mzSet(box, 0); upd(); return; }
+        if (!was) { row.classList.add("sel"); row.querySelector(".mz-n").hidden = false; } }
+      return; }
     const w = e.target.closest(".rk-w"); if (!w) return; const box = w.closest(".rk"), a = box.querySelector(".rk-a"), bank = box.querySelector(".rk-b");
     if (w.parentNode === bank) { const c = w.cloneNode(true); a.appendChild(c); w.hidden = true; }
     else { const back = [...bank.children].find(x => x.hidden && x.textContent === w.textContent); if (back) back.hidden = false; w.remove(); }
