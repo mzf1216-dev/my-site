@@ -90,7 +90,7 @@ html body .folder span.arw{font-size:24px;line-height:1.3}
 .pick button:hover{transform:translateY(-3px)}.pick button[aria-pressed="true"]{background:var(--pn);color:var(--pt)}.pick button[aria-pressed="true"]:before{content:"✓ ";color:var(--pa)}
 .saveb{width:min(430px,100%);background:var(--pa);color:var(--pn)}.saveb:disabled{opacity:.45;cursor:not-allowed}
 .mine{display:inline-flex;gap:8px;align-items:center;margin:0 auto 16px;padding:8px 24px;border-radius:99px;border:2px solid var(--pa);background:var(--card);color:var(--tx);font-weight:800;text-decoration:none}.mine u{color:var(--ac)}
-/* بطاقة الصف: كحلية حين تُحفظ فصوله، وسكرية بحد أحمر قبل اختيارها. والصفوف المقفلة خانتان صغيرتان فوقها */
+/* بطاقة الصف كحلية بكتابة كريمية. والصفوف المقفلة خانتان صغيرتان فوقها */
 html body .shelf.gshelf{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:min(430px,100%);margin:0 auto!important}
 html body .gshelf>.folder{animation:none!important;transition:none!important;transform:none!important;box-shadow:none!important;margin:0!important;border-radius:16px!important;box-sizing:border-box}
 html body .gshelf>.folder::before,html body .gshelf>.folder::after{content:none!important}
@@ -101,17 +101,16 @@ html body .gshelf>.folder.lk>svg{display:none}
 /* الابتدائي خمسة صفوف مقفلة: ثلاثة في الصف حتى لا يبتعد «حفظ» */
 html body #elem .shelf.gshelf{grid-template-columns:repeat(6,minmax(0,1fr))!important}html body #elem .gshelf>.folder.lk{grid-column:span 2}
 html body .gshelf>.folder.lk>:is(b,span){color:inherit!important;font-size:1rem!important;line-height:1.5;margin:0!important;position:static!important}
-html body .gshelf>a.folder.gcard{grid-column:1/-1;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px;width:100%;min-height:96px!important;height:auto;padding:16px!important;border:2px solid #9a3b4a!important;background:#ffe6c2!important;color:#9a3b4a!important;-webkit-text-fill-color:currentColor;text-align:right;text-decoration:none}
-html body .gshelf>a.folder.gcard.ok{border-color:#2a4170!important;background:#2a4170!important;color:#fff3e0!important}
-html[data-theme="dark"] body .gshelf>a.folder.gcard.ok{border-color:#ffe6c2!important}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .gshelf>a.folder.gcard.ok{border-color:#ffe6c2!important}}
+html body .gshelf>a.folder.gcard{grid-column:1/-1;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px;width:100%;min-height:96px!important;height:auto;padding:16px!important;border:2px solid #2a4170!important;background:#2a4170!important;color:#fff3e0!important;-webkit-text-fill-color:currentColor;text-align:right;text-decoration:none}
+html[data-theme="dark"] body .gshelf>a.folder.gcard{border-color:#ffe6c2!important}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .gshelf>a.folder.gcard{border-color:#ffe6c2!important}}
 html body .gshelf>a.gcard>.gtx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;color:inherit!important}
 html body .gshelf>a.gcard>.gtx,html body .gshelf>a.gcard>.gtx>:is(b,small){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important;width:auto!important}
 html body .mid.picking .gshelf>a.gcard>.ggo{display:none}
 html body .gshelf>a.gcard :is(b,small){color:inherit!important;margin:0!important;position:static!important;text-align:center!important;align-self:stretch}
 html body .gshelf>a.gcard b{font-size:1.25rem!important;font-weight:800;line-height:1.5}
 html body .gshelf>a.gcard small{font-size:1rem!important;font-weight:700;line-height:1.5}
-html body .gshelf>a.gcard>.ggo{box-sizing:border-box;padding:0 16px;flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#9a3b4a!important;color:#fff3e0!important;-webkit-text-fill-color:#fff3e0;font-size:1.125rem;font-weight:800}
+html body .gshelf>a.gcard>.ggo{box-sizing:border-box;padding:0 16px;flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#fff3e0!important;color:#2a4170!important;-webkit-text-fill-color:#2a4170;font-size:1.125rem;font-weight:800}
 html body .gshelf>.gcls{order:1;grid-column:1/-1}.gshelf .gcls .gpl{width:100%}
 /* اختيار الفصول في إطار واحد تحت بطاقة الصف: ١ ٢ ٣، وتحتها ٤ ٥ «الكل»، ثم «حفظ». المختار كحلي وغيره كريمي */
 /* .gpk مكررة لتتقدّم على قلب contrast.js للإطار */
@@ -124,6 +123,8 @@ html body .gshelf .gcls .gpk .pick button .bnum{background:none!important;border
 html body .gshelf .gcls .gpk .pick button .bnum::after,html body .gshelf .gcls .gpk .pick button .bnum::before{content:none!important}
 html body .gshelf .gcls .gpk .saveb{display:block;width:100%;margin:0;border:2px solid #2a4170!important;background:#2a4170!important;color:#fff3e0!important;-webkit-text-fill-color:currentColor}
 html body .gshelf .gcls .gpk .gpt{margin:0 0 16px;text-align:center;font:800 1.25rem/1.5 var(--disp);color:#2a4170!important;background:none!important;border:0!important;padding:0!important}
+/* أزرار «زادك اليوم» ٤٤ على الأقل ولو صُغّرت الصفحة */
+html body .p1.p1 details.zsh .zrow button{height:calc(44px / var(--z,1))}
 .gcls{grid-column:1/-1;text-align:center}.gcls .gpk{margin-top:0}.gcls [hidden]{display:none!important}.shelf:has(>a.tg-off) .gcls{display:none}
 /* اسم الفصل ورقمه في وسط خانته، و«الكل» كذلك */
 html body .gcls .pick button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:72px;text-align:center}

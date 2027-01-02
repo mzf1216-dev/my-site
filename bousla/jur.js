@@ -11,8 +11,9 @@ window.bLog=function(k,l){try{if(!k||!l)return;var a=get(),now=Date.now(),day=ne
  a.push({t:now,k:k,l:l});localStorage.setItem(KEY,JSON.stringify(a.slice(-1500)));toast()}catch(e){}};
 function icon(){if(/\/injaz\//.test(location.pathname)||document.getElementById("bjur"))return;
  var a=document.createElement("a");a.id="bjur";a.href=BASE+"injaz/"+(Q?"?s=ar4":"");a.title="ملف إنجازي";a.setAttribute("aria-label","ملف إنجازي");
- a.style.cssText="position:fixed;left:14px;bottom:14px;width:48px;height:48px;border-radius:50%;background:#2a4170;border:3px solid #ffe6c2;display:flex;align-items:center;justify-content:center;z-index:50;box-shadow:0 3px 0 #ffd796";
- a.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffe6c2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8.5 13.2l2.4 2.4 4.6-4.6" stroke="#2a4170" stroke-width="2.2"/></svg>';
- var st=document.createElement("style");st.textContent="@media print{#bjur,#bjt{display:none!important}}";document.head.appendChild(st);document.body.appendChild(a)}
+ a.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8.5 13.2l2.4 2.4 4.6-4.6" stroke-width="2.2"/></svg>';
+ var st=document.createElement("style");/* ألوانه صريحة في الوضعين حتى تبقى الأيقونة والعلامة ظاهرتين */
+ var D="{background:#fff3e0!important;color:#2a4170!important;border-color:#fff3e0!important}";
+ st.textContent="html body a#bjur{position:fixed;left:14px;bottom:14px;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:#2a4170!important;color:#fff3e0!important;border:3px solid #ffe6c2!important;display:flex;align-items:center;justify-content:center;z-index:50;box-shadow:0 2px 8px rgba(28,42,73,.2)}html[data-theme=dark] body a#bjur"+D+"@media (prefers-color-scheme:dark){html:not([data-theme=light]) body a#bjur"+D+"}@media print{#bjur,#bjt{display:none!important}}";document.head.appendChild(st);document.body.appendChild(a)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",icon);else icon();
 })();
