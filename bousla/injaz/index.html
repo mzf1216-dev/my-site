@@ -60,6 +60,8 @@ details summary{cursor:pointer}.mut{color:var(--brand)}
 html:root:root main section{background:var(--on-brand);color:var(--brand)}
 html body::after{width:auto!important;left:0!important;bottom:0!important;filter:none!important;opacity:1!important}}
 html:root:root{color-scheme:light}
+/* الطباعة: لا إطار لقسم مخفي فارغ */
+@media print{html body main section[hidden]:empty{display:none!important}}
 </style><link rel="stylesheet" href="../calm.css"></head><body><main>
 <a class="back" id="back" href="../rihla/">‹ رحلتي</a>
 <h1>ملف إنجازي</h1><p class="sub">يتجمّع وحده من عملك في المنصة</p>
