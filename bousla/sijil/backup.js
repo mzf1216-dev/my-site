@@ -154,8 +154,17 @@
     "#bkpS .w{max-width:640px;margin:auto;display:flex;flex-direction:column;gap:12px}#bkpS p{margin:0;color:var(--bkt)!important}" +
     "#bkpS h2{font:400 2rem/1.5 Lalezar,var(--font,Tajawal),sans-serif!important;margin:0;color:var(--bkt)!important;background:none!important;border:0!important;padding:0!important}" +
     "#bkpS button,#bkpS a.b,#nav#nav .bkpb{font:800 1.125rem var(--font,Tajawal),sans-serif!important;min-height:52px;border-radius:999px!important;border:2px solid var(--bkt)!important;background:var(--bkt)!important;color:var(--bkb)!important;cursor:pointer;width:100%;padding:8px 16px;text-decoration:none;box-sizing:border-box;margin:0}" +
-    "#nav#nav .bkst{flex:1 1 100%;width:100%;min-height:50px;margin-top:8px;padding:8px 16px;border-radius:999px!important;border:2px solid #fff9f0!important;outline:2px solid #9a3b4a;background:#9a3b4a!important;color:#fff9f0!important;-webkit-text-fill-color:#fff9f0;font:800 1rem var(--font,Tajawal),sans-serif!important;cursor:pointer}" +
-    "#nav#nav .bkst.ok{background:#2e6a5a!important;outline-color:#2e6a5a}" +
+    /* بطاقة حالة النسخة: كحلية حين تكون محفوظة، وسكرية بحد أحمر حين يحين الحفظ */
+    "html body nav#nav .bkst{flex:0 0 100%;width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px;min-height:88px;margin:8px 0 0;padding:16px;border:2px solid #9a3b4a!important;border-radius:16px!important;background:#ffe6c2!important;color:#9a3b4a!important;-webkit-text-fill-color:currentColor;box-shadow:none!important;transform:none!important;transition:none!important;animation:none!important;text-align:right;cursor:pointer;font-family:var(--font,Tajawal),sans-serif!important}" +
+    "html body nav#nav .bkst.ok{border-color:#2a4170!important;background:#2a4170!important;color:#fff3e0!important}" +
+    "[data-theme=dark] body nav#nav .bkst.ok{border-color:#ffe6c2!important}@media (prefers-color-scheme:dark){html:not([data-theme=light]) body nav#nav .bkst.ok{border-color:#ffe6c2!important}}" +
+    "nav#nav .bkst:focus-visible{outline:3px solid #6381c5;outline-offset:2px}" +
+    "nav#nav .bkst svg{flex:none;width:56px;height:56px}" +
+    "nav#nav .bkst .bktx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;color:inherit!important}" +
+    "nav#nav .bkst b{font-size:1.25rem!important;font-weight:800;line-height:1.5;color:inherit!important}" +
+    "nav#nav .bkst small{font-size:1rem!important;font-weight:700;line-height:1.5;color:inherit!important;opacity:1}" +
+    "html body nav#nav .bkst .bkgo{flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:#9a3b4a!important;color:#fff3e0!important;-webkit-text-fill-color:#fff3e0;font-size:1.125rem;font-weight:800}" +
+    "@media (min-width:600px){html body nav#nav .bkst .bkgo{flex:0 0 auto}}" +
     "#nav#nav .bkpb{flex:1 1 100%;margin-top:8px}#bkpS button.bkalt{background:var(--bkb)!important;color:var(--bkt)!important}#bkpS button:disabled{opacity:.6;cursor:default}" +
     "#bkpS .bkcard{background:var(--bkc)!important;color:var(--bkt);border:2px solid var(--bkt);border-radius:16px;padding:8px 16px}" +
     "#bkpS table{width:100%!important;min-width:0!important;table-layout:fixed;border-collapse:collapse;margin:0;background:var(--bkb)!important}" +
@@ -319,19 +328,24 @@
   /* تُعاد الصفحة لتقرأ البيانات الجديدة، ثم تظهر النتيجة */
   function done(msg) { try { sessionStorage.setItem(FLASH, msg); } catch (e) {} location.reload(); }
 
+  /* بوصلة بحلقة الشعار: الإبرة للأعلى حين تكون النسخة محفوظة، ومائلة حين يحين الحفظ */
+  function compass(ok) {
+    return '<svg viewBox="0 0 112 112" aria-hidden="true" fill="currentColor"><circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="2 9.1"/><path d="M56 0l8 16H48z"/><circle cx="56" cy="108" r="4"/>' +
+      '<g' + (ok ? "" : ' transform="rotate(55 56 56)"') + '><path d="M56 18l12 38H44z"/><path d="M46 57h20l-10 33z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></g></svg>';
+  }
   function mark() {
     var el = document.querySelector("#nav .bkst"); if (!el) return;
     var t = +get("bousla_bk_at") || 0, ok = t > 0 && Date.now() - t < 864e5;
     el.classList.toggle("ok", ok);
-    el.textContent = ok ? "✓ نسختك الاحتياطية محفوظة" : "! اعتمد نسخة احتياطية الآن";
+    el.innerHTML = compass(ok) + '<span class="bktx"><b>' + (ok ? "نسختك محفوظة" : "حان حفظ نسخة") + "</b><small>" + (t ? "آخر حفظ: " + when(t) : "لم تُحفظ نسخة بعد") + "</small></span>" + (ok ? "" : '<span class="bkgo">احفظ الآن</span>');
   }
   var nav = document.getElementById("nav");
   if (!nav) return;
   var btn = document.createElement("button");
   btn.type = "button"; btn.className = "btn pgl bkpb"; btn.textContent = "النسخة الاحتياطية"; btn.onclick = function (e) { e.stopPropagation(); open(); };
-  /* حالة النسخة فوق الزر: خضراء ٢٤ ساعة من آخر تنزيل، ثم حمراء تنبّه */
+  /* بطاقة واحدة: حالة النسخة ومدخلها. محفوظة ٢٤ ساعة من آخر تنزيل، ثم تنبّه */
   var st = document.createElement("button");
-  st.type = "button"; st.className = "btn bkst"; st.onclick = btn.onclick; nav.appendChild(st);   /* زر واحد للنسخ: حالته ومدخله معًا */
+  st.type = "button"; st.className = "bkst"; st.onclick = btn.onclick; nav.appendChild(st);
   mark(); setInterval(mark, 60000); document.addEventListener("visibilitychange", mark);
   var msg = ""; try { msg = sessionStorage.getItem(FLASH) || ""; sessionStorage.removeItem(FLASH); } catch (e) {}
   if (msg) { screen("<p>جارٍ التحقق من الحساب…</p>"); account().then(function (id) { fp = id; home(msg); }, function () { screen('<p class="bkcard bkgood">' + esc(msg) + "</p>"); }); }
