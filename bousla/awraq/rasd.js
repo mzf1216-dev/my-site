@@ -317,7 +317,7 @@ function init() {
     + '<div class="card"><h2 style="margin:0 0 4px">رصد ورقة عمل أو اختبار ورقي</h2><details class="help"><summary>ⓘ لماذا أرصد من هنا؟</summary><p>كل ورقة أو اختبار ترصده هنا أو تستورده يُحسب في المؤشر المبكر، ويظهر للطالب بعد ٤ أوراق عمل و٣ اختبارات.</p></details><details><summary class="btn">فتح الرصد</summary><div id="pb"></div></details></div>'
     + '<div class="card" id="imp"><h2 style="margin:0 0 4px">استيراد درجات من ورقة عمل أو اختبار أسبوعي أو فتري إلى المسودة</h2><div id="ib"></div></div>';
   $("rc").value = cls; $("rp").value = per;
-  const paintC = () => { $("rcb").innerHTML = A5.concat(ALL).map(c => '<button type="button" class="chip-b' + (c === cls ? " on" : "") + '" data-c="' + c + '" aria-pressed="' + (c === cls) + '"' + (okCls(c) ? "" : ' disabled title="ليس من فصولك"') + '>' + clsName(c) + '</button>').join(""); };
+  const paintC = () => { $("rcb").innerHTML = CLS.concat(ALL).map(c => '<button type="button" class="chip-b' + (c === cls ? " on" : "") + '" data-c="' + c + '" aria-pressed="' + (c === cls) + '"' + (okCls(c) ? "" : ' disabled title="ليس من فصولك"') + '>' + clsName(c) + '</button>').join(""); };
   const pick = c => { cls = c; $("rc").value = c; localStorage.setItem("bousla_rasd_c", c); paintC(); drawGrid(); resetImp(); };
   $("rcb").onclick = e => { const b = e.target.closest("button"); if (b) pick(b.dataset.c); };
   window.addEventListener("bousla-cls", e => pick(e.detail));
