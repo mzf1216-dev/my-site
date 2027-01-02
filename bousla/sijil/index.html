@@ -267,8 +267,11 @@ html body #wk>.box:nth-child(even) button.lk{background:#2a4170!important;color:
 .btg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
 .btl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:right;border:2px solid var(--bc);border-radius:var(--r-md);padding:16px;background:color-mix(in srgb,var(--bc) 8%,var(--card));color:var(--tx);min-height:118px;transition:transform .15s,box-shadow .15s}
 .btl b{font-size:1.25rem;color:var(--bc)}
-.btl .bdt{font-style:normal;font-weight:700;font-size:1rem;color:var(--ink,inherit)}
-.btl.on .bdt{color:var(--on-ac)}
+/* التاريخ: رمادي محايد واحد في الوضعين، يبرز عن لون البطاقة */
+html body main .hdc{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;column-gap:4px;box-sizing:border-box;padding:4px 8px;border-radius:var(--r-md);background:#dfe2e8!important;border:1px solid #bcc3d1;color:#2a4170!important;font-style:normal;font-weight:700;font-size:.9375rem;line-height:1.6;text-align:center}
+html body main .hdc .hd{font-style:normal;white-space:nowrap;color:#2a4170!important;font-size:inherit}
+html body main #lsl .btl .hdc{align-self:stretch;flex-direction:column;min-height:56px;margin-top:auto}
+@media screen and (max-width:430px){html body main #lsl .btg>.btl{padding-inline:8px}}
 .btl span,.btl small{color:var(--mut);font-size:.875rem}
 .btl small{font-size:.875rem}
 .btl:hover{transform:translateY(-2px);box-shadow:var(--sh-1,0 2px 8px rgba(28,42,73,.12))}
@@ -1741,7 +1744,8 @@ var WR={1:["تلاوة سورة طه (1-37)"],2:["تلاوة سورة طه (38-6
 var BRANK={"الفقه":0,"الحديث":2,"التفسير":3,"التوحيد":4};
 if(window.AR4){WD=AR4DATA.wd;WR=AR4DATA.wr;BRANK={};AR4DATA.order.forEach(function(u,i){BRANK[u]=i+1})}
 /* تاريخ الأسبوع أو الفصل بالهجري من توزيع المنهج: WD بصيغة شهر/يوم */
-function hRange(a,b){if(!a||!b)return"";var M={1:"محرم",8:"شعبان",9:"رمضان",10:"شوال",11:"ذو القعدة",12:"ذو الحجة"},x=a[0].split("/"),y=b[1].split("/"),n=function(v){return v.replace(/\d/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[c]})};return"من "+n(x[1])+(x[0]==y[0]?"":" "+M[x[0]])+" إلى "+n(y[1])+" "+M[y[0]]}
+function hRange(a,b){if(!a||!b)return"";var M={1:"محرم",8:"شعبان",9:"رمضان",10:"شوال",11:"ذو القعدة",12:"ذو الحجة"},x=a[0].split("/"),y=b[1].split("/"),n=function(v){return v.replace(/\d/g,function(c){return"٠١٢٣٤٥٦٧٨٩"[c]})};/* الشهر الواحد في سطر، والشهران نصفان متوازنان. كل رقم مع شهره لا ينفصلان */
+var h=function(t){return'<i class="hd">'+t+'</i>'},f="من "+n(x[1]),t="إلى "+n(y[1])+" "+M[y[0]];return x[0]==y[0]?h(f+" "+t):h(f+" "+M[x[0]])+" "+h(t)}
 function lsSpan(a){var w=a.map(function(l){return+l.w}).filter(function(k){return WD[k]});return w.length?hRange(WD[Math.min.apply(null,w)],WD[Math.max.apply(null,w)]):""}
 function lsParts(l){var t=l.t||"درس بلا عنوان",k=t.indexOf(":");return k>-1?[t.slice(0,k).replace(/\s*\d+\s*$/,"").trim(),t.slice(k+1).trim()]:["",t]}
 function renderDr(){
@@ -1754,7 +1758,7 @@ var ls=S.ls.filter(function(l){return +l.w==w}).sort(function(a,c){return(BRANK[
 var fq=ls.filter(function(l){return lsParts(l)[0]=="الفقه"}),rest=ls.filter(function(l){return lsParts(l)[0]!="الفقه"});
 function btn(l){var p=lsParts(l);return'<button class="it" data-go="'+l.id+'"><small>'+esc(p[0])+'</small>'+esc(p[1])+'</button>'}
 var rc=(WR[w]||[]).map(function(x){return'<div class="it rv">'+esc(x)+'</div>'}).join("");
-h+='<div class="wc'+(w>=18?" ex":"")+'"><h4>الأسبوع '+w+'</h4><small>'+hRange(WD[w],WD[w])+'</small>'+fq.map(btn).join("")+rc+rest.map(btn).join("")+'</div>'}
+h+='<div class="wc'+(w>=18?" ex":"")+'"><h4>الأسبوع '+w+'</h4><i class="hdc">'+hRange(WD[w],WD[w])+'</i>'+fq.map(btn).join("")+rc+rest.map(btn).join("")+'</div>'}
 b.innerHTML=h}
 function openDr(){var d=document.getElementById("dr");renderDr();d.classList.remove("hide");document.body.classList.add("dro")}
 function closeDr(){document.getElementById("dr").classList.add("hide");document.body.classList.remove("dro")}
@@ -1873,7 +1877,7 @@ function brOf(l){return LBR.filter(function(b){return b[0]&&b[0]==l.type})[0]||L
 function lnum(l){var m=(l.t||"").split(":")[0].match(/(\d+)\s*$/);return(l.t||"").indexOf(":")>-1&&m?m[1]:""}
 function cnt(n){return n==1?"درس واحد":n==2?"درسان":n<=10?n+" دروس":n+" درسًا"}
 function filled(l,k){if(k=="mm")return!!mmOf(l);if(k=="rc")return!!rcOf(l)||filled(l,"sum")||filled(l,"q");return!!(l[k]&&String(l[k]).trim())}
-function lcHead(l){var n=lnum(l);return(n?'<span class="ln">'+n+'</span>':'<span class="ln">+</span>')+'<b class="lt">'+esc(lsParts(l)[1]||"درس بلا عنوان")+'</b>'+(l.w?'<span class="lw">الأسبوع '+esc(l.w)+(WD[+l.w]?'، '+hRange(WD[+l.w],WD[+l.w]):'')+'</span>':'<span class="lw nw">بلا أسبوع</span>')+'<span class="lps">'+LPN.map(function(p){var on=filled(l,p[0]);return'<i class="'+(on?"on":"")+'" style="--pc:'+p[2]+'" aria-label="'+p[1]+(on?": مكتمل":": لم يُكتب بعد")+'" data-pn="'+p[0]+'">'+p[1]+'</i>'}).join("")+'</span><button type="button" class="lbk" data-lbk>كل الدروس</button>'}
+function lcHead(l){var n=lnum(l);return(n?'<span class="ln">'+n+'</span>':'<span class="ln">+</span>')+'<b class="lt">'+esc(lsParts(l)[1]||"درس بلا عنوان")+'</b>'+(l.w?'<span class="lw">الأسبوع '+esc(l.w)+'</span>'+(WD[+l.w]?'<i class="hdc">'+hRange(WD[+l.w],WD[+l.w])+'</i>':''):'<span class="lw nw">بلا أسبوع</span>')+'<span class="lps">'+LPN.map(function(p){var on=filled(l,p[0]);return'<i class="'+(on?"on":"")+'" style="--pc:'+p[2]+'" aria-label="'+p[1]+(on?": مكتمل":": لم يُكتب بعد")+'" data-pn="'+p[0]+'">'+p[1]+'</i>'}).join("")+'</span><button type="button" class="lbk" data-lbk>كل الدروس</button>'}
 function objView(o){if(!o||!o.trim())return'<div class="ove">لا توجد أهداف بعد. اضغط «توليد الأهداف» أو اكتبها بنفسك من «تعديل الأهداف».</div>';
 var h="",open=false,C=[["المعرفي","var(--c-navy)"],["الوجداني","var(--c-rose)"],["النفس","var(--c-green)"]];
 o.split("\n").forEach(function(s){s=s.trim();if(!s)return;var m=s.match(/^(أولًا|ثانيًا|ثالثًا|رابعًا)\s*:\s*(.*)$/);
@@ -3201,7 +3205,7 @@ function lsOf(b){return S.ls.map(function(l,i){return{l:l,i:i}}).filter(function
 function brList(){return LBR.filter(function(b){return b[3]||S.ls.some(function(l){return brOf(l)==b})})}
 function brSub(b,a){return a.length?cnt(a.length)+"، أهداف مكتوبة: "+a.filter(function(x){return filled(x,"obj")}).length+" من "+a.length:isQ(b)?"التلاوة والحفظ حسب توزيع المنهج":"لا توجد دروس بعد"}
 function tileHtml(b){var a=lsOf(b),dn=a.filter(function(x){return filled(x,"obj")}).length;
-return'<button class="btl'+(BR==b[1]?" on":"")+'" data-br="'+esc(b[1])+'" style="--bc:'+b[2]+'" aria-pressed="'+(BR==b[1])+'"><b>'+esc(b[1])+'</b>'+((window.SECB||window.AR4)&&lsSpan(a)?'<em class="bdt">'+lsSpan(a)+'</em>':'')+'<span>'+(a.length?cnt(a.length):isQ(b)?"التلاوة والحفظ":"لا توجد دروس")+'</span>'+(a.length?'<i class="bpr"><i style="width:'+Math.round(dn/a.length*100)+'%"></i></i><small>أهداف مكتوبة: '+dn+' من '+a.length+'</small>':'<small>'+(isQ(b)?"حسب توزيع المنهج":"")+'</small>')+'</button>'}
+return'<button class="btl'+(BR==b[1]?" on":"")+'" data-br="'+esc(b[1])+'" style="--bc:'+b[2]+'" aria-pressed="'+(BR==b[1])+'"><b>'+esc(b[1])+'</b>'+((window.SECB||window.AR4)&&lsSpan(a)?'<i class="hdc">'+lsSpan(a)+'</i>':'')+'<span>'+(a.length?cnt(a.length):isQ(b)?"التلاوة والحفظ":"لا توجد دروس")+'</span>'+(a.length?'<i class="bpr"><i style="width:'+Math.round(dn/a.length*100)+'%"></i></i><small>أهداف مكتوبة: '+dn+' من '+a.length+'</small>':'<small>'+(isQ(b)?"حسب توزيع المنهج":"")+'</small>')+'</button>'}
 function rowHtml(l){var n=lnum(l);return'<button class="dr2" data-row="'+l.id+'"><span class="dn2">'+(n||"+")+'</span><span class="dt2">'+esc(lsParts(l)[1]||"درس بلا عنوان")+'</span><span class="dw">'+(l.w?"الأسبوع "+esc(l.w):"بلا أسبوع")+'</span><span class="dps">'+LPN.map(function(p){var on=filled(l,p[0]);return'<i class="'+(on?"on":"")+'" style="--pc:'+p[2]+'" title="'+p[1]+(on?": مكتمل":": لم يُكتب بعد")+'"></i>'}).join("")+'</span></button>'}
 var QPN=[["obj","الأهداف","var(--c-blue)"],["str","الاستراتيجيات","var(--c-purple)"],["tr","متابعة التلاوة والحفظ","var(--c-cyan)"]],QST=[["","لم يُقوَّم"],["m","متقن"],["t","يحتاج متابعة"],["g","لم يؤدِّ"]];
 /* متابعة الفترة الثانية في qw2؛ وما سُجّل في الأولى يبقى محفوظًا في qw */
@@ -3211,7 +3215,7 @@ function qCols(w){var c=[];(WR[w]||[]).forEach(function(x){var k=/^تلاوة/.t
 function qKind(x){return/^تلاوة/.test(x)?["تلاوة","var(--c-cyan)"]:/^حفظ/.test(x)?["حفظ","var(--c-teal)"]:/^مراجعة/.test(x)?["مراجعة","var(--c-purple)"]:/^اختبار/.test(x)?["اختبار","var(--c-orange)"]:/^إجازة/.test(x)?["إجازة","var(--mut)"]:["","var(--mut)"]}
 function qFill(w,k){var q=qwOf(w);if(k=="tr"){var m=q.m||{};return Object.keys(m).some(function(s){var v=m[s]||{};return Object.keys(v).some(function(c){return!!v[c]})})}return!!(q[k]&&String(q[k]).trim())}
 function qStat(w){var c=qCols(w),m=qwOf(w).m||{},st=S.st||[];if(!c.length||!st.length)return"";return c.map(function(k){return k[1]+": أتقن "+st.filter(function(s){return m[s.id]&&m[s.id][k[0]]=="m"}).length+" من "+st.length}).join("، ")}
-function qHead(w){var a=WR[w]||[],s=qStat(w);return'<span class="ln">'+w+'</span><b class="lt">'+a.map(esc).join("، ")+'</b>'+(WD[w]?'<span class="lw">'+hRange(WD[w],WD[w])+'</span>':'')+'<span class="lps">'+QPN.map(function(p){var on=qFill(w,p[0]);return'<i class="'+(on?"on":"")+'" style="--pc:'+p[2]+'" aria-label="'+p[1]+(on?": مكتمل":": لم يُكتب بعد")+'" data-pn="'+p[0]+'">'+p[1]+'</i>'}).join("")+(s?'<small class="qsum">'+esc(s)+'</small>':'')+'</span><button type="button" class="lbk" data-lbk>كل الأسابيع</button>'}
+function qHead(w){var a=WR[w]||[],s=qStat(w);return'<span class="ln">'+w+'</span><b class="lt">'+a.map(esc).join("، ")+'</b>'+(WD[w]?'<i class="hdc">'+hRange(WD[w],WD[w])+'</i>':'')+'<span class="lps">'+QPN.map(function(p){var on=qFill(w,p[0]);return'<i class="'+(on?"on":"")+'" style="--pc:'+p[2]+'" aria-label="'+p[1]+(on?": مكتمل":": لم يُكتب بعد")+'" data-pn="'+p[0]+'">'+p[1]+'</i>'}).join("")+(s?'<small class="qsum">'+esc(s)+'</small>':'')+'</span><button type="button" class="lbk" data-lbk>كل الأسابيع</button>'}
 function qObj(o){return o&&o.trim()?objView(o):'<div class="ove">لم تُكتب أهداف هذا الأسبوع بعد. اكتبها في الخانة أدناه، هدفًا في كل سطر.</div>'}
 function qTrack(w){var c=qCols(w),q=qwOf(w),m=q.m||{},st=S.st||[],h="";
 if(!c.length)h+='<div class="ove">لا تلاوة ولا حفظ في هذا الأسبوع حسب توزيع المنهج'+((WR[w]||[]).some(function(x){return/^اختبار/.test(x)})?'، وتُرصد درجات الاختبارات في «سجل الدرجات»':'')+'.</div>';
