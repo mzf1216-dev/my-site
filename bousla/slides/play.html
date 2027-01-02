@@ -247,5 +247,5 @@ function load(){var run=fromCloud().then(function(j){return{j:j,c:true}});if(CLO
 var late=new Promise(function(ok,no){setTimeout(function(){no({code:"late"})},6000)});
 return Promise.race([run,late]).catch(function(){return fromFiles().then(function(j){return{j:j,c:false}})})}
 if(/^(ar4\/)?[a-z0-9-]+$/.test(d))load().then(function(x){var j=x.j;FROM=x.c;RAW=j;D=compose();el("rvb").hidden=!mine();if(CLOUD)el("br").insertAdjacentHTML("afterend",'<div id="cl">من التخزين المحمي</div>');if(q.get("review")&&mine())setReview(true);else start()}).catch(function(e){el("in").textContent=why(e)});else el("in").textContent="لم يُحدَّد عرض.";
-</script><script src="../gate.js?v=17"></script>
+</script><script src="../gate.js?v=18"></script>
 </body></html>

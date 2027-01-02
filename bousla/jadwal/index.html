@@ -79,6 +79,7 @@ html body main #plan select{color:#2a4170!important;background-color:#fff6e8!imp
 #need .help a{color:inherit!important;font-weight:800;text-decoration:underline}
 /* أزرار وقوائم قديمة كانت دون ٤٤ بكسل (الشاشة فقط، دون الطباعة) */
 @media screen{html body :is(.acts>button,.help>summary,#planb select,#planb summary,.termsw>button,select#wk){min-height:44px}html body :is(.help>summary,#planb summary){align-content:center}}
+@media screen{html body .top>a{display:inline-flex;align-items:center;min-height:44px}}
 </style><link rel="stylesheet" href="../calm.css"></head><body><main>
 <div class="jc"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1.5 6.8"/><path d="M56 0l6 13H50z" fill="currentColor"/></svg><img src="../logo.svg" alt="بوصلة"></div>
 <h1 style="text-align:center">جدولي — الدراسات الإسلامية، الثالث المتوسط</h1><div class="schbox"></div>
@@ -229,7 +230,7 @@ grid();check();
 fetch(SEC?"../manhaj/tawzee-"+SEC+"-f2-1448.json":AR4?"../manhaj/tawzee-ar4-f2.json":"../manhaj/tawzee-f"+TERM+"-1448.json").then(function(r){return r.json()}).then(function(j){ORIG=j;D=PLAN.apply(j,CFG);init();planUI()}).catch(function(){el("need").innerHTML='<div class="help" style="text-align:center">تعذر تحميل توزيع المنهج.</div>'});
 })();
 </script><script src="../contrast.js"></script>
-<script src="../gate.js?v=17"></script>
+<script src="../gate.js?v=18"></script>
 <script src="../from-panel.js"></script><style>/* الوزنية: لا يبقى فراغ في جهة واحدة */
 @media screen{html body main a.homeback.bkx.bk-flow{display:flex!important;width:max-content;margin-inline:auto!important}
 .menu.grid7>button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;min-width:50%}}</style>
