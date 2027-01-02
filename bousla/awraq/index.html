@@ -354,7 +354,7 @@ const AWK = AR4 ? "bousla_aw_cls_ar4" : "bousla_aw_cls";
 let awc = ""; try { awc = localStorage.getItem(AWK) || ""; } catch {}
 if (!MY.includes(awc)) awc = "";
 let pubSel = new Set();
-function paintAwc() { $("awc").innerHTML = '<b>الفصل</b>' + chips(MY.map(c => [c, clsName(c)]).concat([["","الكل"]]), v => v === awc) + '<a href="'+(SEC?"../thanawi/?s="+SEC+"#cls":"../#cls"+(AR4?"4":""))+'">تعديل فصولي</a>'; }
+function paintAwc() { $("awc").innerHTML = '<b>الفصل</b>' + chips(MY.map(c => [c, clsName(c)]).concat([["","الكل"]]), v => v === awc); }
 $("awc").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   awc = b.dataset.c; try { localStorage.setItem(AWK, awc); } catch {}

@@ -144,26 +144,27 @@
   }
 
   /* ===== الشاشة ===== */
-  var SRC = document.currentScript.src, box, body, fp = "";
+  var SRC = document.currentScript.src, box, body, fp = "", HOME = document.getElementById("bkHost");
   var css = document.createElement("style");
   /* ألوان الشاشة محمية من تنسيق اللوحة: فاتح سكري وداكن كحلي */
   var LIGHT = "--bkb:#fff3e0;--bkt:#2a4170;--bkc:#ffe6c2;--bke:#9a3b4a;--bkg:#2e6a5a", DARK = "--bkb:#1c2a49;--bkt:#fff3e0;--bkc:#1c2a49;--bke:#ffd0d6;--bkg:#bfe8da";
-  css.textContent = "#bkpS{" + LIGHT + ";position:fixed;inset:0;z-index:2147482000;overflow:auto;padding:16px 16px 40px;background:var(--bkb);color:var(--bkt);font:700 1rem/1.9 var(--font,Tajawal),sans-serif;text-align:center}" +
+  css.textContent = "#bkHost{width:min(430px,100%);margin:16px auto 0}.mid.picking #bkHost,.mid:has(a.folder[href='#g3'].tg-off) #bkHost{display:none}" +
+    "#bkpS{" + LIGHT + ";position:fixed;inset:0;z-index:2147482000;overflow:auto;padding:16px 16px 40px;background:var(--bkb);color:var(--bkt);font:700 1rem/1.9 var(--font,Tajawal),sans-serif;text-align:center}" +
     "[data-theme=dark] #bkpS,[data-theme=dark] #nav .bkpb{" + DARK + "}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #bkpS,:root:not([data-theme=light]) #nav .bkpb{" + DARK + "}}" +
     "#nav .bkpb{" + LIGHT + "}" +
     "#bkpS .w{max-width:640px;margin:auto;display:flex;flex-direction:column;gap:12px}#bkpS p{margin:0;color:var(--bkt)!important}" +
     "#bkpS h2{font:400 2rem/1.5 Lalezar,var(--font,Tajawal),sans-serif!important;margin:0;color:var(--bkt)!important;background:none!important;border:0!important;padding:0!important}" +
     "#bkpS button,#bkpS a.b,#nav#nav .bkpb{font:800 1.125rem var(--font,Tajawal),sans-serif!important;min-height:52px;border-radius:999px!important;border:2px solid var(--bkt)!important;background:var(--bkt)!important;color:var(--bkb)!important;cursor:pointer;width:100%;padding:8px 16px;text-decoration:none;box-sizing:border-box;margin:0}" +
     /* بطاقة حالة النسخة: كحلية حين تكون محفوظة، وسكرية بحد أحمر حين يحين الحفظ */
-    "html body nav#nav .bkst{flex:0 0 100%;width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px;min-height:88px;margin:8px 0 0;padding:16px;border:2px solid #9a3b4a!important;border-radius:16px!important;background:#ffe6c2!important;color:#9a3b4a!important;-webkit-text-fill-color:currentColor;box-shadow:none!important;transform:none!important;transition:none!important;animation:none!important;text-align:right;cursor:pointer;font-family:var(--font,Tajawal),sans-serif!important}" +
-    "html body nav#nav .bkst.ok{border-color:#2a4170!important;background:#2a4170!important;color:#fff3e0!important}" +
-    "[data-theme=dark] body nav#nav .bkst.ok{border-color:#ffe6c2!important}@media (prefers-color-scheme:dark){html:not([data-theme=light]) body nav#nav .bkst.ok{border-color:#ffe6c2!important}}" +
-    "nav#nav .bkst:focus-visible{outline:3px solid #6381c5;outline-offset:2px}" +
-    "nav#nav .bkst svg{flex:none;width:56px;height:56px}" +
-    "nav#nav .bkst .bktx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;color:inherit!important}" +
-    "nav#nav .bkst b{font-size:1.25rem!important;font-weight:800;line-height:1.5;color:inherit!important}" +
-    "nav#nav .bkst small{font-size:1rem!important;font-weight:700;line-height:1.5;color:inherit!important;opacity:1}" +
-    "html body nav#nav .bkst .bkgo{flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:#9a3b4a!important;color:#fff3e0!important;-webkit-text-fill-color:#fff3e0;font-size:1.125rem;font-weight:800}" +
+    "html body :is(nav#nav,#bkHost#bkHost) .bkst{flex:0 0 100%;width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px;min-height:88px;margin:8px 0 0;padding:16px;border:2px solid #9a3b4a!important;border-radius:16px!important;background:#ffe6c2!important;color:#9a3b4a!important;-webkit-text-fill-color:currentColor;box-shadow:none!important;transform:none!important;transition:none!important;animation:none!important;text-align:right;cursor:pointer;font-family:var(--font,Tajawal),sans-serif!important}" +
+    "html body :is(nav#nav,#bkHost#bkHost) .bkst.ok{border-color:#2a4170!important;background:#2a4170!important;color:#fff3e0!important}" +
+    "[data-theme=dark] body :is(nav#nav,#bkHost#bkHost) .bkst.ok{border-color:#ffe6c2!important}@media (prefers-color-scheme:dark){html:not([data-theme=light]) body :is(nav#nav,#bkHost#bkHost) .bkst.ok{border-color:#ffe6c2!important}}" +
+    ":is(nav#nav,#bkHost#bkHost) .bkst:focus-visible{outline:3px solid #6381c5;outline-offset:2px}" +
+    ":is(nav#nav,#bkHost#bkHost) .bkst svg{flex:none;width:56px;height:56px}" +
+    ":is(nav#nav,#bkHost#bkHost) .bkst .bktx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;color:inherit!important}" +
+    ":is(nav#nav,#bkHost#bkHost) .bkst b{font-size:1.25rem!important;font-weight:800;line-height:1.5;color:inherit!important}" +
+    ":is(nav#nav,#bkHost#bkHost) .bkst small{font-size:1rem!important;font-weight:700;line-height:1.5;color:inherit!important;opacity:1}" +
+    "html body :is(nav#nav,#bkHost#bkHost) .bkst .bkgo{box-sizing:border-box;flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:#9a3b4a!important;color:#fff3e0!important;-webkit-text-fill-color:#fff3e0;font-size:1.125rem;font-weight:800}" +
     /* على الشاشات الواسعة بعرض زري اللوحة الرئيسيين (١٨٠+٨+١٨٠) ومحاذية لهما، وفي الجوال كامل العرض */
     "@media (min-width:600px){html body nav#nav .bkst{flex:0 0 368px;width:368px;margin-left:calc(50% - 184px);margin-right:calc(50% - 184px)}}" +
     "#nav#nav .bkpb{flex:1 1 100%;margin-top:8px}#bkpS button.bkalt{background:var(--bkb)!important;color:var(--bkt)!important}#bkpS button:disabled{opacity:.6;cursor:default}" +
@@ -187,7 +188,7 @@
     }
     box.innerHTML = '<div class="w"><h2>النسخة الاحتياطية</h2>' + html + '<p id="bkpM" role="status"></p></div>';
     body = box.firstChild; box.scrollTop = 0;
-    (actions || []).concat([["عودة إلى لوحة المعلّم", close, "bkalt"]]).forEach(function (a) {
+    (actions || []).concat([[HOME ? "عودة" : "عودة إلى لوحة المعلّم", close, "bkalt"]]).forEach(function (a) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = a[0]; if (a[2]) b.className = a[2]; b.onclick = a[1];
       body.insertBefore(b, body.lastChild);
     });
@@ -202,7 +203,8 @@
     screen("<p>جارٍ التحقق من الحساب…</p>");
     account().then(function (id) { fp = id; owner(); }, function (why) {
       if (why === "offline") return screen('<p class="bkcard">النسخة الاحتياطية تحتاج إلى اتصال بالإنترنت للتحقق من حسابك.</p>');
-      screen('<p class="bkcard">سجّل الدخول بحسابك أولًا من الصفحة الرئيسية، ثم عد إلى هنا.</p><a class="b" href="../#stages">الصفحة الرئيسية</a>');
+      screen('<p class="bkcard">سجّل الدخول بحسابك أولًا من الصفحة الرئيسية، ثم عد إلى هنا.</p><a class="b" href="' + new URL("../#stages", SRC).href + '">الصفحة الرئيسية</a>');
+      if (HOME) box.querySelector("a.b").onclick = close;
     });
   }
   /* لمن هذه البيانات؟ */
@@ -335,18 +337,19 @@
       '<g' + (ok ? "" : ' transform="rotate(55 56 56)"') + '><path d="M56 18l12 38H44z"/><path d="M46 57h20l-10 33z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></g></svg>';
   }
   function mark() {
-    var el = document.querySelector("#nav .bkst"); if (!el) return;
+    var el = st; if (!el) return;
     var t = +get("bousla_bk_at") || 0, ok = t > 0 && Date.now() - t < 864e5;
     el.classList.toggle("ok", ok);
     el.innerHTML = compass(ok) + '<span class="bktx"><b>' + (ok ? "نسختك محفوظة" : "حان حفظ نسخة") + "</b><small>" + (t ? "آخر حفظ: " + when(t) : "لم تُحفظ نسخة بعد") + "</small></span>" + (ok ? "" : '<span class="bkgo">احفظ الآن</span>');
   }
-  var nav = document.getElementById("nav");
-  if (!nav) return;
+  /* الإسلامية: البطاقة في صفحة اختيار صف المتوسط (#bkHost). وبقية المواد ما زالت في لوحتها */
+  var at = HOME || (SUB === "g9" ? null : document.getElementById("nav"));
+  if (!at) return;
   var btn = document.createElement("button");
   btn.type = "button"; btn.className = "btn pgl bkpb"; btn.textContent = "النسخة الاحتياطية"; btn.onclick = function (e) { e.stopPropagation(); open(); };
   /* بطاقة واحدة: حالة النسخة ومدخلها. محفوظة ٢٤ ساعة من آخر تنزيل، ثم تنبّه */
   var st = document.createElement("button");
-  st.type = "button"; st.className = "bkst"; st.onclick = btn.onclick; nav.appendChild(st);
+  st.type = "button"; st.className = "bkst"; st.onclick = btn.onclick; at.appendChild(st);
   mark(); setInterval(mark, 60000); document.addEventListener("visibilitychange", mark);
   var msg = ""; try { msg = sessionStorage.getItem(FLASH) || ""; sessionStorage.removeItem(FLASH); } catch (e) {}
   if (msg) { screen("<p>جارٍ التحقق من الحساب…</p>"); account().then(function (id) { fp = id; home(msg); }, function () { screen('<p class="bkcard bkgood">' + esc(msg) + "</p>"); }); }
