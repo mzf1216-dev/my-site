@@ -76,6 +76,30 @@ h1{font:800 1.75rem/1.4 var(--font);margin:0}
 .row>.date{grid-area:2/3;text-align:left}
 .row>.acts{grid-area:3/2/4/-1}
 }}
+/* الكمبيوتر: المحتوى حتى 1400، والبطاقات أعمدة متراصة بدل أن تتمدد. الجوال والوسط (حتى 1200) كما هما */
+@media(min-width:1201px){
+main{max-width:1480px;padding-inline:40px}
+.tools input{flex:0 1 560px}
+.deck{max-width:720px}
+#rows:has(>.row){display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px;align-items:start}
+#rows>.row{grid-template-columns:44px auto minmax(128px,1fr);gap:8px 16px;margin:0}
+#rows>.row>.pick{grid-area:1/1;align-self:start}
+#rows>.row>.who{grid-area:1/2/2/-1}
+#rows>.row>.subj{grid-area:2/2}
+#rows>.row>.date{grid-area:2/3;text-align:right}
+#rows>.row>.acts{grid-area:3/2/4/-1;justify-content:flex-start}
+#rows>.row>.more{grid-row:4}
+.row .grp>b{flex-basis:100%}
+}
+/* القائمة الجانبية: الشعار في وسطها، وزر الوضع صف تحت «خروج» بشكل أزرارها (الزر يضيفه theme.js) */
+@media(min-width:701px){
+.brand{justify-content:center}
+.end{padding-bottom:56px}
+html:root body .theme-toggle{right:16px;top:auto;bottom:24px;width:200px;height:48px;min-height:48px;justify-content:flex-start;gap:8px;padding:8px 16px;border-radius:12px;border-color:transparent;background:transparent;font-size:1.25rem}
+.theme-toggle::after{content:"الوضع الداكن";font:800 1rem/1.5 var(--font)}
+:root[data-theme="dark"] .theme-toggle::after{content:"الوضع الفاتح"}
+}
+@media(min-width:701px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-toggle::after{content:"الوضع الفاتح"}}
 /* شريط القبول الجماعي */
 #bulk{position:fixed;bottom:0;left:0;right:232px;display:flex;gap:16px;align-items:center;justify-content:center;padding:16px;background:var(--bar);color:var(--bar-ink);box-shadow:0 -2px 8px #1c2b4b33;z-index:4}
 #bulk button{background:var(--bar-ink);color:var(--bar);border-color:var(--bar-ink);min-width:160px}
@@ -97,7 +121,7 @@ td label.term{display:flex;align-items:center;gap:8px;cursor:pointer;white-space
 @media(prefers-reduced-motion:reduce){#re.turn svg{animation:none}}
 #note{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--bar);color:var(--bar-ink);border-radius:99px;padding:8px 24px;box-shadow:0 8px 24px #0004;white-space:nowrap;z-index:6}
 #note:empty{display:none}
-/* زر الوضع داخل القائمة الجانبية، فلا يغطي المحتوى */
+/* زر الوضع: في الجوال أعلى الصفحة، وفي الكمبيوتر آخر القائمة الجانبية تحت «خروج» */
 html body .theme-toggle{position:fixed;left:auto;right:168px;top:24px;bottom:auto;z-index:5;width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;border:2px solid var(--c2);background:var(--n);color:var(--c);font-size:1.25rem}
 @media(max-width:700px){
 #app{flex-direction:column}
