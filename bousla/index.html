@@ -336,6 +336,8 @@ if(["#high","#h2","#elem","#middle","#g3","#g4","#cls","#cls4","#cls-bio2","#cls
 if(h=="#p1"&&!saved()){location.replace("#cls");return}
 if(h=="#p2"&&!saved("bousla_my_cls_ar4")){location.replace("#cls4");return}
 var sid=h.indexOf("#cls-")==0?h.slice(5):"";
+/* رابط فصول مادة ثانوية غير معتمدة لا يُفتح (كقفل gate.js لبقية الروابط) */
+if(sid){var ok=[];try{if(localStorage.getItem("bousla_gate_on_ar4")=="1")ok=(localStorage.getItem("bousla_gate_ok_ar4")||"").split(",").filter(Boolean)}catch(x){}if(ok.length&&ok.indexOf(sid)<0){location.replace("#stages");return}}
 document.body.classList.toggle("inner",["#high","#h2","#stages","#middle","#g3","#cls","#p1","#elem","#g4","#cls4","#cls-bio2","#cls-chm2","#p2"].indexOf(h)>-1);var t=h=="#p1",m=h=="#stages",g=h=="#middle"||h=="#cls",j=h=="#g3",e=h=="#elem"||h=="#cls4",k=h=="#g4",u=h=="#p2",hi=h=="#high"||!!sid,h2=h=="#h2",f=!hi&&!h2&&!t&&!m&&!g&&!j&&!e&&!k&&!u;q("high").style.display=hi?"":"none";q("h2").style.display=h2?"":"none";q("elem").style.display=e?"":"none";q("g4").style.display=k?"":"none";q("p2").style.display=u?"":"none";if(g)P9.show(h=="#cls");if(e)P4.show(h=="#cls4");if(hi)PH.show(sid||false);remember(h);q("g3").style.display=j?"":"none";q("mid").style.display=g?"":"none";q("home").style.display=f?"":"none";q("tp").style.display=f?"":"none";q("stg").style.display=m?"":"none";q("p1").style.display=t?"":"none";window.scrollTo(0,0)}
 function saved(k){try{var a=JSON.parse(localStorage.getItem(k||"bousla_my_cls"));return a&&a.length?a:null}catch(e){return null}}
 /* «أكمل من حيث توقفت» يتبع آخر مادة فُتح ملفها. لإضافة مادة: سطر هنا بصفحتها ومفتاح فصولها */
