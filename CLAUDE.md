@@ -62,7 +62,7 @@ git switch -c claude/<الموضوع> origin/main                            # �
 - بعض الأجوبة في `web/` قُصّرت يدويًا ولم تُقصّر في pptx، فالنصان لا يتطابقان دائمًا.
 - الأحياء والكيمياء: رابط كل عرض في `manhaj/tawzee-bio2-f2-1448.json` أو `manhaj/tawzee-chm2-f2-1448.json`، في الحقل `slides` للدرس و`test` لمراجعة الفصل.
 - المجسمات في `slides/bio3d.js` و`slides/chem3d.js`.
-- «المنهج والدروس» للأحياء والكيمياء مولَّد من العروض: بعد تعديل `slides/web/bio2-*` أو `chm2-*` شغّل من `bousla/` الأمر `python3 manhaj/sec-bank.gen.py` وارفع `?v=` في `sijil/index.html`. والأمر نفسه يولّد `manhaj/bank-*2-f2` و`manhaj/weekly-*2-f2` (بنك الأسئلة والاختبارات)، فلا تعدّلها يدويًا. والأهداف الوجدانية في `manhaj/sec-affective.json`.
+- «المنهج والدروس» للأحياء والكيمياء مولَّد من العروض: بعد تعديل `slides/web/bio2-*` أو `chm2-*` شغّل من `bousla/` الأمر `python3 manhaj/sec-bank.gen.py` وارفع `?v=` في `sijil/index.html`. والأمر نفسه يولّد `manhaj/bank-*2-f2` و`manhaj/weekly-*2-f2` (بنك الأسئلة والاختبارات)، فلا تعدّلها يدويًا. والأهداف الوجدانية في `manhaj/sec-affective.json`. ومزاوجة كل درس في `manhaj/sec-match.json`: نصوصها منقولة من العرض حرفيًا، والمولّد يرفض ما ليس فيه.
 
 ## أدوات لا تُشغَّل على المستودع مباشرة
 
