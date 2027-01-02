@@ -216,7 +216,7 @@ function hj(k){try{var f=new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura",{
 function hkey(m,d){return(m<7?m+12:m)*100+d}
 function baa(n){return'<span class="rb"><svg viewBox="0 0 42 42"><path d="M6 12c0 24 30 24 30 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="21" cy="37" r="3.2" fill="#2a4170"/></svg><i>'+nd(n)+'</i></span>'}
 function weekInfo(){var W=weekDates(),a=hj(W[0]),b=hj(W[4]);if(!a||!b)return null;
- var num=0;if(WKS)WKS.forEach(function(x){var p=x.start.split("/");if(hkey(+p[0],+p[1])<=hkey(a.month,a.day))num=x.week});
+ var num=0;if(WKS)WKS.forEach(function(x){var p=x.start.split("/");if(x.week&&hkey(+p[0],+p[1])<=hkey(a.month,a.day))num=x.week});
  var rng="من "+nd(a.day)+(a.month!==b.month?" "+HM[a.month-1]:"")+" إلى "+nd(b.day)+" "+HM[b.month-1]+" "+nd(b.year)+" هـ";
  return{num:num,rng:rng}}
 /* ===== SWOT الأسبوع: أداة يملؤها المعلم، ونتيجتها وتغذيتها الراجعة تظهر في الحصاد ===== */

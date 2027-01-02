@@ -214,11 +214,11 @@ function offKey(r,d){return AR4?r.sub+"@"+d+"-"+r.p:r.sub}
 function offOf(c,sb){return (st[OF][c]&&st[OF][c][sb])||0}
 function hijri(){try{var f=new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura",{month:"numeric",day:"numeric",year:"numeric"}).formatToParts(new Date()),o={};f.forEach(function(x){o[x.type]=+x.value});return o}catch(e){return null}}
 function init(){
- el("wk").innerHTML=D.weeks.map(function(w){return'<option value="'+w.week+'">أسبوع '+w.week+' ('+w.start+')</option>'}).join('');
+ el("wk").innerHTML=D.weeks.filter(function(w){return w.week}).map(function(w){return'<option value="'+w.week+'">أسبوع '+w.week+' ('+w.start+')</option>'}).join('');
  var sun=function(d){var x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-x.getDay());return x},iso=function(x){return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)};
  if(!st[WK]&&TERM==1)st[WK]={w:16,anchor:iso(sun(new Date()))};
  /* الفترة الثانية: قبل أن يختار المعلم يتبع الأسبوع تواريخ التوزيع الهجرية، ولا يُحفظ */
- var byDate=function(){var h=hijri(),key=function(m,d){return(m<7?m+12:m)*100+d},n=1;if(h)D.weeks.forEach(function(x){var p=x.start.split("/");if(key(+p[0],+p[1])<=key(h.month,h.day))n=x.week});return n};
+ var byDate=function(){var h=hijri(),key=function(m,d){return(m<7?m+12:m)*100+d},n=1;if(h)D.weeks.forEach(function(x){if(!x.week)return;var p=x.start.split("/");if(key(+p[0],+p[1])<=key(h.month,h.day))n=x.week});return n};
  var diff=!st[WK]?0:Math.round((sun(new Date())-sun(st[WK].anchor+"T12:00:00"))/604800000),pick=!st[WK]?byDate():Math.max(1,Math.min(19,st[WK].w+diff));
  el("wk").onchange=function(){st[WK]={w:+el("wk").value,anchor:iso(sun(new Date()))};save();days()};
  el("wk").value=pick;days()}
