@@ -56,12 +56,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  
  radial-gradient(900px 500px at 100% 0,var(--glow1),transparent 70%),radial-gradient(800px 500px at 0 100%,var(--glow2),transparent 70%),var(--pat);}
 
-/* مؤجَّل الحذف: قواعد body::after الزخرفية (هنا وفي آخر هذه المجموعة) لم تعد ترسم شيئًا، وتصادم الشريط السفلي. تُعزل في كل صفحة تُربط، وتُحذف بعد ربط الصفحات كلها. */
-:root[data-theme="dark"] body::after{filter:invert(1);opacity:.06}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{filter:invert(1);opacity:.06}}
 main section,main .card{background:color-mix(in srgb,var(--card) var(--cardA),transparent)}
 @media print{body::before,body::after{display:none}}
-@media (max-width:640px){body::after{width:300px;height:300px;left:-70px;bottom:-70px}}
 
 /* لوحات معاكسة للخلفية في كل المنصة (شاشة فقط): خلفية فاتحة ← لوحات داكنة، وخلفية داكنة ← لوحات فاتحة.
    تُعاد تعريف التوكنز داخل اللوحة فتنقلب ألوان كل ما فيها معًا. لإيقافها احذف هذه الكتلة. */
