@@ -357,7 +357,8 @@ const MY = (() => { try { const m = JSON.parse(localStorage.getItem(AR4 ? "bousl
 const clsNum = c => "١٢٣٤٥"[c.slice(-1) - 1] || c;
 const off = v => ALL5.includes(v) && !MY.includes(v);
 const chips = (list, on) => list.map(([v,t]) => '<button type="button" class="chip-b'+(on(v)?" on":"")+'" data-c="'+esc(v)+'" aria-pressed="'+on(v)+'"'+(off(v)?' disabled title="ليس من فصولك"':"")+'>'+esc(t)+'</button>').join("");
-const AWK = AR4 ? "bousla_aw_cls_ar4" : "bousla_aw_cls";
+/* لكل مادة ثانوية تذكّرها الخاص، ومفتاحا الإسلامية ولغتي كما هما */
+const AWK = SEC ? "bousla_aw_cls_"+SEC : AR4 ? "bousla_aw_cls_ar4" : "bousla_aw_cls";
 let awc = ""; try { awc = localStorage.getItem(AWK) || ""; } catch {}
 if (!MY.includes(awc)) awc = "";
 let pubSel = new Set();
