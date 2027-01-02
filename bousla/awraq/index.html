@@ -293,7 +293,7 @@ html body main .obx.shut>:not(.obh){display:none!important}
 <header class="brand"><img src="../logo.svg" alt="" width="96" height="96"><div class="bn">بوصلة</div><h1>التقويم التفاعلي</h1>
 <ul><li><span aria-hidden="true"></span>أوراق عمل واختبارات أسبوعية وفترية</li><li><span aria-hidden="true"></span>تنشرها للطلاب برابط</li><li><span aria-hidden="true"></span>ترصد درجاتها في المسودة، ثم تستوردها إلى السجل</li></ul></header>
 <div class="clsbar" id="awc" role="group" aria-label="الفصل"></div>
-<nav class="doors"><a class="door d1" href="#sheets" aria-label="أوراق العمل والاختبارات وشهادات الشكر ولعبة العبها صح"><span hidden class="fl ic" aria-hidden="true"><b style="--i:0"></b><b style="--i:1">🧪</b><b style="--i:2">🏅</b><b style="--i:3">🚀</b><b style="--i:4"></b></span><span class="fl tx" aria-hidden="true"><b style="--i:0">أوراق العمل</b><b style="--i:1">تعديل الأوراق</b><b style="--i:2">اختبار أسبوعي</b><b style="--i:3">اختبارات الفترة</b><b style="--i:4">شهادات الشكر</b><b style="--i:5">العبها صح</b></span></a><a class="door d2" href="#rasd" aria-label="رصد الدرجات (المسودة)"><svg viewBox="0 0 64 64" class="gbk" aria-hidden="true"><rect x="9" y="8" width="46" height="52" rx="8" fill="#fff3e0"/><rect x="23" y="3" width="18" height="11" rx="5" fill="#2a4170"/><rect class="br" style="--i:0" x="17" y="38" width="8" height="14" rx="2" fill="#2a4170"/><rect class="br" style="--i:1" x="28" y="30" width="8" height="22" rx="2" fill="#2a4170"/><rect class="br" style="--i:2" x="39" y="22" width="8" height="30" rx="2" fill="#2a4170"/><circle cx="51" cy="51" r="11" fill="#2a4170" stroke="#fff9f0" stroke-width="3"/><path d="M46 51l4 4 7-8" fill="none" stroke="#fff9f0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="msw">رصد الدرجات<b>المسودة</b></span></a></nav>
+<nav class="doors"><a class="door d1" href="#sheets" aria-label="أوراق العمل والاختبارات وشهادات الشكر ولعبة العبها صح"><span hidden class="fl ic" aria-hidden="true"><b style="--i:0"></b><b style="--i:1">🧪</b><b style="--i:2">🏅</b><b style="--i:3">🚀</b><b style="--i:4"></b></span><span class="fl tx" aria-hidden="true"><b style="--i:0">أوراق العمل</b><b style="--i:1;grid-auto-flow:column;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>تعديل الأوراق</b><b style="--i:2">اختبار أسبوعي</b><b style="--i:3">اختبارات الفترة</b><b style="--i:4">شهادات الشكر</b><b style="--i:5">العبها صح</b></span></a><a class="door d2" href="#rasd" aria-label="رصد الدرجات (المسودة)"><svg viewBox="0 0 64 64" class="gbk" aria-hidden="true"><rect x="9" y="8" width="46" height="52" rx="8" fill="#fff3e0"/><rect x="23" y="3" width="18" height="11" rx="5" fill="#2a4170"/><rect class="br" style="--i:0" x="17" y="38" width="8" height="14" rx="2" fill="#2a4170"/><rect class="br" style="--i:1" x="28" y="30" width="8" height="22" rx="2" fill="#2a4170"/><rect class="br" style="--i:2" x="39" y="22" width="8" height="30" rx="2" fill="#2a4170"/><circle cx="51" cy="51" r="11" fill="#2a4170" stroke="#fff9f0" stroke-width="3"/><path d="M46 51l4 4 7-8" fill="none" stroke="#fff9f0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="msw">رصد الدرجات<b>المسودة</b></span></a></nav>
 </div>
 <div id="rasd" class="hide"></div>
 <div id="pWork" class="hide">
@@ -371,14 +371,47 @@ function paintPub() {
 }
 function link(id) { return new URL("../waraqa/?w="+id, location.href).href; }
 
+/* ===== تعديل ورقة منشورة: تُفتح في المحرر نفسه، ويبقى رابطها ما دام لم يجب أحد ===== */
+let editing = null;
+const ours = w => SEC ? w.subject === window.SN : !w.subject && (w.classes || []).every(c => c.startsWith(G));
+function toEdit(q, i, key) {
+  const k = key["q"+i], o = {t:q.t, q:q.q, pts:q.pts, obj:q.obj, sec:q.sec};
+  if (q.t === "mcq") return {...o, opts:[...q.opts], a:+k || 0, fast:!!q.h};
+  if (q.t === "order") return {...o, q:k || (q.words || []).join(" "), fast:!!q.h};
+  if (q.t === "match") { const m = String(k || ""); return {...o, objs:q.objs, p:q.a.map((t, n) => [t, q.b[m.indexOf(String(n+1))] || ""]), x:q.b.filter((_, j) => m[j] === "0")}; }
+  return o;
+}
+async function editSheet(w, btn) {
+  if (typed && !confirm("ما كتبته في المحرر لم يُنشر، وسيُمسح. متابعة؟")) return;
+  btn.disabled = true;
+  try {
+    const k = await getDoc(doc(db, "worksheets", w.id, "keys", "answer"));
+    if (!k.exists()) throw {message:"مفتاح الإجابة غير موجود"};
+    newSheet(w.kind === "weekly" || w.kind === "exam" ? w.kind : "ws"); editing = w;
+    $("res").classList.add("hide");
+    $("ti").value = w.title || ""; $("ls").value = w.lesson || "";
+    $("mn").value = w.mins || ""; $("mn").oninput(); $("sc").checked = !!w.secure; $("uq").checked = !!w.uniq;
+    if (w.closeAt) $("ca").value = new Date(w.closeAt - new Date(w.closeAt).getTimezoneOffset()*60000).toISOString().slice(0, 16);
+    qs = w.questions.map((q, i) => toEdit(q, i, k.data().key)); drawQs();
+    pubSel = new Set((w.classes || []).filter(c => MY.includes(c))); paintPub();
+    $("pub").textContent = "حفظ التعديل";
+    /* «ابدأ من درس جاهز» يستبدل الأسئلة، فلا يظهر عند التعديل */
+    $("edit").firstElementChild.classList.add("hide");
+    $("edit").insertAdjacentHTML("afterbegin", '<div class="msg msg-ok" id="edn" style="scroll-margin-top:112px;display:flex;gap:8px;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>تعدّل الآن: '+esc(w.title)+'</b></div>');
+    $("edn").scrollIntoView({behavior:"smooth", block:"start"});
+  } catch (e) { alert("تعذّر فتح الورقة للتعديل (" + (e.code || e.message) + ")"); }
+  btn.disabled = false;
+}
+
 async function loadList() {
   const s = await getDocs(query(collection(db, "worksheets"), where("owner", "==", uid)));
   const a = s.docs.map(d => ({id:d.id, ...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
   $("list").innerHTML = a.length ? a.map(w =>
     '<div class="wsi"><div class="wsi-t"><b>'+esc(w.title)+'</b><span class="mut">'+esc(w.lesson||"")+'</span><span class="mut">'+esc((w.classes||[]).map(clsName).join("، "))+'</span></div>'
-    +'<button class="btn res-b" data-r="'+w.id+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>النتائج والرابط</button><button class="btn del" data-d="'+w.id+'"><i class="dot" aria-hidden="true"></i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>').join("") : "";
+    +'<button class="btn res-b" data-r="'+w.id+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>النتائج والرابط</button>'+(ours(w)?'<button class="btn res-b" data-e="'+w.id+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>تعديل</button>':'')+'<button class="btn del" data-d="'+w.id+'"><i class="dot" aria-hidden="true"></i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>').join("") : "";
   $("mine").classList.toggle("hide", !a.length);
   $("list").querySelectorAll("[data-r]").forEach(b => b.onclick = () => results(a.find(w => w.id === b.dataset.r)));
+  $("list").querySelectorAll("[data-e]").forEach(b => b.onclick = () => editSheet(a.find(w => w.id === b.dataset.e), b));
   $("list").querySelectorAll("[data-d]").forEach(b => b.onclick = async () => {
     if (!confirm("حذف الورقة؟ ستبقى إجابات الطلاب محفوظة في قاعدة البيانات دون ظهور.")) return;
     await deleteDoc(doc(db, "worksheets", b.dataset.d)); loadList(); $("res").classList.add("hide");
@@ -522,7 +555,7 @@ const IC = {
 };
 function newSheet(m) {
   if (m) mode = m;
-  typed = false; mzAdd = null;
+  typed = false; mzAdd = null; editing = null;
   qs = [{t:"mcq", q:"", opts:["",""], a:0}]; bank = null;
   const e = $("edit");
   e.classList.remove("rkmode","rkwait"); $("types").classList.remove("rkoff");
@@ -843,14 +876,27 @@ async function publish() {
   try {
     const mins = parseInt($("mn").value, 10) || 0, caV = $("ca").value, closeAt = caV ? new Date(caV).getTime() : 0;
     const settings = {kind:mode, mins, secure:$("sc").checked, uniq:$("uq").checked, ...(closeAt ? {closeAt} : {}), ...(secsOf(bank) ? {secs:secsOf(bank)} : {})};
-    const ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), classes:[...pubSel].sort(), ...(SEC ? {subject:window.SN} : {}), ...(window.SCHOOL && SCHOOL.full() ? {school:SCHOOL.full()} : {}), ...settings, ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain, level:o.level||""}))} : {})});
+    let ref, saved = null;
+    if (editing) {
+      const {id, ...base} = editing;
+      const data = {...base, title, lesson:$("ls").value.trim(), questions, classes:[...pubSel].sort(), ...settings, ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain, level:o.level||""}))} : {})};
+      if (!closeAt) delete data.closeAt;
+      const answered = (await getDocs(collection(db, "worksheets", id, "subs"))).docs.length;
+      if (answered && !confirm("وصلت إجابات من طلابك على هذه الورقة. يُحفظ التعديل ورقةً جديدة برابط جديد، وتبقى الأولى بنتائجها. متابعة؟")) return;
+      if (answered) Object.assign(data, {open:true, createdAt:serverTimestamp()});
+      ref = answered ? await addDoc(collection(db, "worksheets"), data) : doc(db, "worksheets", id);
+      if (!answered) await setDoc(ref, data);
+      saved = data;
+    } else
+      ref = await addDoc(collection(db, "worksheets"), {owner:uid, title, lesson:$("ls").value.trim(), questions, open:true, createdAt:serverTimestamp(), classes:[...pubSel].sort(), ...(SEC ? {subject:window.SN} : {}), ...(window.SCHOOL && SCHOOL.full() ? {school:SCHOOL.full()} : {}), ...settings, ...(bank ? {bank:bank.id, objs:bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain, level:o.level||""}))} : {})});
     await setDoc(doc(db, "worksheets", ref.id, "keys", "answer"), {key});
     const bk = bank ? bank.id : "", objs = bank ? bank.objectives.map(o=>({id:o.id, text:o.text, domain:o.domain, level:o.level||""})) : [], lsn = $("ls").value.trim();
     await loadList();
-    window.bLog && bLog(mode === "exam" ? "اختبار فترة" : mode === "weekly" ? "اختبار أسبوعي" : "ورقة عمل", title + (lsn ? " — " + lsn : ""));
+    !saved && window.bLog && bLog(mode === "exam" ? "اختبار فترة" : mode === "weekly" ? "اختبار أسبوعي" : "ورقة عمل", title + (lsn ? " — " + lsn : ""));
     /* تُطوى الورقة بعد النشر، فتظهر النتائج والرابط أمام المعلم مباشرة */
     typed = false; $("edit").classList.add("hide"); $("edit").classList.remove("rkmode","rkwait"); $("types").classList.remove("rkoff"); shown = null; markType();
-    results({id:ref.id, title, lesson:lsn, questions, open:true, objs, ...(bk ? {bank:bk} : {}), ...settings});
+    results(saved ? {...saved, id:ref.id, open:saved.open !== false} : {id:ref.id, title, lesson:lsn, questions, open:true, objs, ...(bk ? {bank:bk} : {}), ...settings});
+    editing = null;
   } catch (e) { bad("تعذّر النشر ("+(e.code||e.message)+")"); }
 }
 
