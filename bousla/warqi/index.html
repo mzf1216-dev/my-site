@@ -2,12 +2,12 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>بوصلة | التصحيح الورقي (تجريبي)</title>
 <style>
-@import url(https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap);
-body{margin:0;background:#fff3e0;color:#2a4170;font-family:Cairo,sans-serif;line-height:1.7}
+@import url(https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap);
+body{margin:0;background:#fff3e0;color:#2a4170;font-family:var(--font,Tajawal),sans-serif;line-height:1.7}
 main{max-width:640px;margin:auto;padding:16px}
 h1{font-size:1.3rem;margin:4px 0}.c{background:#fff6e8;border:1px solid #ffd898;border-radius:14px;padding:14px;margin:12px 0}
-.b{display:inline-block;background:#2a4170;color:#fff3e0;border:0;border-radius:10px;padding:10px 18px;font:700 1rem Cairo;cursor:pointer}
-select{font:700 1rem Cairo;color:#2a4170;border:1px solid #2a4170;border-radius:8px;padding:4px 10px;background:#fff9f0}
+.b{display:inline-block;background:#2a4170;color:#fff3e0;border:0;border-radius:10px;padding:10px 18px;font:700 1rem var(--font,Tajawal);cursor:pointer}
+select{font:700 1rem var(--font,Tajawal);color:#2a4170;border:1px solid #2a4170;border-radius:8px;padding:4px 10px;background:#fff9f0}
 canvas{max-width:100%;border-radius:10px;margin-top:8px}table{width:100%;border-collapse:collapse;text-align:center}td,th{border:1px solid #ffd898;padding:4px}
 input[type=file]{display:none}#sheet{background:#fff9f0}#sheet svg{display:block;width:100%;height:auto}
 .msg{color:#2a4170;font-weight:700}
@@ -29,7 +29,7 @@ function ar(s){return String(s).replace(/[0-9]/g,function(c){return"٠١٢٣٤٥
 function idPos(row,d){return[650-d*55,250+row*65]}
 function pos(q,j){return[(q<10?850:370)-j*70,520+(q%10)*72]}
 function sheet(){
-  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" font-family="Cairo,sans-serif" text-anchor="middle" direction="rtl"><rect width="'+W+'" height="'+H+'" fill="#fff9f0"/>';
+  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" font-family="Tajawal,sans-serif" text-anchor="middle" direction="rtl"><rect width="'+W+'" height="'+H+'" fill="#fff9f0"/>';
   MK.forEach(function(m){s+='<rect x="'+(m[0]-28)+'" y="'+(m[1]-28)+'" width="56" height="56"/>'});
   s+='<rect x="'+(ORI[0]-16)+'" y="'+(ORI[1]-16)+'" width="32" height="32"/>';
   function t(x,y,v,z){s+='<text x="'+x+'" y="'+y+'" font-size="'+(z||26)+'">'+v+'</text>'}
