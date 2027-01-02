@@ -54,9 +54,10 @@ textarea.field{min-height:110px}
 .mz{display:flex;flex-direction:column;gap:8px;margin-top:8px}.mz-t{text-align:center;font-weight:700;margin:0}
 .mz-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}.mz-c{display:flex;flex-direction:column;gap:8px}
 .mz-h{font-weight:800;color:var(--ac);text-align:center}
-html body .mz .mz-a,html body .mz .mz-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;min-height:56px;margin:0;padding:8px;border:3px solid #2a4170;border-radius:16px;background:#fff9f0!important;color:#2a4170!important;font:700 1rem/1.7 Cairo,sans-serif;text-align:right;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}
+html body .mz .mz-a,html body .mz .mz-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;min-height:56px;margin:0;padding:8px;border:3px solid #2a4170;border-radius:16px;background:#fff9f0!important;color:#2a4170!important;font:700 1rem/1.7 Cairo,sans-serif;text-align:right;cursor:pointer;touch-action:manipulation;overflow-wrap:break-word}
 .mz-a>b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2a4170;color:#fff9f0}
-.mz-a>span,.mz-b>.mz-x{flex:1;min-width:0}
+.mz-a>span,.mz-b>.mz-x{flex:1 1 0;min-width:min-content;max-width:100%}
+.mz [dir=ltr]{text-align:right;unicode-bidi:isolate}
 html body .mz .mz-a[aria-pressed="true"],html body .mz .mz-b.sel{background:#2a4170!important;color:#fff9f0!important;outline:4px solid #ffd898}
 .mz .mz-a[aria-pressed="true"]>b{background:#fff9f0;color:#2a4170}
 .mz-box{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:3px dashed #2a4170;background:#fff9f0;color:#2a4170;font:800 1.25rem Cairo,sans-serif}
@@ -193,6 +194,8 @@ function intro(ws, subRef, uid) {
 
 function rkH(t){var h=5381;String(t).split("").forEach(function(c){h=(h*33+c.charCodeAt(0))>>>0});return h}
 const AD = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+/* المعادلة التي لا عربية فيها تُقرأ من اليسار */
+const LTR = s => /[\u0621-\u064A]/.test(s) ? "" : ' dir="ltr"';
 function render(ws, sub, subRef, uid, skew) {
   const saved = (sub && sub.answers) || {};
   const nq = (ws.questions||[]).length, LET = ["أ","ب","ج","د","هـ","و"];
@@ -212,8 +215,8 @@ function render(ws, sub, subRef, uid, skew) {
     } else if (q.t === "match") {
       const got = String(saved[k]||"");
       h += '<div class="mz" data-k="'+k+'"><p class="mz-t">اضغط عبارة من العمود (أ)، ثم اضغط ما يناسبها من العمود (ب)</p><div class="mz-g"><div class="mz-c"><div class="mz-h">العمود (أ)</div>'
-        +(q.a||[]).map((s, j) => '<button type="button" class="mz-a" data-n="'+(j+1)+'" aria-pressed="false"><b>'+AD(j+1)+'</b><span>'+esc(s)+'</span></button>').join("")
-        +'</div><div class="mz-c"><div class="mz-h">العمود (ب)</div>'+(q.b||[]).map((s, j) => { const v = +got[j] || 0; return '<div class="mz-b" role="button" tabindex="0"><span class="mz-box" data-v="'+v+'">'+(v?AD(v):"")+'</span><span class="mz-x">'+esc(s)+'</span><span class="mz-n" hidden>'+(q.a||[]).map((x, n) => '<button type="button" data-n="'+(n+1)+'">'+AD(n+1)+'</button>').join("")+'</span></div>'; }).join("")+'</div></div></div>';
+        +(q.a||[]).map((s, j) => '<button type="button" class="mz-a" data-n="'+(j+1)+'" aria-pressed="false"><b>'+AD(j+1)+'</b><span'+LTR(s)+'>'+esc(s)+'</span></button>').join("")
+        +'</div><div class="mz-c"><div class="mz-h">العمود (ب)</div>'+(q.b||[]).map((s, j) => { const v = +got[j] || 0; return '<div class="mz-b" role="button" tabindex="0"><span class="mz-box" data-v="'+v+'">'+(v?AD(v):"")+'</span><span class="mz-x"'+LTR(s)+'>'+esc(s)+'</span><span class="mz-n" hidden>'+(q.a||[]).map((x, n) => '<button type="button" data-n="'+(n+1)+'">'+AD(n+1)+'</button>').join("")+'</span></div>'; }).join("")+'</div></div></div>';
     } else if (q.t === "order") {
       const got = String(saved[k]||"").split(" ").filter(Boolean), rest = got.slice();
       h += '<div class="rk" data-k="'+k+'"><div class="rk-a" aria-live="polite">'+got.map(w => '<button type="button" class="rk-w">'+esc(w)+'</button>').join("")+'</div><div class="rk-b">'
