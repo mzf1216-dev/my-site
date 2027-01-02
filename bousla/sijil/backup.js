@@ -257,10 +257,10 @@
     say("جارٍ تشفير الملف…", "good");
     seal(plain, p1).then(function (t) { download(t, now, "-locked"); }, function () { say("تعذّر التشفير في هذا المتصفح. لم يُنزَّل شيء."); });
   }
-  function download(text, now, mark) {
+  function download(text, now, suffix) {
     try {
       var u = URL.createObjectURL(new Blob([text], { type: "application/json" })), a = document.createElement("a");
-      a.href = u; a.download = "bousla-backup-" + SUB + "-" + day(now) + mark + ".json"; document.body.appendChild(a); a.click(); a.remove();
+      a.href = u; a.download = "bousla-backup-" + SUB + "-" + day(now) + suffix + ".json"; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
       localStorage.setItem(OWNER, fp); localStorage.setItem(LAST, String(now.getTime())); localStorage.setItem("bousla_bk_at", String(now.getTime()));
       mark();
