@@ -120,6 +120,8 @@ html body .gshelf .gcls .gpk .pick button .bnum{background:none!important;border
 html body .gshelf .gcls .gpk .pick button .bnum::after,html body .gshelf .gcls .gpk .pick button .bnum::before{content:none!important}
 html body .gshelf .gcls .gpk .saveb{display:block;width:100%;margin:0;border:2px solid #2a4170!important;background:#2a4170!important;color:#fff3e0!important;-webkit-text-fill-color:currentColor}
 html body .gshelf .gcls .gpk .gpt{margin:0 0 16px;text-align:center;font:800 1.25rem/1.5 var(--disp);color:#2a4170!important;background:none!important;border:0!important;padding:0!important}
+/* صفحة المراحل: مرحلة المعلم المعتمدة وحدها (gate.js يعلّم سواها بـtg-off) */
+html body #stg .grid>a.tile.tg-off{display:none!important}
 /* صفحة المواد بعد الصف: تظهر مادة المعلم المعتمدة وحدها */
 html body :is(#g3,#g4,#h2) .shelf>:is(a.tg-off,.folder.lk){display:none!important}
 .gcls{grid-column:1/-1;text-align:center}.gcls .gpk{margin-top:0}.gcls [hidden]{display:none!important}.shelf:has(>a.tg-off) .gcls{display:none}
