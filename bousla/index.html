@@ -127,6 +127,11 @@ html body .gshelf .gcls .gpk .saveb{display:block;width:100%;margin:0;border:2px
 html body .gshelf .gcls .gpk .gpt{margin:0 0 16px;text-align:center;font:800 1.25rem/1.5 var(--disp);color:#2a4170!important;background:none!important;border:0!important;padding:0!important}
 /* أزرار «زادك اليوم» ٤٤ على الأقل ولو صُغّرت الصفحة */
 html body .p1.p1 details.zsh .zrow button{height:calc(44px / var(--z,1))}
+/* المنسدلة: الفصول، ثم «تعديل»، ثم «حفظ». الفصول مقفلة حتى يُضغط «تعديل» */
+html body .gshelf .gcls .gpk .gpl{width:100%;margin:0 0 8px;flex-wrap:wrap}
+html body .gshelf .gcls .gpk .gpl button.gedit{box-sizing:border-box;min-height:56px;border:2px solid #2a4170!important;border-radius:16px!important;background:#fff3e0!important;color:#2a4170!important;-webkit-text-fill-color:currentColor;box-shadow:none!important}
+html body .gshelf .gcls .gpk .gpl button.gedit[aria-pressed="true"]{background:#2a4170!important;color:#fff3e0!important}
+html body .gshelf .gcls .gpk .pick button:disabled{cursor:default}html body .gshelf .gcls .gpk .pick button:disabled[aria-pressed="false"]{opacity:.45}
 .gcls{grid-column:1/-1;text-align:center}.gcls .gpk{margin-top:0}.gcls [hidden]{display:none!important}.shelf:has(>a.tg-off) .gcls{display:none}
 /* اسم الفصل ورقمه في وسط خانته، و«الكل» كذلك */
 html body .gcls .pick button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:72px;text-align:center}
@@ -389,9 +394,9 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.folder")
 /* الصف ثم الفصول ثم المادة: أزرار الفصول تنزل تحت الصف في الشاشة نفسها. ومن له فصول محفوظة يدخل مباشرة، و«تعديل» يفتح الأزرار.
    subs: مواد الصف. لكل مادة مفتاح فصولها، و«تعديل» يخص مادته وحدها */
 function gradeCls(screen,to,g,home,next,subs){
-var a=document.querySelector("#"+screen+' a.folder[href="'+to+'"]'),box=document.createElement("div"),B,open=false,target=null,nums="١٢٣٤٥",many=false;
+var a=document.querySelector("#"+screen+' a.folder[href="'+to+'"]'),box=document.createElement("div"),B,open=false,edit=false,target=null,nums="١٢٣٤٥",many=false;
 box.className="gcls";
-box.innerHTML='<div class="gpk" hidden><p class="gpt" hidden></p><div class="pick">'+[1,2,3,4,5].map(function(n){return'<button type="button" data-c="'+g+" "+n+'" aria-pressed="false" aria-label="الفصل '+nums[n-1]+'">'+nums[n-1]+'</button>'}).join("")+'<button type="button" class="allb" aria-pressed="false">الكل</button></div><button type="button" class="saveb">حفظ</button></div><div class="gpl"></div>';
+box.innerHTML='<div class="gpk" hidden><p class="gpt" hidden></p><div class="pick">'+[1,2,3,4,5].map(function(n){return'<button type="button" data-c="'+g+" "+n+'" aria-pressed="false" aria-label="الفصل '+nums[n-1]+'">'+nums[n-1]+'</button>'}).join("")+'<button type="button" class="allb" aria-pressed="false">الكل</button></div><div class="gpl"></div><button type="button" class="saveb">حفظ</button></div>';
 a.parentNode.appendChild(box);
 a.parentNode.classList.add("gshelf");a.classList.add("gcard");
 var title=a.querySelector("b").textContent;
@@ -401,21 +406,24 @@ a.innerHTML='<span class="gtx"><b>'+title+"</b>"+(ok?txt.map(function(t){return"
 var pl=box.querySelector(".gpl"),pk=box.querySelector(".gpk"),pt=box.querySelector(".gpt"),sv=box.querySelector(".saveb"),all=box.querySelector(".allb");B=[].slice.call(box.querySelectorAll("[data-c]"));
 function on(b){return b.getAttribute("aria-pressed")=="true"}
 function set(b,v){b.setAttribute("aria-pressed",v)}
-function sync(){set(all,B.every(on));sv.disabled=!B.some(on)}
+function sync(){set(all,B.every(on));sv.disabled=!B.some(on);B.concat(all).forEach(function(b){b.disabled=!edit})}
 function sub(id){return subs().filter(function(x){return x.id==id})[0]}
-function paint(){q(screen).classList.toggle("picking",open);var L=subs();many=L.length>1;card(L);
-pl.innerHTML=L.filter(function(x){return saved(x.key)}).map(function(x){return'<button type="button" class="gedit" data-s="'+x.id+'" aria-expanded="'+(open&&target==x.id)+'">تعديل'+(many?" "+x.name:"")+"</button>"}).join("");
-var t=target&&sub(target);pt.hidden=!open;pt.textContent=t&&many?"اختر الفصل في "+t.name:"اختر الفصل";pk.hidden=!open;pl.hidden=open}
-function show(o){if(!o&&!subs().some(function(x){return saved(x.key)}))o=true;/* لم يختر بعد: الأزرار أمامه على طول */
-open=!!o;target=typeof o=="string"?o:null;
+function paint(){q(screen).classList.toggle("picking",open);var L=subs(),have=L.filter(function(x){return saved(x.key)});many=L.length>1;card(L);a.setAttribute("aria-expanded",open);
+pl.innerHTML=(have.length?L:[]).map(function(x){return'<button type="button" class="gedit" data-s="'+x.id+'" aria-pressed="'+(edit&&target==x.id)+'">تعديل'+(many?" "+x.name:"")+"</button>"}).join("");
+var t=target&&sub(target);pt.hidden=!open;pt.textContent=t&&many?(edit?"اختر الفصل في ":"فصول ")+t.name:"اختر الفصل";pk.hidden=!open}
+/* o: false مطوي، "view" منسدل بفصوله المحفوظة، true أو اسم المادة للتعديل. ومن لم يختر بعد فالأزرار أمامه على طول */
+function show(o){var have=subs().filter(function(x){return saved(x.key)});if(!have.length&&(!o||o=="view"))o=true;
+open=!!o;edit=open&&o!="view";target=typeof o=="string"&&o!="view"?o:null;if(open&&!target&&have.length)target=have[0].id;
 if(open){var v=(target&&sub(target)&&saved(sub(target).key))||[];B.forEach(function(b){set(b,v.indexOf(b.getAttribute("data-c"))>-1)});sync()}paint();later();if(open)setTimeout(function(){sv.scrollIntoView({block:"nearest"})},80)}
 pk.querySelector(".pick").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b==all){var v=!B.every(on);B.forEach(function(x){set(x,v)})}else set(b,!on(b));sync()});
-pl.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var id=b.getAttribute("data-s");show(open&&target==id?false:id)});
-a.addEventListener("click",function(e){if(!open&&subs().some(function(x){return saved(x.key)}))return;e.preventDefault();e.stopPropagation();show(!open)});
-sv.addEventListener("click",function(){var n=B.filter(on).map(function(b){return b.getAttribute("data-c").slice(-1)}),
+pl.addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(b.getAttribute("data-s"))});
+/* الضغط على الصف يسدل فصوله أو يطويها، و«حفظ» يذهب إلى المادة */
+a.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();show(open?false:"view")});
+function go(){open=false;paint();if(location.hash.indexOf("#cls")==0)history.replaceState(null,"",home);location.hash=next}
+sv.addEventListener("click",function(){if(!edit)return go();var n=B.filter(on).map(function(b){return b.getAttribute("data-c").slice(-1)}),
 T=target?[sub(target)].filter(Boolean):subs().filter(function(x){return!saved(x.key)});
 try{T.forEach(function(x){localStorage.setItem(x.key,JSON.stringify(n.map(function(i){return g+" "+i})));if(x.show)localStorage.setItem(x.show,JSON.stringify(n.map(function(i){return"ثاني ثانوي "+i})))})}catch(e){alert("تعذّر الحفظ في هذا المتصفح.");return}
-open=false;if(location.hash.indexOf("#cls")==0)history.replaceState(null,"",home);location.hash=next});
+go()});
 return{show:show,isOpen:function(){return open}}}
 /* مواد الثانوي المعتمدة للمعلم، كما حفظتها بوابة الدخول (قراءة فقط). وإن لم تُعرف فالمادتان */
 function secSubs(){var L=[{id:"bio2",name:"الأحياء",key:"bio2:bousla_my_cls",show:"bousla_my_cls_bio"},{id:"chm2",name:"الكيمياء",key:"chm2:bousla_my_cls",show:"bousla_my_cls_chm"}],o=[];
