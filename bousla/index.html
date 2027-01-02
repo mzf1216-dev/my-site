@@ -7,7 +7,7 @@
 <script src="theme.js"></script>
 <style>
 body{font-family:var(--font);background:var(--bg);margin:0;color:var(--tx)}
-:root{--disp:"El Messiri",Tajawal,"Segoe UI",system-ui,sans-serif}
+:root{--disp:Tajawal,"Segoe UI",system-ui,sans-serif}
 main{max-width:900px;margin:0 auto;padding:16px 16px 40px;text-align:center}
 .orb{position:relative;width:104px;height:104px;margin:0 auto 2px}.orb img{position:absolute;inset:13px;width:78px;height:78px}
 .orb svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ac);animation:orbs 24s linear infinite}
@@ -144,7 +144,7 @@ html body #g3 .shelf.subj>.folder:nth-child(8){grid-column:1/span 2!important}
 /* لا أسهم في البطاقات: البطاقة كلها زر */
 body .go,body .arw,.grid .tile-desc:empty{display:none!important}
 #nmi{font:700 18px/1.6 inherit;padding:4px 16px;border-radius:99px;border:2px solid var(--ac);background:var(--card);color:var(--tx);text-align:center;width:min(280px,90%)}
-@keyframes glow{50%{box-shadow:var(--pa) 70%,transparent),var(--sh-2,0 8px 24px rgba(28,42,73,.20))}}
+@keyframes glow{50%{box-shadow:var(--sh-2,0 8px 24px rgba(28,42,73,.20))}}
 .orb svg.aim{animation:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 a.folder:hover>svg,a.st:hover>.stl{animation:needle .9s ease}
 @keyframes needle{20%{transform:rotate(-22deg)}45%{transform:rotate(14deg)}70%{transform:rotate(-7deg)}}
@@ -208,6 +208,8 @@ html body .p1 details.zsh .zrow button.zsp{background:#2a4170!important;color:#f
 html body .p1 details.zsh .zrow button.zsk.done{background:#ffe6c2!important;color:#2a4170!important;border-color:#2a4170;box-shadow:0 4px 0 #2a4170}.zsh .zsk.done svg{fill:#2a4170;stroke:#2a4170}
 @media (min-width:701px){html body .p1 .grid{gap:8px}html body .p1 .grid .tile{flex-direction:row;justify-content:center;align-items:center;gap:16px;padding:12px}.p1 .grid .tile .go{display:none}.p1 .crest{zoom:.78}.zsh{margin:0 auto 8px}.zsh>summary{width:86px;height:86px;font-size:1rem}.zsh>summary i{font-size:1.25rem}}
 @media (prefers-reduced-motion:reduce){.zsh *{animation:none!important}}
+/* أزرار وقوائم قديمة كانت دون ٤٤ بكسل (الشاشة فقط، دون الطباعة) */
+@media screen{html body :is(#mine,.zrow>button,#hi){min-height:44px;box-sizing:border-box}}
 </style><style>
 /* تعاكس الألوان */
 .mine,.pick button[data-c],.pick .allb{background:var(--tx);color:var(--bg)}.mine u{color:color-mix(in srgb,var(--bg) 50%,#2a4170)}
@@ -216,7 +218,7 @@ html body .p1 details.zsh .zrow button.zsk.done{background:#ffe6c2!important;col
 <style>
 #scg{max-width:520px;margin:8px auto 40px;text-align:center}
 #scg label{display:block;font:800 20px/1.8 var(--disp);color:var(--tx)}
-html body #scg input{width:100%;box-sizing:border-box;text-align:center;font:700 24px/1.6 "Aref Ruqaa",var(--disp);padding:8px 24px;border-radius:99px;border:3px solid #2a4170;background:#fff6e8;color:#2a4170;box-shadow:var(--sh-1,0 2px 8px rgba(28,42,73,.12))}
+html body #scg input{width:100%;box-sizing:border-box;text-align:center;font:700 24px/1.6 var(--disp);padding:8px 24px;border-radius:99px;border:3px solid #2a4170;background:#fff6e8;color:#2a4170;box-shadow:var(--sh-1,0 2px 8px rgba(28,42,73,.12))}
 html body #scg input::placeholder{font:700 18px/1.6 var(--disp);opacity:.8}
 #scg input:focus{outline:4px solid rgba(42,65,112,.45);outline-offset:2px}
 #scg.need input{animation:shake .45s ease 2}
@@ -387,5 +389,5 @@ d.querySelector(".zsk").onclick=function(){var t=Z[k][1]+" — "+Z[k][3],n;try{n
 /* تُقفل أيضًا بالضغط خارجها */
 document.addEventListener("click",function(e){[].forEach.call(a,function(d){if(d.open&&!d.contains(e.target))d.open=false})})})();
 </script>
-<script src="gate.js?v=16" data-home></script>
+<script src="gate.js?v=18" data-home></script>
 </body></html>

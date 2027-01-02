@@ -3,7 +3,7 @@
 var CSS='.m3d{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;cursor:default;color:#2a4170}'+
 '.m3d canvas{width:100%;max-width:640px;height:40vh;touch-action:none;cursor:grab;background:#fff;border:2px solid #2a4170;border-radius:18px}'+
 '.m3d nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}'+
-'.m3d button{font:800 1rem Cairo,sans-serif;color:#2a4170;background:#fff;border:2px solid #2a4170;border-radius:30px;min-height:40px;padding:2px 16px;cursor:pointer}'+
+'.m3d button{font:800 1rem var(--font,Tajawal),sans-serif;color:#2a4170;background:#fff;border:2px solid #2a4170;border-radius:30px;min-height:40px;padding:2px 16px;cursor:pointer}'+
 '.m3d button[aria-pressed=true]{background:#2a4170;color:#FFF3E0}'+
 '.m3d input[type=range]{width:100%;max-width:640px;accent-color:#2a4170;cursor:pointer}'+
 '.m3d .say{background:#ffe6c2;border-radius:14px;padding:6px 14px;max-width:640px;text-align:center;font-weight:800;line-height:1.8}'+
@@ -30,7 +30,7 @@ items.forEach(function(o){
 if(o.a){g.globalAlpha=o.al;g.strokeStyle=o.c||"#7b86a6";g.lineWidth=o.w*u;g.lineCap="round";g.beginPath();g.moveTo(o.a[0],o.a[1]);g.lineTo(o.b[0],o.b[1]);g.stroke();g.globalAlpha=1;return}
 var c=COL[o.t],R=c[2]*o.r*o.p[3],x=o.p[0],y=o.p[1],gr=g.createRadialGradient(x-R*.35,y-R*.4,R*.1,x,y,R);
 gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);g.fillStyle=gr;g.beginPath();g.arc(x,y,R,0,7);g.fill();
-if(o.r>.8){g.fillStyle=o.t=="H"?"#2a4170":"#fff";g.font="800 "+Math.round(R*.85)+"px Cairo,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(o.t,x,y+1)}})}
+if(o.r>.8){g.fillStyle=o.t=="H"?"#2a4170":"#fff";g.font="800 "+Math.round(R*.85)+"px Tajawal,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(o.t,x,y+1)}})}
 cv.addEventListener("pointerdown",function(e){d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
 cv.addEventListener("pointermove",function(e){if(!d)return;ry+=(e.clientX-d[0])*.008;rx=Math.max(-1.3,Math.min(1.3,rx+(e.clientY-d[1])*.008));d=[e.clientX,e.clientY];paint()});
 ["pointerup","pointercancel"].forEach(function(n){cv.addEventListener(n,function(){d=null})});

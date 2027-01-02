@@ -24,19 +24,19 @@ td .field{width:100%;margin:1px 0;font-size:14px;padding:4px;border-radius:var(-
 .day,.full{background:var(--tx);color:var(--bg);border:3px solid #2a4170;border-radius:22px;box-shadow:var(--sh-2,0 8px 24px rgba(28,42,73,.20));text-align:center}
 .day{width:calc(50% - 8px);min-width:0;box-sizing:border-box;padding:0 12px 12px;scroll-margin:12px}
 .day .open-b{min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.ph1{font:700 24px/1.5 "El Messiri",var(--font)}.sum{font-size:16px}.now{font-style:normal;font-size:16px;font-weight:800;color:#2a4170}.open-b .bnum{--bnum:#2a4170}
+.ph1{font:700 24px/1.5 var(--font)}.sum{font-size:16px}.now{font-style:normal;font-size:16px;font-weight:800;color:#2a4170}.open-b .bnum{--bnum:#2a4170}
 .open-b small.tap{display:inline-block;margin-top:auto;font-size:14px;padding:1px 16px;border-radius:99px;background:#2a4170;color:#fff9f0;opacity:1;animation:tap 1.8s ease-in-out infinite}
 @keyframes tap{50%{transform:scale(1.1)}}@media (prefers-reduced-motion:reduce){.open-b small.tap{animation:none}}
 .full[open]{position:fixed;inset:0;margin:auto;width:min(820px,94vw);max-width:94vw;max-height:94vh;box-sizing:border-box;overflow:auto;cursor:pointer}
 .full::backdrop{background:rgba(11,17,31,.75)}
 .full table{width:100%}.mk{position:absolute;top:8px;right:14px;width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #2a4170}@media (max-width:700px){.mk{width:34px;height:34px;right:10px}}.full[open] td{height:clamp(38px,6.5vh,56px)}
 .full #chk{margin-top:8px}.full #chk .warn,.full #chk .ok{color:var(--bg)!important}
-.shutb{display:block;margin:8px auto 0 0;margin-right:0;margin-left:auto;font:800 20px "El Messiri",var(--font);padding:8px 40px;border-radius:99px;border:3px solid #fff9f0;background:#2a4170;color:#fff9f0;cursor:pointer}
+.shutb{display:block;margin:8px auto 0 0;margin-right:0;margin-left:auto;font:800 20px var(--font);padding:8px 40px;border-radius:99px;border:3px solid #fff9f0;background:#2a4170;color:#fff9f0;cursor:pointer}
 .ln .les em{font-style:normal;color:var(--ac)}.ln label.les{display:flex;align-items:center;gap:8px}.ln label.les>span{white-space:nowrap}.ln label.les select{flex:1;min-width:0;font:800 16px var(--font);padding:8px;border-radius:12px;border:2px solid var(--ac);background:var(--bg);color:var(--tx);cursor:pointer}
 .back-o{display:block;width:100%;margin-top:8px;font:800 18px var(--font);padding:8px;border-radius:14px;border:3px solid #2a4170;background:var(--bg);color:var(--tx);cursor:pointer}
 .keep{border:0;background:none;color:inherit;font:700 14px var(--font);text-decoration:underline;margin-top:8px;cursor:pointer}
 .day.today{box-shadow:0 0 0 6px rgba(42,65,112,.35),var(--sh-2,0 8px 24px rgba(28,42,73,.20))}
-.tag{display:inline-block;margin:-2px 0 8px;padding:4px 32px;border-radius:0 0 18px 18px;background:#2a4170;color:#fff9f0;font:700 24px/1.5 "El Messiri",var(--font)}
+.tag{display:inline-block;margin:-2px 0 8px;padding:4px 32px;border-radius:0 0 18px 18px;background:#2a4170;color:#fff9f0;font:700 24px/1.5 var(--font)}
 .open-b{display:block;width:100%;border:0;background:none;color:inherit;font:800 18px/1.6 var(--font);cursor:pointer;padding:8px}
 .open-b small{display:block;font-size:16px;font-weight:700;opacity:.85}
 .ln{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;align-items:center;background:var(--bg);color:var(--tx);border-radius:14px;padding:8px 8px;margin-top:8px;text-align:right}
@@ -56,7 +56,7 @@ td .field{width:100%;margin:1px 0;font-size:14px;padding:4px;border-radius:var(-
 .full{padding:0 12px 12px;text-align:center}.full table{border-collapse:separate;border-spacing:4px}
 .full th{background:none;border:0;color:inherit;font-size:16px}.full th .bnum{color:#2a4170;--bnum:#2a4170}
 .full td{border:0;border-radius:10px;height:46px;font-size:14px;font-weight:700}.full td.on{background:var(--bg);color:var(--tx)}.full td.emp{background:color-mix(in srgb,var(--bg) 14%,transparent)}.full td b{display:block;font-size:16px}
-.fold{margin-top:16px}.fold>summary{cursor:pointer;font:800 20px "El Messiri",var(--font)}
+.fold{margin-top:16px}.fold>summary{cursor:pointer;font:800 20px var(--font)}
 @media (max-width:700px){.full{padding:0 4px 8px}.full table{border-spacing:2px;table-layout:fixed}.full th,.full td,.full td b{font-size:14px;padding:2px 0;overflow-wrap:anywhere}.day{width:100%}.ln{grid-template-columns:auto 1fr auto}.ln .pick{grid-column:2}.ln>select{grid-column:2}.ln .del{grid-column:3;grid-row:1}.ln .les{grid-column:1/-1}}
 html body main #chk .warn{color:var(--bad)}
 @media (max-width:700px){.full th{font-size:14px!important;white-space:nowrap;overflow:visible}.full th:first-child{width:36px;font-size:0!important}.full th:first-child .bnum{font-size:14px}}
@@ -77,6 +77,9 @@ html body main #chk .warn{color:var(--bad)}
 :root[data-theme="dark"] .jc img{content:url(../logo-inv.svg)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jc img{content:url(../logo-inv.svg)}}:root[data-theme="light"] #fullD img.mk{content:url(../logo-inv.svg)}@media (prefers-color-scheme:light){:root:not([data-theme]) #fullD img.mk{content:url(../logo-inv.svg)}}main #wk{background:var(--tx);color:var(--bg);border-color:var(--ac)}main #wk option{background:var(--bg);color:var(--tx)}
 html body main #plan select{color:#2a4170!important;background-color:#fff6e8!important;font-weight:700;min-width:8.5em}
 #need .help a{color:inherit!important;font-weight:800;text-decoration:underline}
+/* أزرار وقوائم قديمة كانت دون ٤٤ بكسل (الشاشة فقط، دون الطباعة) */
+@media screen{html body :is(.acts>button,.help>summary,#planb select,#planb summary,.termsw>button,select#wk){min-height:44px}html body :is(.help>summary,#planb summary){align-content:center}}
+@media screen{html body .top>a{display:inline-flex;align-items:center;min-height:44px}}
 </style><link rel="stylesheet" href="../calm.css"></head><body><main>
 <div class="jc"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1.5 6.8"/><path d="M56 0l6 13H50z" fill="currentColor"/></svg><img src="../logo.svg" alt="بوصلة"></div>
 <h1 style="text-align:center">جدولي — الدراسات الإسلامية، الثالث المتوسط</h1><div class="schbox"></div>
@@ -227,7 +230,7 @@ grid();check();
 fetch(SEC?"../manhaj/tawzee-"+SEC+"-f2-1448.json":AR4?"../manhaj/tawzee-ar4-f2.json":"../manhaj/tawzee-f"+TERM+"-1448.json").then(function(r){return r.json()}).then(function(j){ORIG=j;D=PLAN.apply(j,CFG);init();planUI()}).catch(function(){el("need").innerHTML='<div class="help" style="text-align:center">تعذر تحميل توزيع المنهج.</div>'});
 })();
 </script><script src="../contrast.js"></script>
-<script src="../gate.js?v=16"></script>
+<script src="../gate.js?v=18"></script>
 <script src="../from-panel.js"></script><style>/* الوزنية: لا يبقى فراغ في جهة واحدة */
 @media screen{html body main a.homeback.bkx.bk-flow{display:flex!important;width:max-content;margin-inline:auto!important}
 .menu.grid7>button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;min-width:50%}}</style>
