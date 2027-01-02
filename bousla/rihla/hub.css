@@ -89,3 +89,5 @@ body{font-size:16px}
 #grow details[data-d="w"] .box.me h2{font:700 1rem var(--font,Tajawal),sans-serif;background:#2a4170;color:#ffe6c2;margin:0 -8px 8px;padding:8px 12px}
 #grow details[data-d="w"] .box.me p{margin:8px 0}
 #grow details[data-d="w"] .box.me b{display:block;background:#ffe6c2;color:#2a4170;border-radius:8px;padding:2px 8px;margin:8px 0 2px}
+/* ارتفاع الأزرار كما كان قبل تغيير الخط (Tajawal أقصر سطرًا)، ولا يقل عن ٤٤ */
+@media screen and (max-width:640px){html body #tiles:not(.one) .tl:nth-child(n+7):nth-child(-n+9){min-height:125px}}

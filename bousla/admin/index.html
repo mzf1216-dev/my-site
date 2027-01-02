@@ -71,6 +71,9 @@ main{padding:12px 8px 90px}h1{font-size:1.6rem}
 .row{grid-template-columns:26px minmax(0,1fr) 36px;gap:6px 8px}
 .row>input{grid-column:1;grid-row:1}.who{grid-column:2;grid-row:1}.star{grid-column:3;grid-row:1;width:36px}
 .row>.em,.row>.date,.row>.acts{grid-column:2/4}.date small{display:inline;margin-inline-start:8px}.acts{justify-content:flex-start}}
+/* ارتفاع الأزرار كما كان قبل تغيير الخط (Tajawal أقصر سطرًا)، ولا يقل عن ٤٤ */
+html body #app nav button{min-height:70px}
+html body #app .tools input{min-height:45px}
 </style><link rel="stylesheet" href="../calm.css"></head><body><div id="app"><div class="msg">جارٍ التحميل…</div></div><div id="note" role="status"></div>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";

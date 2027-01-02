@@ -12,6 +12,9 @@ canvas{max-width:100%;border-radius:10px;margin-top:8px}table{width:100%;border-
 input[type=file]{display:none}#sheet{background:#fff9f0}#sheet svg{display:block;width:100%;height:auto}
 .msg{color:#2a4170;font-weight:700}
 @media print{@page{size:A4;margin:8mm}body{background:#fff9f0}main{max-width:none;padding:0}#sheet{margin:0;padding:0;border:0;border-radius:0}main>:not(#sheet){display:none}#sheet svg{width:auto;height:270mm;margin:auto}}
+/* ارتفاع الأزرار كما كان قبل تغيير الخط (Tajawal أقصر سطرًا)، ولا يقل عن ٤٤ */
+.c button.b{min-height:50px}
+.c select#n{min-height:44px}
 </style><link rel="stylesheet" href="../calm.css"></head><body><main>
 <h1>التصحيح الورقي <small>(تجريبي)</small></h1>
 <div class="c"><b>١. اطبع ورقة الإجابة</b><br>عدد الأسئلة: <select id="n"></select> <button class="b" onclick="print()">طباعة</button></div>

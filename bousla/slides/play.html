@@ -120,6 +120,10 @@ body.reviewing #edn{display:block}
 @media(min-width:900px){.cube3d{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"s n" "s l";align-items:center;column-gap:24px;--u:min(6.2vh,5vw,66px)}.c3s{grid-area:s}.cube3d nav{grid-area:n;align-self:end}.c3info{grid-area:l;align-self:start;justify-self:center}}
 @media(prefers-reduced-motion:reduce){#in *{animation:none!important}}
 #cl{align-self:center;font-size:.85rem;border:2px solid #2a4170;border-radius:99px;padding:4px 16px;margin-top:8px;line-height:1.6;flex:none}
+/* ارتفاع الأزرار كما كان قبل تغيير الخط (Tajawal أقصر سطرًا)، ولا يقل عن ٤٤ */
+html body #ask button,html body footer :is(#pv,#nx,#bk){min-height:46px}
+html body #top :is(#fin,#edb,#rvb),html body #edn #edr,html body #in .rv button,html body #in.review .c>.lb{min-height:44px}
+@media screen and (min-width:641px){html body #ask button,html body footer :is(#pv,#nx,#bk){min-height:55px}html body #top :is(#fin,#edb,#rvb){min-height:48px}}
 </style><link rel="stylesheet" href="../calm.css"></head><body>
 <div id="br" aria-hidden="true"><b></b></div>
 <div id="top"><button id="rvb" type="button" hidden>راجع الدرس كله</button><button id="edb" type="button" hidden>لمستي على الدرس</button><button id="fin" type="button" hidden>ختام الحصة</button></div>
