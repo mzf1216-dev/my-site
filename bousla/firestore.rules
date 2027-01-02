@@ -15,6 +15,15 @@ service cloud.firestore {
     function isAdmin() {
       return isTeacher() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
+    // من ينشر ورقة: المشرف، أو معلم معتمد ما دامت بوابة الدخول تعمل
+    function gateOn() {
+      return exists(/databases/$(database)/documents/settings/gate)
+        && get(/databases/$(database)/documents/settings/gate).data.on == true;
+    }
+    function canPublish() {
+      return isAdmin() || (isTeacher() && (!gateOn()
+        || get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.status == 'approved'));
+    }
     match /admins/{u} {
       allow get: if isTeacher() && u == request.auth.uid;
       // للتسجيل الأول من لوحة التحكم، أضف في Firebase (برقم حسابك بدل ADMIN_UID):
@@ -39,7 +48,9 @@ service cloud.firestore {
       // المعلم يضيف جهازه فقط، وبحد أقصى جهازين
       allow update: if isTeacher() && u == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['devices'])
+        && request.resource.data.devices is list
         && request.resource.data.devices.size() <= 2
+        && request.resource.data.devices.join('').size() <= 100
         && request.resource.data.devices.hasAll(resource.data.get('devices', []));
     }
 
@@ -67,39 +78,52 @@ service cloud.firestore {
       // الطالب يقرأ الورقة (الأسئلة فقط، والمفتاح في مستند منفصل)
       allow get: if true;
       allow list: if isTeacher() && resource.data.owner == request.auth.uid;
-      allow create: if isTeacher() && request.resource.data.owner == request.auth.uid
+      allow create: if canPublish() && request.resource.data.owner == request.auth.uid
+                    && request.resource.data.questions is list
                     && request.resource.data.questions.size() <= 60;
-      allow update, delete: if isTeacher() && resource.data.owner == request.auth.uid;
+      // لا تُنقل ملكية الورقة إلى حساب آخر
+      allow update: if isTeacher() && resource.data.owner == request.auth.uid
+                    && request.resource.data.owner == resource.data.owner
+                    && request.resource.data.questions.size() <= 60;
+      allow delete: if isTeacher() && resource.data.owner == request.auth.uid;
 
       // مفتاح الإجابات: للمعلم صاحب الورقة فقط
       match /keys/{k} {
         allow read, write: if wsOwner(w);
       }
 
-      // إجابات الطلاب: كل طالب (دخول مجهول) يكتب مستنده فقط
+      // إجابات الطلاب: كل طالب (دخول مجهول) يكتب مستنده فقط، بالحقول المعروفة وأنواعها
       match /subs/{s} {
+        function okSub() {
+          return request.resource.data.keys().hasOnly(['uid', 'name', 'cls', 'answers', 'status', 'startedAt', 'seen', 'updatedAt', 'locked', 'reason'])
+            && request.resource.data.uid == s
+            && request.resource.data.status in ['draft', 'done']
+            && request.resource.data.name is string
+            && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
+            && request.resource.data.get('cls', '') is string && request.resource.data.get('cls', '').size() <= 40
+            && request.resource.data.answers is map && request.resource.data.answers.size() <= 60
+            && request.resource.data.get('reason', '') is string && request.resource.data.get('reason', '').size() <= 20
+            && request.resource.data.get('locked', false) is bool;
+        }
         allow get: if signedIn() && (s == request.auth.uid || wsOwner(w));
         allow list: if wsOwner(w);
-        allow create: if signedIn() && s == request.auth.uid
-          && request.resource.data.uid == s
-          && request.resource.data.status in ['draft', 'done']
-          && request.resource.data.name is string
-          && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
-          && request.resource.data.answers.size() <= 60
+        // وقت البدء من الخادم، وهو لازم في الاختبار الموقّت
+        allow create: if signedIn() && s == request.auth.uid && okSub()
+          && request.resource.data.get('startedAt', request.time) == request.time
+          && (get(/databases/$(database)/documents/worksheets/$(w)).data.get('mins', 0) == 0
+              || 'startedAt' in request.resource.data)
           && get(/databases/$(database)/documents/worksheets/$(w)).data.open == true;
-        // بعد الإنهاء لا يمكن التعديل
+        // بعد الإنهاء لا يمكن التعديل، ووقت البدء لا يتغير
         allow update: if signedIn() && s == request.auth.uid
-          && resource.data.status == 'draft'
-          && request.resource.data.uid == s
-          && request.resource.data.status in ['draft', 'done']
-          && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60
-          && request.resource.data.answers.size() <= 60;
+          && resource.data.status == 'draft' && okSub()
+          && request.resource.data.get('startedAt', 0) == resource.data.get('startedAt', 0);
         allow delete: if wsOwner(w);
       }
 
       // حجز الاسم (اختياري): يمنع بدء الحل بنفس الاسم من جهاز آخر. الإنشاء مرة واحدة فقط
       match /names/{n} {
         allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['uid', 't']) && n.size() <= 100
           && get(/databases/$(database)/documents/worksheets/$(w)).data.open == true;
         allow read, delete: if wsOwner(w);
       }
