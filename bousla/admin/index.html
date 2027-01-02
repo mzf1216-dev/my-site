@@ -74,6 +74,8 @@ main{padding:12px 8px 90px}h1{font-size:1.6rem}
 /* ارتفاع الأزرار كما كان قبل تغيير الخط (Tajawal أقصر سطرًا)، ولا يقل عن ٤٤ */
 html body #app nav button{min-height:70px}
 html body #app .tools input{min-height:45px}
+/* أزرار وقوائم قديمة كانت دون ٤٤ بكسل (الشاشة فقط، دون الطباعة) */
+@media screen{html body :is(#app .gate>button#sw,#app .tools>button,#app .tools>a.go){min-height:44px}}
 </style><link rel="stylesheet" href="../calm.css"></head><body><div id="app"><div class="msg">جارٍ التحميل…</div></div><div id="note" role="status"></div>
 <script type="module">
 import { auth, db, esc } from "../firebase-config.js";

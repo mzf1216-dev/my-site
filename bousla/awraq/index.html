@@ -256,6 +256,8 @@ html body main #rasd label:has(>select#rp){display:flex;flex-direction:column;al
 html body main #rasd select#rp{display:block!important;width:100%!important;max-width:240px;text-align:center;text-align-last:center}
 /* ارتفاع الأزرار كما كان قبل تغيير الخط (Tajawal أقصر سطرًا)، ولا يقل عن ٤٤ */
 html body #work #rkGo{min-height:107px}
+/* أزرار وقوائم قديمة كانت دون ٤٤ بكسل (الشاشة فقط، دون الطباعة) */
+@media screen{html body :is(#auth .me>#out,#colp .colr>select,#pWork .help>summary,#rasd .help>summary){min-height:44px}html body :is(#pWork .help>summary,#rasd .help>summary){align-content:center}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <script src="../jur.js"></script>

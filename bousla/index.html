@@ -208,6 +208,8 @@ html body .p1 details.zsh .zrow button.zsp{background:#2a4170!important;color:#f
 html body .p1 details.zsh .zrow button.zsk.done{background:#ffe6c2!important;color:#2a4170!important;border-color:#2a4170;box-shadow:0 4px 0 #2a4170}.zsh .zsk.done svg{fill:#2a4170;stroke:#2a4170}
 @media (min-width:701px){html body .p1 .grid{gap:8px}html body .p1 .grid .tile{flex-direction:row;justify-content:center;align-items:center;gap:16px;padding:12px}.p1 .grid .tile .go{display:none}.p1 .crest{zoom:.78}.zsh{margin:0 auto 8px}.zsh>summary{width:86px;height:86px;font-size:1rem}.zsh>summary i{font-size:1.25rem}}
 @media (prefers-reduced-motion:reduce){.zsh *{animation:none!important}}
+/* أزرار وقوائم قديمة كانت دون ٤٤ بكسل (الشاشة فقط، دون الطباعة) */
+@media screen{html body :is(#mine,.zrow>button,#hi){min-height:44px;box-sizing:border-box}}
 </style><style>
 /* تعاكس الألوان */
 .mine,.pick button[data-c],.pick .allb{background:var(--tx);color:var(--bg)}.mine u{color:color-mix(in srgb,var(--bg) 50%,#2a4170)}

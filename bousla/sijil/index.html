@@ -620,6 +620,8 @@ html body #lsl .lpn>summary.lph *{color:inherit!important}
 #lsl .mx .mxb{width:100%;box-sizing:border-box}
 #lsl .mx .mxs,#lsl .mx .mms{padding-inline:8px}
 #lsl .mmbar{padding:0 24px 8px}
+/* أزرار وقوائم قديمة كانت دون ٤٤ بكسل (الشاشة فقط، دون الطباعة) */
+@media screen{html body :is(nav#nav button.btn){min-height:44px}}
 </style>
 <style>
 /* شاشة الغياب */

@@ -52,6 +52,8 @@ details summary{cursor:pointer}.mut{color:#2a4170}
 @media print{#tiles,.fd{display:none!important}.off,.fl.off{display:block!important}#cloud{display:none!important}.fl .ap{display:block}}
 /* ارتفاع الأزرار كما كان قبل تغيير الخط (Tajawal أقصر سطرًا)، ولا يقل عن ٤٤ */
 @media screen and (max-width:640px){html body #tiles:not(.one) .tl:nth-child(n+4):nth-child(-n+6){min-height:118px}}
+/* أزرار وقوائم قديمة كانت دون ٤٤ بكسل (الشاشة فقط، دون الطباعة) */
+@media screen{html body :is(a#back){min-height:44px}}
 </style><link rel="stylesheet" href="../calm.css"></head><body><main>
 <a class="back" id="back" href="../rihla/">‹ رحلتي</a>
 <h1>ملف إنجازي</h1><p class="sub">يتجمّع وحده من عملك في المنصة</p>

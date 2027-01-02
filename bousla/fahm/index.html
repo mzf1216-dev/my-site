@@ -57,6 +57,8 @@ details.tx2{margin:8px 0}details.tx2>summary{cursor:pointer;color:var(--clay);li
 .edn{background:#ffefd6;border:2px solid var(--gold);border-radius:16px;padding:8px 16px;margin:8px 0;font-weight:600}
 .foot{text-align:center;color:var(--mut);font-weight:600;margin-top:16px}
 a.chip{text-decoration:none;display:inline-block}
+/* أزرار وقوائم قديمة كانت دون ٤٤ بكسل (الشاشة فقط، دون الطباعة) */
+@media screen{html body :is(#edr,.leg>button,#lsw .chip,#rail button,#stage .lv>button,#stage button.btn,#stage .rd>button.opt,#stage .row>button.chip,#stage .tx2>summary,#edb,a#back){min-height:44px}html body :is(#stage .tx2>summary){align-content:center}}
 </style><script src="../jur.js"></script>
 <link rel="stylesheet" href="../calm.css"></head><body><main>
 <a class="back" id="back" href="../rihla/">‹ رحلتي</a>
