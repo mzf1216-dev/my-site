@@ -107,8 +107,6 @@ html[data-theme="dark"] body .gshelf>a.folder.gcard{border-color:#ffe6c2!importa
 html body .gshelf>a.gcard>.gtx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;color:inherit!important}
 html body .gshelf>a.gcard>.gtx,html body .gshelf>a.gcard>.gtx>:is(b,small){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important;width:auto!important}
 html body .mid.picking .gshelf>a.gcard>.ggo{display:none}
-/* والأزرار مفتوحة: المختار ظاهر فيها، فلا يُكتب «فصولك» فوقها */
-html body .picking .gshelf>a.gcard>.gtx>small{display:none!important}
 html body .gshelf>a.gcard :is(b,small){color:inherit!important;margin:0!important;position:static!important;text-align:center!important;align-self:stretch}
 html body .gshelf>a.gcard b{font-size:1.25rem!important;font-weight:800;line-height:1.5}
 html body .gshelf>a.gcard small{font-size:1rem!important;font-weight:700;line-height:1.5}
@@ -405,7 +403,7 @@ var title=a.querySelector("b").textContent;
 function mine(){var o=[];subs().forEach(function(x){(saved(x.key)||[]).forEach(function(c){if(o.indexOf(c)<0)o.push(c)})});return o.sort()}
 function card(){var v=mine(),ok=v.length>0;
 a.classList.toggle("ok",ok);
-a.innerHTML='<span class="gtx"><b>'+title+"</b>"+(ok?"<small>فصولك: "+v.map(function(c){return nums[c.slice(-1)-1]}).join("، ")+"</small>":"")+"</span>"+(ok?"":'<span class="ggo">اختر الفصل</span>')}
+a.innerHTML='<span class="gtx"><b>'+title+"</b></span>"+(ok?"":'<span class="ggo">اختر الفصل</span>')}
 var pl=box.querySelector(".gpl"),pk=box.querySelector(".gpk"),pt=box.querySelector(".gpt"),sv=box.querySelector(".saveb"),all=box.querySelector(".allb");B=[].slice.call(box.querySelectorAll("[data-c]"));
 function on(b){return b.getAttribute("aria-pressed")=="true"}
 function set(b,v){b.setAttribute("aria-pressed",v)}
