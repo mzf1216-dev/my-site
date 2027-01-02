@@ -107,6 +107,8 @@ html[data-theme="dark"] body .gshelf>a.folder.gcard{border-color:#ffe6c2!importa
 html body .gshelf>a.gcard>.gtx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;color:inherit!important}
 html body .gshelf>a.gcard>.gtx,html body .gshelf>a.gcard>.gtx>:is(b,small){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important;width:auto!important}
 html body .mid.picking .gshelf>a.gcard>.ggo{display:none}
+/* والأزرار مفتوحة: المختار ظاهر فيها، فلا يُكتب «فصولك» فوقها */
+html body .picking .gshelf>a.gcard>.gtx>small{display:none!important}
 html body .gshelf>a.gcard :is(b,small){color:inherit!important;margin:0!important;position:static!important;text-align:center!important;align-self:stretch}
 html body .gshelf>a.gcard b{font-size:1.25rem!important;font-weight:800;line-height:1.5}
 html body .gshelf>a.gcard small{font-size:1rem!important;font-weight:700;line-height:1.5}
