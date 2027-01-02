@@ -780,28 +780,19 @@ html body #al button.btn[data-av].on::before,html body #al button.btn[data-avp].
 #plW{margin-top:8px}#plW .plWb{width:100%;border:0;border-radius:14px;padding:8px;font:inherit;font-weight:800;background:#2e6a5a;color:#fff9f0;cursor:pointer}
 #plW label{display:block;text-align:right;font-weight:700;margin:8px 0}#plW textarea,#plW input[type=tel]{width:100%;box-sizing:border-box;background:#fff3e0;color:#2a4170;border:2px solid #2a4170;border-radius:12px;padding:8px;font:inherit;font-weight:700;margin-top:4px}
 #plW .waC{display:flex;gap:8px;align-items:center}</style>
-<link rel="stylesheet" href="../calm.css"></head>
+<link rel="stylesheet" href="../calm.css">
+<!-- لا يُرسم شيء حتى يكتمل ترتيب الصفحة، فلا تلمح الأيقونات بشكلها قبل الترتيب -->
+<style>html.boot body{opacity:0}</style>
+<script>(function(h){h.classList.add("boot");function show(){h.classList.remove("boot")}document.addEventListener("DOMContentLoaded",function(){setTimeout(show,0)});setTimeout(show,4000)})(document.documentElement)</script>
+</head>
 <body>
 <main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>الرئيسية</span></a>
 
-<style>/* رأس السجل: الشعار وحده في الأعلى وتحته العنوان، وأيقونات الأقسام تنزل وتدخل كدرجات السلّم */
+<style>/* رأس السجل: الشعار وحده في الأعلى وتحته العنوان، وأيقونات الأقسام تظهر معًا */
 html body header.ban{display:flex!important;flex-direction:column!important;align-items:center;gap:8px;padding:24px 16px 16px}
 html body header.ban .lg0{width:96px!important;height:96px!important;margin:0!important;position:static!important}
 html body header.ban h1{margin:0}
 html body nav#nav{margin-top:24px!important;margin-bottom:16px!important}
-@keyframes sllm{0%{opacity:0;transform:translateY(34px) scale(.9)}70%{opacity:1;transform:translateY(-7px) scale(1.02)}100%{opacity:1;transform:none}}
-html body nav#nav .btn{animation:sllm .55s cubic-bezier(.3,.7,.3,1) backwards}
-html body nav#nav .btn:nth-child(1){animation-delay:0.26s}
-html body nav#nav .btn:nth-child(2){animation-delay:0.37s}
-html body nav#nav .btn:nth-child(3){animation-delay:0.48s}
-html body nav#nav .btn:nth-child(4){animation-delay:0.59s}
-html body nav#nav .btn:nth-child(5){animation-delay:0.70s}
-html body nav#nav .btn:nth-child(6){animation-delay:0.81s}
-html body nav#nav .btn:nth-child(7){animation-delay:0.92s}
-html body nav#nav .btn:nth-child(8){animation-delay:1.03s}
-html body nav#nav .btn:nth-child(9){animation-delay:1.14s}
-html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
-@media(prefers-reduced-motion:reduce){html body nav#nav .btn{animation:none}}
 </style>
 <header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><h1>لوحة المعلّم</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
