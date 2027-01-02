@@ -394,9 +394,10 @@ function gradeCls(screen,to,g,home,next,subs){
 var a=document.querySelector("#"+screen+' a.folder[href="'+to+'"]'),box=document.createElement("div"),B,open=false,edit=false,nums="١٢٣٤٥";
 box.className="gcls";
 box.innerHTML='<div class="gpk" hidden><p class="gpt" hidden></p><div class="pick">'+[1,2,3,4,5].map(function(n){return'<button type="button" data-c="'+g+" "+n+'" aria-pressed="false" aria-label="الفصل '+nums[n-1]+'">'+nums[n-1]+'</button>'}).join("")+'<button type="button" class="allb" aria-pressed="false">الكل</button></div><div class="gpl"></div><button type="button" class="saveb">حفظ</button></div>';
-/* المنسدلة تنزل تحت سطر الصف نفسه، فلا يختل ترتيب الصفوف */
-var F=[].slice.call(a.parentNode.children).filter(function(x){return x.classList.contains("folder")}),at=F.indexOf(a);
-(F[at|1]||a).after(box);if(F.length%2)F[F.length-1].classList.add("wide");
+/* المنسدلة تحت الصفوف كلها (box آخر العناصر)، فلا تدخل بينها. والمفرد الأخير بعرض السطر */
+a.parentNode.appendChild(box);
+var F=[].slice.call(a.parentNode.children).filter(function(x){return x.classList.contains("folder")});
+if(F.length%2)F[F.length-1].classList.add("wide");
 a.parentNode.classList.add("gshelf");a.classList.add("gcard");
 var title=a.querySelector("b").textContent;
 /* صفحة الصف لا تذكر المواد: فصول الصف واحدة، وهي مجموع ما حُفظ لمواد المعلم */
