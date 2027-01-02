@@ -780,28 +780,19 @@ html body #al button.btn[data-av].on::before,html body #al button.btn[data-avp].
 #plW{margin-top:8px}#plW .plWb{width:100%;border:0;border-radius:14px;padding:8px;font:inherit;font-weight:800;background:#2e6a5a;color:#fff9f0;cursor:pointer}
 #plW label{display:block;text-align:right;font-weight:700;margin:8px 0}#plW textarea,#plW input[type=tel]{width:100%;box-sizing:border-box;background:#fff3e0;color:#2a4170;border:2px solid #2a4170;border-radius:12px;padding:8px;font:inherit;font-weight:700;margin-top:4px}
 #plW .waC{display:flex;gap:8px;align-items:center}</style>
-<link rel="stylesheet" href="../calm.css"></head>
+<link rel="stylesheet" href="../calm.css">
+<!-- لا يُرسم شيء حتى يكتمل ترتيب الصفحة، فلا تلمح الأيقونات بشكلها قبل الترتيب -->
+<style>html.boot body{opacity:0}</style>
+<script>(function(h){h.classList.add("boot");function show(){h.classList.remove("boot")}document.addEventListener("DOMContentLoaded",function(){setTimeout(show,0)});setTimeout(show,4000)})(document.documentElement)</script>
+</head>
 <body>
 <main><a class="homeback bkx" href="../#p1"><span class="bkc" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="bkn" d="M19 12 10 9.2v5.6z" fill="currentColor"/><path d="M5 12l5-2.8v5.6z" fill="currentColor" opacity=".35"/></svg></span><span>الرئيسية</span></a>
 
-<style>/* رأس السجل: الشعار وحده في الأعلى وتحته العنوان، وأيقونات الأقسام تنزل وتدخل كدرجات السلّم */
+<style>/* رأس السجل: الشعار وحده في الأعلى وتحته العنوان، وأيقونات الأقسام تظهر معًا */
 html body header.ban{display:flex!important;flex-direction:column!important;align-items:center;gap:8px;padding:24px 16px 16px}
 html body header.ban .lg0{width:96px!important;height:96px!important;margin:0!important;position:static!important}
 html body header.ban h1{margin:0}
 html body nav#nav{margin-top:24px!important;margin-bottom:16px!important}
-@keyframes sllm{0%{opacity:0;transform:translateY(34px) scale(.9)}70%{opacity:1;transform:translateY(-7px) scale(1.02)}100%{opacity:1;transform:none}}
-html body nav#nav .btn{animation:sllm .55s cubic-bezier(.3,.7,.3,1) backwards}
-html body nav#nav .btn:nth-child(1){animation-delay:0.26s}
-html body nav#nav .btn:nth-child(2){animation-delay:0.37s}
-html body nav#nav .btn:nth-child(3){animation-delay:0.48s}
-html body nav#nav .btn:nth-child(4){animation-delay:0.59s}
-html body nav#nav .btn:nth-child(5){animation-delay:0.70s}
-html body nav#nav .btn:nth-child(6){animation-delay:0.81s}
-html body nav#nav .btn:nth-child(7){animation-delay:0.92s}
-html body nav#nav .btn:nth-child(8){animation-delay:1.03s}
-html body nav#nav .btn:nth-child(9){animation-delay:1.14s}
-html body nav#nav .btn:nth-child(10){animation-delay:1.25s}
-@media(prefers-reduced-motion:reduce){html body nav#nav .btn{animation:none}}
 </style>
 <header class="ban"><img src="../logo.svg" alt="بوصلة" class="lg0"><h1>لوحة المعلّم</h1><div class="chips"><span>الدراسات الإسلامية</span><span>الصف الثالث المتوسط</span></div></header>
 <p class="sub">قيّم طلابك، وحدد مستوى كل طالب، واحصل على تغذية راجعة وخطة علاجية. بياناتك تُحفظ على جهازك فقط.</p>
@@ -1707,7 +1698,7 @@ BL.forEach(function(g){g[1].split(",").forEach(function(v){if(o.indexOf(v)>-1)dm
 var r=SL.map(function(s,i){var sc=0;var tt=l.type=="تفسير"?["تفسير","قرآن وتجويد","حديث"]:[l.type];if(l.type&&tt.some(function(x){return s.t.indexOf(x)>-1}))sc+=2;s.m.forEach(function(m){if(dm[m])sc+=1});return{s:s,i:i,sc:sc}}).sort(function(a,b){return b.sc-a.sc}).slice(0,3);
 d.querySelector(".sgb").innerHTML=(!l.type&&!o?'<p class="sub">اختر نوع الدرس وأضف أهدافًا لتحصل على اقتراحات أدق.</p>':"")+r.map(function(x){return'<div class="box"><b>'+esc(x.s.n)+'</b><div>'+esc(x.s.d)+'</div><div class="sxa"><b>طبّقها هكذا:</b> '+esc(x.s.ap.replace("{L}",lsParts(l)[1]||"هذا الدرس"))+'</div><div class="row"><button class="btn" data-sa="'+x.i+'">إضافة للدرس</button></div></div>'}).join("")}
 document.getElementById("lsl").addEventListener("click",function(e){var t=e.target,d=t.closest("[data-lid]");if(!d)return;var l=lsById(d.getAttribute("data-lid")),oa=t.getAttribute("data-oa"),sg=t.getAttribute("data-sg"),sa=t.getAttribute("data-sa");
-if(oa){var v=d.querySelector('[data-ob="v"]').value,c=d.querySelector('[data-ob="c"]');if(!c.value.trim())return;l.obj=(l.obj?l.obj+"\n":"")+gz("أن "+v+" الطالب "+c.value.trim()+".");c.value="";d.querySelector('[data-f="obj"]').value=l.obj;save()}
+if(oa){var v=d.querySelector('[data-ob="v"]').value,c=d.querySelector('[data-ob="c"]');if(!c.value.trim())return;var nl=gz("أن "+v+" الطالب "+c.value.trim()+"."),sel=d.querySelector('[data-ob="v"]'),og=sel.options[sel.selectedIndex].parentNode.label||"",hd=og.indexOf("وجداني")>-1?"المجال الوجداني":og.indexOf("معرفي")>-1?"المجال المعرفي":"المجال النفس حركي",own=!!l.obj&&!isBeh(l.obj)&&!isSeed(l),parts=isBeh(l.obj)||own?l.obj.split("\n"):[],at=-1;parts.forEach(function(x,i){var h=x.match(LHEAD);if(h&&h[2].indexOf(hd.split(" ").pop())>-1)at=i});if(at<0)parts.push("أولًا: "+hd,nl);else parts.splice(at+1,0,nl);SHOWB[l.id]=1;l.obj=own?parts.join("\n"):orderObj(parts.join("\n"));c.value="";save();paintObj(d,l)}
 else if(sg){suggest(d,l)}
 else{var bt=t.closest("[data-sw],[data-sr],[data-sa],[data-sz]");if(!bt)return;var cur=sxCur(l),to=bt.getAttribute("data-to");
 if(bt.hasAttribute("data-sw")){var ni=sxLine(SL[+to],l);cur.splice(+bt.getAttribute("data-sw"),1);cur.unshift(ni)}
@@ -1815,10 +1806,29 @@ var MFIX=[["رسم مخططًا","رسم مخطط"],["اتخاذ قرارًا و
 function generalOf(text){return eachLine(text,function(num,v,rest){var n=MSD[stem(v)];if(/^\s+(بين|على|إلى|عن)\s/.test(rest)&&n.indexOf("ال")!=0)n="ال"+n;
 rest=withVerbs(rest,v.charAt(0),function(w){return MSD[stem(w)]});MYOU.forEach(function(w){rest=swapWord(rest,w[0],w[1])});var out=num+n+rest;MFIX.forEach(function(x){out=out.replace(x[0],x[1])});return out})}
 function behOf(text){return eachLine(text,function(num,v,rest){rest=withVerbs(rest,v.charAt(0),function(w){return"ي"+w.slice(1)});MYOU.forEach(function(w){rest=swapWord(rest,w[0],w[2])});return num+"أن ي"+v.slice(1)+" الطالب"+rest})}
+/* هرم بلوم المعرفي كما في دليل الأهداف: ١ تذكر، ٢ فهم، ٣ تطبيق، ٤ تحليل، ٥ تقويم، ٦ إبداع */
+var BLV={};["ذكر عدد سمي عرف حفظ تلو سترجع حدد سرد تعرف ستعيد ستمع قرأ","شرح فسر لخص قارن صنف مثل ستنتج وضح علل عبر صف بين توقع حول تتبع ترجم فهم عطي جيب","طبق وظف ستخدم حل نفذ ستعمل مارس ستخرج حسب رسم كتب عين ضبط عرب ملأ ضع جمع قسم رتب ستعين كمل راعي تحدث ستعملها نشد","حلل ميز فرق ربط ستنبط ستقصي فحص","قوم حكم برر نتقد فاضل رجح ناقش قدر ختار تخذ","بتكر صمم قترح ؤلف خطط صوغ نتج طور نشئ"].forEach(function(x,i){x.split(" ").forEach(function(w){BLV[w]=i+1})});
+var AFF=" قدر حرص هتم تمثل بادر تبنى ستشعر تأمل حترم بدي تقبل لتزم شارك صغي عتز عتني تجنب حذر عتدل ",LHEAD=/^\s*(أولًا|ثانيًا|ثالثًا|رابعًا)\s*:\s*(.*)$/;
+function verbOf(line){var m=line.match(/^\s*(?:\d+\s*[.)-]\s*)?(?:أن\s+)?([يت][\u0621-\u0652]+)(\s+\S+(?:\s+\S+)?)?/);return m?{s:stem(m[1]),next:m[2]||""}:null}
+function levelOf(line){var v=verbOf(line);if(!v)return 9;if((v.s=="قارن"&&/^\s+بين(\s|$)/.test(v.next))||(v.s=="حدد"&&/العلاقة/.test(v.next)))return 4;return BLV[v.s]||9}
+function domainOf(line){var v=verbOf(line);if(v&&AFF.indexOf(" "+v.s+" ")>-1)return"a";if(v&&v.s=="رسم"&&/خط/.test(line))return"p";return"c"}
+/* يرتب المعرفي صعودًا في الهرم، ومع cap يبقى هدف واحد للوجداني وواحد للمهاري */
+function orderObj(text,cap){var G={c:[],a:[],p:[]},cur=null,other=[];
+String(text||"").split("\n").forEach(function(line){var h=line.match(LHEAD);if(h){cur=h[2].indexOf("وجداني")>-1?"a":h[2].indexOf("النفس")>-1?"p":h[2].indexOf("المعرفي")>-1?"c":null;if(!cur)other.push(line);return}
+var t=line.replace(/^\s*\d+\s*[.)-]\s*/,"").trim();if(t)G[cur||domainOf(t)].push(t)});
+G.c=G.c.map(function(t,i){return[levelOf(t),i,t]}).sort(function(x,y){return x[0]-y[0]||x[1]-y[1]}).map(function(x){return x[2]});
+if(cap){G.a=G.a.slice(0,1);G.p=G.p.slice(0,1)}
+var ord=["أولًا","ثانيًا","ثالثًا"],k=0,out=[];[["c","المجال المعرفي"],["a","المجال الوجداني"],["p","المجال النفس حركي"]].forEach(function(g){if(!G[g[0]].length)return;
+out.push(ord[k++]+": "+g[1]+"\n"+G[g[0]].map(function(t,i){return(i+1)+". "+t}).join("\n"))});return other.concat(out).join("\n\n")}
+function srcOf(l){var n=lsParts(l)[1],x;if(window.SECB){x=SECB.lessons.filter(function(y){return y.u==l.type&&y.title==n})[0];return x?x.obj:""}
+if(window.AR4){x=(AR4DATA.lessons[l.type]||[]).filter(function(r){return r[0]==n})[0];return x?String(x[2]||""):""}return""}
+/* الصيغة العامة: من نص الدرس المكتوب، وإلا من عنوانه. وما كتبه المعلم بنفسه يبقى كما كتبه */
+function generalView(l){var o=String(l.obj||"").trim();if(o&&!isBeh(o)&&!isSeed(l))return o;var src=srcOf(l);return src?generalOf(orderObj(src,true)):topicPoints(l)}
+var SHOWB={};
 function topicPoints(l){var T=topicOf(l),type=GB[l.type]?l.type:"",c=GB[type]?GB[type].c:GEN.c[1],pk={"توحيد":[0,2,4],"تفسير":[0,1,2],"حديث":[0,1,2],"فقه":[0,2,1],"":[0,1,3]}[type];
 return"أولًا: أهداف عامة\n"+pk.map(function(i,n){return(n+1)+". "+c[i][1].replace(" بأسلوبه","").replace(/T/g,T)}).join("\n")}
-function shownObj(l){var o=String(l.obj||"").trim();return!o?topicPoints(l):isSeed(l)?generalOf(o):o}
-function paintObj(d,l){var v=d.querySelector(".ov"),t=d.querySelector('[data-f="obj"]'),beh=isBeh(l.obj);if(v)v.innerHTML=objView(shownObj(l));if(t)t.value=l.obj?shownObj(l):"";
+function shownObj(l){return SHOWB[l.id]&&l.obj?l.obj:generalView(l)}
+function paintObj(d,l){var v=d.querySelector(".ov"),t=d.querySelector('[data-f="obj"]'),beh=!!SHOWB[l.id]&&isBeh(l.obj);if(v)v.innerHTML=objView(shownObj(l));if(t)t.value=shownObj(l);
 [].forEach.call(d.querySelectorAll("[data-gg]"),function(x){x.setAttribute("aria-pressed",beh&&x.getAttribute("data-gg")==(isF()?"f":"m"))});
 var w=d.querySelector("[data-swap]");if(w)w.hidden=!beh}
 function keepGroups(d,text){var on=function(k){var c=d.querySelector('[data-gd="'+k+'"]');return!c||c.checked},key="c";
@@ -1829,10 +1839,10 @@ var g=t.getAttribute("data-gg"),swap=!g,sure=t.getAttribute("data-sure")=="1",o=
 var ask=function(x){t.textContent=x;t.setAttribute("data-sure","1")},done=function(){t.removeAttribute("data-sure");t.textContent=t.getAttribute("data-lb");save();paintObj(d,l)};
 if(g){try{localStorage.setItem("bousla_tgender",g)}catch(x){}
 (S.ls||[]).forEach(function(x){if(x.obj)x.obj=gz(x.obj)});
-/* المولَّد يتحول إلى الصيغة المختارة كما هو */
-if(isBeh(l.obj)){done();return}
+/* المولَّد يظهر بالصيغة المختارة مرتبًا */
+if(isBeh(l.obj)){SHOWB[l.id]=1;l.obj=orderObj(l.obj);done();return}
 /* المكتوب مسبقًا يُصاغ سلوكيًا من نصه، وما كتبه المعلم لا يُستبدل إلا بتأكيد */
-if(o&&isSeed(l)){var k=keepGroups(d,o);if(!k)return;l.obj=gz(behOf(k));done();return}
+var src=srcOf(l);if((!o||isSeed(l))&&src){var k=keepGroups(d,orderObj(src,true));if(!k)return;SHOWB[l.id]=1;l.obj=gz(behOf(k));done();return}
 if(o&&!sure){ask("اضغط مرة أخرى لاستبدال نصك");return}}
 else if(!sure){ask("اضغط مرة أخرى للتبديل");return}
 var T=topicOf(l),ord=["أولًا","ثانيًا","ثالثًا"],build=function(off){var out=[],k=0;
@@ -1841,9 +1851,10 @@ out.push(ord[k++]+": "+GEN[key][0]+"\n"+pickOb(l.type,key,off).map(function(x,i)
 /* الاستبدال يأتي بأهداف غير الحالية */
 var off=swap?OBJALT[l.id]||1:0,out=build(off);for(var n=0;n<8&&out.length&&out.join("\n\n")===l.obj;n++)out=build(++off);OBJALT[l.id]=off;
 if(!out.length)return;
-OBJALT[l.id]=off+1;l.obj=out.join("\n\n");done()});
+OBJALT[l.id]=off+1;SHOWB[l.id]=1;l.obj=orderObj(out.join("\n\n"),true);done()});
 /* المغلق لا يعود مفتوحًا: إغلاق القسم أو الدرس، أو مغادرة «المنهج»، يطوي ما بداخله */
-function lsShut(root,all){[].forEach.call(root.querySelectorAll(all?"details.lc,details.lc details":"details"),function(x){x.open=false});
+function lsGeneral(root){[].forEach.call(root.matches("details.lc")?[root]:root.querySelectorAll("details.lc").length?root.querySelectorAll("details.lc"):[root.closest("details.lc")],function(d){if(!d)return;var l=lsById(d.getAttribute("data-lid"));if(l&&SHOWB[l.id]){delete SHOWB[l.id];paintObj(d,l)}})}
+function lsShut(root,all){lsGeneral(root);[].forEach.call(root.querySelectorAll(all?"details.lc,details.lc details":"details"),function(x){x.open=false});
 [].forEach.call(root.querySelectorAll("[data-og][data-sure]"),function(b){b.removeAttribute("data-sure");b.textContent=b.getAttribute("data-lb")})}
 document.getElementById("lsl").addEventListener("toggle",function(e){var d=e.target;if(!d.matches||!d.matches("details.lpn,details.lc"))return;if(!d.open)lsShut(d)},true);
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#nav [data-t],#bkBtn"))lsShut(document.getElementById("lsl"),1)},true);
@@ -1869,8 +1880,8 @@ var a=function(d,r,t){return'<a class="btn" href="../slides/play.html?'+(r?"revi
 return'<div class="row secl">'+a(x.slides,0,"عرض الدرس")+a(x.slides,1,"راجعه وعدّله")+(x.test?a(x.test,0,"اختبار مقنن للفصل")+a(x.test,1,"عدّل الاختبار"):"")+"</div>"}
 function lcHtml(l){
 var vs=BL.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].split(",").map(function(v){return"<option>"+v+"</option>"}).join("")+"</optgroup>"}).join("");
-var beh=isBeh(l.obj),gb=function(v,x){return'<button type="button" class="gsb" data-og="'+l.id+'" data-gg="'+v+'" data-lb="'+x+'" aria-pressed="'+(beh&&(v=="f")==isF())+'">'+x+'</button>'};
-var ob='<div class="gsw" role="group" aria-label="توليد الأهداف"><b>توليد الأهداف</b>'+gb("m","للطالب")+gb("f","للطالبة")+'</div><div class="ogr"><label class="ck"><input type="checkbox" data-gd="c" checked> معرفي</label><label class="ck"><input type="checkbox" data-gd="a" checked> وجداني</label><label class="ck"><input type="checkbox" data-gd="p" checked> نفس حركي</label><button type="button" class="btn" data-og="'+l.id+'" data-swap data-lb="تبديل الأهداف"'+(beh?"":" hidden")+'>تبديل الأهداف</button></div><div class="ov">'+objView(shownObj(l))+'</div><details class="oed"><summary>تعديل الأهداف أو إضافة هدف بنفسك</summary><div class="csg"><label>الفعل السلوكي (تصنيف بلوم)<select class="field" data-ob="v">'+vs+'</select></label><label>المحتوى (مع حرف الجر إن لزم)<input class="field" type="text" data-ob="c" placeholder="مثال: أركان الإسلام الخمسة" autocomplete="off"></label></div><div class="row"><button class="btn" data-oa="'+l.id+'">إضافة الهدف</button></div><label class="ta">نص الأهداف<textarea class="field" data-f="obj" rows="7">'+esc(l.obj?shownObj(l):"")+'</textarea></label></details>';
+var beh=!!SHOWB[l.id]&&isBeh(l.obj),gb=function(v,x){return'<button type="button" class="gsb" data-og="'+l.id+'" data-gg="'+v+'" data-lb="'+x+'" aria-pressed="'+(beh&&(v=="f")==isF())+'">'+x+'</button>'};
+var ob='<div class="gsw" role="group" aria-label="توليد الأهداف"><b>توليد الأهداف</b>'+gb("m","للطالب")+gb("f","للطالبة")+'</div><div class="ogr"><label class="ck"><input type="checkbox" data-gd="c" checked> معرفي</label><label class="ck"><input type="checkbox" data-gd="a" checked> وجداني</label><label class="ck"><input type="checkbox" data-gd="p" checked> نفس حركي</label><button type="button" class="btn" data-og="'+l.id+'" data-swap data-lb="تبديل الأهداف"'+(beh?"":" hidden")+'>تبديل الأهداف</button></div><div class="ov">'+objView(shownObj(l))+'</div><details class="oed"><summary>تعديل الأهداف أو إضافة هدف بنفسك</summary><div class="csg"><label>الفعل السلوكي (تصنيف بلوم)<select class="field" data-ob="v">'+vs+'</select></label><label>المحتوى (مع حرف الجر إن لزم)<input class="field" type="text" data-ob="c" placeholder="مثال: أركان الإسلام الخمسة" autocomplete="off"></label></div><div class="row"><button class="btn" data-oa="'+l.id+'">إضافة الهدف</button></div><label class="ta">نص الأهداف<textarea class="field" data-f="obj" rows="7">'+esc(shownObj(l))+'</textarea></label></details>';
 var sg='<div class="stm">'+stmHtml(l)+'</div><details class="sxed"><summary>تعديل نص الاستراتيجيات المختارة يدويًا</summary><label class="ta">الاستراتيجيات المختارة<textarea class="field" data-f="str" rows="3">'+esc(l.str||"")+'</textarea></label></details>';
 var ta=function(k,ph,r,cap){return'<label class="ta">'+(cap||"")+'<textarea class="field" data-f="'+k+'" rows="'+r+'" placeholder="'+ph+'">'+esc(l[k]||"")+'</textarea></label>'};
 var T=window.SECB?SECB.units:window.AR4?AR4DATA.order:["توحيد","تفسير","فقه","قرآن وتجويد","حديث","سيرة","أخلاق وآداب"];
