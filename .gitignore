@@ -1,1 +1,10 @@
 OpenMontage/
+# لا تُرفع الأسرار ولا بيانات الطلاب
+.env
+.env.*
+*.pem
+*.key
+*serviceAccount*.json
+*service-account*.json
+*.xlsx
+*.csv
