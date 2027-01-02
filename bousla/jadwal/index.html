@@ -157,7 +157,8 @@ function sig(a){return JSON.stringify(a.map(function(r){return[r.p,r.cls,r.cls==
 function origOf(d){return(st.orig[d]||[]).filter(seen)}
 function writeDay(d,rows){for(var p=1;p<=NP;p++){var k=d+"-"+p;if(seen(st.cells[k]))delete st.cells[k]}rows.forEach(function(r){st.cells[d+"-"+r.p]={cls:r.cls,sub:r.cls=="انتظار"?"":r.sub}})}
 function menu(d,i,r){var h='<details class="pick"><summary>'+(r.cls?esc(clsName(r.cls)).replace(/[١-٥]/,'<span class="bnum">$&</span>'):"اختر الفصل")+'</summary><div class="menu">';
- [1,2,3,4,5].forEach(function(n){var c=G+" "+n,ok=MINE.indexOf(c)>-1;h+='<button type="button" data-pick="'+d+"|"+i+"|"+c+'"'+(ok?"":' disabled title="ليس من فصولك"')+'><span>الفصل '+B(n)+'</span>'+(ok?"":'<span aria-label="ممنوع">🚫</span>')+'</button>'});
+ /* فصول المعلم وحدها، وإن لم يختر بعد فالخمسة */
+ [1,2,3,4,5].forEach(function(n){var c=G+" "+n;if(MINE.length&&MINE.indexOf(c)<0)return;h+='<button type="button" data-pick="'+d+"|"+i+"|"+c+'"><span>الفصل '+B(n)+'</span></button>'});
  return h+'<button type="button" data-pick="'+d+"|"+i+'|انتظار"><span>حصة انتظار</span></button></div></details>'}
 function days(){var g=new Date().getDay();el("days").innerHTML=DAYS.map(function(name,d){var saved=rowsOf(d),open=OPEN==d,h='<div class="day'+(g==d?" today":"")+(open?" wide":"")+'" data-day="'+d+'"><span class="tag">'+name+'</span>';
  if(!open){var subs=saved.map(function(r){return r.cls=="انتظار"?"انتظار":r.sub}).filter(function(x,n,a){return x&&a.indexOf(x)==n});
@@ -224,7 +225,7 @@ function init(){
 if(AR4&&!SEC){document.querySelector("h1").textContent="جدولي — لغتي الجميلة، الرابع الابتدائي";document.querySelector('#termsw [data-term="1"]').style.display="none";document.querySelector('.top a[href="../#cls"]').setAttribute("href","../#cls4");document.querySelector("a.homeback").setAttribute("href","../#p2");
  var hp=document.querySelector("details.help ol");if(hp)hp.children[1].innerHTML="اختر <b>الحصة</b> ثم <b>الفصل</b>."}
 if(SEC){document.querySelector("h1").textContent="جدولي — "+(SEC=="bio2"?"الأحياء ٢":"الكيمياء ٢")+"، الثاني الثانوي";document.querySelector('#termsw [data-term="1"]').style.display="none";
- var cl=document.querySelector('.top a[href="../#cls"]');if(cl)cl.style.display="none";document.querySelector("a.homeback").setAttribute("href","../thanawi/?s="+SEC);
+ var cl=document.querySelector('.top a[href="../#cls"]');if(cl)cl.setAttribute("href","../thanawi/?s="+SEC+"#cls");document.querySelector("a.homeback").setAttribute("href","../thanawi/?s="+SEC);
  var hp2=document.querySelector("details.help ol");if(hp2)hp2.children[1].innerHTML="اختر <b>الحصة</b> ثم <b>الفصل</b>."}
 grid();check();
 fetch(SEC?"../manhaj/tawzee-"+SEC+"-f2-1448.json":AR4?"../manhaj/tawzee-ar4-f2.json":"../manhaj/tawzee-f"+TERM+"-1448.json").then(function(r){return r.json()}).then(function(j){ORIG=j;D=PLAN.apply(j,CFG);init();planUI()}).catch(function(){el("need").innerHTML='<div class="help" style="text-align:center">تعذر تحميل توزيع المنهج.</div>'});
