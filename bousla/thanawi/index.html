@@ -95,14 +95,19 @@ function on(b){return b.getAttribute("aria-pressed")=="true"}
 function set(b,v){b.setAttribute("aria-pressed",v)}
 function sync(){set(q("allb"),B.every(on));q("saveb").disabled=!B.some(on)}
 function saved(){try{var a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?B.map(function(b){return b.getAttribute("data-n")}).filter(function(n){return a.indexOf("ثاني "+n)>-1}):[]}catch(e){return[]}}
-function route(){var c=location.hash=="#cls",a=saved();
+/* لا تظهر بطاقات الملف قبل اختيار الفصول، ولو بالرابط المباشر. fromCards: فُتحت شاشة الاختيار من البطاقات */
+var seen=false,fromCards=false;
+function route(){var a=saved(),c=location.hash=="#cls";
+if(!c&&!a.length){history.replaceState(null,"",location.pathname+location.search+"#cls");c=true}
+if(c)fromCards=seen;else seen=true;
 if(chm)q("clsp").querySelector("h2").textContent="الكيمياء ٢ · ثاني ثانوي";
-q("top").hidden=q("file").hidden=c;q("clsp").hidden=!c;q("ret").setAttribute("href",c?"#":"../#h2");
+q("top").hidden=q("file").hidden=c;q("clsp").hidden=!c;q("ret").setAttribute("href",c&&a.length?"#":"../#h2");
 q("mine").innerHTML=a.length?"فصولي: "+a.map(function(n){return"١٢٣٤٥"[n-1]}).join("، ")+" <u>تعديل</u>":"<u>اختر فصولك</u>";
 if(c){B.forEach(function(b){set(b,a.indexOf(b.getAttribute("data-n"))>-1)});sync()}scrollTo(0,0);if(window.thFit)thFit()}
 q("pick").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.id=="allb"){var v=!B.every(on);B.forEach(function(x){set(x,v)})}else set(b,!on(b));sync()});
 q("saveb").addEventListener("click",function(){var n=B.filter(on).map(function(b){return b.getAttribute("data-n")});
-try{localStorage.setItem(KEY,JSON.stringify(n.map(function(x){return"ثاني "+x})));localStorage.setItem(SHOW,JSON.stringify(n.map(function(x){return"ثاني ثانوي "+x})))}catch(e){alert("تعذّر الحفظ في هذا المتصفح.");return}location.hash=""});
+try{localStorage.setItem(KEY,JSON.stringify(n.map(function(x){return"ثاني "+x})));localStorage.setItem(SHOW,JSON.stringify(n.map(function(x){return"ثاني ثانوي "+x})))}catch(e){alert("تعذّر الحفظ في هذا المتصفح.");return}if(fromCards)history.back();else{history.replaceState(null,"",location.pathname+location.search);seen=true;route()}});
+q("ret").addEventListener("click",function(e){if(location.hash!="#cls")return;if(fromCards||(history.length>1&&document.referrer.indexOf(location.origin+"/")==0)){e.preventDefault();history.back()}});
 addEventListener("hashchange",route);route()})();
 </script>
 <script>/* كشاشة المتوسط: إن كانت أطول من النافذة تُصغَّر قليلًا، وهنا الخانات وحدها دون الشعار والعنوان و«عودة».

@@ -317,13 +317,17 @@ if(tile&&/^awraq\//.test(tile.getAttribute("href")||""))setInterval(step,2500);
 })})();
 </script>
 <script>
+/* لا تظهر بطاقات المادة قبل اختيار فصولها. prev: الصفحة السابقة داخل الواجهة، لزر «عودة» في شاشة الفصول */
 /* خمس صفحات داخل الواجهة: اختيار الفترة، ثم المرحلة (#stages)، ثم الصف (#middle)، ثم المادة (#g3)، ثم أدواتها (#p1) */
 (function(){var q=function(x){return document.getElementById(x)};
 function view(){var h=location.hash;
 /* الروابط المباشرة لا تتجاوز خانة اسم المدرسة */
 if(["#high","#h2","#elem","#middle","#g3","#g4","#cls","#cls4","#p1","#p2"].indexOf(h)>-1){var nm="";try{["bousla_school","bousla_school_ar4"].forEach(function(k){nm=nm||String((JSON.parse(localStorage.getItem(k)||"{}")||{}).n||"").trim()})}catch(e){nm="?"}if(!nm){location.replace("#stages");return}}
+if(h=="#p1"&&!saved()){location.replace("#cls");return}
+if(h=="#p2"&&!saved("bousla_my_cls_ar4")){location.replace("#cls4");return}
+if(h!=cur){prev=cur;cur=h}
 document.body.classList.toggle("inner",["#high","#h2","#stages","#middle","#g3","#cls","#p1","#elem","#g4","#cls4","#p2"].indexOf(h)>-1);var t=h=="#p1",m=h=="#stages",g=h=="#middle",j=h=="#g3",c=h=="#cls"||h=="#cls4",e=h=="#elem",k=h=="#g4",u=h=="#p2",hi=h=="#high",h2=h=="#h2",f=!hi&&!h2&&!t&&!m&&!g&&!j&&!c&&!e&&!k&&!u;q("high").style.display=hi?"":"none";q("h2").style.display=h2?"":"none";q("elem").style.display=e?"":"none";q("g4").style.display=k?"":"none";q("p2").style.display=u?"":"none";if(u)mine4();remember(h);q("clsp").style.display=c?"":"none";if(c){setup(h=="#cls4");load()}if(t)mine();q("g3").style.display=j?"":"none";q("mid").style.display=g?"":"none";q("home").style.display=f?"":"none";q("tp").style.display=f?"":"none";q("stg").style.display=m?"":"none";q("p1").style.display=t?"":"none";window.scrollTo(0,0)}
-var CK="bousla_my_cls",G="ثالث",NEXT="#p1";
+var CK="bousla_my_cls",G="ثالث",NEXT="#p1",prev,cur;
 function saved(k){try{var a=JSON.parse(localStorage.getItem(k||"bousla_my_cls"));return a&&a.length?a:null}catch(e){return null}}
 /* صفحة الفصول واحدة للمادتين: تتبدل أسماؤها ومفتاح حفظها */
 function setup(ar){CK=ar?"bousla_my_cls_ar4":"bousla_my_cls";G=ar?"رابع":"ثالث";NEXT=ar?"#p2":"#p1";q("clsp").querySelector("h2").textContent=ar?"لغتي الجميلة · رابع ابتدائي":"الدراسات الإسلامية · ثالث متوسط";q("clsp").querySelector(".back").setAttribute("href",ar?"#g4":"#g3");q("clsp").querySelector(".say").textContent=ar?"تظهر لك في الجدول والاختبارات":"تظهر لك في السجل والرصد والاختبارات";[].forEach.call(q("pick").querySelectorAll("[data-c]"),function(b,i){b.setAttribute("data-c",G+" "+(i+1))})}
@@ -346,7 +350,8 @@ function mine(){var a=saved();q("mine").innerHTML=a?"فصولي: "+a.map(functio
 function mine4(){var a=saved("bousla_my_cls_ar4");q("mine4").innerHTML=a?"فصولي: "+a.map(function(c){return"١٢٣٤٥"[c.slice(-1)-1]}).join("، ")+" <u>تعديل</u>":"<u>اختر فصولك</u>"}
 function folder(){document.querySelector("#g3 a.folder").setAttribute("href",saved()?"#p1":"#cls");document.querySelector("#g4 a.folder").setAttribute("href",saved("bousla_my_cls_ar4")?"#p2":"#cls4")}
 q("pick").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.id=="allb"){var v=!B.every(on);B.forEach(function(x){set(x,v)})}else set(b,!on(b));sync()});
-q("saveb").addEventListener("click",function(){try{localStorage.setItem(CK,JSON.stringify(B.filter(on).map(function(b){return b.getAttribute("data-c")})))}catch(e){alert("تعذّر الحفظ في هذا المتصفح.");return}folder();location.hash=NEXT});
+q("saveb").addEventListener("click",function(){try{localStorage.setItem(CK,JSON.stringify(B.filter(on).map(function(b){return b.getAttribute("data-c")})))}catch(e){alert("تعذّر الحفظ في هذا المتصفح.");return}folder();if(prev==NEXT)history.back();else location.replace(NEXT)});
+q("clsp").querySelector(".back").addEventListener("click",function(e){if(prev!==undefined||(history.length>1&&document.referrer.indexOf(location.origin+"/")==0)){e.preventDefault();history.back()}});
 folder();addEventListener("hashchange",view);view();
 /* إن بقيت الشاشة أطول من النافذة تُصغَّر قليلًا لتظهر كلها */
 var M=document.querySelector("main");
