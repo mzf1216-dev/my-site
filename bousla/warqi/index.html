@@ -1,20 +1,24 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>بوصلة | التصحيح الورقي (تجريبي)</title>
+<link rel="stylesheet" href="../tokens.css">
 <style>
 @import url(https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap);
-body{margin:0;background:#fff3e0;color:#2a4170;font-family:var(--font,Tajawal),sans-serif;line-height:1.7}
+body{margin:0;background:var(--sugar);color:var(--brand);font-family:var(--font);line-height:1.7}
 main{max-width:640px;margin:auto;padding:16px}
 h1{font-size:1.3rem;margin:4px 0}.c{background:#fff6e8;border:1px solid #ffd898;border-radius:14px;padding:14px;margin:12px 0}
-.b{display:inline-block;background:#2a4170;color:#fff3e0;border:0;border-radius:10px;padding:10px 18px;font:700 1rem var(--font,Tajawal);cursor:pointer}
-select{font:700 1rem var(--font,Tajawal);color:#2a4170;border:1px solid #2a4170;border-radius:8px;padding:4px 10px;background:#fff9f0}
+.b{display:inline-block;background:var(--brand);color:var(--sugar);border:0;border-radius:10px;padding:10px 18px;font:700 1rem var(--font);cursor:pointer}
+select{font:700 1rem var(--font);color:var(--brand);border:1px solid var(--brand);border-radius:var(--r-sm);padding:4px 10px;background:var(--on-brand)}
 canvas{max-width:100%;border-radius:10px;margin-top:8px}table{width:100%;border-collapse:collapse;text-align:center}td,th{border:1px solid #ffd898;padding:4px}
-input[type=file]{display:none}#sheet{background:#fff9f0}#sheet svg{display:block;width:100%;height:auto}
-.msg{color:#2a4170;font-weight:700}
-@media print{@page{size:A4;margin:8mm}body{background:#fff9f0}main{max-width:none;padding:0}#sheet{margin:0;padding:0;border:0;border-radius:0}main>:not(#sheet){display:none}#sheet svg{width:auto;height:270mm;margin:auto}}
+input[type=file]{display:none}#sheet{background:var(--on-brand)}#sheet svg{display:block;width:100%;height:auto}
+.msg{color:var(--brand);font-weight:700}
+@media print{@page{size:A4;margin:8mm}body{background:var(--on-brand)}main{max-width:none;padding:0}#sheet{margin:0;padding:0;border:0;border-radius:0}main>:not(#sheet){display:none}#sheet svg{width:auto;height:270mm;margin:auto}}
 /* ارتفاع الأزرار كما كان قبل تغيير الخط (Tajawal أقصر سطرًا)، ولا يقل عن ٤٤ */
 .c button.b{min-height:50px}
 .c select#n{min-height:44px}
+/* tokens.css: الصفحة فاتحة دائمًا كما كانت، وقاعدة body::after الزخرفية القديمة معزولة (تُحذف من tokens.css بعد ربط الصفحات كلها) */
+html:root:root{color-scheme:normal;--bg:var(--sugar);--bd:#ffd796}
+@media screen{html body::after{width:auto!important;left:0!important;bottom:0!important;filter:none!important;opacity:1!important}}
 </style><link rel="stylesheet" href="../calm.css"></head><body><main>
 <h1>التصحيح الورقي <small>(تجريبي)</small></h1>
 <div class="c"><b>١. اطبع ورقة الإجابة</b><br>عدد الأسئلة: <select id="n"></select> <button class="b" onclick="print()">طباعة</button></div>
