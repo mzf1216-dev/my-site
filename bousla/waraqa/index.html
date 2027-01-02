@@ -101,10 +101,12 @@ const fmt = ms => { const s = Math.max(0, Math.ceil(ms/1000)); return String(Mat
 if (!wid) err("رابط ورقة العمل غير صحيح.");
 else start().catch(e => err("تعذّر فتح الورقة. تأكد من الاتصال بالإنترنت ثم أعد المحاولة. ("+(e.code||e.message)+")"));
 
+/* اسم الفصل يُعرض بنقطتين بعد رقمه؛ والقيمة المحفوظة لا تتغيّر */
+function uName(t){return String(t==null?"":t).replace(/^(الفصل [٠-٩]+) · /,"$1: ")}
 function secsHtml(ws) {
   const s = ws.secs;
   if (!s || !s.length) return ws.lesson ? '<div class="ls">'+esc(ws.lesson)+'</div>' : "";
-  return '<div class="secs">'+s.map(x => '<span class="sc" style="--uc:'+(UCOL[x.unit]||"var(--c-blue)")+'"><b>'+esc(x.unit)+'</b> / '+esc((x.lessons||[]).join("، "))+'</span>').join("")+'</div>';
+  return '<div class="secs">'+s.map(x => '<span class="sc" style="--uc:'+(UCOL[x.unit]||"var(--c-blue)")+'"><b>'+esc(uName(x.unit))+'</b> / '+esc((x.lessons||[]).join("، "))+'</span>').join("")+'</div>';
 }
 function clsBox(ws, cur) {
   const L = ws.classes || []; if (!L.length) return "";
@@ -206,7 +208,7 @@ function render(ws, sub, subRef, uid, skew) {
   document.documentElement.classList.toggle("g3", !(ws.classes||[]).some(c=>/^(رابع|ثاني)/.test(String(c))));
   (ws.questions||[]).forEach((q, i) => {
     const k = "q"+i;
-    if (q.sec && q.sec !== (i ? ws.questions[i-1].sec : "")) h += '<h3 class="secH" style="margin:16px 0 8px;color:'+(UCOL[q.sec]||"var(--ac)")+';border-bottom:2px solid '+(UCOL[q.sec]||"var(--ac)")+';padding-bottom:4px">قسم '+esc(q.sec)+'</h3>';
+    if (q.sec && q.sec !== (i ? ws.questions[i-1].sec : "")) h += '<h3 class="secH" style="margin:16px 0 8px;color:'+(UCOL[q.sec]||"var(--ac)")+';border-bottom:2px solid '+(UCOL[q.sec]||"var(--ac)")+';padding-bottom:4px">قسم '+esc(uName(q.sec))+'</h3>';
     h += '<div class="card card-lg q"><div class="qh"><span class="no">'+(i+1)+'</span><div class="qt">'+esc(q.q)+'</div>'+(q.pts!=null&&q.pts!==""?'<span class="mut" style="flex:none;font-size:.875rem;border:1px solid var(--bd);border-radius:99px;padding:0 8px;align-self:flex-start">'+esc(String(q.pts).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]}))+' درجة</span>':"")+'</div>';
     if (q.t === "mcq") {
       (q.opts||[]).forEach((o, j) => {

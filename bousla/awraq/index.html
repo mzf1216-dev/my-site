@@ -450,7 +450,9 @@ function bindDD(id, items, onPick) {
 const planCfg = () => SEC || (AR4 ? "ar4" : "f" + TERM);
 const getIdx = async u => u.includes("weekly") && PLAN.get(planCfg()) ? PLAN.index(planCfg()) : (await fetch(u+"?v="+Date.now(), {cache:"no-store"})).json();
 const getBank = async (dir, f) => f.startsWith("plan:") ? PLAN.test(f) : (await fetch("../manhaj/"+dir+"/"+f, {cache:"no-store"})).json();
-const lessonItems = list => list.map((x, n) => '<div class="dd-i" data-f="'+esc(x.file)+'" data-t="'+esc(x.title)+'" style="--uc:'+(UC[x.unit]||"var(--c-blue)")+'"><span class="dd-n">'+(n+1)+'</span>'+(x.unit?'<span class="dd-u">'+esc(x.unit)+'</span>':"")+'<span class="dd-t">'+esc(x.title).replace(/\(([\d\-–]+)\)/g,'(<span class="dd-v">$1</span>)')+'</span>'+(x.page?'<span class="dd-p2">ص '+x.page+(x.end&&x.end!==x.page?"–"+x.end:"")+'</span>':"")+'</div>');
+/* اسم الفصل يُعرض بنقطتين بعد رقمه؛ والقيمة المحفوظة لا تتغيّر */
+function uName(t){return String(t==null?"":t).replace(/^(الفصل [٠-٩]+) · /,"$1: ")}
+const lessonItems = list => list.map((x, n) => '<div class="dd-i" data-f="'+esc(x.file)+'" data-t="'+esc(x.title)+'" style="--uc:'+(UC[x.unit]||"var(--c-blue)")+'"><span class="dd-n">'+(n+1)+'</span>'+(x.unit?'<span class="dd-u">'+esc(uName(x.unit))+'</span>':"")+'<span class="dd-t">'+esc(x.title).replace(/\(([\d\-–]+)\)/g,'(<span class="dd-v">$1</span>)')+'</span>'+(x.page?'<span class="dd-p2">ص '+x.page+(x.end&&x.end!==x.page?"–"+x.end:"")+'</span>':"")+'</div>');
 const weeklyItems = list => list.map(x => {
   const ex = x.kind === "exam", wk = !AR4 && !ex && x.week;
   return '<div class="dd-i dd-wk" data-f="'+esc(x.file)+'" data-t="'+esc(x.title)+'" style="--uc:'+(ex?"var(--c-purple)":"var(--c-teal)")+'">'
@@ -476,7 +478,7 @@ function fromBank(q, from) {
 }
 const bankQs = async (dir, f) => ((await getBank(dir, f)).questions || []).filter(q => q.t !== "match").map(q => ({...q, _f:[dir, f]}));
 function pickSources() {
-  const idx = async (dir, keep) => (await getIdx("../manhaj/"+dir+"/index.json")).filter(keep || (() => true)).map(x => ({id:x.file, label:(x.unit ? x.unit+" · " : "")+x.title+(x.sub ? " · "+x.sub : "")}));
+  const idx = async (dir, keep) => (await getIdx("../manhaj/"+dir+"/index.json")).filter(keep || (() => true)).map(x => ({id:x.file, label:(x.unit ? uName(x.unit)+" · " : "")+x.title+(x.sub ? " · "+x.sub : "")}));
   let mine = [];
   return [
     {id:"les", label:"الدروس", groups:() => idx(BK()), load:f => bankQs(BK(), f)},
@@ -586,10 +588,10 @@ async function loadBankBrowser() {
 }
 function bankView(b, f, dir, t) {
   const LT = ["أ","ب","ج","د","هـ","و"], kind = dir.startsWith("bank") ? "ws" : (b.kind === "exam" ? "exam" : "weekly");
-  const obj = (b.objectives||[]).map((o,i) => '<li>'+(i+1)+'. '+esc(o.text)+' <span class="mut">['+esc(o.unit||o.domain)+' · '+esc(o.level)+']</span></li>').join("");
+  const obj = (b.objectives||[]).map((o,i) => '<li>'+(i+1)+'. '+esc(o.text)+' <span class="mut">['+esc(uName(o.unit||o.domain))+' · '+esc(o.level)+']</span></li>').join("");
   $("bv").innerHTML = '<div class="card"><div class="row"><h2 style="margin:0;flex:1">'+esc(b.title)+'</h2><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status||"")+'</span><button class="btn btn-primary" id="use">استخدام كـ'+MODES[kind][1]+'</button></div>'
     +'<h3 style="margin:8px 0 4px">الأهداف</h3><ol style="margin:0;padding-inline-start:24px">'+obj+'</ol></div>'
-    + b.questions.map((q, i) => '<div class="q'+(q.t==="mcq"?"":" essay")+'"><div class="qh"><span class="qn">سؤال '+(i+1)+'</span>'+(q.unit?'<span class="qo">'+esc(q.unit)+'</span>':"")+(q.bloom?'<span class="qt">'+esc(q.bloom)+'</span>':"")+'</div><div><b>'+esc(q.q)+'</b></div>'
+    + b.questions.map((q, i) => '<div class="q'+(q.t==="mcq"?"":" essay")+'"><div class="qh"><span class="qn">سؤال '+(i+1)+'</span>'+(q.unit?'<span class="qo">'+esc(uName(q.unit))+'</span>':"")+(q.bloom?'<span class="qt">'+esc(q.bloom)+'</span>':"")+'</div><div><b>'+esc(q.q)+'</b></div>'
       +(q.t==="mcq" ? q.opts.map((o,j) => '<div class="opt"'+(j===q.a?' style="border-color:var(--ok);background:var(--soft)"':"")+'><span class="lt"'+(j===q.a?' style="background:var(--ok);color:var(--on-ac)"':"")+'>'+LT[j]+'</span><span>'+esc(o)+(j===q.a?" ✓":"")+'</span></div>').join("") : '<div class="qm"><b>إجابة نموذجية:</b> '+esc(q.m||"")+'</div>')+'</div>').join("");
   $("use").onclick = async () => { newSheet(kind); await pickBank(f, dir, t, SEL[kind]); window.scrollTo({top:0, behavior:"smooth"}); };
 }
@@ -620,7 +622,7 @@ async function pickBank(file, dir, label, sid) {
   const DC = {"معرفي":"var(--c-blue)","وجداني":"var(--c-purple)","مهاري":"var(--c-green)"};
   if (b.kind) {
     $("ob").innerHTML = '<div class="obx shut" style="--uc:var(--c-teal)"><div class="obh" role="button" tabindex="0" aria-expanded="false"><span>أهداف '+esc(b.title)+'</span><span class="obm"><span class="obu">'+(b.kind==="exam"?"اختبار":"أسبوعي")+'</span><span class="obpg">'+b.questions.length+' سؤالًا</span></span></div><ol class="obl">'
-      + b.objectives.map((o,i) => '<li data-o="'+esc(o.id)+'"><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(o.unit||"")+' · '+esc(o.level)+'</span>'+obT(o)+'</li>').join("") + '</ol>'+oeBox()+'<div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
+      + b.objectives.map((o,i) => '<li data-o="'+esc(o.id)+'"><span class="obn">'+(i+1)+'</span><span class="obd" style="--dc:'+(DC[o.domain]||"var(--c-blue)")+'">'+esc(uName(o.unit))+' · '+esc(o.level)+'</span>'+obT(o)+'</li>').join("") + '</ol>'+oeBox()+'<div class="obf"><span class="chip chip-solid" style="background:var(--l3)">'+esc(b.status)+'</span></div></div>';
   } else {
     const uc = UC[b.unit] || (b.unit && !(b.unit in UC) ? UC["الحديث"] : "var(--c-blue)");
     $("ob").innerHTML = '<div class="obx shut" style="--uc:'+uc+'"><div class="obh" role="button" tabindex="0" aria-expanded="false"><span>أهداف الدرس</span><span class="obm"><span class="obu">'+esc(SEC||UC[b.unit]?b.unit:"الحديث")+'</span><span class="obpg">ص '+b.book.pages[0]+(b.book.pages[1]!==b.book.pages[0]?"–"+b.book.pages[1]:"")+'</span></span></div><ol class="obl">'
@@ -764,7 +766,7 @@ function mzEdit(q) {
 function drawQs() {
   const LT = ["أ","ب","ج","د","هـ","و"];
   $("qs").innerHTML = qs.map((q, i) => '<div class="q'+(q.t==="mcq"?"":" essay")+'" data-i="'+i+'"><div class="qh"><span class="qn">سؤال '+(i+1)+'</span>'
-    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":q.t==="order"?"تركيب جملة":q.t==="match"?"مزاوجة":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(q.sec)+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+(q.from?'<button type="button" class="btn" data-sw="'+i+'">بدّل</button>':"")+'<label class="ptl">الدرجة <input type="text" inputmode="decimal" class="field" data-f="pts" aria-label="درجة السؤال '+(i+1)+'" value="'+esc(q.pts==null||q.pts===""?"1":q.pts)+'"></label><button class="btn btn-danger del" data-x="'+i+'" aria-label="حذف السؤال '+(i+1)+'"><i class="dot" aria-hidden="true"></i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>'
+    +'<span class="qt">'+(q.t==="mcq"?"اختيار من متعدد":q.t==="order"?"تركيب جملة":q.t==="match"?"مزاوجة":"مقالي")+'</span>'+(q.sec?'<span class="qo" style="--c-purple:'+(UC[q.sec]||'var(--c-blue)')+'">'+esc(uName(q.sec))+'</span>':"")+(q.obj?'<span class="qo">الهدف '+esc(q.obj.replace("o",""))+(q.bloom?" · "+esc(q.bloom):"")+'</span>':"")+(q.from?'<button type="button" class="btn" data-sw="'+i+'">بدّل</button>':"")+'<label class="ptl">الدرجة <input type="text" inputmode="decimal" class="field" data-f="pts" aria-label="درجة السؤال '+(i+1)+'" value="'+esc(q.pts==null||q.pts===""?"1":q.pts)+'"></label><button class="btn btn-danger del" data-x="'+i+'" aria-label="حذف السؤال '+(i+1)+'"><i class="dot" aria-hidden="true"></i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>حذف</button></div>'
     +'<textarea class="field" data-f="q" placeholder="'+(q.t==="order"?"اكتب الجملة صحيحة، وتُبعثر كلماتها للطالب":"نص السؤال")+'">'+esc(q.q)+'</textarea>'
     +(q.t==="match" ? mzEdit(q) : q.t==="mcq" ? (q.opts.map((o,j) => '<div class="opt"><span class="lt">'+LT[j]+'</span><input type="radio" name="a'+i+'" data-f="a" value="'+j+'"'+(q.a===j?" checked":"")+' title="الإجابة الصحيحة">'
       +'<input type="text" class="field" data-f="o" data-j="'+j+'" placeholder="الخيار '+LT[j]+'" value="'+esc(o)+'"></div>').join("")
