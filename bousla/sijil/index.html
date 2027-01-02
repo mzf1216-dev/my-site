@@ -3620,6 +3620,59 @@ document.addEventListener("click",function(e){if(!(e.target.closest&&e.target.cl
 var v=nm.value.trim();try{if(v.length>1)localStorage.setItem("bousla_tname",v);if((localStorage.getItem("bousla_tname")||"").trim().length>1)return}catch(x){return}
 e.preventDefault();e.stopImmediatePropagation();nm.scrollIntoView({block:"center"});nm.focus();say("سجّل اسمك أولًا لتفتح سجلاتك، وسيُعتمد فيها جميعًا.")},true)})();
 </script>
+<style>/* لوحة المعلم على الشاشات العريضة (اللابتوب): تظهر كلها دون سحب، ومحاذاة واحدة. الجوال وداخل الأقسام كما هما */
+@media screen and (min-width:1100px){
+/* لا شريط سفلي: الزران العائمان في الهامشين بجانب المحتوى */
+html:root:has(#nav):not(:has(nav#nav>.on))::after{display:none!important}
+html:root:has(#nav):not(:has(nav#nav>.on)) body{padding-bottom:0!important}
+html body:not(:has(nav#nav>.on)):not(.gating) main{max-width:900px;padding-top:8px;padding-bottom:8px!important}
+/* الرأس: الشعار بجانب العنوان */
+html body:not(:has(nav#nav>.on)) header.ban.ban{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;min-height:64px;margin:0!important;padding:8px 16px!important}
+html body:not(:has(nav#nav>.on)) header.ban.ban>img{width:48px!important;height:48px!important;margin:0!important}
+html body:not(:has(nav#nav>.on)) header.ban.ban>h1{margin:0!important;padding:0!important;font-size:1.5rem!important;line-height:1.5}
+html body:not(:has(nav#nav>.on)) header.ban.ban>.chips{margin:0!important}
+/* الأيقونات: صفّان بعرض واحد */
+html body:not(:has(nav#nav>.on)) nav#nav#nav{display:flex!important;flex-wrap:wrap;justify-content:stretch;gap:8px;margin:8px 0!important}
+html body:not(:has(nav#nav>.on)) nav#nav#nav>:is(.grpBr,.nbr){display:none!important}
+html body:not(:has(nav#nav>.on)) nav#nav#nav:not(.trk):not(.anl)>.grpB{flex:1 1 calc(50% - 8px)!important;width:auto!important;margin:0!important;flex-direction:row!important;justify-content:center;gap:16px;min-height:80px!important;padding:8px 16px;font-size:1.125rem!important}
+html body:not(:has(nav#nav>.on)) nav#nav#nav:not(.trk):not(.anl)>:is([data-t="bl"],[data-t="ls"],[data-t="md"],a.pgl){flex:1 1 0!important;width:auto!important;min-width:0;margin:0!important;min-height:48px!important;padding:8px;font-size:1rem!important;display:flex;align-items:center;justify-content:center;text-align:center;border:0!important;border-radius:12px!important;box-sizing:border-box}
+/* داخل المجموعة: العنوان والأيقونات في الوسط بعرض واحد */
+html body nav#nav#nav:is(.trk,.anl):not(:has(>.on)){justify-content:center}
+html body nav#nav#nav:is(.trk,.anl):not(:has(>.on))>.grpB.grpB{flex:0 0 100%!important;margin:0!important;min-height:64px!important}
+html body nav#nav#nav:is(.trk,.anl):not(:has(>.on))>:is([data-t="at"],[data-t="log"],#rsdB,#stBtn,[data-t="an"],[data-t="rp"],[data-t="plan"]):is(*,#x):is(*,#y){flex:1 1 0!important;width:auto!important;min-width:0;font-size:1rem!important}
+/* النسخة الاحتياطية في سطر واحد */
+html body:not(:has(nav#nav>.on)) nav#nav#nav>.bkst{flex:0 0 100%!important;width:100%!important;max-width:none!important;margin:0!important;flex-wrap:nowrap;min-height:64px;padding:8px 16px}
+html body:not(:has(nav#nav>.on)) nav#nav#nav>.bkst svg{width:40px;height:40px}
+html body:not(:has(nav#nav>.on)) nav#nav#nav>.bkst .bktx{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:16px}
+html body:not(:has(nav#nav>.on)) nav#nav#nav>.bkst .bkgo{flex:0 0 auto!important;min-height:44px;padding:0 32px}
+/* صندوق الترحيب أقصر: التحية والعبارة، ثم الأسبوع بجانب رضا المستفيد */
+html body:not(:has(nav#nav>.on)) main section#wel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px 16px;margin:0!important;padding:16px!important}
+html body:not(:has(nav#nav>.on)) main section#wel.hide{display:none!important}
+html body:not(:has(nav#nav>.on)) section#wel>*{grid-column:1/-1;margin:0!important}
+html body:not(:has(nav#nav>.on)) section#wel>.wc{grid-column:auto;position:absolute}
+html body:not(:has(nav#nav>.on)) section#wel>.wg{font-size:1.5rem!important;line-height:1.5}
+html body:not(:has(nav#nav>.on)) section#wel>.wq{min-height:0!important;padding:0!important}
+html body:not(:has(nav#nav>.on)) section#wel>.wq p{margin:0!important;font-size:1.25rem!important;line-height:1.6;min-height:0!important}
+html body:not(:has(nav#nav>.on)) section#wel>#wS{grid-column:1;justify-self:end;width:auto}
+html body:not(:has(nav#nav>.on)) section#wel>details.wfb{grid-column:2;justify-self:start}
+html body:not(:has(nav#nav>.on)) section#wel>details.wfb[open]{grid-column:1/-1;justify-self:stretch}
+html body:not(:has(nav#nav>.on)) section#wel :is(#wS i,#wS small,#wS span,.wfb .fc span){font-size:1rem!important;line-height:1.5}
+}
+@media screen and (min-width:1100px) and (min-height:720px){
+html body:not(:has(nav#nav>.on)) main{padding-top:16px}
+html body:not(:has(nav#nav>.on)) nav#nav#nav{gap:16px;margin:16px 0!important}
+html body:not(:has(nav#nav>.on)) nav#nav#nav:not(.trk):not(.anl)>.grpB{flex-basis:calc(50% - 16px)!important;min-height:104px!important}
+html body:not(:has(nav#nav>.on)) nav#nav#nav:not(.trk):not(.anl)>:is([data-t="bl"],[data-t="ls"],[data-t="md"],a.pgl){min-height:56px!important}
+html body:not(:has(nav#nav>.on)) main section#wel{gap:16px;padding:24px!important}
+}
+@media screen and (min-width:1100px) and (min-height:900px){
+html body:not(:has(nav#nav>.on)) header.ban.ban{min-height:96px}
+html body:not(:has(nav#nav>.on)) header.ban.ban>img{width:64px!important;height:64px!important}
+html body:not(:has(nav#nav>.on)) nav#nav#nav:not(.trk):not(.anl)>.grpB{min-height:144px!important}
+html body:not(:has(nav#nav>.on)) nav#nav#nav>.bkst{min-height:88px}
+html body:not(:has(nav#nav>.on)) main section#wel{gap:24px 16px;padding:32px!important}
+}
+</style>
 <script src="../gate.js?v=18"></script>
 </body>
 </html>
