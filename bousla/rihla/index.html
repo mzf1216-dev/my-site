@@ -288,7 +288,7 @@ function impact(){
  window.upLessons=function(){return up};
  return out.length?out.join(""):"<p>أرسل ورقتين للدرس نفسه من «أثري في طلابي»، فيظهر هنا ما تغيّر.</p>"}
 impact();document.dispatchEvent(new Event("jar"));
-fetch("../manhaj/"+(AR4?"tawzee-ar4-f2.json":"tawzee-f2-1448.json")).then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];grow()}).catch(function(){});
+fetch("../manhaj/"+(AR4?"tawzee-ar4-f2.json":SEC?"tawzee-"+SEC+"-f2-1448.json":"tawzee-f2-1448.json")).then(function(r){return r.json()}).then(function(j){WKS=j.weeks||[];grow()}).catch(function(){});
 var openD={},CK='<b class="ck">✓</b> ';
 function grow(){
  var d=load(),day=curDay(),e=d.days[day]||{r:{},hard:false},prev=last(d,day),P=prev&&d.days[prev],h="";
