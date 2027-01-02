@@ -272,6 +272,22 @@ html body main .hdc{display:flex;flex-wrap:wrap;justify-content:center;align-con
 html body main .hdc .hd{font-style:normal;white-space:nowrap;color:#2a4170!important;font-size:inherit}
 html body main #lsl .btl .hdc{align-self:stretch;flex-direction:column;min-height:56px;margin-top:auto}
 @media screen and (max-width:430px){html body main #lsl .btg>.btl{padding-inline:8px}}
+/* أسفل البطاقة: سطرا العدد والأهداف بلون محايد ووزن واحد، وشريط التقدّم كحلي في كل البطاقات (وسكري فوق الكحلي) */
+html body main #lsl .btl[data-flip="cream"]{--meta:#47536b;--bar:#2a4170}
+html body main #lsl .btl[data-flip="navy"]{--meta:#dfe2e8;--bar:#ffe6c2}
+html body main #lsl .btl[data-flip] :is(span,small){color:var(--meta)!important;font-size:.9375rem;font-weight:700;opacity:1}
+html body main #lsl .btl[data-flip] .bpr{background:color-mix(in srgb,var(--bar) 20%,transparent)!important}
+html body main #lsl .btl[data-flip] .bpr i{background:var(--bar)!important}
+/* العنوان في الأعلى، وما تحته ملتصق بأسفل البطاقة، فتتساوى خانات التاريخ في الصف */
+html body main #lsl .btl b{display:block;align-self:stretch;line-height:1.5}
+html body main #lsl .btl :is(.bch,.bnm){display:block;font-style:normal;text-wrap:wrap}
+/* أسماء فصول الأحياء والكيمياء طويلة: بطاقتان في الصف على الكمبيوتر وواحدة على الجوال، فيأتي الاسم في سطر أو سطرين */
+@media screen and (min-width:900px){html body.sec main #lsl .btg>.btl{flex-basis:calc(50% - 8px)}}
+@media screen and (max-width:599px){html body.sec main #lsl .btg>.btl{flex-basis:100%}}
+html body main #lsl .btl .bpr,html body main #lsl .btl small{margin-top:0}
+html body main #lsl .btl .hdc{min-height:64px;margin-top:auto}
+html body main #lsl .btl b+span{margin-top:auto}
+@media screen and (max-width:430px){html body main #lsl .btg>.btl b{font-size:1.0625rem}}
 .btl span,.btl small{color:var(--mut);font-size:.875rem}
 .btl small{font-size:.875rem}
 .btl:hover{transform:translateY(-2px);box-shadow:var(--sh-1,0 2px 8px rgba(28,42,73,.12))}
@@ -3204,8 +3220,10 @@ if(window.AR4)setTimeout(function(){if(!ALLM&&!(S.ls||[]).length)lb.onclick()},0
 function lsOf(b){return S.ls.map(function(l,i){return{l:l,i:i}}).filter(function(o){return brOf(o.l)==b}).sort(function(x,y){var a=+lnum(x.l)||999,c=+lnum(y.l)||999;return a-c||x.i-y.i}).map(function(o){return o.l})}
 function brList(){return LBR.filter(function(b){return b[3]||S.ls.some(function(l){return brOf(l)==b})})}
 function brSub(b,a){return a.length?cnt(a.length)+"، أهداف مكتوبة: "+a.filter(function(x){return filled(x,"obj")}).length+" من "+a.length:isQ(b)?"التلاوة والحفظ حسب توزيع المنهج":"لا توجد دروس بعد"}
+/* «الفصل ٥» في سطره، واسم الفصل تحته في أسطر متوازنة */
+function tileName(t){var p=t.split(" · ");return p.length==2?'<i class="bch">'+esc(p[0])+'</i><i class="bnm">'+esc(p[1])+'</i>':esc(t)}
 function tileHtml(b){var a=lsOf(b),dn=a.filter(function(x){return filled(x,"obj")}).length;
-return'<button class="btl'+(BR==b[1]?" on":"")+'" data-br="'+esc(b[1])+'" style="--bc:'+b[2]+'" aria-pressed="'+(BR==b[1])+'"><b>'+esc(b[1])+'</b>'+((window.SECB||window.AR4)&&lsSpan(a)?'<i class="hdc">'+lsSpan(a)+'</i>':'')+'<span>'+(a.length?cnt(a.length):isQ(b)?"التلاوة والحفظ":"لا توجد دروس")+'</span>'+(a.length?'<i class="bpr"><i style="width:'+Math.round(dn/a.length*100)+'%"></i></i><small>أهداف مكتوبة: '+dn+' من '+a.length+'</small>':'<small>'+(isQ(b)?"حسب توزيع المنهج":"")+'</small>')+'</button>'}
+return'<button class="btl'+(BR==b[1]?" on":"")+'" data-br="'+esc(b[1])+'" style="--bc:'+b[2]+'" aria-pressed="'+(BR==b[1])+'"><b>'+tileName(b[1])+'</b>'+((window.SECB||window.AR4)&&lsSpan(a)?'<i class="hdc">'+lsSpan(a)+'</i>':'')+'<span>'+(a.length?cnt(a.length):isQ(b)?"التلاوة والحفظ":"لا توجد دروس")+'</span>'+(a.length?'<i class="bpr"><i style="width:'+Math.round(dn/a.length*100)+'%"></i></i><small>أهداف مكتوبة: '+dn+' من '+a.length+'</small>':'<small>'+(isQ(b)?"حسب توزيع المنهج":"")+'</small>')+'</button>'}
 function rowHtml(l){var n=lnum(l);return'<button class="dr2" data-row="'+l.id+'"><span class="dn2">'+(n||"+")+'</span><span class="dt2">'+esc(lsParts(l)[1]||"درس بلا عنوان")+'</span><span class="dw">'+(l.w?"الأسبوع "+esc(l.w):"بلا أسبوع")+'</span><span class="dps">'+LPN.map(function(p){var on=filled(l,p[0]);return'<i class="'+(on?"on":"")+'" style="--pc:'+p[2]+'" title="'+p[1]+(on?": مكتمل":": لم يُكتب بعد")+'"></i>'}).join("")+'</span></button>'}
 var QPN=[["obj","الأهداف","var(--c-blue)"],["str","الاستراتيجيات","var(--c-purple)"],["tr","متابعة التلاوة والحفظ","var(--c-cyan)"]],QST=[["","لم يُقوَّم"],["m","متقن"],["t","يحتاج متابعة"],["g","لم يؤدِّ"]];
 /* متابعة الفترة الثانية في qw2؛ وما سُجّل في الأولى يبقى محفوظًا في qw */
