@@ -240,17 +240,10 @@ html body #edit #rkw [data-s="3"]>.pbx>b{display:none}
 html body summary.stg-h{background:#2a4170!important}html body summary.stg-h b,html body summary.stg-h small,html body summary.stg-h::after{color:#fff3e0!important}
 summary.stg-h{cursor:pointer;list-style:none}summary.stg-h::-webkit-details-marker{display:none}
 summary.stg-h::after{content:"▾";margin-inline-start:auto;font-size:1.5rem}.stg[open]>summary.stg-h::after{content:"▴"}
-/* أزرار الفصول: شبكة متساوية، و«الكل» داخلها، في المسودة وأوراق العمل */
-html body main #rcb,html body main #awc{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:360px;margin:0 auto 16px}
-html body main #awc>b,html body main #awc>a{grid-column:1/-1;justify-self:center}
-html body main #rcb .chip-b.chip-b,html body main #awc .chip-b.chip-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:88px;margin:0;padding:8px 4px;border-radius:16px;font-size:.875rem;font-weight:800;line-height:1.5}
-html body main #rcb .chip-b .bnum,html body main #awc .chip-b .bnum{width:40px;height:40px;margin:0;font-size:1.25rem}
-html body main #rcb .chip-b.on,html body main #awc .chip-b.on{outline:3px solid #6381c5;outline-offset:1px}
-/* «الفصل» عنوان واحد، والأزرار أرقام */
-html body main #rcb::before{content:"الفصل";grid-column:1/-1;font-weight:800;font-size:1.25rem;text-align:center}
-html body main #rcb .chip-b.chip-b:has(.bnum),html body main #awc .chip-b.chip-b:has(.bnum){min-height:64px;font-size:0;gap:0}
-html body main #rcb .chip-b.chip-b .bnum,html body main #awc .chip-b.chip-b .bnum{font-size:1.5rem;width:44px;height:44px}
-html body main #rcb .chip-b.chip-b:not(:has(.bnum)),html body main #awc .chip-b.chip-b:not(:has(.bnum)){min-height:64px;font-size:1.125rem}
+/* شريط «الفصل» (الرئيسية والمسودة): سطر واحد، والأزرار متساوية مهما كان عددها، والمختار وحده مملوء */
+html body main #rcb,html body main #awc{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;max-width:360px;margin:0 auto 16px;--k-bg:var(--card);--k-tx:var(--tx)}
+html body main #awc>b,html body main #awc>a,html body main #rcb::before{flex:0 0 100%;text-align:center}
+html body main #rcb::before{content:"الفصل";font-weight:800;font-size:1.25rem}
 /* «الفترة» في المسودة: في الوسط */
 html body main #rasd label:has(>select#rp){display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;margin:8px auto!important;font-weight:800;font-size:1.125rem}
 html body main #rasd select#rp{display:block!important;width:100%!important;max-width:240px;text-align:center;text-align-last:center}
@@ -263,15 +256,14 @@ html body #work #rkGo{min-height:107px}
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <script src="../jur.js"></script>
 <style>
-html body main :is(#pubc,#awc,#clp,#mnc,#rcb) .chip-b.chip-b.chip-b.on{background:#2e6a5a!important;border-color:#2e6a5a!important;color:#fff9f0!important;-webkit-text-fill-color:#fff9f0;outline:0!important;box-shadow:none!important}
-html body main :is(#pubc,#awc,#clp,#mnc,#rcb) .chip-b.chip-b.chip-b.on *{color:#fff9f0!important;-webkit-text-fill-color:#fff9f0}
+html body main :is(#pubc,#clp,#mnc) .chip-b.chip-b.chip-b.on{background:#2e6a5a!important;border-color:#2e6a5a!important;color:#fff9f0!important;-webkit-text-fill-color:#fff9f0;outline:0!important;box-shadow:none!important}
+html body main :is(#pubc,#clp,#mnc) .chip-b.chip-b.chip-b.on *{color:#fff9f0!important;-webkit-text-fill-color:#fff9f0}
 html body main :is(#pubc,#clp,#mnc) .chip-b.chip-b.chip-b.on::before{content:"✓";margin-inline-end:8px;font-weight:800}
+html body main :is(#awc#awc,#rcb#rcb)>.chip-b.chip-b.chip-b{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;width:auto;height:64px;min-height:64px;margin:0;padding:0;border:2px solid var(--k-tx)!important;border-radius:16px;background:var(--k-bg)!important;color:var(--k-tx)!important;-webkit-text-fill-color:var(--k-tx);font:800 1.125rem var(--font);outline:0!important;box-shadow:none!important}
+html body main :is(#awc#awc,#rcb#rcb)>.chip-b.chip-b.chip-b.on{background:var(--k-tx)!important;color:var(--k-bg)!important;-webkit-text-fill-color:var(--k-bg)}
+html body main :is(#awc#awc,#rcb#rcb)>.chip-b.chip-b.chip-b:has(.bnum){font-size:0}
+html body main :is(#awc#awc,#rcb#rcb)>.chip-b.chip-b.chip-b .bnum{width:40px;height:40px;margin:0;font-size:1.25rem;color:inherit!important;-webkit-text-fill-color:inherit}
 html body main :is(#pubc,#awc,#clp,#rcb) .chip-b.chip-b:disabled{opacity:.35;border-style:dashed!important;cursor:not-allowed}
-/* أزرار «الفصل» بأي عدد: متوازنة في الوسط. ثلاثة في السطر، والاثنان والأربعة مناصفة */
-html body main #rcb#rcb,html body main #awc#awc{display:flex!important;flex-wrap:wrap;justify-content:center}
-html body main #awc#awc>b,html body main #awc#awc>a,html body main #rcb#rcb::before{flex:0 0 100%;text-align:center}
-html body main :is(#rcb#rcb,#awc#awc)>.chip-b{flex:0 0 calc((100% - 16px)/3)}
-html body main :is(#rcb#rcb,#awc#awc):has(>.chip-b:nth-of-type(2):last-of-type)>.chip-b,html body main :is(#rcb#rcb,#awc#awc):has(>.chip-b:nth-of-type(4):last-of-type)>.chip-b{flex-basis:calc((100% - 8px)/2)}
 /* اختيار الفصل عند الإرسال وفي النتائج: شريط صغير واحد مقسوم، والمختار وحده مملوء */
 html body main :is(#pubc,#clp)#pubc,html body main :is(#pubc,#clp)#clp{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:0!important;row-gap:8px!important}
 html body main #clp#clp>b{flex:1 0 100%;text-align:center;margin:0}
